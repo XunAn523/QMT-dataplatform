@@ -1,5 +1,6 @@
 """Differential checks at the Python/C++ precision and ownership boundary."""
 from decimal import Decimal, localcontext
+import math
 import os
 from pathlib import Path
 import random
@@ -89,6 +90,49 @@ def test_decimal_reduction_preserves_exact_quantities_and_tie_identity():
     first, second = SimpleNamespace(high=Decimal('1.0'), low=Decimal('0.0'), volume=Decimal(0), amount=Decimal(0)), SimpleNamespace(high=Decimal('1.00'), low=Decimal('-0.0'), volume=Decimal(0), amount=Decimal(0))
     result = _native.reduce_rollup((first, second))
     assert result[0] is first.high and result[1] is first.low
+
+
+def test_native_price_grid_matches_python_at_ulp_and_precision_boundaries():
+    native = native_module()
+    from realtime.split_runtime.l2_price_grid import PriceGrid, PriceGridError
+    from realtime.streaming.contracts import PriceLevel
+    rng = random.Random(271828)
+    for tick in ('0.000000001', '0.001', '0.01', '1', '1000000'):
+        grid = PriceGrid(tick)
+        prices = [0.0, -1.0, float('nan'), float('inf'), 1e30]
+        for _ in range(300):
+            price = rng.randrange(1, 10**9)*grid.tick
+            for _ in range(rng.randrange(7)):
+                price = math.nextafter(price, math.inf if rng.randrange(2) else 0)
+            prices.append(price)
+        for price in prices:
+            rows = (SimpleNamespace(price=price, quantity=1),)
+            try:
+                expected = grid.key(price)
+            except PriceGridError as exc:
+                with pytest.raises(ValueError, match=str(exc)):
+                    native.encode_price_levels(rows, grid.tick, PriceLevel)
+            else:
+                assert native.encode_price_levels(rows, grid.tick, PriceLevel) == (PriceLevel(expected, 1),)
+    with pytest.raises(ValueError, match='duplicate normalized price'):
+        native.encode_price_levels((PriceLevel(29.81, 1), PriceLevel(29.810000000000002, 2)), 0.01, PriceLevel)
+
+
+@pytest.mark.parametrize('scale', [1, 100])
+def test_native_quantity_batch_preserves_exact_integral_and_decimal_paths(scale):
+    native = native_module()
+    from realtime.streaming.contracts import PriceLevel
+    from realtime.split_runtime.l2_quantity import _shares, QuantityContractError
+    for quantity in (0, -0.0, 100, 100.0, 0.29, 0.01, 1.23, 2**53-1, 2**53, 10**100,
+                     0.001, True, -1, float('nan'), float('inf')):
+        rows = (SimpleNamespace(price=10, quantity=quantity),)
+        try:
+            expected = _shares(quantity, scale)
+        except QuantityContractError as exc:
+            with pytest.raises(QuantityContractError, match=str(exc)):
+                native.normalize_quantity_levels(rows, scale, PriceLevel, _shares)
+        else:
+            assert native.normalize_quantity_levels(rows, scale, PriceLevel, _shares) == (PriceLevel(10, expected),)
 
 
 @pytest.mark.parametrize('mode,broken,success', [

@@ -115,6 +115,10 @@ def main(argv=None):
                   python=sys.version, platform=platform.platform(), samples=args.samples,
                   rounds=args.rounds, payload_verdict='PASS' if all(r['payload_match'] for r in rows) else 'FAIL',
                   rows=rows, raw_rounds=rounds)
+    report['source_sha256'] = {name: hashlib.sha256((root/name).read_bytes()).hexdigest()
+        for name in ('native/compute.cpp', 'realtime/compute/__init__.py', 'realtime/streaming/l2_fit.py',
+                     'realtime/split_runtime/l2_price_grid.py', 'realtime/split_runtime/l2_quantity.py',
+                     'realtime/intraday_quote_bars/rollup.py')}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('x', encoding='utf-8') as handle:
         json.dump(report, handle, indent=2)

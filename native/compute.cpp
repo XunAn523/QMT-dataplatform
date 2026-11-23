@@ -2,6 +2,10 @@
 // owner; cross the language boundary per batch, not per mapping operation.
 #include <pybind11/pybind11.h>
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <limits>
+#include <unordered_set>
 
 namespace py = pybind11;
 
@@ -14,6 +18,83 @@ static bool less(py::handle a, py::handle b) {
     int result = PyObject_RichCompareBool(a.ptr(), b.ptr(), Py_LT);
     if (result < 0) throw py::error_already_set();
     return result == 1;
+}
+
+static std::int64_t price_key(double price, double tick) {
+    if (!std::isfinite(price)) throw py::value_error("finite price required");
+    if (price <= 0) throw py::value_error("positive price required");
+    double ratio = price/tick;
+    if (!std::isfinite(ratio) || ratio > 9007199254740991.0)
+        throw py::value_error("price key precision budget");
+    double lower = std::floor(ratio), fraction = ratio-lower;
+    auto key = static_cast<std::int64_t>(lower);
+    if (fraction > 0.5 || (fraction == 0.5 && key % 2)) ++key;
+    double canonical = static_cast<double>(key)*tick;
+    double infinity = std::numeric_limits<double>::infinity();
+    double tolerance = 4*std::max(std::nextafter(price, infinity)-price,
+                                  std::nextafter(canonical, infinity)-canonical);
+    if (key <= 0 || tolerance >= tick/4 || std::abs(price-canonical) > tolerance)
+        throw py::value_error("price outside approved grid");
+    return key;
+}
+
+static py::object encode_price_levels(const py::tuple& rows, double tick, py::handle level_class) {
+    if (!std::isfinite(tick) || tick < 1e-9 || tick > 1e6)
+        throw py::value_error("bounded explicit tick required");
+    auto size = PyTuple_GET_SIZE(rows.ptr());
+    auto result = py::reinterpret_steal<py::tuple>(PyTuple_New(size));
+    if (!result) throw py::error_already_set();
+    py::str price_name("price"), quantity_name("quantity");
+    std::unordered_set<std::int64_t> seen;
+    seen.reserve(static_cast<std::size_t>(size));
+    for (Py_ssize_t i = 0; i < size; ++i) {
+        auto row = PyTuple_GET_ITEM(rows.ptr(), i);
+        auto price = checked(PyObject_GetAttr(row, price_name.ptr()));
+        // Numeric subclasses keep their original Python callback semantics.
+        if (!PyLong_CheckExact(price.ptr()) && !PyFloat_CheckExact(price.ptr())) return py::none();
+        double value = PyFloat_AsDouble(price.ptr());
+        if (PyErr_Occurred()) throw py::error_already_set();
+        auto key = price_key(value, tick);
+        if (!seen.insert(key).second) throw py::value_error("duplicate normalized price");
+        auto quantity = checked(PyObject_GetAttr(row, quantity_name.ptr()));
+        if (!PyLong_CheckExact(quantity.ptr()) && !PyFloat_CheckExact(quantity.ptr())) return py::none();
+        double q = PyFloat_AsDouble(quantity.ptr());
+        if (PyErr_Occurred()) throw py::error_already_set();
+        if (!std::isfinite(q) || q < 0) throw py::value_error("invalid native quantity");
+        py::int_ encoded(key);
+        auto item = PyObject_CallFunctionObjArgs(level_class.ptr(), encoded.ptr(), quantity.ptr(), nullptr);
+        if (!item) throw py::error_already_set();
+        PyTuple_SET_ITEM(result.ptr(), i, item);
+    }
+    return result;
+}
+
+static py::tuple normalize_quantity_levels(const py::object& rows, int scale,
+                                           py::handle level_class, py::handle fallback) {
+    if (scale != 1 && scale != 100) throw py::value_error("approved quantity scale required");
+    py::list result;
+    py::str price_name("price"), quantity_name("quantity");
+    py::int_ scale_object(scale);
+    for (auto row : rows) {
+        auto quantity = checked(PyObject_GetAttr(row.ptr(), quantity_name.ptr()));
+        py::object normalized;
+        // Convert common integral values entirely in C++. Fractions use the
+        // original Decimal(str(value)) path, never a binary float rounding.
+        if (PyLong_CheckExact(quantity.ptr()) || PyFloat_CheckExact(quantity.ptr())) {
+            double value = PyFloat_AsDouble(quantity.ptr());
+            if (PyErr_Occurred()) throw py::error_already_set();
+            if (std::isfinite(value) && value >= 0 && value <= 9007199254740991.0 && std::floor(value) == value) {
+                auto shares = static_cast<std::uint64_t>(value)*static_cast<std::uint64_t>(scale);
+                if (shares <= 9007199254740991ULL) normalized = py::int_(shares);
+            }
+        }
+        if (!normalized)
+            normalized = checked(PyObject_CallFunctionObjArgs(fallback.ptr(), quantity.ptr(), scale_object.ptr(), nullptr));
+        auto price = checked(PyObject_GetAttr(row.ptr(), price_name.ptr()));
+        auto item = checked(PyObject_CallFunctionObjArgs(level_class.ptr(), price.ptr(), normalized.ptr(), nullptr));
+        result.append(item);
+    }
+    return py::tuple(result);
 }
 
 static py::tuple build_price_book(const py::object& levels) {
@@ -126,6 +207,8 @@ PYBIND11_MODULE(_native, m) {
     m.def("build_price_book", &build_price_book);
     m.def("top_price_levels", &top_price_levels);
     m.def("project_levels", &project_levels);
+    m.def("encode_price_levels", &encode_price_levels);
+    m.def("normalize_quantity_levels", &normalize_quantity_levels);
     m.def("reduce_rollup", &reduce_rollup, py::arg("bars"),
           py::arg("zero") = py::module_::import("decimal").attr("Decimal")(0));
 }

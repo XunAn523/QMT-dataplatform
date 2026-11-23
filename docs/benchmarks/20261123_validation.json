@@ -1,0 +1,58 @@
+{
+  "schema": "cpp-compute-validation.v1",
+  "date": "2026-11-23",
+  "upstream_commit": "820edf54575b55828f54c5f6daa58379096d7549",
+  "checks": {
+    "windows-cpp": {
+      "passed": 1017,
+      "skipped": 11,
+      "subtests_passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "junit_tests_including_subtests": 1030,
+      "seconds": 21.801
+    },
+    "windows-python": {
+      "passed": 1017,
+      "skipped": 11,
+      "subtests_passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "junit_tests_including_subtests": 1030,
+      "seconds": 21.403
+    },
+    "linux-cpp": {
+      "passed": 1027,
+      "skipped": 1,
+      "subtests_passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "junit_tests_including_subtests": 1030,
+      "seconds": 40.262
+    },
+    "linux-python": {
+      "passed": 1027,
+      "skipped": 1,
+      "subtests_passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "junit_tests_including_subtests": 1030,
+      "seconds": 35.486
+    }
+  },
+  "wheel_smoke": {
+    "windows_native": "PASS",
+    "portable_python_auto_fallback": "PASS"
+  },
+  "wheels": {
+    "data_platform-0.2.0-cp312-cp312-win_amd64.whl": "771ca23b7dbaa5a24598b6fea4d639b804eeaeb35c08a5941778dfcf8ee3d847",
+    "data_platform-0.2.0-py3-none-any.whl": "25ba80a0e740dd2a996470e2ba48e99a40e04cbb9ce9968e6f994955034c753e"
+  },
+  "benchmark_payload_verdict": {
+    "windows": "PASS",
+    "linux": "PASS"
+  },
+  "production_market_acceptance": "NOT_RUN",
+  "linux_environment": "Ubuntu on WSL2; CPython 3.12.3; GCC 13.3.0",
+  "windows_environment": "Windows 11; CPython 3.12.8; MSVC 14.44"
+}

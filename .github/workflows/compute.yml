@@ -13,11 +13,12 @@ jobs:
         python: ['3.12']
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
+          cache-dependency-path: pyproject.toml
       - name: Build native extension and install test dependencies
         env:
           DATA_PLATFORM_BUILD_CPP: '1'
@@ -25,14 +26,14 @@ jobs:
       - name: Validate C++ backend
         env:
           DATA_PLATFORM_COMPUTE_BACKEND: cpp
-        run: python -m pytest realtime/tests/streaming tests -q --import-mode=importlib
+        run: python -m pytest realtime/tests/streaming tests realtime/tests/runtime/test_safe_l2_fitter.py realtime/tests/runtime/test_l2_working_increment.py realtime/tests/runtime/test_l2_price_grid.py realtime/tests/runtime/test_l2_quantity_contract.py -q --import-mode=importlib
       - name: Validate Python backend
         env:
           DATA_PLATFORM_COMPUTE_BACKEND: python
-        run: python -m pytest realtime/tests/streaming tests -q --import-mode=importlib
+        run: python -m pytest realtime/tests/streaming tests realtime/tests/runtime/test_safe_l2_fitter.py realtime/tests/runtime/test_l2_working_increment.py realtime/tests/runtime/test_l2_price_grid.py realtime/tests/runtime/test_l2_quantity_contract.py -q --import-mode=importlib
       - name: Compare calculation payloads
         run: python -m scripts.verify.benchmark_cpp_compute --samples 300 --rounds 1 --output artifacts/ci-compute.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: compute-${{ matrix.os }}-${{ matrix.python }}

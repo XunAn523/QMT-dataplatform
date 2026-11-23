@@ -2,6 +2,7 @@
 from dataclasses import replace
 from decimal import Decimal
 import math
+from realtime.compute import _extension
 
 from realtime.streaming.contracts import PriceLevel
 
@@ -34,6 +35,10 @@ def normalize_event(event, policy):
     scale = policy.quantity_scale_for('l2_' + event.kind)
     if event.kind != 'quote':
         return replace(event, quantity=_shares(event.quantity, scale))
+    if _extension is not None and len(event.bids)+len(event.asks)>=32:
+        return replace(event,
+            bids=_extension.normalize_quantity_levels(event.bids,scale,PriceLevel,_shares),
+            asks=_extension.normalize_quantity_levels(event.asks,scale,PriceLevel,_shares))
     return replace(event,
         bids=tuple(PriceLevel(row.price, _shares(row.quantity, scale)) for row in event.bids),
         asks=tuple(PriceLevel(row.price, _shares(row.quantity, scale)) for row in event.asks))

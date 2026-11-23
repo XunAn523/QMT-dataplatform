@@ -6,6 +6,7 @@ conversion and no market-wide tick-size assumption are performed.
 from dataclasses import replace
 from decimal import Decimal,InvalidOperation
 import math
+from realtime.compute import _extension
 from realtime.streaming.contracts import PriceLevel
 
 class PriceGridError(ValueError):pass
@@ -44,6 +45,12 @@ class PriceGrid:
 def encode_event(event,grid):
     if event.kind!='quote':return replace(event,price=grid.key(event.price,allow_zero=event.price==0))
     def levels(rows):
+        if _extension is not None and type(rows) is tuple:
+            try:
+                encoded=_extension.encode_price_levels(rows,grid.tick,PriceLevel)
+            except ValueError as exc:
+                raise PriceGridError(str(exc)) from exc
+            if encoded is not None:return encoded
         result=[];seen=set()
         for row in rows:
             key=grid.key(row.price)

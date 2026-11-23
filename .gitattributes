@@ -7,3 +7,4 @@ deploy/realtime/acceptance/*.sha256 -text
 contracts/realtime/legacy/*.json -text
 contracts/realtime/legacy/fixtures/*.json -text
 contracts/realtime/legacy/SHA256SUMS -text
+docs/benchmarks/*.json text eol=lf

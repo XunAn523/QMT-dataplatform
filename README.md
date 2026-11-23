@@ -1,6 +1,6 @@
 # L2/L1 QMT Data Platform — C++ / Python
 
-基于现有 data-platform 的混合语言版本。C++17 承接 L2 快照、顶部档位与投影计算，
+基于现有 data-platform 的混合语言版本。C++17 承接 L2 价格与数量校验、快照、顶部档位与投影计算，
 以及保持 Decimal 精度的 L1 高周期聚合；Python 保留 QMT 接入、质量合同、状态和服务编排。
 构建、后端切换、多进程边界和测试方法见 [混合架构说明](docs/architecture/CPP_PYTHON.md)。
 

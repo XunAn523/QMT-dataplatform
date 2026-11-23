@@ -23,7 +23,10 @@ if REQUESTED_BACKEND != "python":
         if REQUESTED_BACKEND == "cpp":
             raise RuntimeError("C++ compute backend is required; build the extension first") from exc
 
-if _extension is not None and getattr(_extension, "ABI_REVISION", None) != 1:
+if _extension is not None and (getattr(_extension, "ABI_REVISION", None) != 1 or
+        any(not callable(getattr(_extension, name, None)) for name in
+            ("build_price_book", "top_price_levels", "project_levels", "reduce_rollup",
+             "encode_price_levels", "normalize_quantity_levels"))):
     raise RuntimeError("incompatible C++ compute ABI revision; rebuild the extension")
 
 BACKEND = "cpp" if _extension is not None else "python"
