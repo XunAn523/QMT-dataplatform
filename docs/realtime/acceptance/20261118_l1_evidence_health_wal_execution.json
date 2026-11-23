@@ -1,0 +1,851 @@
+{
+  "schema": "l1-evidence-health-wal-execution.v1",
+  "date": "2026-11-18",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-11-18T11:37:03.704655+08:00",
+  "status": "DEPLOYED_LUNCH_STARTUP_VERIFIED",
+  "changes": [
+    {
+      "commit": "4b0386b42a562a287a7dc9a089f92e4ca48f8eb0",
+      "scope": "Safe staged failure identity without secret-bearing exception text",
+      "mock_passed": 37,
+      "pushed": true
+    },
+    {
+      "commit": "f7c02ddc02f0bdd3066cbcbcdd21a7aebad5733b",
+      "scope": "Durable bounded exception delivery and exact-version retry/ACK",
+      "mock_passed": 42,
+      "pushed": true
+    },
+    {
+      "commit": "0d4fb0bc3de1540fe629bbbb0e3ce64c01c84fe9",
+      "scope": "Current verified evidence health independent of historical failure counters",
+      "mock_passed": 49,
+      "pushed": true
+    },
+    {
+      "commit": "b903c808b50dec3f413c3a8824c1a6093146edb6",
+      "scope": "Reuse transaction capacity accounting and combine advance/first append FULL commit",
+      "mock_passed": 98,
+      "pushed": true
+    },
+    {
+      "commit": "f4b4664eac8c529daa8e60bb38d252b7092e8b9d",
+      "scope": "Bind retained incident identity to actual PID, boot, release and IO instance",
+      "mock_passed": 13,
+      "pushed": true
+    }
+  ],
+  "development_head": "f4b4664eac8c529daa8e60bb38d252b7092e8b9d",
+  "target_branch": "dev",
+  "candidate": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+  "candidate_branch": "codex/l1-evidence-wal-isolated-20261118",
+  "deployed_parent": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+  "isolation": "13-file production-based candidate; do not deploy whole dev or global release",
+  "scope": {
+    "change_units": [
+      "data-platform-realtime-split@l1.service"
+    ],
+    "untouched": "other 16 resident units including source/datacenter/8 originals/4 public gateways/L2/metrics",
+    "sqlite": "DELETE journal and FULL synchronous retained; v4 compatibility unchanged",
+    "market_contract": "No changes to auction/midday/carry-forward/minute labels/units/Bar payload"
+  },
+  "tests": {
+    "local_full": {
+      "passed": 2154,
+      "skipped": 10,
+      "subtests_passed": 9,
+      "duration_seconds": 128.8
+    },
+    "linux": {
+      "candidate": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+      "passed": 206,
+      "exit_code": 0,
+      "duration_seconds": 251.673771605012,
+      "protected_17_unchanged": true
+    },
+    "initial_linux_timeout": "200-second budget exceeded; exact own test process verified exited; failure receipt retained",
+    "deterministic_cost_checks": {
+      "capacity_queries_for_ten_record_batch": "10 -> 1",
+      "watermark_and_first_append_full_commits": "2 -> 1",
+      "boundary_three_record_commits": "3 -> 2",
+      "bar_payloads": "unchanged; measured in synthetic tests, not a production latency SLA result"
+    }
+  },
+  "legacy_failure": {
+    "pid": 3015207,
+    "release": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+    "operation_failures": 1,
+    "pending_rows": 0,
+    "root_cause": "UNVERIFIED: legacy version did not retain exact stage or exception type",
+    "policy": "Retain old-generation evidence and failure window; new PID/counter reset never proves historical repair"
+  },
+  "deployment": {
+    "authorized_start": "2026-11-18T11:31:00+08:00",
+    "started": true,
+    "planned_restart": true,
+    "rollback": "Restore only L1 unit/config registrations; preserve new compatible DB writes",
+    "lunch_scope": "Startup, current evidence delivery and protected process/connection health only",
+    "success": true,
+    "candidate": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+    "old_release": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+    "old_pid": "3015207",
+    "new_pid": "3727663",
+    "protected_16_unchanged": true,
+    "rollback_performed": false,
+    "began_at": "2026-11-18T11:31:40.657272+08:00",
+    "completed_at": "2026-11-18T11:32:07.969252+08:00",
+    "previous_legacy_evidence_failure": true,
+    "previous_legacy_operation_failures": 1,
+    "current_evidence_healthy": true,
+    "market_acceptance": "LUNCH_STARTUP_ONLY; legacy unidentified failure preserved; real new candidate Bar waits for market"
+  },
+  "remaining_unverified": [
+    "Afternoon real Bar and latency behavior for this candidate",
+    "Preexisting L2 strict per-event latency and independent Book correctness not modified",
+    "No G00/G01 unlock from Mock, restart or lunch ACKs"
+  ],
+  "receipts": [
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\baseline-0915.json",
+      "bytes": 93908,
+      "sha256": "0baf213ac48e9aa4bb995eacc4d275eab1382bb066f3d021f9098816989ae11b"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\prepared-readonly-1035.json",
+      "bytes": 276116,
+      "sha256": "7900abdf42dd30e531e62d5ea60351fb66f084410848c79d34ad19de1efcc056"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\full-realtime-r1.log",
+      "bytes": 2581,
+      "sha256": "9455adab1cf487d69536f266e6ec1ce2946d8221db67c24ad15c3497d61d6cff"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\full-realtime-final.log",
+      "bytes": 2581,
+      "sha256": "9a6e2196fbb1d75d6f5ae89b5c378cace42097a889fca327978d78a6b65f9319"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\linux-candidate-tests.json",
+      "bytes": 2657,
+      "sha256": "b4549df8f44e1e2f76565222cd32e2a060349bdedd8830aca387d69efaa35d36"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\linux-candidate-tests-r2.json",
+      "bytes": 5456,
+      "sha256": "63ac36bb8a0fa4bb471eec1f8fac98b3218b14c98cb72bcdd2387f1d8b39891c"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\linux-candidate-tests-final.json",
+      "bytes": 5454,
+      "sha256": "e599e0dbc23f753edb4592e3a6ea3de125896f9a8745910787a2d893417867ed"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\candidate.json",
+      "bytes": 937,
+      "sha256": "d7ed2ab7607183ddb6b55618f40f5708057777ac00f858a4add7d455f3de269a"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\candidate-final.json",
+      "bytes": 1005,
+      "sha256": "fb8e470c130de4beae235418ea89120194549be321d04de0c4b0b456a02e0a68"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\roll_l1.py",
+      "bytes": 12363,
+      "sha256": "96515047152b1ab465c53edc2796515df82d6636fcd3adbc66a0e9a338663667"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\production-roll.json",
+      "bytes": 718,
+      "sha256": "aa0609727663c1f9a7834dfff03e58e6e4b2b089fccea45565271608d617a4e8"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\post-release.json",
+      "bytes": 258508,
+      "sha256": "5c1d56ce2dcf7a4a6fdccf1766f6492be36dccb1604876f5c89fed24ab516116"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\post-formal.json",
+      "bytes": 224605,
+      "sha256": "0918475f929e1679f353b9ddc4cbbe1754d00b73f7bd28dc861d842ae2df645f"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\roll-receipt.json",
+      "bytes": 4271,
+      "sha256": "9c8fc1edfc1dd5fdcf50ca459db71cc781aca05ba1bc305406972311b7272fd7"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\public-after-release.json",
+      "bytes": 8150,
+      "sha256": "b52de73709c3ec73a49aec9f6868510a6bfefcdf4210b200892405d312b9d9df"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\l1-http-after-release.json",
+      "bytes": 26209,
+      "sha256": "58ca4e2d79658f8b7de8ba0a02cfd3e7b786b6d2353c3aeb4d496fef6d45cbfd"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\firewall-migration.json",
+      "bytes": 528,
+      "sha256": "44cbdcf58103598d9f908c6b6fa37cf1b06c96574d701f7c43bc51f7e0fd5a31"
+    }
+  ],
+  "post_deployment": {
+    "at": "2026-11-18T11:32:28.990984+08:00",
+    "active": 17,
+    "l1_pid": "3727663",
+    "l1_release": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+    "protected_16_unchanged": true,
+    "l1_status_age_seconds": 0.985108671,
+    "l1": {
+      "ready": false,
+      "evidence_failed": false,
+      "evidence_health": {
+        "current_healthy": true,
+        "evidence_failed": false,
+        "historical_failure_attempts_total": 0,
+        "policy": "confirmed_delivery_and_current_status; historical_windows_not_reclassified",
+        "reasons": []
+      },
+      "exception_io": {
+        "delivery": {
+          "attempts_per_task_max": 4,
+          "local_audit_pending": 0,
+          "observed_at_utc_ns": 1794972747018025979,
+          "pending_bytes": 0,
+          "pending_rows": 0,
+          "sync_confirmed_at_utc_ns": 1794972747017967001,
+          "volatile_unpersisted_rows": 0,
+          "worker_failed": false
+        },
+        "failure_evidence": {
+          "current_healthy": true,
+          "failure_attempts_total": 0,
+          "first_failure": null,
+          "identity_omitted_total": 0,
+          "last_failure": null,
+          "recent_failures": [],
+          "recovered_versions_total": 0,
+          "revision": 0,
+          "scope": "exact_key_and_body_hash_ACK; historical_failures_retained; exception_text_redacted",
+          "unresolved_versions": 0
+        },
+        "group_cache_bytes": 0,
+        "operation_failures": 0,
+        "pending_bytes": 0,
+        "pending_keys": 0,
+        "rejected_total": 0,
+        "worker_alive": true
+      },
+      "source_epoch": null,
+      "bar_worker_live": true
+    },
+    "bar_worker": {
+      "failed": false,
+      "midday_fence": 0,
+      "accepted_serial": 0,
+      "processed_serial": 0,
+      "pending_minutes": {
+        "bytes": 0,
+        "items": 0
+      },
+      "persistence_healthy": true
+    },
+    "bar_input": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "bar_output": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "formal_at": "2026-11-18T03:29:43.562725Z",
+    "formal_age_seconds": 165.423155,
+    "checks": {
+      "all_units_active": true,
+      "callback_fit_no_measured_violation": false,
+      "four_public_gateway_processes_and_limits": false,
+      "no_callback_overflow": true,
+      "no_live_publish_drop": true,
+      "no_unit_restarts": true,
+      "pressure_policy_preserved": true,
+      "qmt_datacenter_memory_bounded": true,
+      "realtime_disk_free": true,
+      "release_uniform": true,
+      "retired_services_stopped": true,
+      "slice_memory_bounded": true,
+      "source_subscribed": true,
+      "split_every_event_lt_1ms": false,
+      "split_no_unit_restarts": true,
+      "split_processes_and_evidence": false,
+      "split_ws_send_every_event_lt_1ms": false,
+      "worker_processing_every_message_lt_1ms": false,
+      "worker_processing_p99_bounded": true
+    },
+    "source_metrics": {
+      "active_subscription_count": 66.0,
+      "callback_consecutive_overflow": 0.0,
+      "callback_overflow_total": 0.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "would_block_total": 0.0
+    },
+    "public_http": {
+      "l1_raw": {
+        "status": null,
+        "role": "ORIGINAL_L1_ONLY",
+        "connections": 3
+      },
+      "l2_raw": {
+        "status": null,
+        "role": "ORIGINAL_L2_ONLY",
+        "connections": 3
+      },
+      "l1_features": {
+        "status": null,
+        "role": "l1_features",
+        "connections": 3
+      },
+      "l2_features": {
+        "status": null,
+        "role": "l2_features",
+        "connections": 3
+      }
+    },
+    "original_http": {
+      "28801": 200,
+      "28802": 200,
+      "28803": 200,
+      "28804": 200,
+      "28805": 200,
+      "28806": 200,
+      "28807": 200,
+      "28808": 200
+    },
+    "candidate_drop_last": true,
+    "wal_preview": [
+      {
+        "path": "/var/lib/data-platform/realtime-split/2026-11-18/l1-minute-wal-c86efd01f138343510b0d081",
+        "bytes": 1847296,
+        "within_current_day": true
+      }
+    ]
+  },
+  "post_formal": {
+    "at": "2026-11-18T11:35:30.718651+08:00",
+    "active": 17,
+    "l1_pid": "3727663",
+    "l1_release": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+    "protected_16_unchanged": true,
+    "l1_status_age_seconds": 0.176728358,
+    "l1": {
+      "ready": false,
+      "evidence_failed": false,
+      "evidence_health": {
+        "current_healthy": true,
+        "evidence_failed": false,
+        "historical_failure_attempts_total": 0,
+        "policy": "confirmed_delivery_and_current_status; historical_windows_not_reclassified",
+        "reasons": []
+      },
+      "exception_io": {
+        "delivery": {
+          "attempts_per_task_max": 4,
+          "local_audit_pending": 0,
+          "observed_at_utc_ns": 1794972929553420837,
+          "pending_bytes": 0,
+          "pending_rows": 0,
+          "sync_confirmed_at_utc_ns": 1794972929553361888,
+          "volatile_unpersisted_rows": 0,
+          "worker_failed": false
+        },
+        "failure_evidence": {
+          "current_healthy": true,
+          "failure_attempts_total": 0,
+          "first_failure": null,
+          "identity_omitted_total": 0,
+          "last_failure": null,
+          "recent_failures": [],
+          "recovered_versions_total": 0,
+          "revision": 0,
+          "scope": "exact_key_and_body_hash_ACK; historical_failures_retained; exception_text_redacted",
+          "unresolved_versions": 0
+        },
+        "group_cache_bytes": 0,
+        "operation_failures": 0,
+        "pending_bytes": 0,
+        "pending_keys": 0,
+        "rejected_total": 0,
+        "worker_alive": true
+      },
+      "source_epoch": null,
+      "bar_worker_live": true
+    },
+    "bar_worker": {
+      "failed": false,
+      "midday_fence": 0,
+      "accepted_serial": 0,
+      "processed_serial": 0,
+      "pending_minutes": {
+        "bytes": 0,
+        "items": 0
+      },
+      "persistence_healthy": true
+    },
+    "bar_input": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "bar_output": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "formal_at": "2026-11-18T03:34:43.634526Z",
+    "formal_age_seconds": 47.07936,
+    "checks": {
+      "all_units_active": true,
+      "callback_fit_no_measured_violation": true,
+      "four_public_gateway_processes_and_limits": true,
+      "no_callback_overflow": true,
+      "no_live_publish_drop": true,
+      "no_unit_restarts": false,
+      "pressure_policy_preserved": true,
+      "qmt_datacenter_memory_bounded": true,
+      "realtime_disk_free": true,
+      "release_uniform": true,
+      "retired_services_stopped": true,
+      "slice_memory_bounded": true,
+      "source_subscribed": true,
+      "split_every_event_lt_1ms": false,
+      "split_no_unit_restarts": false,
+      "split_processes_and_evidence": false,
+      "split_ws_send_every_event_lt_1ms": false,
+      "worker_processing_every_message_lt_1ms": false,
+      "worker_processing_p99_bounded": false
+    },
+    "source_metrics": {
+      "active_subscription_count": 66.0,
+      "callback_consecutive_overflow": 0.0,
+      "callback_overflow_total": 0.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "would_block_total": 0.0
+    },
+    "public_http": {
+      "l1_raw": {
+        "status": null,
+        "role": "ORIGINAL_L1_ONLY",
+        "connections": 3
+      },
+      "l2_raw": {
+        "status": null,
+        "role": "ORIGINAL_L2_ONLY",
+        "connections": 3
+      },
+      "l1_features": {
+        "status": null,
+        "role": "l1_features",
+        "connections": 3
+      },
+      "l2_features": {
+        "status": null,
+        "role": "l2_features",
+        "connections": 3
+      }
+    },
+    "original_http": {
+      "28801": 200,
+      "28802": 200,
+      "28803": 200,
+      "28804": 200,
+      "28805": 200,
+      "28806": 200,
+      "28807": 200,
+      "28808": 200
+    },
+    "candidate_drop_last": true,
+    "wal_preview": [
+      {
+        "path": "/var/lib/data-platform/realtime-split/2026-11-18/l1-minute-wal-c86efd01f138343510b0d081",
+        "bytes": 1847296,
+        "within_current_day": true
+      }
+    ]
+  },
+  "post_formal_details": {
+    "observed_at": "2026-11-18T03:34:43.634526Z",
+    "split_checks": {
+      "l1_active_release": true,
+      "l1_evidence": true,
+      "l1_receive_bar_pipeline": false,
+      "l1_status_fresh": true,
+      "l1_status_identity": true,
+      "l2_active_release": true,
+      "l2_evidence": true,
+      "l2_input_accounting": true,
+      "l2_quality_provenance_bounded": true,
+      "l2_record_maxima_evidence": true,
+      "l2_status_fresh": true,
+      "l2_status_identity": true
+    },
+    "changed_units": [
+      "data-platform-realtime-split@l1.service"
+    ],
+    "phase": "LUNCH",
+    "l1_receive_status": "No new market input at lunch: source_epoch null/ready=false; remains unverified until afternoon",
+    "restart_status": "The sole changed unit is the planned L1 cutover; preserve no_unit_restarts=false for this sample"
+  },
+  "rollback_and_database_receipt": {
+    "roll-result.json": {
+      "began_at": "2026-11-18T11:31:40.657272+08:00",
+      "candidate": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+      "completed_at": "2026-11-18T11:32:07.969252+08:00",
+      "current_evidence_healthy": true,
+      "market_acceptance": "LUNCH_STARTUP_ONLY; legacy unidentified failure preserved; real new candidate Bar waits for market",
+      "new_pid": "3727663",
+      "old_pid": "3015207",
+      "old_release": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+      "planned_restart": true,
+      "previous_legacy_evidence_failure": true,
+      "previous_legacy_operation_failures": 1,
+      "protected_16_unchanged": true,
+      "rollback_performed": false,
+      "success": true
+    },
+    "rollback-manifest.json": {
+      "candidate": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+      "databases": "v4 and exception schema compatible; retain all writes on rollback; backups are evidence only",
+      "files": [
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-evidence-wal-20261118-roll/config-0.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/etc/data-platform/realtime/hot-only-releases.json",
+          "sha256": "34b4aeb626b5b0f33c4e745ef3a51f7d61ed65116c6b47c10f419b62d7946588"
+        },
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-evidence-wal-20261118-roll/config-1.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/etc/data-platform/realtime/split-component-releases.json",
+          "sha256": "90c018995e76d5c6f29e69ff212885e5495fc7fb7da69946dbc6b053e754b248"
+        },
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-evidence-wal-20261118-roll/config-2.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/etc/data-platform/realtime/daily-memory.json",
+          "sha256": "164050cd01a4c05abd14cc65cf4b91094e354586f52ffdaa071d2d801dc8b30a"
+        },
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-evidence-wal-20261118-roll/config-3.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/var/lib/data-platform/realtime/daily-memory/last-success.json",
+          "sha256": "e8126333256204464fa08a616205e257dbc93a116436a538d43b3aadfb0d7db7"
+        },
+        {
+          "exists": false,
+          "path": "/etc/systemd/system/data-platform-realtime-split@l1.service.d/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-l1-evidence-wal-20261118.conf"
+        }
+      ],
+      "previous": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+      "protected": [
+        "data-platform-original-l2quote-0.service",
+        "data-platform-original-l2quote-1.service",
+        "data-platform-original-order-0.service",
+        "data-platform-original-order-1.service",
+        "data-platform-original-quote-0.service",
+        "data-platform-original-quote-1.service",
+        "data-platform-original-transaction-0.service",
+        "data-platform-original-transaction-1.service",
+        "data-platform-public-l1-features.service",
+        "data-platform-public-l1-raw.service",
+        "data-platform-public-l2-features.service",
+        "data-platform-public-l2-raw.service",
+        "data-platform-realtime-metrics-worker.service",
+        "data-platform-realtime-qmt-datacenter.service",
+        "data-platform-realtime-qmt-source.service",
+        "data-platform-realtime-split@l2.service"
+      ],
+      "unit": "data-platform-realtime-split@l1.service"
+    },
+    "database-evidence.json": [
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l1-evidence-wal-20261118-roll/l1-stopped-state.sqlite3",
+        "bytes": 3436544,
+        "sha256": "ebf6b8f5072997eef79a29b146be57eabffe24ca5246f614e5d0ec5a948be24b",
+        "source": "/var/lib/data-platform/realtime-split/2026-11-18/l1.sqlite3"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l1-evidence-wal-20261118-roll/l1-wal-0.sqlite3",
+        "bytes": 1847296,
+        "sha256": "c247258e89a60858d1df0bf3d6ff2b2414e2a70118d2af6c65a6eb6a700e2a89",
+        "source": "/var/lib/data-platform/realtime-split/2026-11-18/l1-minute-wal-c86efd01f138343510b0d081/l1-minute.sqlite3"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l1-evidence-wal-20261118-roll/exception-aggregates-before.sqlite3",
+        "bytes": 4268032,
+        "sha256": "c80ca6164fe3bcb74be76b80e26e41871c4cfda93418de039c6489fff09e589e",
+        "source": "/var/lib/data-platform/realtime-split/l1-exception-aggregates.sqlite3"
+      }
+    ]
+  },
+  "separately_authorized_firewall_migration": {
+    "success": true,
+    "old_interface": "enp209s0f0np0",
+    "new_interface": "enp210s0f0np0",
+    "migrated_rules": 11,
+    "only_interface_changed": true,
+    "old_active_rules_remaining": 0,
+    "old_persistent_rules_remaining": 0,
+    "protected_17_unchanged": true,
+    "restarted_services": [],
+    "rollback_performed": false,
+    "at": "2026-11-18T11:17:39.612228+08:00",
+    "evidence": "/var/lib/data-platform/realtime/deployment/firewall-nic-20261118-1117"
+  },
+  "external_gateway_reachability": {
+    "at": "2026-11-18T11:32:29.052048+08:00",
+    "health": [
+      {
+        "port": 26001,
+        "http": 200,
+        "pid": 3652,
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "ready": true,
+        "role": "ORIGINAL_L1_ONLY",
+        "connections": 3,
+        "max_connections": 10
+      },
+      {
+        "port": 26002,
+        "http": 200,
+        "pid": 3660,
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "ready": true,
+        "role": "ORIGINAL_L2_ONLY",
+        "connections": 3,
+        "max_connections": 10
+      },
+      {
+        "port": 26011,
+        "http": 200,
+        "pid": 3684,
+        "release": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+        "ready": false,
+        "role": "l1_features",
+        "connections": 3,
+        "max_connections": 10
+      },
+      {
+        "port": 26022,
+        "http": 200,
+        "pid": 1242881,
+        "release": "bc63ee24f3458c38629ff12eb63658f596b391e7",
+        "ready": true,
+        "role": "l2_features",
+        "connections": 3,
+        "max_connections": 20
+      }
+    ],
+    "ws": [
+      {
+        "port": 26001,
+        "path": "/ws/poller/l1/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26001,
+        "path": "/ws/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/order",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/transaction",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26011,
+        "path": "/ws/bars",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2-book",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2/book",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      }
+    ],
+    "scope": "Connect/HTTP/WS ACK only; not market data correctness acceptance",
+    "max_concurrent_added_connections": 1
+  },
+  "existing_current_day_recovery": {
+    "results": [
+      {
+        "path": "/api/v1/quote/realtime?symbol=600900.SH",
+        "http": 200,
+        "available": null,
+        "bars": []
+      },
+      {
+        "path": "/api/v1/realtime/bars/recover?symbol=600900.SH&period=1m&limit=2",
+        "http": 200,
+        "available": true,
+        "bars": [
+          {
+            "period": "1m",
+            "date": 202611181129,
+            "quality": "COMPLETE"
+          },
+          {
+            "period": "1m",
+            "date": 202611181130,
+            "quality": "COMPLETE"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/realtime/bars/recover?symbol=600900.SH&period=5m&limit=2",
+        "http": 200,
+        "available": true,
+        "bars": [
+          {
+            "period": "5m",
+            "date": 202611181125,
+            "quality": "COMPLETE"
+          },
+          {
+            "period": "5m",
+            "date": 202611181130,
+            "quality": "COMPLETE"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/realtime/bars/recover?symbol=600900.SH&period=15m&limit=2",
+        "http": 200,
+        "available": true,
+        "bars": [
+          {
+            "period": "15m",
+            "date": 202611181115,
+            "quality": "COMPLETE"
+          },
+          {
+            "period": "15m",
+            "date": 202611181130,
+            "quality": "COMPLETE"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/realtime/bars/recover?symbol=600900.SH&period=30m&limit=2",
+        "http": 200,
+        "available": true,
+        "bars": [
+          {
+            "period": "30m",
+            "date": 202611181100,
+            "quality": "COMPLETE"
+          },
+          {
+            "period": "30m",
+            "date": 202611181130,
+            "quality": "COMPLETE"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/realtime/bars/recover?symbol=600900.SH&period=60m&limit=2",
+        "http": 200,
+        "available": true,
+        "bars": [
+          {
+            "period": "60m",
+            "date": 202611181030,
+            "quality": "COMPLETE"
+          },
+          {
+            "period": "60m",
+            "date": 202611181130,
+            "quality": "COMPLETE"
+          }
+        ]
+      }
+    ],
+    "scope": "Existing committed records preserved, not new candidate market Bar generation proof"
+  }
+}

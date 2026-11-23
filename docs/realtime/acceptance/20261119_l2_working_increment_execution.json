@@ -1,0 +1,177 @@
+{
+  "schema": "l2-working-increment-deployment.v1",
+  "at": "2026-11-19T04:05:04.656359+00:00",
+  "candidate": "092fb1449556cbb9c0b7bf62954c18e525b5821a",
+  "previous": "82ff88208e2f7b240db3ba927350101be9b833b6",
+  "pushed_to_dev": true,
+  "deployed": true,
+  "deployment": {
+    "success": true,
+    "candidate": "092fb1449556cbb9c0b7bf62954c18e525b5821a",
+    "previous": "82ff88208e2f7b240db3ba927350101be9b833b6",
+    "began_at": "2026-11-19T11:56:49.809320+08:00",
+    "completed_at": "2026-11-19T11:57:19.634059+08:00",
+    "units": {
+      "data-platform-public-l2-features.service": {
+        "old_pid": "1786756",
+        "new_pid": "2183286",
+        "release": "092fb1449556cbb9c0b7bf62954c18e525b5821a"
+      },
+      "data-platform-realtime-split@l2.service": {
+        "old_pid": "1787678",
+        "new_pid": "2184058",
+        "release": "092fb1449556cbb9c0b7bf62954c18e525b5821a"
+      }
+    },
+    "protected_15_unchanged": true,
+    "protected_files_unchanged": true,
+    "source_not_restarted": true,
+    "l1_not_restarted": true,
+    "original_four_ws_not_restarted": true,
+    "logical_subscriptions": 76,
+    "sdk_handles": 46,
+    "ipc_mode": "prepared-v2",
+    "rollback_performed": false,
+    "increment_symbols": 15,
+    "execution_policy": {
+      "admission_policy": "l2-source-time-only.v1",
+      "book_quantity_unit": "SHARE",
+      "evidence_origin": "USER_APPROVED_INFERENCE",
+      "increment_execution_contract_sha256": "5edf0432dd363cbb5ab25f22c188320b5a58fc13969b148ecc1a9d7c616c64c5",
+      "increment_execution_mode": "USER_APPROVED_WORKING_V1",
+      "increment_symbols": 15,
+      "market_verification_required": false,
+      "native_units_compatible": false,
+      "normalized_units_compatible": true,
+      "public_quality_scope": "GENERATION_ONLY_V1",
+      "quantity_scales": {
+        "l2_order": 1,
+        "l2_quote": 100,
+        "l2_transaction": 1
+      },
+      "quantity_units": {
+        "l2_order": "SHARE",
+        "l2_quote": "LOT_100_SHARES",
+        "l2_transaction": "SHARE"
+      },
+      "schema": "l2-book-policy.v2",
+      "sha256": "27aa2c1cf00c9ece3f03e8591691ed1ea208528697aef78c1cefb9b40dc50d35",
+      "snapshot_profile": "event-time-quote-priority/v1",
+      "snapshot_verified": false,
+      "time_comparison": "L2_SOURCE_TIMESTAMPS_ONLY",
+      "units_approved": true,
+      "verified_price_grids": 0
+    },
+    "acceptance": "MIDDAY_STARTUP_AND_CONTRACT_ONLY; afternoon real market latency pending"
+  },
+  "validation": {
+    "local": "2352 passed; 10 skipped; 11 subtests passed",
+    "local_log_sha256": "c273cd84942bb01e9231870e079dea749a82d2dc55f50533abdcc72cd6eece3f",
+    "linux": "1214 passed; 1 skipped; 2 deselected",
+    "actual_frozen_raw": "2 passed",
+    "linux_protected_17_unchanged": true,
+    "protocol_paths": [
+      {
+        "port": 26001,
+        "path": "/ws/poller/l1/quote",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": null
+      },
+      {
+        "port": 26001,
+        "path": "/ws/quote",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": null
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/quote",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": null
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/order",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": null
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/transaction",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": null
+      },
+      {
+        "port": 26011,
+        "path": "/ws/bars",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": null
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2-book",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": true
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2/book",
+        "http": 101,
+        "ack": true,
+        "generation_snapshot": true
+      }
+    ],
+    "recovery_quantities_unchanged": true
+  },
+  "formal": {
+    "at": "2026-11-19T03:59:41.794273Z",
+    "phase": "LUNCH",
+    "exit_code": 1,
+    "checks": {
+      "all_units_active": true,
+      "callback_fit_no_measured_violation": true,
+      "four_public_gateway_processes_and_limits": true,
+      "no_callback_overflow": true,
+      "no_live_publish_drop": true,
+      "no_unit_restarts": true,
+      "pressure_policy_preserved": true,
+      "qmt_datacenter_memory_bounded": true,
+      "realtime_disk_free": true,
+      "release_uniform": true,
+      "retired_services_stopped": true,
+      "slice_memory_bounded": true,
+      "source_subscribed": true,
+      "split_every_event_lt_1ms": false,
+      "split_no_unit_restarts": true,
+      "split_processes_and_evidence": true,
+      "split_ws_send_every_event_lt_1ms": false,
+      "worker_processing_every_message_lt_1ms": false,
+      "worker_processing_p99_bounded": false
+    },
+    "acceptance_ready": false
+  },
+  "collector": {
+    "r1_ended_at": "2026-11-19T03:56:49.116171+00:00",
+    "r1_frames": 1211168,
+    "r1_unpersisted_lower_bound": 0,
+    "r1_manifest_shards_verified": 33,
+    "r2_pid": 44992,
+    "r2_launcher": 2796,
+    "r2_state": "STANDBY_CAPTURE_AT_125930",
+    "r2_code": "092fb1449556cbb9c0b7bf62954c18e525b5821a",
+    "r2_prestart": "2026-11-19T12:59:30+08:00",
+    "r2_end": "2026-11-19T15:41:00+08:00",
+    "actual_r2_first_frame": null,
+    "coverage_gap": "r1 stop until actual r2 first frame; no historical fill"
+  },
+  "server_evidence": "/var/lib/data-platform/realtime/deployment/l2-working-increment-20261119-roll",
+  "live_market_latency": "PENDING_AFTERNOON",
+  "g00_unlocked": false
+}

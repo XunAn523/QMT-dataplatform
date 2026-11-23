@@ -1,0 +1,106 @@
+{
+  "version": "g00-l2-01-latency-baseline.v1",
+  "step": "L2-01",
+  "status": "PASS",
+  "observed_at_utc": "2026-10-19T05:50:10.774323Z",
+  "source": {
+    "host": "192.168.251.1",
+    "path": "/var/lib/data-platform/realtime/monitor/evidence/2026-10-19.jsonl",
+    "latest_line_sha256": "86e17ab3210c2b8d039d6dc9a82f254ba31d9b1782428f23ddf51d11f9d7a6bc",
+    "read_only": true
+  },
+  "contract": "internal-latency-20261015-v2",
+  "identity": {
+    "host_boot_id": "63afec74-e213-4641-803b-14b8d57e7996",
+    "primary": {
+      "unit": "data-platform-realtime-l2-worker.service",
+      "pid": 1164450,
+      "start_monotonic": 2325502992208,
+      "nrestarts": 0,
+      "cpu": 94,
+      "scheduling_policy": "SCHED_RR",
+      "scheduling_priority": 10
+    },
+    "replica": {
+      "unit": "data-platform-realtime-l2-worker-replica.service",
+      "pid": 1163151,
+      "start_monotonic": 2325493019149,
+      "nrestarts": 0,
+      "cpu": 95,
+      "scheduling_policy": "SCHED_RR",
+      "scheduling_priority": 10
+    }
+  },
+  "runtime": {
+    "worker_batch": 256,
+    "live_high_watermark": 65536,
+    "cpu_quota_percent": 150,
+    "cpu_weight": 900
+  },
+  "window": {
+    "started_at_utc": "2026-10-19T05:45:08.762491Z",
+    "ended_at_utc": "2026-10-19T05:50:08.815681Z",
+    "callback_fit": {
+      "status": "FAIL",
+      "reason": "p99_over_1ms",
+      "primary": {
+        "samples": 25399,
+        "over_500us": 24283,
+        "over_1ms": 16033,
+        "over_2ms": 5899,
+        "timestamp_missing": 0
+      },
+      "replica": {
+        "samples": 25399,
+        "over_500us": 24185,
+        "over_1ms": 15612,
+        "over_2ms": 5795,
+        "timestamp_missing": 0
+      }
+    },
+    "worker_processing": {
+      "status": "PASS",
+      "primary_p99_ns": 500000,
+      "replica_p99_ns": 500000,
+      "new_samples_per_replica": 25399
+    },
+    "consumer_queue": {
+      "status": "CLEAR",
+      "depth_total": 0,
+      "overflow_active_total": 0,
+      "resync_delta": 0
+    }
+  },
+  "process_lifetime_raw_queue_wait": {
+    "primary": {
+      "samples": 1216867,
+      "p50_upper_bound_ns": 1000000,
+      "p95_upper_bound_ns": 10000000,
+      "p99_upper_bound_ns": 50000001,
+      "p999_upper_bound_ns": 50000001,
+      "max_ns": 440866840
+    },
+    "replica": {
+      "samples": 1216867,
+      "p50_upper_bound_ns": 1000000,
+      "p95_upper_bound_ns": 10000000,
+      "p99_upper_bound_ns": 50000001,
+      "p999_upper_bound_ns": 50000001,
+      "max_ns": 428261622
+    }
+  },
+  "conclusion": {
+    "confirmed": [
+      "callback-to-fitted contract failure is still reproducible on both replicas",
+      "worker processing satisfies the 1000us contract",
+      "raw queue wait dominates the measured end-to-end latency",
+      "consumer queues show no active overflow or resync in the sampled window",
+      "both workers already use distinct CPUs and SCHED_RR priority 10"
+    ],
+    "not_yet_proven": [
+      "the exact cause of burst backlog before L2 worker dequeue",
+      "whether source publication, process wakeup, or single-shard serialization is dominant"
+    ],
+    "next_step": "L2-02 timestamp and measurement-boundary audit"
+  }
+}

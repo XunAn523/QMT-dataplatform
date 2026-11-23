@@ -1,0 +1,49 @@
+{
+  "schema": "wiki-overview-scope-revision.v1",
+  "date": "2026-11-17",
+  "url": "http://60.190.249.91:8080/projects/xlquant/wiki/data-platformshu-ju-zhong-tai-wen-dang",
+  "source_verified_equal": true,
+  "page_lock_version_after": "5",
+  "before_sha256": "de64d5fe67044ce6b3c6cbdc555f9d9e285aa3e6928464026d167ca10676a276",
+  "after_normalized_sha256": "9b08c540e3c33fc5cc6dbd3dfbfe301bb95e5892fba690ef42d5112dd800210a",
+  "removed_scopes": "retired realtime cold storage/download and historical account order/trade + quote read-only entry points",
+  "retained_scopes": "historical collection/reconciliation/storage and live four-entry-point services, temporary intraday state",
+  "diagrams": [
+    {
+      "id": 542,
+      "fileName": "data-platform-20261117-active-architecture.png",
+      "content_type": "image/png",
+      "href": "/api/v3/attachments/542/content",
+      "sha256": "7196a2a97a6228a86e6006b90395d55b1172a46e31500dc3ee81ded074b806a0",
+      "bytes": 256539,
+      "reused": false
+    },
+    {
+      "id": 543,
+      "fileName": "data-platform-20261117-active-realtime-flow.png",
+      "content_type": "image/png",
+      "href": "/api/v3/attachments/543/content",
+      "sha256": "5684809e3c62046f4a58674a39f053c629874cdd8ec654624054d2568410e307",
+      "bytes": 290513,
+      "reused": false
+    },
+    {
+      "id": 544,
+      "fileName": "data-platform-20261117-active-historical-flow.png",
+      "content_type": "image/png",
+      "href": "/api/v3/attachments/544/content",
+      "sha256": "a754234b910f1ec8140769d173ed77a297f5b26093cdb110c6f0fde0e89c4306",
+      "bytes": 175979,
+      "reused": false
+    }
+  ],
+  "preview": {
+    "headings": 15,
+    "tables": 9,
+    "images": 3
+  },
+  "scope": "only requested overview, its images and local mirror; no runtime service mutation",
+  "runtime_review_asof": "2026-11-17T13:53:05.089333+08:00",
+  "runtime_evidence_sha256": "b094747c65093c3a8241fc6a3c6a5964cf463242c951424a734cbd961cfcfed6",
+  "local_evidence_root": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\wiki-overview-cleanup-20261117"
+}

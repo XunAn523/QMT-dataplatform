@@ -1,0 +1,25 @@
+# Template only. The owner guard is audit-only; no production unit is modified here.
+[Unit]
+Description=Data Platform realtime Poller owner
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStartPre=/usr/local/libexec/data-platform-owner-guard --audit-only
+ExecStart=/usr/local/libexec/data-platform-realtime-poller
+NotifyAccess=main
+WatchdogSec=30s
+Restart=on-failure
+RestartSec=5s
+Slice=data-platform-realtime.slice
+CPUQuota=200%
+MemoryMax=2G
+TasksMax=256
+LimitNOFILE=4096
+IOWeight=200
+NoNewPrivileges=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=data-platform-realtime.target

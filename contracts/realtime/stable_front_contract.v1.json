@@ -1,0 +1,21 @@
+{
+  "version": "stable_front_contract.v1",
+  "public_listener": {"host": "0.0.0.0", "port": 26001},
+  "legacy_inventory": "contracts/realtime/legacy/legacy_contract_inventory.json",
+  "additive_websocket_routes": ["/ws/raw", "/ws/l2-book", "/ws/bars"],
+  "additive_http_routes": ["/api/v1/realtime/raw/replay", "/api/v1/realtime/bars/history"],
+  "legacy_api_guarantee": "address_path_frame_and_business_semantics_unchanged",
+  "first_cutover_socket_guarantee": "bounded_automatic_reconnect_unless_connection_inventory_is_empty_or_a_drain_front_is_already_active",
+  "connection_inventory": {
+    "command": "python -m scripts.verify.inventory_stable_26001_connections",
+    "includes_remote_consumers": true,
+    "includes_loopback_consumers": true,
+    "zero_existing_socket_loss_requires": [
+      "all existing connections drained before listener replacement",
+      "or a pre-existing stable front retains the client sockets"
+    ]
+  },
+  "source_ownership": "exactly_one_qmt_source_owner",
+  "new_route_policy": "additive_only",
+  "rollback_contract": "restore old listener and source only after the new source releases QMT ownership"
+}

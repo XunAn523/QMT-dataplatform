@@ -1,0 +1,167 @@
+{
+  "acceptance": "qmt-ws-replacement-long-run-capacity-fault",
+  "capacity_fault": {
+    "benchmark": "ws-source-live-zmq-capacity-fault",
+    "faults": {
+      "one_l2_replica_stopped": true,
+      "slow_consumer_isolated": true,
+      "slow_persistence_delay_seconds": 0.002
+    },
+    "integrity": {
+      "accepted": 1600,
+      "bar": 400,
+      "feeds_covered": [
+        "l1_tick",
+        "l2_quote",
+        "l2_order",
+        "l2_transaction"
+      ],
+      "l2": 800,
+      "raw": 1600,
+      "snapshot_and_delta_covered": true,
+      "worker_errors": []
+    },
+    "latency": {
+      "bar": {
+        "max_ns": 3722100,
+        "p50_ns": 1959100,
+        "p95_ns": 2359800,
+        "p99_ns": 2864400,
+        "samples": 400
+      },
+      "raw_and_l2": {
+        "max_ns": 3625600,
+        "p50_ns": 2047900,
+        "p95_ns": 2540200,
+        "p99_ns": 2867700,
+        "samples": 800
+      }
+    },
+    "pairs": 400,
+    "pass": true,
+    "scope": "internal WS source replacement with all four feeds and snapshot/delta through actual in-memory ZMQ sockets, dual L2 workers, independent delayed persistence, bar worker, gateway and public WS; no vendor SDK and no production network",
+    "sdk_invoked": false
+  },
+  "code_acceptance_passed": true,
+  "environment": {
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.8",
+    "pyzmq": "27.2.0"
+  },
+  "fault_matrix": {
+    "checkpoint_failure_isolated": "test_hot_fitters_never_call_checkpoint_mutations_when_writes_are_disabled",
+    "cold_disk_delay": true,
+    "gateway_restart_snapshot": "test_gateway_is_seeded_from_checkpoint_before_subscribe",
+    "l2_replica_crash": true,
+    "owner_lease_loss": "test_lease_loss_closes_active_session_and_blocks_publication",
+    "rolling_maintenance": "dual L2 replica survives one replica stop",
+    "slow_consumer": true,
+    "transport_gap_resync": "test_transport_gap_is_reported_with_producer_identity"
+  },
+  "generated_at_utc_ns": 1789204538879265900,
+  "internal_fit": {
+    "benchmark": "qmt-internal-live-fit-latency",
+    "callback_raw_zmq_normalize_fit_l2_zmq": {
+      "max_ns": 658900,
+      "p50_ns": 294100,
+      "p95_ns": 413200,
+      "p99_ns": 488100,
+      "samples": 2000
+    },
+    "integrity": {
+      "outputs": 2000,
+      "sequence_errors": 0,
+      "worker_errors": []
+    },
+    "pass": true,
+    "public_websocket_included": false,
+    "pure_l2_fitter_apply": {
+      "max_ns": 229400,
+      "p50_ns": 11100,
+      "p95_ns": 24800,
+      "p99_ns": 64800,
+      "samples": 2000
+    },
+    "samples": 2000,
+    "scope": "QmtCallbackAdapter raw publication, raw binary live encoding/ZMQ, L2 worker decode/normalization/apply, derived envelope serialization/ZMQ and output receive; excludes public WebSocket, consumer, disk persistence, vendor SDK and production network",
+    "sdk_invoked": false,
+    "warmup": 100,
+    "worker_stage_latency": {
+      "fit_ns": {
+        "max_ns": 188500,
+        "p50_ns": 28200,
+        "p95_ns": 39100,
+        "p99_ns": 57200,
+        "samples": 2000
+      },
+      "normalize_ns": {
+        "max_ns": 145300,
+        "p50_ns": 24800,
+        "p95_ns": 33600,
+        "p99_ns": 48500,
+        "samples": 2000
+      },
+      "output_publish_ns": {
+        "max_ns": 401200,
+        "p50_ns": 59200,
+        "p95_ns": 96900,
+        "p99_ns": 181700,
+        "samples": 2000
+      },
+      "raw_decode_ns": {
+        "max_ns": 291000,
+        "p50_ns": 18300,
+        "p95_ns": 25000,
+        "p99_ns": 34500,
+        "samples": 2000
+      },
+      "total_ns": {
+        "max_ns": 474100,
+        "p50_ns": 131100,
+        "p95_ns": 207400,
+        "p99_ns": 283500,
+        "samples": 2000
+      }
+    }
+  },
+  "load": {
+    "atomic_ws_batch_test": "realtime/tests/providers/test_ws_test_source.py",
+    "capacity_multiplier": 2,
+    "executed_callbacks": 1600,
+    "executed_pairs": 400,
+    "feeds": [
+      "l1_tick",
+      "l2_quote",
+      "l2_order",
+      "l2_transaction"
+    ],
+    "planned_peak_pairs": 200,
+    "snapshot_delta_disorder_gap_tests": "realtime/tests/runtime/test_live_stages.py",
+    "soak_cycles": 1
+  },
+  "resources": {
+    "after": {
+      "gc_tracked_objects": 71572,
+      "open_fd_count": null,
+      "rss_bytes": null,
+      "thread_count": 1
+    },
+    "before": {
+      "gc_tracked_objects": 67325,
+      "open_fd_count": null,
+      "rss_bytes": null,
+      "thread_count": 1
+    }
+  },
+  "sdk_invoked": false,
+  "step8_eligible": false,
+  "wall_clock_gates": {
+    "measured_continuous_hours": 0.0,
+    "passed": false,
+    "requested_continuous_hours": 0.0,
+    "required_continuous_hours": 24,
+    "required_gray_trading_days": 5,
+    "validated_gray_trading_dates": []
+  }
+}

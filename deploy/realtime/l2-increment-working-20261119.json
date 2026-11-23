@@ -1,0 +1,15 @@
+{
+  "schema": "l2-increment-execution.v1",
+  "mode": "USER_APPROVED_WORKING_V1",
+  "symbols": [
+    "000333.SZ", "000538.SZ", "000651.SZ", "000858.SZ", "002032.SZ",
+    "300342.SZ", "600519.SH", "600900.SH", "600938.SH", "600941.SH",
+    "601088.SH", "603601.SH", "688126.SH", "688449.SH", "688981.SH"
+  ],
+  "quantity_policy_sha256": "27aa2c1cf00c9ece3f03e8591691ed1ea208528697aef78c1cefb9b40dc50d35",
+  "price_key": "FINITE_NATIVE_VALUE_EXACT_V1",
+  "snapshot_rule": "SOURCE_TIME_QUOTE_PRIORITY_V1",
+  "reference_handling": "KNOWN_ORDER_ONLY_V1",
+  "approval_ref": "docs/realtime/acceptance/20261119_l2_working_increment_authorization.json",
+  "approval_sha256": "40a2da2c50ad25fa9a8dff5d7eaa2fdd54d0268abcab3eaf9401191ab86da1bf"
+}

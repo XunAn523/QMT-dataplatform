@@ -1,0 +1,36 @@
+[Unit]
+Description=Data Platform Stage 7 QMT WS Replacement Source
+Conflicts=data-platform-realtime-qmt-source.service
+ConditionPathExists=!/etc/data-platform/realtime/qmt-production-enabled
+After=data-platform-realtime-metrics-worker.service data-platform-realtime-raw-worker.service
+
+[Service]
+Type=simple
+User=dp-realtime-test
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+LoadCredential=ws-test-source-token:/etc/data-platform/realtime/credentials/ws-test-source-token
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.ws_test_source_service
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=150%
+MemoryMax=1G
+TasksMax=128
+LimitNOFILE=8192
+RuntimeDirectory=data-platform/realtime/ws-test-source
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0007

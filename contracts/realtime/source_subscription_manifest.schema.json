@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/source_subscription_manifest.schema.json",
+  "title": "SourceSubscriptionManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_id", "feeds", "markets", "depth", "field_schema_revision", "configuration_hash"],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1},
+    "feeds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["l1_tick", "l2_quote", "l2_order", "l2_transaction"]}
+    },
+    "markets": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "depth": {"type": "integer", "minimum": 1},
+    "field_schema_revision": {"type": "string", "minLength": 1},
+    "configuration_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

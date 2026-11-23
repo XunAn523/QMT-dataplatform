@@ -1,0 +1,32 @@
+{
+  "version": "legacy_source_baseline.v1",
+  "source_release": "/opt/projects/quant/releases/ea1c117",
+  "source_commit": "ea1c117ff3721f870c2d37e6f1c7ee27342291fd",
+  "license": "MIT",
+  "included_packages": [
+    "quant.ai_platform",
+    "quant.api",
+    "quant.auth_platform",
+    "quant.data_platform",
+    "quant.factor_platform",
+    "quant.shared"
+  ],
+  "excluded_runtime_state": [
+    ".env",
+    "accounts.json",
+    "credentials",
+    "data",
+    "logs",
+    "private configuration"
+  ],
+  "file_count": 108,
+  "byte_count": 1031636,
+  "tree_sha256": "3a7c7d0482c124251cb0cbce96309db6d1f95e4f9227468952c82ed7f6d7a3cb",
+  "before_cold_retirement": {
+    "file_count": 131,
+    "byte_count": 1216567,
+    "tree_sha256": "6924003403e82f395a3ef4c5f20d8472133e63cf6acae20b8d653b378ed4775c"
+  },
+  "canonical_lf": true,
+  "retirement_approval": "User approved removal of cold persistence, cold data and dependent legacy interfaces, 2026-11-12"
+}

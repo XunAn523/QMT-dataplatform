@@ -1,0 +1,127 @@
+{
+  "schema": "l2-p0-root-cause-receipt.v1",
+  "date": "2026-11-16",
+  "status": "DIAGNOSED_AND_PLANNED_NOT_IMPLEMENTED",
+  "production_business_code_changed": false,
+  "production_restarted": false,
+  "same_generation_window": {
+    "start": "2026-11-16T10:04:46.441890+08:00",
+    "end": "2026-11-16T10:09:47.884009+08:00",
+    "owner_pid": 3488463,
+    "owner_release": "da9a610df125b30eab9f852225c1d62110f5ce40",
+    "gateway_pid": 120849,
+    "gateway_release": "b6bd42d2f4854826da42161783c8cb022dcb2797"
+  },
+  "confirmed_sending_issue": {
+    "gateway_stats_delta": {
+      "received": 219030,
+      "published": 105082,
+      "ignored_raw_l2": 113662
+    },
+    "ignored_fraction": 0.5189334794320413,
+    "mechanism": "L2 owner publishes raw latest and Book into split.l2; Book gateway decodes raw envelopes then discards them; periodic refresh repeats raw cache",
+    "impact": "measured redundant load; exact latency reduction requires same-input AB"
+  },
+  "fit_maximum": {
+    "boot_id": "63afec74-e213-4641-803b-14b8d57e7996",
+    "feed_kind": "l2_quote",
+    "raw_payload_sha256": "ddb9f4e73393df633a64f9aa1a200e4bc56223817e0718fdc57a6a6dee63f30a",
+    "source_generation": 197,
+    "source_sequence": 685783,
+    "source_session_id": "2f59faba-3b7d-4f5e-b04e-9376cc6de7f0",
+    "stage": "fit",
+    "stage_end_mono_ns": 4977512031006708,
+    "stage_start_mono_ns": 4977511988981050,
+    "symbol": "600938.SH",
+    "thread_cpu_ns": 41095336,
+    "wall_ns": 42025658
+  },
+  "fit_cpu_wall_fraction": 0.9778629997893192,
+  "fit_diagnosis": {
+    "confirmed": "CPU execution dominates this exact fit outlier; synchronous fitter checkpoint writes disabled",
+    "unproven": [
+      "GC cause",
+      "specific expensive call site"
+    ],
+    "missing_detail": "retained per-stage maximum does not contain its GC/thread/phase record; matching full event detail has rolled out"
+  },
+  "bounded_runtime_sample": {
+    "at": "2026-11-16T10:33:25.940140+08:00",
+    "policies": {
+      "data-platform-realtime-split@l2.service": {
+        "MainPID": "3488463",
+        "ControlGroup": "/system.slice/system-data\\x2dplatform\\x2drealtime\\x2dsplit.slice/data-platform-realtime-split@l2.service",
+        "MemoryCurrent": "74285056",
+        "CPUWeight": "[not set]",
+        "CPUQuotaPerSecUSec": "infinity",
+        "CPUQuotaPeriodUSec": "infinity",
+        "AllowedCPUs": "",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "2147483648",
+        "CPUAffinity": ""
+      },
+      "data-platform-public-l2-features.service": {
+        "MainPID": "120849",
+        "ControlGroup": "/functionws.slice/functionws-l2_features.slice/data-platform-public-l2-features.service",
+        "MemoryCurrent": "52424704",
+        "CPUWeight": "100",
+        "CPUQuotaPerSecUSec": "1s",
+        "CPUQuotaPeriodUSec": "infinity",
+        "AllowedCPUs": "",
+        "MemoryHigh": "402653184",
+        "MemoryMax": "536870912",
+        "CPUAffinity": ""
+      }
+    },
+    "cpu_deltas": {
+      "data-platform-realtime-split@l2.service": {
+        "usage_usec": 1294739,
+        "user_usec": 1111925,
+        "system_usec": 182814,
+        "core_sched.force_idle_usec": 0
+      },
+      "data-platform-public-l2-features.service": {
+        "usage_usec": 1583489,
+        "user_usec": 1482013,
+        "system_usec": 101475,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 100,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "unique_details": 78,
+    "outlier_details": 0,
+    "outliers_with_gc": 0,
+    "max_fit_detail": null,
+    "scope": "10-second read-only existing diagnostics; no profiler attach, new WS, SDK, restart or code changes"
+  },
+  "proposed_steps": [
+    "function-only Book/status publication",
+    "remove redundant raw projection and duplicate encoding",
+    "bounded same-event GC/phase and original outlier evidence",
+    "evidence-based CPU allocation/fit optimization",
+    "same-input AB and full relevant regression",
+    "scoped L2 deployment and market5m15m1hday acceptance"
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/l2-review-20261116/baseline-snapshot.json",
+      "sha256": "226df9d618257fc53239d7456d46bb736f179ea07c3913ec7f3d2855bd871d8e"
+    },
+    {
+      "path": "artifacts/l2-review-20261116/latest-snapshot.json",
+      "sha256": "2deb9af186338bb6c688d40f5c2b8c523d075df97fa3daf246e9d1ffb049e4a2"
+    },
+    {
+      "path": "artifacts/l2-review-20261116/window-stages.json",
+      "sha256": "5b98b61143de6540337b12a445d541a86d69e8761c7f5f963f78d2ed3ed33913"
+    },
+    {
+      "path": "artifacts/l2-p0-20261116/runtime-attribution-r2.parsed.json",
+      "sha256": "1aab25e1f6c84b8c13c13f00c77705cfb978f771dffcdbd7fd61c14219ed6eef"
+    }
+  ]
+}

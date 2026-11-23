@@ -1,0 +1,16 @@
+{
+  "contract_version": "subscription_parity_manifest.v1",
+  "manifest_id": "subscription-parity-fixture-0001",
+  "approved_at_utc": "2026-08-21T00:00:00Z",
+  "approval_reference": "offline-fixture-approval",
+  "account_reference": "offline-fixture-account",
+  "calendar_version": "fixture-calendar-2026.08",
+  "source_config_export_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "subscription_config_hash": "6b0969c87b3eaad5a6ee330721d1a3b6f05acbd4423ce48cda4544fdb5353fd9",
+  "subscriptions": [
+    {"lane": "l1tick", "subscription_id": "l1tick-primary", "markets": ["SH"], "symbols": ["688525.SH"], "period": "tick", "options": {"callback_mode": "batch", "depth": 1}},
+    {"lane": "l2quote", "subscription_id": "l2quote-primary", "markets": ["SH"], "symbols": ["688525.SH"], "period": "tick", "options": {"callback_mode": "batch", "depth": 10}},
+    {"lane": "l2order", "subscription_id": "l2order-primary", "markets": ["SH"], "symbols": ["688525.SH"], "period": "tick", "options": {"callback_mode": "batch", "depth": 10}},
+    {"lane": "l2transaction", "subscription_id": "l2transaction-primary", "markets": ["SH"], "symbols": ["688525.SH"], "period": "tick", "options": {"callback_mode": "batch", "depth": 10}}
+  ]
+}

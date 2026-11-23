@@ -1,0 +1,167 @@
+{
+  "schema": "book-capacity-execution.v1",
+  "date": "2026-10-23",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/optimization-20261017-weekend",
+  "authorization": "User authorized staged changes, push and hot deployment only if original four WS processes and functionality are unaffected",
+  "actual_scope": "C00 and C01 standalone tools staged from Git; no business service activation",
+  "c00": {
+    "candidate": "13d515c0d2783fb0c49f84d69cb3f1a9ecce5018",
+    "push_remote_verified": true,
+    "targeted_passed": 19,
+    "release": "/opt/data-platform/releases/13d515c0d2783fb0c49f84d69cb3f1a9ecce5018",
+    "server_smoke": "PASS",
+    "baseline": {"path":"artifacts/book-capacity-20261023-c00-r1/frozen/baseline.json","sha256":"4aecd72836b9f62be75f21a950ab1e8e1f8902e3a25a618bf74aead32b82d785"},
+    "targeted_receipt": {"path":"artifacts/book-capacity-20261023-c00-r1/fixed-candidate.xml","sha256":"68656dff72200bf2e8ef144cea0e3269bc1738bfc0e4056e4c4a47e86ebab89f"},
+    "deployment": {"path":"artifacts/book-capacity-20261023-c00-r1/deployment.json","sha256":"14389785cdff7ae89ea24c238adbfc4dc6dcd555b99d3c20d2bed8b0bed26ec2"},
+    "failures_retained": ["red.xml: missing tool", "green.xml: test read_text lacked explicit UTF-8"],
+    "missing_protected_role_rejection_hardened_in_c01": true
+  },
+  "c01": {
+    "candidate": "ed949c26c8b1acdbfdaf1f8f3cb3dbe3e30e1346",
+    "push_remote_verified": true,
+    "targeted_passed": 68,
+    "status": "tool_functionality_PASS_capacity_qualification_UNVERIFIED",
+    "release": "/opt/data-platform/releases/ed949c26c8b1acdbfdaf1f8f3cb3dbe3e30e1346",
+    "server_smoke": "PASS",
+    "server_limit_rejection_cases": 19,
+    "online_admission_integrated": false,
+    "runtime_activation_allowed": false,
+    "targeted_receipt": {"path":"artifacts/book-capacity-20261023-c01-r1/fixed-candidate.xml","sha256":"18367a30a68cfdbf9f697db6b6ef1129f80e5aa6f2b40fac36879d7824c22c66"},
+    "linux_full": {"passed":1676,"skipped":0,"subtests_passed":14,"path":"artifacts/book-capacity-20261023-c01-r1/linux-ext4-fixed-r3.xml","sha256":"5290953fc50cb74dbd15a79d6f9d77d0dbcaf0c7c5980cedb8f6a4e70f3ea0e1"},
+    "windows_full": {"passed":1665,"skipped":11,"subtests_passed":14,"path":"artifacts/book-capacity-20261023-c01-r1/windows-full-fixed.xml","sha256":"d3cb9804c9b07d1a5ec6a20219e4c2b33b180b8a51b0621af4774f8da115ca4a"},
+    "linux_environment": "clean ext4 Git clone; independent acceptance Python; read-only existing local WSL core dependency directory; existing pinned Rust 1.85.0 Cargo and rustup paths; no dependency installation",
+    "failures_retained": [
+      "red.xml: missing capacity and workload modules",
+      "baseline-hardening-red.xml: missing protected role file incorrectly accepted",
+      "linux-ext4-fixed.xml: 113 collection errors from absent dependency path",
+      "linux-ext4-fixed-r2.xml: 1675 passed, 1 setup error because cargo not on PATH",
+      "windows-full-working-tree.xml is exploratory tree regression, not the fixed candidate receipt"
+    ],
+    "deployment": {"path":"artifacts/book-capacity-20261023-c01-r1/deployment.json","sha256":"cf74fad06102282135503de44d12830ca8f93accb4bfd52094baba9467a97131"},
+    "baseline": {"path":"artifacts/book-capacity-20261023-c01-r1/frozen/baseline.json","sha256":"0d59cd955ec74f220ccb6ef3e321105397a59c14bedcef1354d4920cd2413b93"}
+  },
+  "workload": {
+    "fixture_sha256": "f265817f981e2a9996143f390ccedeb748c3ea17936e9933595f62d3853dbc14",
+    "facts":5500,
+    "source_span_ns":297803990806,
+    "peaks_100us_1ms_10ms_1s":[10,70,162,452],
+    "capacity_verdict":"UNVERIFIED",
+    "path":"artifacts/book-capacity-20261023-c01-r1/workload.json",
+    "sha256":"8d6f1a871af19acdda2afa3625be5cf3963c105c9b4fc2cd438f35b61b7e09ae",
+    "limitations":["single-symbol selected capture", "no RSS, recovery or fanout qualification", "not processing or public WS latency", "initial state and unit oracle missing"]
+  },
+  "production": {
+    "before_time":"2026-10-23T11:38:11.161273+08:00",
+    "after_time":"2026-10-23T12:14:41.475193+08:00",
+    "before":{"path":"artifacts/book-capacity-20261023-c00-r1/production-before.json","sha256":"a85468f1a04525c80194e96f567feac78b4c48ee821fc4cf464b942a9aa97ff5"},
+    "after":{"path":"artifacts/book-capacity-20261023-c01-r1/production-after.json","sha256":"99ff1aab5e9ef8e0ffdbcef777330dbda09d111767c525dc6b43943de48a2143"},
+    "resident_components_compared":37,
+    "changed_components":[],
+    "subscription_match":true,
+    "l1_symbols":20,
+    "l2_symbols":15,
+    "services_restarted":[],
+    "business_release_switches":[],
+    "formal_acceptance_ready":false,
+    "formal_failed_checks":["worker_processing_p99_bounded"],
+    "health_ready":true,
+    "monitor_timer":"active",
+    "pressure_policy":"disabled-production",
+    "new_market_functionality_verification":"NOT_PERFORMED_LUNCH_NO_NEW_CONTINUOUS_MARKET_CAPTURE"
+  },
+  "local_development": {
+    "comparison_baseline": "c5c2fa1ace7c128db5cb5cf2d8e17b4d61796293",
+    "code_candidate": "d180d9e6f4177b854223e6e8e19e4862e485d40b",
+    "push_remote_verified": true,
+    "production_operations": [],
+    "business_service_switches": [],
+    "status": "CODE_IMPLEMENTED_FUNCTIONAL_PASS_STRICT_PERFORMANCE_FAIL_DEPLOYMENT_BLOCKED",
+    "implemented_steps": {
+      "C02": "local_functionality_PASS",
+      "C03": "FAIL_strict_per_event_latency",
+      "C04": "local_functionality_PASS_dependent_on_C03",
+      "C05": "local_functionality_PASS_dependent_on_C03",
+      "C06": "local_functionality_PASS",
+      "C07": "local_functionality_PASS_not_activated",
+      "C08": "single_host_functionality_PASS_distributed_and_N_minus_1_UNVERIFIED",
+      "C09": "tool_functionality_PASS_measured_resources_UNVERIFIED",
+      "C10": "matrix_plan_PASS_matrix_execution_INCOMPLETE",
+      "C11": "BLOCKED_fail_closed",
+      "C12": "NOT_EXECUTED"
+    },
+    "linux_full": {
+      "passed": 1761,
+      "skipped": 0,
+      "subtests_passed": 14,
+      "path": "artifacts/book-development-20261023/linux-full-d180d9e-r2.xml",
+      "sha256": "7ddb91b6fd666a686c53dd94d90af51c6713fc6d5aca91f471a43c9fe08e424f",
+      "environment": "clean ext4 Git clone; independent acceptance Python; read-only existing dependency path; existing pinned Rust 1.85.0; no dependency installation",
+      "retained_failure": {"path":"artifacts/book-development-20261023/linux-full-d180d9e.xml","sha256":"70927beca31610e9787546a4ec75412d7a7307cbc311aaf10c0eb90ecb7057b7","reason":"existing Cargo toolchain was not initially on PATH"}
+    },
+    "windows_full": {
+      "passed": 1749,
+      "skipped": 12,
+      "subtests_passed": 14,
+      "path": "artifacts/book-development-20261023/windows-full-d180d9e-r2.xml",
+      "sha256": "1df5b6b9e63890c835d9f0a2e75e06460086205341985ca93e0ba054fc9cfd7a",
+      "skip_review": "platform-specific required POSIX and Linux cases covered by the Linux receipt",
+      "retained_failure": {"path":"artifacts/book-development-20261023/windows-full-d180d9e.xml","sha256":"bc64d613b7343eb470f36b47e0693163471039a7d090a636704d3331f9298b26","reason":"parallel host contention exhausted an existing test's 10ms synthetic deadline; targeted serial rerun passed before the full serial rerun"}
+    },
+    "original_four_ws_fault_isolation": {
+      "status": "PASS_LOCAL_CHILD_PROCESSES_ONLY",
+      "production_touched": false,
+      "shared_source_or_host_failure_covered": false,
+      "bound_to_candidate_junit": true
+    },
+    "strict_performance": {
+      "limit_ns_exclusive": 1000000,
+      "two_partition_dispatcher": {
+        "rounds": 5,
+        "input": 750,
+        "public_output": 750,
+        "violations_ge_limit": 83,
+        "max_ns": 2463395,
+        "generator_late": 15,
+        "receipts": [
+          {"path":"artifacts/book-development-20261023/linux-sharded-d180d9e-r1.json","sha256":"129adbc2512e95bb8023ecbf1323623fba5f0bb048b4ef1c158025f92e7becf2"},
+          {"path":"artifacts/book-development-20261023/linux-sharded-d180d9e-r2.json","sha256":"c18a8b89ef863b1e1342f7684fc3bd351496a9cb2f272a1d499a33dfeb92bdfb"},
+          {"path":"artifacts/book-development-20261023/linux-sharded-d180d9e-r3.json","sha256":"6f2cf2c2cc01231e9c4334ba6f0d785392d90a762c6f1112525f1b91dd3a854c"},
+          {"path":"artifacts/book-development-20261023/linux-sharded-d180d9e-r4.json","sha256":"f19caeaa396ffa38909534950c55401ac4a48df0d65ff06d6a8626e25a8f253e"},
+          {"path":"artifacts/book-development-20261023/linux-sharded-d180d9e-r5.json","sha256":"51806823b9c3bce65288c569065c8777097323b76c434329d6716c9773d00a32"}
+        ],
+        "verdict": "FAIL"
+      },
+      "optimization_commits": [
+        "1080816c0cbd4e00d97e394cb9bd74a8a4cb6f30",
+        "12a1ad07e0639730e6bf53baac74eeb813de09ad",
+        "1274fe959c5034e8eb3caf98a64304115ed73220",
+        "5a27520017c23fb51b432d9498c1c3bbb9d03215",
+        "d180d9e6f4177b854223e6e8e19e4862e485d40b"
+      ],
+      "conclusion": "Functional integrity passed; deterministic redundant work was reduced, but the current fixed candidate still has 83 of 750 events at or above 1ms and therefore fails C03"
+    },
+    "matrix_plan": {
+      "cases": 360,
+      "executed_cases": 0,
+      "path": "artifacts/book-development-20261023/matrix-plan-d180d9e.json",
+      "sha256": "eae01a56803ddbf587521b89bbb25fc22bee96c5f182c7ed6b236d43d9773897",
+      "verdict": "PLAN_PASS_EXECUTION_INCOMPLETE"
+    },
+    "preparation": {
+      "path": "artifacts/book-development-20261023/preparation-d180d9e.json",
+      "sha256": "5d028eda7213c7073b5868d6af4596249f9b186771556c1408a77ba340e55bcd",
+      "frozen_files": 34,
+      "static_conflicts": [],
+      "static_protection_pass": true,
+      "local_receipts_pass": false,
+      "deployment_allowed": false,
+      "blockers": ["algorithm", "observer", "capacity_matrix", "public_population", "regression", "resources", "recovery"],
+      "regression_note": "Regression tests passed, but the required candidate-bound book-regression.v1 receipt has not been produced"
+    }
+  },
+  "remaining_steps":["C03_STRICT_PERFORMANCE","C09_MEASURED_RESOURCES_AND_N_MINUS_1","C10_FULL_MATRIX_EXECUTION","C11_BOUND_RECEIPTS_AND_RELEASE_QUALIFICATION","C12_AUTHORIZED_PRODUCTION_AND_REAL_MARKET"],
+  "business_deployment_allowed":false,
+  "g00_passed":false,
+  "next_work":"Do not deploy or keep tuning by chance. Qualify the derived Book path on a controlled production-like CPU/cgroup/affinity host, preserve the exact public contract, and only continue to C09/C10 after five strict C03 rounds contain zero events at or above 1ms and zero generator lateness"
+}

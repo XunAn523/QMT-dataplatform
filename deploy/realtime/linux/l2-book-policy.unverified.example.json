@@ -1,0 +1,13 @@
+{
+  "schema": "l2-book-policy.v1",
+  "symbols": ["000333.SZ", "000538.SZ", "000651.SZ", "000858.SZ", "002032.SZ", "300342.SZ", "600519.SH", "600900.SH", "600938.SH", "600941.SH", "601088.SH", "603601.SH", "688126.SH", "688449.SH", "688981.SH"],
+  "quantity_scale": 1,
+  "quantity_units": {"l2_quote": null, "l2_order": null, "l2_transaction": null},
+  "units_verified": false,
+  "semantics_verified": false,
+  "snapshot_profile": null,
+  "price_ticks": {},
+  "approval_ref": "2026-11-06 user confirmed no supplier proof; retain PARTIAL",
+  "evidence_origin": "UNVERIFIED",
+  "evidence_sha256": {}
+}

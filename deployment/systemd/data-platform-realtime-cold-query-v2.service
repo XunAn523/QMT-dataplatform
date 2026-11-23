@@ -1,0 +1,51 @@
+[Unit]
+Description=Data Platform Independent Incremental Cold Query API
+After=network.target
+StartLimitIntervalSec=5min
+StartLimitBurst=3
+OnFailure=data-platform-realtime-alert@%n.service
+OnFailureJobMode=replace
+
+[Service]
+Type=simple
+User=dp-realtime-archive
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=ARROW_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
+Environment=NUMEXPR_NUM_THREADS=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+EnvironmentFile=/etc/data-platform/realtime/cold-query-v2.env
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m uvicorn realtime.cold_api.app:create_env_app --factory --host 127.0.0.1 --port 28770 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+Slice=data-platform-realtime-cold.slice
+CPUWeight=10
+IOWeight=10
+CPUQuota=200%
+MemoryHigh=1536M
+MemoryMax=2G
+TasksMax=32
+LimitNOFILE=2048
+RuntimeDirectory=data-platform/realtime/cold-query-v2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadOnlyPaths=/cold/thinktrader/realtime-v2 /var/lib/data-platform/realtime/raw-wal
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=data-platform-realtime.target

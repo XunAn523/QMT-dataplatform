@@ -1,0 +1,367 @@
+{
+  "schema": "l1-carry-forward-receipt.v1",
+  "record_date": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "candidate": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+  "branch": "codex/optimization-20261017-weekend",
+  "policy": {
+    "id": "last_l1_price_zero_quantity.v1",
+    "ohlc": "last_valid_current_day_same_symbol_same_generation_price_before_minute",
+    "volume": 0,
+    "amount": 0,
+    "real_zero_trade_proven": false,
+    "participates_in_rollup": true,
+    "quality_scope": "L1_SNAPSHOTS_WITH_CARRY_FORWARD",
+    "contains_carry_forward": true,
+    "missing_valid_price": "remain_unavailable",
+    "source_gap_evidence": "retained",
+    "supersedes": "20261113 proof-only empty-minute output policy",
+    "normal_minutes_unchanged": true,
+    "market_data_reconstructed": false
+  },
+  "steps": [
+    {
+      "commit": "5670c38d5a23cb5c3d32f9102ff1eda9fb063752",
+      "pushed": true,
+      "purpose": "validated carry-forward price primitive"
+    },
+    {
+      "commit": "2332bfa8328431ba78c821fb2fda3bf5d14c7945",
+      "pushed": true,
+      "purpose": "persist and restore carry-forward lineage, aggregate and expose marker"
+    },
+    {
+      "commit": "c6b85db83da6fe24ccaec34d547cef6dbd59332c",
+      "pushed": true,
+      "purpose": "activate real-time empty-minute generation with one-shot WS delivery"
+    },
+    {
+      "commit": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "pushed": true,
+      "purpose": "retain actual daily anchors across carried noon and deferred first PM snapshot"
+    }
+  ],
+  "tests": {
+    "candidate": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+    "clean_lf_realtime": {
+      "passed": 2703,
+      "skipped": 21,
+      "subtests_passed": 11,
+      "seconds": 122.04,
+      "command": "pytest -q tests realtime/tests",
+      "scope": "realtime regression, not every historical application"
+    },
+    "linux": {
+      "candidate": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "batches": [
+        {
+          "batch": "core",
+          "budget": 55,
+          "exit_code": 0,
+          "summary": "........................................................................ [ 67%]\n...................................                                      [100%]\n107 passed in 51.39s\n"
+        },
+        {
+          "batch": "carry",
+          "budget": 65,
+          "exit_code": 0,
+          "summary": "...................................                                      [100%]\n35 passed in 53.43s\n"
+        },
+        {
+          "batch": "function",
+          "budget": 20,
+          "exit_code": 0,
+          "summary": ".......                                                                  [100%]\n=============================== warnings summary ===============================\n../../../../home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n../../../../home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/starlette/testclient.py:53\n  /home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 2 warnings in 0.44s\n"
+        }
+      ],
+      "runtime_changed": false
+    },
+    "linux_total_passed": 149,
+    "initial_linux_combined_run": "timeout at 100s; no orphan pytest; later bounded split batches passed",
+    "historical_missing_shapes": "synthetic scenarios only, not original-frame replay"
+  },
+  "deployment": {
+    "release": "/opt/data-platform/releases/247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+    "server_evidence": "/var/lib/data-platform/realtime/deployment/l1-carry-forward-20261114-247f41b-r2",
+    "initial_attempt_evidence": "/var/lib/data-platform/realtime/deployment/l1-carry-forward-20261114-247f41b",
+    "initial_attempt": {
+      "success": false,
+      "rollback_performed": true,
+      "error": {
+        "changed": [
+          "data-platform-public-l1-features.service"
+        ],
+        "reason": "<urlopen error [Errno 111] Connection refused>",
+        "type": "URLError"
+      },
+      "other_components_changed": []
+    },
+    "retry_result": {
+      "success": true,
+      "candidate": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "changed_units": [
+        "data-platform-public-l1-features.service",
+        "data-platform-realtime-split@l1.service"
+      ],
+      "new_pids": {
+        "data-platform-public-l1-features.service": "2674887",
+        "data-platform-realtime-split@l1.service": "2683218"
+      },
+      "old_pids": {
+        "data-platform-public-l1-features.service": "2617185",
+        "data-platform-realtime-split@l1.service": "3885348"
+      },
+      "protected_unchanged": 15,
+      "rollback_performed": false,
+      "market_acceptance": "PENDING_NEXT_TRADING_SESSION",
+      "planned_restarts": [
+        "data-platform-public-l1-features.service",
+        "data-platform-realtime-split@l1.service"
+      ]
+    },
+    "postcheck": {
+      "candidate": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "server_time": "2026-11-14T10:13:01.092647+08:00",
+      "phase": "NONTRADING",
+      "protected_unchanged": 15,
+      "inactive": [],
+      "public_failed": [],
+      "release_uniform": true,
+      "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+      "l1_pid": 2683218,
+      "gateway_pid": 2674887,
+      "worker_failed": false,
+      "evidence_failed": false,
+      "source_metrics": {
+        "active_subscription_count": 66.0,
+        "callback_consecutive_overflow": 0.0,
+        "callback_overflow_total": 0.0,
+        "role_up": 1.0,
+        "sdk_subscription_handle_count": 46.0,
+        "would_block_total": 0.0
+      },
+      "monitor_exit_code": 1,
+      "monitor_timer": "active",
+      "formal_failed": [
+        "split_every_event_lt_1ms",
+        "split_processes_and_evidence",
+        "split_ws_send_every_event_lt_1ms",
+        "worker_processing_every_message_lt_1ms",
+        "worker_processing_p99_bounded"
+      ],
+      "market_acceptance": "PENDING_NEXT_TRADING_SESSION"
+    },
+    "protected_components_unchanged": 15,
+    "source_datacenter_raw_gateways_subscriptions_changed": false,
+    "global_release_changed": false,
+    "dependencies_changed": false,
+    "clickhouse_ddl_changed": false
+  },
+  "interfaces": {
+    "first_probe_routes": [
+      {
+        "port": 26001,
+        "route": "/ws/quote",
+        "at": "2026-11-14T10:12:59.668786+08:00",
+        "counts": {},
+        "error": {
+          "type": "InvalidStatus",
+          "reason": "server rejected WebSocket connection: HTTP 403"
+        }
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/quote",
+        "at": "2026-11-14T10:12:59.866909+08:00",
+        "counts": {
+          "control.subscribed": 1,
+          "unavailable": 1
+        },
+        "error": null
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/order",
+        "at": "2026-11-14T10:13:02.081972+08:00",
+        "counts": {},
+        "error": {
+          "type": "InvalidStatus",
+          "reason": "server rejected WebSocket connection: HTTP 403"
+        }
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/transaction",
+        "at": "2026-11-14T10:13:02.089524+08:00",
+        "counts": {
+          "control.subscribed": 1,
+          "unavailable": 1
+        },
+        "error": null
+      },
+      {
+        "port": 26011,
+        "route": "/ws/bars",
+        "at": "2026-11-14T10:13:04.128956+08:00",
+        "counts": {
+          "control.subscribed": 1,
+          "unavailable": 1
+        },
+        "error": null
+      },
+      {
+        "port": 26022,
+        "route": "/ws/l2-book",
+        "at": "2026-11-14T10:13:06.160692+08:00",
+        "counts": {
+          "control.subscribed": 1,
+          "unavailable": 1
+        },
+        "error": null
+      }
+    ],
+    "connection_budget_snapshot": {
+      "l1_raw": {
+        "pid": "121514",
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "connections": 10,
+        "max_connections": 10,
+        "ready": true,
+        "unchanged": true
+      },
+      "l2_raw": {
+        "pid": "122120",
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "connections": 9,
+        "max_connections": 10,
+        "ready": true,
+        "unchanged": true
+      },
+      "l1_features": {
+        "pid": "2674887",
+        "release": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+        "connections": 9,
+        "max_connections": 10,
+        "ready": false,
+        "unchanged": false
+      },
+      "l2_features": {
+        "pid": "120849",
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "connections": 9,
+        "max_connections": 20,
+        "ready": false,
+        "unchanged": true
+      }
+    },
+    "l1_raw": "HTTP403, active connections 10/10 at capacity snapshot; no quota/client modification",
+    "l2_order_initial": "HTTP403; active+pending at exact refusal not captured, cause not conclusively proven",
+    "l2_order_isolated_retry": {
+      "route": "/ws/poller/l2/order",
+      "port": 26002,
+      "at": "2026-11-14T10:18:28.244429+08:00",
+      "error": null,
+      "scope": "one isolated read-only 2-second probe after serial probe set; NONTRADING, not market acceptance",
+      "event_types": [
+        "control.subscribed",
+        "unavailable"
+      ]
+    },
+    "first_six_routes_all_passed": false
+  },
+  "verdict": {
+    "code_and_mock": "PASS",
+    "scoped_deployment": "PASS",
+    "all_interfaces_business": "UNVERIFIED",
+    "market_acceptance": "PENDING_NEXT_TRADING_SESSION",
+    "g00": "NOT_PASSED",
+    "strict_latency": "EXISTING_FORMAL_FAILURES_RETAINED",
+    "nontrading_ack_is_market_pass": false
+  },
+  "evidence": [
+    {
+      "path": "artifacts/l1-carry-forward-20261114/contract-before.log",
+      "bytes": 1735,
+      "sha256": "cf0511d50870719768716c41fc27a9287b7f2ebdd7f55fa6f7b6d9301fd13165"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/contract-after.log",
+      "bytes": 101,
+      "sha256": "99666006a1e366e3a120649841ae9d9d0adb709ae80607cfa11df4b25632c670"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/runtime-before.log",
+      "bytes": 2464,
+      "sha256": "2bad800db0477153e85335353b5847ee73d8b11693908408c858941b69818cc8"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/runtime-targeted-final.log",
+      "bytes": 183,
+      "sha256": "39e337947839728a4e4898193196cd1c37459cd96d4b25bd3eb0db6f577af4cc"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/boundary-before.log",
+      "bytes": 2102,
+      "sha256": "5cda50c9b44df8906d67e99362e7c9c652d8f57803f7cd48b6dfcedb0ad3a7e2"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/boundary-after.log",
+      "bytes": 102,
+      "sha256": "620900b4b59e722d089067ed0657f651dd4295a749374de725be6dc0e8f43bbb"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/retained-errors.log",
+      "bytes": 115,
+      "sha256": "15370576cc657e6ef3eaa6d8675ddbea670489033087ad960472517fcc368842"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/full-realtime-lf.log",
+      "bytes": 5532,
+      "sha256": "5cf0156d776ca9681a87e84b1e72efa70e449dd57bf87af80321459422e00493"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/linux-tests.json",
+      "bytes": 2254,
+      "sha256": "8d04bfafb47a01184caef36eb90468cca365938ed15d46c3c6bb496a2fd5b9fb"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/test-processes-after-timeout.parsed.json",
+      "bytes": 116,
+      "sha256": "b9ccef592275776b43d1890107b03ce7d53ca75af0e8ea447267b7533cd9f093"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/linux-batches.parsed.json",
+      "bytes": 1853,
+      "sha256": "cfe29f00d42bb4f09e6ee9d860d611b341f1c28b20d61c51d249222d12472c6c"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/roll-attempt-inspection.parsed.json",
+      "bytes": 11120,
+      "sha256": "19e010fa56a4672fca94c1f61111738e949d34f66dfd82974d2e46e85a5f20de"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/roll-r2.parsed.json",
+      "bytes": 734,
+      "sha256": "771ff5d04861387a99ede56b6aaffe6c8f1486b46b96f13ba45565225525b7c9"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/postcheck.parsed.json",
+      "bytes": 989,
+      "sha256": "8899037bd50602e291c8b1349fdef4b23e2cb2f30a64312af339cf24365ddcd1"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/raw-budget.parsed.json",
+      "bytes": 806,
+      "sha256": "9976debd792023e26e52f3abb6714828a42208b6f256f07c5916dce03a158c8f"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/post-ws-probes.json",
+      "bytes": 4994,
+      "sha256": "dc0b28d777474836204e7d1ec86556d39f726b09fd54061e66dc74efca43c58c"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/post-l2-order-once.json",
+      "bytes": 1112,
+      "sha256": "a1d29df41065dd1fa30f78142d1e947fc1a01fc4c13ebc774b716c29205ca68d"
+    }
+  ]
+}

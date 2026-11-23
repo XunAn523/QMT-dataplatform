@@ -1,0 +1,41 @@
+[Unit]
+Description=Data Platform Legacy Redis and Latest Compatibility Writer
+Before=data-platform-realtime-raw-worker.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-compat
+Group=dp-realtime
+SupplementaryGroups=xuanling
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+LoadCredential=redis-url:/etc/data-platform/realtime/credentials/redis-url
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.role_service --role compat-writer
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=15s
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=50%
+MemoryMax=512M
+TasksMax=64
+LimitNOFILE=4096
+RuntimeDirectory=data-platform/realtime/compat-writer
+StateDirectory=data-platform/realtime/compat-writer
+NoNewPrivileges=true
+PrivateTmp=false
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=data-platform-realtime.target

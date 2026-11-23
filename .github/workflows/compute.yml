@@ -1,0 +1,39 @@
+name: C++ and Python compute
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  differential:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Build native extension and install test dependencies
+        env:
+          DATA_PLATFORM_BUILD_CPP: '1'
+        run: python -m pip install -e ".[test]"
+      - name: Validate C++ backend
+        env:
+          DATA_PLATFORM_COMPUTE_BACKEND: cpp
+        run: python -m pytest realtime/tests/streaming tests -q --import-mode=importlib
+      - name: Validate Python backend
+        env:
+          DATA_PLATFORM_COMPUTE_BACKEND: python
+        run: python -m pytest realtime/tests/streaming tests -q --import-mode=importlib
+      - name: Compare calculation payloads
+        run: python -m scripts.verify.benchmark_cpp_compute --samples 300 --rounds 1 --output artifacts/ci-compute.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compute-${{ matrix.os }}-${{ matrix.python }}
+          path: artifacts/ci-compute.json

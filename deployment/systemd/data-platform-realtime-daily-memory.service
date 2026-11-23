@@ -1,0 +1,20 @@
+[Unit]
+Description=Daily postclose QMT memory recycle after verified realtime cleanup
+After=network-online.target
+OnFailure=data-platform-realtime-long-run-monitor.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/data-platform-realtime-daily-memory
+TimeoutStartSec=600s
+Restart=no
+User=root
+Group=root
+UMask=0077
+CPUQuota=100%
+MemoryMax=256M
+TasksMax=64
+NoNewPrivileges=true
+PrivateTmp=false
+ProtectSystem=strict
+ReadWritePaths=/var/lib/data-platform/realtime/daily-memory /var/lib/data-platform/realtime/qmt /run/data-platform-realtime /run/lock

@@ -1,0 +1,24 @@
+{
+  "acceptance": "qmt-cold-checkpoint-process",
+  "date": "2026-09-12",
+  "result": "PASS",
+  "sdk_invoked": false,
+  "transport": "WS replacement source plus live/durable internal buses",
+  "tests": {
+    "realtime_pytest_passed": 269,
+    "subtests_passed": 12,
+    "topology_verification": "PASS",
+    "runtime_isolation": "PASS"
+  },
+  "latency_regression_ns": {
+    "samples": 2000,
+    "callback_accept_p99": 133900,
+    "compatibility_end_to_end_p99": 7951500
+  },
+  "invariants": {
+    "hot_checkpoint_writes": 0,
+    "checkpoint_writer_processes": 1,
+    "checkpoint_roots_created_by_readers": false,
+    "checkpoint_atomic_checksum_validation": true
+  }
+}

@@ -1,0 +1,26 @@
+[Unit]
+Description=QMT K-line internal read-only API
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+User=xuanling
+Group=xuanling
+WorkingDirectory=/data/projects/test_home/data-platform
+EnvironmentFile=/data/projects/test_home/config/historical/qmt_kline/qmt-daily-pipeline.env
+Environment=QMT_KLINE_API_HOST=192.168.251.1
+Environment=QMT_KLINE_API_PORT=8087
+LoadCredential=clickhouse_password:__CLICKHOUSE_PASSWORD_FILE__
+ExecStart=/data/projects/test_home/data-platform/historical/qmt_kline/api/.venv/bin/python -m historical.qmt_kline.api
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

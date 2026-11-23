@@ -1,0 +1,44 @@
+{
+  "acceptance": "qmt-raw-binary-live-wire",
+  "wire_version": "RTF2",
+  "sdk_invoked": false,
+  "public_websocket_contract_changed": false,
+  "tests": {
+    "realtime_passed": 257,
+    "subtests_passed": 12,
+    "targeted_passed": 20,
+    "topology_passed": true,
+    "runtime_isolation_passed": true
+  },
+  "internal_fit": {
+    "samples": 2000,
+    "warmup": 100,
+    "pure_l2_fitter_apply": {
+      "p50_ns": 10300,
+      "p95_ns": 15800,
+      "p99_ns": 44300,
+      "max_ns": 191100
+    },
+    "callback_raw_binary_zmq_normalize_fit_l2_zmq": {
+      "p50_ns": 228800,
+      "p95_ns": 337200,
+      "p99_ns": 386500,
+      "max_ns": 514000
+    },
+    "outputs": 2000,
+    "sequence_errors": 0,
+    "worker_errors": []
+  },
+  "live_ws_capacity_fault": {
+    "pairs": 200,
+    "callbacks": 400,
+    "raw": 400,
+    "l2": 200,
+    "bars": 200,
+    "raw_and_l2_p99_ns": 2072000,
+    "bar_p99_ns": 1847300,
+    "worker_errors": [],
+    "passed": true
+  },
+  "passed": true
+}

@@ -1,0 +1,33 @@
+[Unit]
+Description=Data platform replacement %i lane
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=dp-realtime-qmt
+WorkingDirectory=@RELEASE@
+Environment=PYTHONPATH=@RELEASE@
+Environment=DATA_PLATFORM_RELEASE=@SHA@
+Environment=PYTHONDONTWRITEBYTECODE=1
+LoadCredential=clickhouse.json:/etc/data-platform/hikyuu/clickhouse.json
+StateDirectory=data-platform/realtime-split
+StateDirectoryMode=0700
+RuntimeDirectory=data-platform-realtime-split/%i
+RuntimeDirectoryMode=0700
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.split_runtime.service --config /etc/data-platform/realtime/split-runtime.json --role %i
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/data-platform/realtime-split /run/data-platform-realtime-split/%i
+UMask=0077
+MemoryMax=2G
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

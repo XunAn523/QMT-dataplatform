@@ -1,0 +1,54 @@
+{
+  "acceptance": "qmt-live-producer-sequence-domain",
+  "wire_version": "realtime_live_wire.v3",
+  "sdk_invoked": false,
+  "sequence_key": [
+    "topic",
+    "producer_replica_id",
+    "producer_boot_epoch"
+  ],
+  "bounds": {
+    "producer_state_capacity_default": 4096,
+    "gateway_event_id_capacity": 65536,
+    "producer_replica_id_max_bytes": 64
+  },
+  "tests": {
+    "targeted_passed": 18,
+    "realtime_passed": 260,
+    "subtests_passed": 12,
+    "topology_passed": true,
+    "runtime_isolation_passed": true
+  },
+  "internal_fit": {
+    "samples": 2000,
+    "warmup": 100,
+    "pure_l2_fitter_apply": {
+      "p50_ns": 10300,
+      "p95_ns": 11900,
+      "p99_ns": 19600,
+      "max_ns": 101100
+    },
+    "callback_raw_zmq_normalize_fit_l2_zmq": {
+      "p50_ns": 283000,
+      "p95_ns": 386200,
+      "p99_ns": 491700,
+      "max_ns": 730500
+    },
+    "outputs": 2000,
+    "sequence_errors": 0,
+    "worker_errors": []
+  },
+  "live_ws_capacity_fault": {
+    "pairs": 200,
+    "callbacks": 400,
+    "raw": 400,
+    "l2": 200,
+    "bars": 200,
+    "raw_and_l2_p99_ns": 2330300,
+    "bar_p99_ns": 2059300,
+    "worker_errors": [],
+    "passed": true
+  },
+  "passed": true,
+  "next_stage": "bounded-state-and-constant-time-indexes"
+}

@@ -1,0 +1,56 @@
+{
+  "acceptance": "qmt-bounded-state-and-indexes",
+  "sdk_invoked": false,
+  "accelerated_replay": {
+    "trading_hours": 24,
+    "trading_days": 6,
+    "one_minute_inputs": 1440,
+    "periods": ["1m", "5m", "15m", "30m", "60m"],
+    "final_active_bars": 0,
+    "final_rollup_buckets": 0,
+    "retained_latest_snapshots": 5
+  },
+  "l2_generation_replay": {
+    "generations": 10,
+    "retained_states": 2,
+    "evicted_states": 8,
+    "retained_checkpoint_files": 2
+  },
+  "default_bounds": {
+    "l2_max_symbols": 100000,
+    "l2_max_generations_per_symbol": 2,
+    "l2_max_book_levels_per_side": 4096,
+    "bar_max_active_bars": 500000,
+    "bar_max_symbols": 100000,
+    "bar_max_generations_per_symbol": 2
+  },
+  "tests": {
+    "targeted_passed": 24,
+    "realtime_passed": 266,
+    "subtests_passed": 12,
+    "topology_passed": true,
+    "runtime_isolation_passed": true
+  },
+  "internal_fit": {
+    "samples": 2000,
+    "warmup": 100,
+    "p50_ns": 283000,
+    "p95_ns": 355700,
+    "p99_ns": 441400,
+    "max_ns": 593800,
+    "outputs": 2000,
+    "sequence_errors": 0,
+    "worker_errors": []
+  },
+  "live_ws_capacity_fault": {
+    "callbacks": 400,
+    "raw": 400,
+    "l2": 200,
+    "bars": 200,
+    "raw_and_l2_p99_ns": 2271300,
+    "bar_p99_ns": 2003600,
+    "passed": true
+  },
+  "passed": true,
+  "next_stage": "persistence-out-of-hot-processes"
+}

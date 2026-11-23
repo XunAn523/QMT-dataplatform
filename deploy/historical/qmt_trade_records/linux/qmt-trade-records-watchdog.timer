@@ -1,0 +1,12 @@
+[Unit]
+Description=Check QMT trade-record completeness independently after deadline
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 16,17:0/5:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 18:00,05,10:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+Unit=qmt-trade-records-watchdog.service
+
+[Install]
+WantedBy=timers.target

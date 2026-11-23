@@ -1,0 +1,63 @@
+{
+  "schema": "dev-realtime-integration.v1",
+  "date": "2026-11-16",
+  "target_base": "1bcc9cf3740a135c9e2225f4fe7c62303fdfd2f4",
+  "realtime_source": "5a2f954eb3f68c7f20870599547961ab34d6e195",
+  "deployed_business_candidate": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3",
+  "preserved_dev_trees": {
+    "historical": true,
+    "shared": true,
+    "cold_download": true,
+    "deploy/historical": true
+  },
+  "runtime_matches_tested_tree": true,
+  "realtime_regression": {
+    "passed": 2711,
+    "skipped": 21,
+    "subtests": 11
+  },
+  "historical_full_windows": {
+    "passed": 2509,
+    "skipped": 7,
+    "failed": 31,
+    "errors": 24,
+    "subtests": 205
+  },
+  "historical_failed_case_comparison": {
+    "selected": 55,
+    "baseline_failed": 42,
+    "merged_failed": 42,
+    "identical_failed_nodes": true,
+    "new_failed_nodes": 0,
+    "reasons": [
+      "Windows path length reduced in matched short-root rerun",
+      "pre-existing hard-coded D:/projects/pro fixture path",
+      "pre-existing historical directory inventory assertion",
+      "existing parquet/subprocess or platform-dependent test failures"
+    ]
+  },
+  "latest_dev_linux": {
+    "passed": 15,
+    "runtime_changed": false
+  },
+  "validation_logs": {
+    "integration-full-tests.log": "2c969ff7de38832147659ccb5fc066c3c3caaa2510ac03e2298c7d4aa54d9bfc",
+    "integration-historical-tests.log": "dab7bfa33fd28e88c566ca28723d8e6b2618a52d11cda79c18fc9f500978121d",
+    "dev-historical-baseline.log": "00a2e644e7cbf202d29d941d9cf5ab3c3346206896085dcaa6c00d3f21dc4e1d",
+    "merged-historical-baseline.log": "1e23d26e92189f59f472d96af63271ac53358ca4446014b0a85ae756ab611a89"
+  },
+  "real_market_status": "NOT_IMPLIED_BY_MERGE; strict1ms and full-session gates remain separate",
+  "production_deployed_by_this_merge": false,
+  "concurrent_dev_refresh": {
+    "target_before_push": "1f4eac6076eae89e33a35a0c581234f4065c9e3a",
+    "preserved_trees": {
+      "historical": true,
+      "shared": true,
+      "cold_download": true,
+      "deploy/historical": true
+    },
+    "latest_linux_passed": 17,
+    "rt_runtime_unchanged": true,
+    "force_push": false
+  }
+}

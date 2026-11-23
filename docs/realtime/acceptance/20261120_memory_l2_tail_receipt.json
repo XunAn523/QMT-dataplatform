@@ -1,0 +1,431 @@
+{
+  "schema": "memory-l2-tail-deployment.v1",
+  "development": {
+    "dev": "70c77664c3ddd4238ca3529861d0a0d83b37004e",
+    "components": {
+      "l1": {
+        "candidate": "70110d1fcebb56b273c9dd7037ad57ebb16a93c3",
+        "parent": "99d20d9e67e6c82e944401ef67ebee0735b2415f",
+        "branch": "codex/memory-l2-tail-l1-20261120",
+        "runtime_files": [
+          "realtime/split_runtime/l1_service.py",
+          "realtime/split_runtime/housekeeping.py"
+        ],
+        "full_diff_sha256": "182d182b13c0172a6d746e884385ef84e0bd61814163463b0242b98b8675f844",
+        "pushed": true
+      },
+      "l2": {
+        "candidate": "538143ee51d7bf14c9baa0ada1433191166c2083",
+        "parent": "896550031cc913660ce15c3d6cc0600734570b9b",
+        "branch": "codex/memory-l2-tail-l2-20261120",
+        "runtime_files": [
+          "realtime/split_runtime/blocking_observation.py",
+          "realtime/split_runtime/infra.py",
+          "realtime/split_runtime/aux_snapshot.py",
+          "realtime/split_runtime/reliable_exception_io.py",
+          "realtime/split_runtime/owner_latest_io.py",
+          "realtime/split_runtime/service.py",
+          "realtime/split_runtime/safe_l2_fitter.py",
+          "realtime/split_runtime/l2.py",
+          "realtime/split_runtime/l2_output.py"
+        ],
+        "full_diff_sha256": "b4e67c8e0d120f5059b1d04fb986ff3bf202243c6523e0aa00a56659871eb62f",
+        "pushed": true
+      },
+      "gateway": {
+        "candidate": "a2ff69556db7325ff29ceccca005030ba5177a7e",
+        "parent": "42a0df176b8a68349e62e13d2cc86e7f21c849f4",
+        "branch": "codex/memory-l2-tail-gateway-20261120",
+        "runtime_files": [
+          "realtime/split_runtime/gateway.py",
+          "realtime/split_runtime/gateway_ipc.py",
+          "realtime/split_runtime/book_ipc.py",
+          "realtime/function_public_gateway.py"
+        ],
+        "full_diff_sha256": "c885e44b1cff17dd15313074c12203c68a90e5f6e81fd55a5ced11ce1cc2552e",
+        "pushed": true
+      },
+      "maintenance": {
+        "candidate": "7b9c3806e836f4aff515cd34464a3b44476a7d76",
+        "parent": "da9a610df125b30eab9f852225c1d62110f5ce40",
+        "branch": "codex/memory-l2-tail-maintenance-20261120",
+        "runtime_files": [
+          "realtime/maintenance/daily_qmt_backend.py",
+          "realtime/split_runtime/housekeeping.py"
+        ],
+        "full_diff_sha256": "1a5e430b5d54fbe17678d60cc79b6096b972333df0a4b7b40fa748ccea527aa8",
+        "pushed": true
+      }
+    }
+  },
+  "verification": {
+    "success": true,
+    "observed_at": "2026-11-20T09:19:24.120625+00:00",
+    "development_commit": "70c77664c3ddd4238ca3529861d0a0d83b37004e",
+    "components": {
+      "gateway": {
+        "branch": "codex/memory-l2-tail-gateway-20261120",
+        "candidate": "a2ff69556db7325ff29ceccca005030ba5177a7e",
+        "full_diff_sha256": "c885e44b1cff17dd15313074c12203c68a90e5f6e81fd55a5ced11ce1cc2552e",
+        "parent": "42a0df176b8a68349e62e13d2cc86e7f21c849f4",
+        "pushed": true,
+        "runtime_files": [
+          "realtime/split_runtime/gateway.py",
+          "realtime/split_runtime/gateway_ipc.py",
+          "realtime/split_runtime/book_ipc.py",
+          "realtime/function_public_gateway.py"
+        ]
+      },
+      "l1": {
+        "branch": "codex/memory-l2-tail-l1-20261120",
+        "candidate": "70110d1fcebb56b273c9dd7037ad57ebb16a93c3",
+        "full_diff_sha256": "182d182b13c0172a6d746e884385ef84e0bd61814163463b0242b98b8675f844",
+        "parent": "99d20d9e67e6c82e944401ef67ebee0735b2415f",
+        "pushed": true,
+        "runtime_files": [
+          "realtime/split_runtime/l1_service.py",
+          "realtime/split_runtime/housekeeping.py"
+        ]
+      },
+      "l2": {
+        "branch": "codex/memory-l2-tail-l2-20261120",
+        "candidate": "538143ee51d7bf14c9baa0ada1433191166c2083",
+        "full_diff_sha256": "b4e67c8e0d120f5059b1d04fb986ff3bf202243c6523e0aa00a56659871eb62f",
+        "parent": "896550031cc913660ce15c3d6cc0600734570b9b",
+        "pushed": true,
+        "runtime_files": [
+          "realtime/split_runtime/blocking_observation.py",
+          "realtime/split_runtime/infra.py",
+          "realtime/split_runtime/aux_snapshot.py",
+          "realtime/split_runtime/reliable_exception_io.py",
+          "realtime/split_runtime/owner_latest_io.py",
+          "realtime/split_runtime/service.py",
+          "realtime/split_runtime/safe_l2_fitter.py",
+          "realtime/split_runtime/l2.py",
+          "realtime/split_runtime/l2_output.py"
+        ]
+      },
+      "maintenance": {
+        "branch": "codex/memory-l2-tail-maintenance-20261120",
+        "candidate": "7b9c3806e836f4aff515cd34464a3b44476a7d76",
+        "full_diff_sha256": "1a5e430b5d54fbe17678d60cc79b6096b972333df0a4b7b40fa748ccea527aa8",
+        "parent": "da9a610df125b30eab9f852225c1d62110f5ce40",
+        "pushed": true,
+        "runtime_files": [
+          "realtime/maintenance/daily_qmt_backend.py",
+          "realtime/split_runtime/housekeeping.py"
+        ]
+      }
+    },
+    "identities": {
+      "l1": {
+        "MainPID": "1013568",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "347890588094",
+        "ActiveState": "active",
+        "release": "70110d1fcebb56b273c9dd7037ad57ebb16a93c3",
+        "pythonpath": "/opt/data-platform/releases/70110d1fcebb56b273c9dd7037ad57ebb16a93c3",
+        "unit_sha256": "e59bc184d7f2ece770027ca0c115b4e6ba0b5b6e15ef8ffa1883be019eeb0da9"
+      },
+      "l2": {
+        "MainPID": "1033111",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "347938373070",
+        "ActiveState": "active",
+        "release": "538143ee51d7bf14c9baa0ada1433191166c2083",
+        "pythonpath": "/opt/data-platform/releases/538143ee51d7bf14c9baa0ada1433191166c2083",
+        "unit_sha256": "514e1ad0a292b9b5df502c612d5757e42f88af663e88afb36776586bfbc53daf"
+      },
+      "gateway": {
+        "MainPID": "1023715",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "347914932062",
+        "ActiveState": "active",
+        "release": "a2ff69556db7325ff29ceccca005030ba5177a7e",
+        "pythonpath": "/opt/data-platform/releases/a2ff69556db7325ff29ceccca005030ba5177a7e",
+        "unit_sha256": "245bc53933d5ce7eb7e769c66c60d1df49012e63fc6c7aabedeca100cfedbc47"
+      }
+    },
+    "protected_14_unchanged": true,
+    "raw_witness": {
+      "connections": [
+        {
+          "ack": true,
+          "frames": 16,
+          "pongs": 14,
+          "port": 26001,
+          "route": "/ws/quote"
+        },
+        {
+          "ack": true,
+          "frames": 16,
+          "pongs": 14,
+          "port": 26002,
+          "route": "/ws/poller/l2/quote"
+        },
+        {
+          "ack": true,
+          "frames": 16,
+          "pongs": 14,
+          "port": 26002,
+          "route": "/ws/poller/l2/order"
+        },
+        {
+          "ack": true,
+          "frames": 16,
+          "pongs": 14,
+          "port": 26002,
+          "route": "/ws/poller/l2/transaction"
+        }
+      ],
+      "errors": [],
+      "max_added_connections": 4,
+      "scope": "ACK/PONG continuity, not real market correctness."
+    },
+    "http": [
+      {
+        "port": 26001,
+        "path": "/health",
+        "status": 200,
+        "ready": true,
+        "reason": null
+      },
+      {
+        "port": 26002,
+        "path": "/health",
+        "status": 200,
+        "ready": true,
+        "reason": null
+      },
+      {
+        "port": 26011,
+        "path": "/health",
+        "status": 200,
+        "ready": false,
+        "reason": null
+      },
+      {
+        "port": 26022,
+        "path": "/health",
+        "status": 200,
+        "ready": false,
+        "reason": null
+      },
+      {
+        "port": 26011,
+        "path": "/api/v1/realtime/subscriptions",
+        "status": 200,
+        "ready": null,
+        "reason": null
+      },
+      {
+        "port": 26011,
+        "path": "/api/v1/realtime/bars/recover?symbol=688798.SH&period=1m&limit=2",
+        "status": 200,
+        "ready": null,
+        "reason": "SESSION_CLEANED"
+      }
+    ],
+    "ws": [
+      {
+        "port": 26001,
+        "route": "/ws/quote",
+        "ack": true
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/quote",
+        "ack": true
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/order",
+        "ack": true
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/transaction",
+        "ack": true
+      },
+      {
+        "port": 26011,
+        "route": "/ws/bars",
+        "ack": true
+      },
+      {
+        "port": 26022,
+        "route": "/ws/l2-book",
+        "ack": true
+      }
+    ],
+    "cleanup_readonly_verification": {
+      "cleanup_ready": true,
+      "conditions": {
+        "l1_cleanup_date_source": "housekeeping",
+        "l1": true,
+        "l1_healthy": true,
+        "l1_persistence_safe": true,
+        "l1_evidence_failed": false,
+        "l1_outbox": 0,
+        "l2_cleanup_date_source": "owned_l2_namespace",
+        "l2": true,
+        "l2_healthy": true,
+        "l2_persistence_safe": true,
+        "l2_evidence_failed": false,
+        "l2_outbox": 0,
+        "wal_facts": 0,
+        "clickhouse_bars": 0
+      },
+      "subscriptions_ready": true
+    },
+    "daily_recycle_executed": false,
+    "daily_timer": "15:42 unchanged",
+    "l1_market_day": null,
+    "l1_ready": false,
+    "l1_housekeeping": {
+      "boot_id": "279dd5cb-52be-49df-96c4-026bd9a7dfea",
+      "completed_at_utc_ns": 1795166193689090087,
+      "cycle_id": "fcf5c49f16edfd31fa514fea7932aacdb25b101b6b389148d9ba7e4b2857d171",
+      "namespace": "/var/lib/data-platform/realtime-split/2026-11-20",
+      "operational_day": "2026-11-20",
+      "owner_pid": 1013568,
+      "release": "70110d1fcebb56b273c9dd7037ad57ebb16a93c3",
+      "schema": "realtime-housekeeping.v1",
+      "sha256": "9be5bab5088a9932d12fa18cfdb72e5c88770ad34b8f66ec745391b1df3363cf",
+      "state": "DONE"
+    },
+    "l2_auxiliary": {
+      "book": {
+        "alive": true,
+        "audit_store": null,
+        "calls": 1,
+        "confirmed_total": 1,
+        "fenced": false,
+        "last_failure": null,
+        "pid": 1033358,
+        "scope": "private_auxiliary_no_SDK",
+        "uncertain_total": 0
+      },
+      "exceptions": {
+        "alive": true,
+        "audit_store": {
+          "bytes": 179118080,
+          "max_segments": 16,
+          "retained_files": 3,
+          "rotations": 0,
+          "schema": "l2-audit-segments.v1",
+          "segment_limit_bytes": 67108864,
+          "segments": 1,
+          "total_limit_bytes": 1073741824,
+          "unreviewed_auto_deleted": 0,
+          "warning": false
+        },
+        "calls": 148,
+        "confirmed_total": 148,
+        "fenced": false,
+        "last_failure": null,
+        "pid": 1033351,
+        "scope": "private_auxiliary_no_SDK",
+        "uncertain_total": 0
+      },
+      "status": {
+        "alive": true,
+        "audit_store": null,
+        "calls": 119,
+        "confirmed_total": 119,
+        "fenced": false,
+        "last_failure": null,
+        "pid": 1033341,
+        "scope": "private_auxiliary_no_SDK",
+        "uncertain_total": 0
+      }
+    },
+    "formal": {
+      "observed_at_utc": "2026-11-20T09:19:23.876866Z",
+      "checks": {
+        "all_units_active": true,
+        "callback_fit_no_measured_violation": true,
+        "four_public_gateway_processes_and_limits": false,
+        "no_callback_overflow": true,
+        "no_live_publish_drop": true,
+        "no_unit_restarts": true,
+        "pressure_policy_preserved": true,
+        "qmt_datacenter_memory_bounded": true,
+        "realtime_disk_free": true,
+        "release_uniform": true,
+        "retired_services_stopped": true,
+        "slice_memory_bounded": true,
+        "source_subscribed": true,
+        "split_every_event_lt_1ms": false,
+        "split_no_unit_restarts": true,
+        "split_processes_and_evidence": false,
+        "split_ws_send_every_event_lt_1ms": false,
+        "worker_processing_every_message_lt_1ms": false,
+        "worker_processing_p99_bounded": false
+      },
+      "acceptance_ready": false,
+      "invocation_exit_code": 1
+    },
+    "market_latency": "UNVERIFIED_POSTCLOSE",
+    "g00_unlocked": false,
+    "postclose_resources": {
+      "l1": {
+        "pid": "1013568",
+        "rss": "59580 kB",
+        "memory_current": "43110400",
+        "memory_max": "2147483648",
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      "l2": {
+        "pid": "1033111",
+        "rss": "58860 kB",
+        "memory_current": "154112000",
+        "memory_max": "2147483648",
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      "gateway": {
+        "pid": "1023715",
+        "rss": "59972 kB",
+        "memory_current": "53235712",
+        "memory_max": "536870912",
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    }
+  },
+  "local_full_regression": {
+    "passed": 1840,
+    "skipped": 10,
+    "failed": 1,
+    "failed_test": "test_internal_live_fit_latency_excludes_public_websocket",
+    "isolated_recheck": "PASS_ONCE_100_SAMPLES; does not erase initial failure"
+  },
+  "linux_component_tests": {
+    "l1": 34,
+    "l2": 88,
+    "gateway": 25,
+    "maintenance": 40
+  },
+  "evidence": {
+    "build-progress-1.json": "5488d333510fdca6b90a4f81b01ee2c5e891626a93e0f9a332300bf25b03e875",
+    "build-start.json": "c237e390c4ea85192db3af858e55a3d0b1594bf1b9e6a812c854c3bb2fae1d51",
+    "candidates.json": "1bda672d28bcee37535cd68cc1ad425f7de7c09320a51e5933d7eb6f97544627",
+    "deployment-export.json": "248168d9890ac037efa250ae40926a7b86656fbc1c396e729e35ae0e01a17605",
+    "inspect-result.json": "bf7348be4b4d9b236d6602175bcc366c869f193fdc2a8453bef5b4a39b0da246",
+    "legacy-benchmark-review.json": "b5f6eb8df32019fceb53bac471511bb2d1a2b71df0161e49caf5d02f832a8815",
+    "maintenance-root-check.json": "b2928363573879d90851cecaf88c0b93152b7c8c15c62f3ff6e11bb8da529689",
+    "postclose-health.json": "caefcb1794f81aaa8f76b73546bbe73ba8083edcd81e97e3a75336e677ace396",
+    "roll-progress-1.json": "3a5e737eb8076d45a05a92f3ffed70351b729193e8652f2bf301aef703fbe266",
+    "roll-progress-2.json": "2c5eab0a67ba315e04d9b310a4ab7b11a4d6f9f91883758467cfc60cfbba1b5a",
+    "roll-start.json": "7968581a3511335a4fee6dfccd8f18af81e8a261898720a85f6267ca5dac6eab",
+    "verification-result-2.json": "33328e6a50ee7d49c120ffeb99df6e79ebfde87466f52154a474d4e5183cad3a",
+    "verification-result.json": "a165b5fc75f7cb1e94db0390dec74acaf1bdbf0de34c04868b1847d1920b1ef3"
+  },
+  "pending": [
+    "real_market_each_event_lt_1ms",
+    "real_daily_1542_recycle",
+    "next_day_recovery",
+    "long_run_gc_rss",
+    "independent_new_market_run"
+  ],
+  "g00_unlocked": false
+}

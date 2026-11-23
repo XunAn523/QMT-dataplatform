@@ -1,0 +1,109 @@
+{
+  "schema": "l2-hotpath-predeployment-progress.v1",
+  "date": "2026-10-21",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/optimization-20261017-weekend",
+  "candidate_commit": "a9b90f4206df9d3787183624283c526b46ce8cf7",
+  "clean_lf_copy": "C:/Users/94915/Documents/ChatGPT/data_platform/verification/l2-hotpath-a9b90f4-clean",
+  "baseline_commit": "6fed32ca0535716040a96eec5cbcdab5bee644ca",
+  "overall": "BLOCKED_NOT_ALL_STEPS_DEPLOYMENT_READY",
+  "production_operations": "none",
+  "deployment_allowed": false,
+  "g00_receipt": false,
+  "g01_unlocked": false,
+  "runtime_changes": [
+    {"commit":"8cab3d954e1edb646c5a8383f5c1274e750b963f","scope":"P03 single-pass mixed-zero validation; bounded five-round complete-payload differential matrix","functional_receipt":"artifacts/l2-hotpath-20261021-p03-final/junit.xml","passed":213,"pushed":true},
+    {"commit":"95e2d9261afeeaef59a6f55ccbce8ef3289e1936","scope":"P04 scalar order before-image copying and EXACT legacy UTF-8 repr budget","functional_receipt":"artifacts/l2-hotpath-20261021-p04-functional/junit.xml","passed":208,"pushed":true},
+    {"commit":"20306d59adc25f11e1c02f36127fbb5467c80853","scope":"P06 identical inclusive histogram buckets via binary search","functional_receipt":"artifacts/l2-hotpath-20261021-p06-functional/junit.xml","passed":41,"pushed":true},
+    {"commit":"28174c5c56fb0e19d30c0a2593ab11c1c443cf72","scope":"P02 fixed-size nonblocking side channel; adopted producer/boot/sequence/trigger association and strict public presend counters","functional_receipt":"artifacts/l2-hotpath-20261021-p02-ring-linux/junit.xml","passed":17,"pushed":true},
+    {"commit":"74d57ea62755f3921d14f21efa9efbe028d25410","scope":"P05 exact canonical event hash without duplicate full payload buffer","functional_receipt":"artifacts/l2-hotpath-20261021-p05-functional/junit.xml","passed":43,"pushed":true},
+    {"commit":"a0ae19d9d8b7335e6dcc4f98a213849b3a5f80ce","scope":"P07 pinned bounded capture replay, exact output comparison, arrival envelope and EXPLICITLY MODELED queues","functional_receipt":"artifacts/l2-hotpath-20261021-p07-functional/junit.xml","passed":4,"pushed":true},
+    {"commit":"a2a1b75e92e70ed6351fcc06be19b5e5786180a4","scope":"Default-off runtime activation restricted to derived workers/new book; immutable SHA and private tmpfs profile","functional_receipt":"artifacts/l2-hotpath-20261021-p02-binding-final-r2/junit.xml","passed":49,"pushed":true},
+    {"commit":"b931cc11ad498abf28eff8935603d32f57423eb3","scope":"Restore exact deployed 3e0a11c legacy attribution MODULE and L2-only hooks; NOT source hooks","functional_receipt":"artifacts/l2-hotpath-20261021-production-compat-linux/junit.xml","passed":3,"pushed":true},
+    {"commit":"a9b90f4206df9d3787183624283c526b46ce8cf7","scope":"Deployed attribution regression and bounded source/worker offline join; source publisher intentionally unchanged","functional_receipt":"artifacts/l2-hotpath-20261021-production-attribution-suite/junit.xml","passed":33,"skipped":1,"pushed":true}
+  ],
+  "deployed_attribution_compatibility": {
+    "reference_commit":"3e0a11c92ca205bd69945a1d98441524191c7c3f",
+    "module":"realtime/runtime/latency_attribution.py",
+    "exact_git_bytes_equal":true,
+    "sha256":"6db03ef1a58d2fe201f1e797b4bb389991b875b88a87ed4aa560289cbed846ad",
+    "source_hooks_imported":false,
+    "legacy_contract_replaced":false,
+    "windows_clock_guard":"preserved; incompatible implementations cannot be forced through"
+  },
+  "historical_performance_failures_retained": [
+    {"candidate":"8cab3d954e1edb646c5a8383f5c1274e750b963f","path":"artifacts/l2-hotpath-20261021-p03-linux-matrix-r1.json","sha256":"590443c906ff559257fd946020ef8dc45becdcdff7d9e8fb2bb5fffc137583e1","timed_apply_count":2000000,"matrix_complete":true,"payload_verdict":"PASS","strict_apply":"FAIL","depth4096_mixed_zero_ge1ms":90,"depth4096_snapshot_ge1ms":118},
+    {"candidate":"58ccc02da71075de2167949c9ec9b3a60f4e9634","path":"artifacts/l2-hotpath-20261021-final-58ccc02-algorithm-matrix.json","matrix_complete":true,"payload_verdict":"PASS","strict_apply":"FAIL","depth4096_mixed_zero_ge1ms":40,"depth4096_snapshot_ge1ms":80,"depth4096_calibration_ge1ms":20,"scope":"whole fitter apply, NOT public WS; cannot serve as a newer Git object's PASS receipt"}
+  ],
+  "final_candidate_performance": {
+    "candidate":"a9b90f4206df9d3787183624283c526b46ce8cf7",
+    "algorithm":{"path":"artifacts/l2-hotpath-20261021-final-a9b90f4-algorithm-matrix.json","sha256":"8ac35194ee21992c69f73a2319f2da34c4946c899608ab759b6342c4a1656c39","exit_code":1,"matrix_complete":true,"clean_candidate":true,"rounds":5,"samples_per_case":10000,"warmup_per_case":200,"total_measured_apply":2000000,"complete_payload_comparison":"PASS","strict_apply":"FAIL","candidate_ge1ms":223,"depth4096":{"snapshot_ge1ms":133,"mixed_zero_ge1ms":42,"calibration_ge1ms":41,"max_us":4744.83},"other_violations":{"depth100_mixed_zero":4,"depth100_snapshot":1,"depth1000_mixed_zero":1,"depth1000_snapshot":1}},
+    "worker_observer":{"path":"artifacts/l2-hotpath-20261021-final-a9b90f4-worker-observer.json","sha256":"9b1079ec0280ec641562ae7745d2f63f7a9a62073aabb3223d80947661bf37dc","exit_code":1,"measured_cycles":150000,"rounds":5,"complete_payload_comparison":"PASS","observer_gate":"FAIL","strict_worker_cycle":"FAIL","ge1ms":{"off":6,"counter":8,"trace":1},"scope":"worker_only_not_gateway_ring; not a full public path observer receipt"},
+    "public_full_population":"UNVERIFIED",
+    "strict_threshold_ns":1000000,
+    "comparison":"elapsed_ns < 1000000; equality FAIL",
+    "slow_root_cause":"UNVERIFIED; do not assign OS/GIL/algorithm root solely from wall-minus-CPU or summary maxima"
+  },
+  "release_preparation": {
+    "path":"artifacts/l2-hotpath-20261021-a9b90f4-release-preparation.json",
+    "sha256":"bb4ae8cb0ee4cc30066009626ef1cbfabb48c8c75a102a5bd4e3def593c9915a",
+    "explicit_exit_code_recheck":"artifacts/l2-hotpath-20261021-a9b90f4-release-preparation-rechecked.json",
+    "exit_code":1,
+    "checks":{"protected_files":true,"algorithm_matrix":false,"observer_five_rounds":false,"public_full_population":false,"linux_full_regression":true},
+    "deployment_allowed":false,
+    "proposed_targets_only":["data-platform-realtime-l2-worker.service","data-platform-realtime-l2-worker-replica.service","data-platform-stream-book-0.service","data-platform-stream-book-1.service"],
+    "other_component_mappings_preserved":33,
+    "rollback":"Requires approved window and fresh precise old drop-in/ExecStart/cursor/identity backups; no executable rollback or cursor rollback fabricated",
+    "collector":"parameters prepared, disabled, no assumed date or registered automation"
+  },
+  "real_capture_local_replay": {
+    "path":"artifacts/l2-hotpath-20261021-p07-oct20-capture-r1.json",
+    "sha256":"9b5233b13d696459622e0daf4d93fef7a158317a54851dba10aa9f94b271b2d0",
+    "input_shard_sha256":"f265817f981e2a9996143f390ccedeb748c3ea17936e9933595f62d3853dbc14",
+    "facts_per_round":5500,
+    "rounds":5,
+    "feeds":{"l2_quote":99,"l2_order":3046,"l2_transaction":2355},
+    "payload_comparison":"PASS",
+    "candidate_normalize_apply_max_us":[400.3,383.2,384.0,444.3,374.0],
+    "arrival_peaks":{"100us":10,"1ms":70,"10ms":162,"1s":452},
+    "one_times_MODELED_queue_max_us_range":[3308.09,5998.09],
+    "public_hotpath":"UNVERIFIED",
+    "limitations":["single symbol","not independent initial state or unit oracle","fewer than 10000 outputs per scenario","model is not measured IPC/public WS queue"]
+  },
+  "full_regression": {
+    "current_candidate":{"commit":"a9b90f4206df9d3787183624283c526b46ce8cf7",
+      "linux":{"passed":1419,"skipped":0,"subtests_passed":12,"seconds":54.05,"junit":"artifacts/l2-hotpath-20261021-integration-linux-a9b90f4/junit.xml","sha256":"603b6bcbf991dca0fa71d507a4966d576839112db7d2fdebe71c6532c8eb9688"},
+      "windows":{"passed":1409,"skipped":10,"subtests_passed":12,"seconds":36.28,"junit":"artifacts/l2-hotpath-20261021-integration-windows-a9b90f4/junit.xml","sha256":"31c1aa9caa96cb32125addfaa83afe5691a54371cb5a9ed3e28071a8133bf13d"}},
+    "previous_fixed_candidate":"58ccc02da71075de2167949c9ec9b3a60f4e9634",
+    "linux":{"passed":1402,"skipped":0,"subtests_passed":12,"seconds":48.38,"junit":"artifacts/l2-hotpath-20261021-integration-linux-58ccc02/junit.xml","sha256":"005cb475a2c6396951a0ce7c372f35a1db0174b7eb4a82996bb71c153c32e9dd"},
+    "windows":{"passed":1393,"skipped":9,"subtests_passed":12,"seconds":41.83,"junit":"artifacts/l2-hotpath-20261021-integration-windows-58ccc02/junit.xml","sha256":"9fa3a5a56536d273d38b4c486fc1b61da55255b1466830d847ac630dea5e8c5b"}
+  },
+  "protection": {
+    "local_frozen_files":34,
+    "protected_live_role_classes":["QmtSourceLivePublisher","RawLivePersistenceWorker","BarLiveWorker","CheckpointLiveWorker"],
+    "original_localhost_fault_test":"artifacts/l2-hotpath-20261021-fault-isolation-a9b90f4.json",
+    "fault_test_sha256":"cc29e41d792aace7685e7516daad128b6f70ce2b825b73b4e9318e32a897192e",
+    "previous_localhost_fault_test":"artifacts/l2-hotpath-20261021-fault-isolation-a2a1b75.json",
+    "protected_file_and_AST_verdict":"PASS in fixed a9b90f4",
+    "production_before_after_probe":"NOT_PERFORMED; no runtime PID invariance claim"
+  },
+  "test_environment": {
+    "windows_python":"D:/xuanling/总项目/data-platform/.venv-acceptance/Scripts/python.exe",
+    "linux_python":"verification/l2-hotpath-linux-env/.venv-acceptance/bin/python",
+    "linux_dependency_fallback":"read-only local WSL /opt/data-platform/venv-realtime-core/lib/python3.12/site-packages; NOT remote production",
+    "local_only_packages":{"pytest":"9.1.1","numpy":"1.26.2","PyYAML":"6.0.3 pure Python files only","polars":"1.32.3"},
+    "rustup_official_sha256":"dda7234360b7f578ca8b0ddcb80145646fa61a67c1720a5abc7051b35c9fcb71",
+    "linux_rust":"1.85.0 under /tmp/l2-hotpath-rust-20261021-nuyeJt; command-only CARGO_HOME/RUSTUP_HOME/PATH, no global PATH edits",
+    "incidents_retained":["Linux collection missing yaml", "package download timeout", "Linux collection missing polars", "Linux native source queue test missing Cargo; toolchain subsequently installed only for local tests"],
+    "production_dependency_changes":false
+  },
+  "remaining_before_qualified_candidate":[
+    "Complete stage thread-CPU and worker+book full-route observer overhead matrix",
+    "Independent whole-population per-connection input/actual send provenance and bounded detailed T0-T9 join",
+    "Resolve strict apply tail and obtain final-object qualifying five-round matrix",
+    "Actual paced, maximum-burst and 2x-peak bounded IPC/public-WS capacity including queue age and drain",
+    "P08 evidence-driven sharding/native/OS-isolation decision, not speculative framework changes",
+    "Final P09 aggregate sign-off with no required FAIL or UNVERIFIED"
+  ],
+  "outside_this_request":["production deployment/restarts","automatic next-day collection registration","G00/G01 release"]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/raw_gap.v1.schema.json",
+  "title": "RawGap.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "generation",
+    "lane",
+    "callback_seq_start",
+    "callback_seq_end",
+    "lane_seq_start",
+    "lane_seq_end",
+    "reason",
+    "detection_location",
+    "detected_at_utc_ns",
+    "lost_record_upper_bound",
+    "recoverable",
+    "incident_id"
+  ],
+  "properties": {
+    "contract_version": {"const": "raw_gap.v1"},
+    "source_id": {"type": "string", "pattern": "^[a-z0-9._:-]{1,64}$"},
+    "source_session_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "symbol": {"type": ["string", "null"], "minLength": 1},
+    "generation": {"type": "integer", "minimum": 1},
+    "lane": {"enum": ["l1tick", "l2quote", "l2order", "l2transaction"]},
+    "callback_seq_start": {"type": "integer", "minimum": 1},
+    "callback_seq_end": {"type": "integer", "minimum": 1},
+    "lane_seq_start": {"type": "integer", "minimum": 1},
+    "lane_seq_end": {"type": "integer", "minimum": 1},
+    "reason": {
+      "enum": [
+        "ingress_full",
+        "callback_decode_failure",
+        "subscription_reset",
+        "wal_unavailable",
+        "source_disconnect",
+        "provider_feed_sequence_gap",
+        "recovery_conflict"
+      ]
+    },
+    "detection_location": {"enum": ["callback", "fast_ingress", "raw_realtime", "raw_cold", "recovery"]},
+    "detected_at_utc_ns": {"type": "integer", "minimum": 0},
+    "lost_record_upper_bound": {"type": "integer", "minimum": 0},
+    "recoverable": {"type": "boolean"},
+    "incident_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"}
+  }
+}

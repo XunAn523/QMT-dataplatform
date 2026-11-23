@@ -1,0 +1,63 @@
+G00 L2-04 local pre-acceptance evidence
+Date: 2026-10-19
+Timezone: Asia/Shanghai
+
+Implementation scope
+--------------------
+- Added 15 fixed source-process telemetry fields for callback_enqueue,
+  queue_wait, and source_prepare.
+- Added an in-process-only enqueue monotonic timestamp.
+- Removed all five L2-03 strict XFAIL markers after implementation.
+- Added enabled, disabled, invalid-input, fixed-cardinality, threshold, and
+  callback-message compatibility tests.
+- No production network access or production operation was used.
+
+Command 1
+---------
+.venv-acceptance/Scripts/python.exe -m pytest realtime/tests/providers/test_qmt_source_stage_latency_spec.py realtime/tests/providers/test_real_qmt_binding.py realtime/tests/deployment/test_monitor_latency_contract.py realtime/tests/deployment/test_postclose_monitor.py -q
+
+Exit code: 0
+Result: 40 passed in 0.81s
+
+Command 2
+---------
+.venv-acceptance/Scripts/python.exe -m pytest realtime/tests/qmt_simulator realtime/tests/runtime/test_native_ingress_binding.py realtime/tests/e2e/test_simulated_qmt_sdk_full_chain.py realtime/tests/runtime/test_live_stages.py realtime/tests/runtime/test_role_service.py -q
+
+Exit code: 0
+Result: 58 passed in 6.83s
+
+Command 3
+---------
+.venv-acceptance/Scripts/python.exe -m pytest realtime/tests/providers realtime/tests/deployment/test_monitor_latency_contract.py realtime/tests/deployment/test_postclose_monitor.py realtime/tests/deployment/test_real_market_acceptance.py -q
+
+Exit code: 0
+Result: 91 passed, 2 third-party deprecation warnings in 6.10s
+
+Command 4
+---------
+.venv-acceptance/Scripts/python.exe -m compileall -q realtime/providers/qmt/real_binding.py realtime/tests/providers/test_qmt_source_stage_latency_spec.py realtime/tests/providers/test_real_qmt_binding.py
+
+Exit code: 0
+Result: PASS
+
+Command 5
+---------
+git diff --check
+
+Exit code: 0
+Result: PASS (Git emitted only an informational Windows LF/CRLF warning)
+
+Unavailable optional tool
+-------------------------
+python -m ruff was not counted as a test: the isolated environment does not
+contain the ruff package.  No dependency was installed or upgraded.  Python
+compilation, targeted tests, simulated full-chain tests, provider tests, and
+runtime tests all passed without it.
+
+Protection result
+-----------------
+- ProviderCallback metadata contains no latency/enqueue diagnostic field.
+- The in-process enqueue timestamp is not serialized to RawInput or WS.
+- The disabled path still publishes exactly one callback and leaves all 15
+  new metrics at zero.
+- No source/datacenter/raw-writer/original-WS deployment was performed.

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/raw_ws_binary_header.schema.json",
+  "title": "RawWebSocketBinaryHeader",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "binary_contract", "event_type", "event_id", "subscription_id", "source_id",
+    "stream", "published_at_utc_ns", "payload"
+  ],
+  "properties": {
+    "binary_contract": {"const": "realtime_raw_ws_binary.v1"},
+    "event_type": {"const": "raw.frame"},
+    "event_id": {"type": "string", "minLength": 1},
+    "subscription_id": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "stream": {"const": "raw"},
+    "published_at_utc_ns": {"type": "integer", "minimum": 0},
+    "resume_token": {"type": "string", "minLength": 1},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_session_id", "source_generation", "source_sequence", "feed_sequence",
+        "feed_kind", "symbol", "exchange", "received_at_utc_ns", "payload_encoding",
+        "raw_payload_length", "payload_hash_sha256", "source_sdk_release",
+        "source_field_schema_revision", "metadata"
+      ],
+      "properties": {
+        "source_session_id": {"type": "string", "minLength": 1},
+        "source_generation": {"type": "integer", "minimum": 1},
+        "source_sequence": {"type": "integer", "minimum": 1},
+        "feed_sequence": {"type": "integer", "minimum": 1},
+        "feed_kind": {"enum": ["l1_tick", "l2_quote", "l2_order", "l2_transaction"]},
+        "symbol": {"type": "string", "minLength": 1},
+        "exchange": {"type": "string", "minLength": 1},
+        "received_at_utc_ns": {"type": "integer", "minimum": 0},
+        "payload_encoding": {"type": "string", "minLength": 1},
+        "raw_payload_length": {"type": "integer", "minimum": 0, "maximum": 1048576},
+        "payload_hash_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_sdk_release": {"type": "string", "minLength": 1},
+        "source_field_schema_revision": {"type": "string", "minLength": 1},
+        "metadata": {"type": "object"}
+      }
+    }
+  }
+}

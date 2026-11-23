@@ -1,0 +1,30 @@
+[Unit]
+Description=Data Platform Realtime Long-Run Acceptance Monitor
+After=network.target nginx.service
+OnFailure=data-platform-realtime-alert@%n.service
+OnFailureJobMode=replace
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/monitor.env
+ExecStart=/usr/bin/python3 /usr/local/libexec/data-platform-realtime-production-monitor.py --expected-commit ${DATA_PLATFORM_REALTIME_MONITOR_EXPECTED_COMMIT}
+StateDirectory=data-platform/realtime/monitor
+UMask=0027
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+ReadWritePaths=/var/lib/data-platform/realtime/monitor

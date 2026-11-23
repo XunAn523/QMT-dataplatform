@@ -1,0 +1,32 @@
+[Unit]
+Description=Data Platform Realtime Real-Market Acceptance on 2026-09-21
+Requires=data-platform-realtime.target
+After=network-online.target data-platform-realtime.target nginx.service
+OnFailure=data-platform-realtime-alert@%n.service
+OnFailureJobMode=replace
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/monitor.env
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python /usr/local/libexec/data-platform-realtime-real-market-acceptance.py --expected-commit ${DATA_PLATFORM_REALTIME_MONITOR_EXPECTED_COMMIT} --duration-seconds 900 --minimum-fit-samples 10000 --output /var/lib/data-platform/realtime/acceptance/real-market-20260921-${DATA_PLATFORM_REALTIME_MONITOR_EXPECTED_COMMIT}.json
+TimeoutStartSec=1200s
+StateDirectory=data-platform/realtime/acceptance
+UMask=0027
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+ReadWritePaths=/var/lib/data-platform/realtime/acceptance

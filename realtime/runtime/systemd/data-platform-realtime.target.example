@@ -1,0 +1,9 @@
+# Template only. Auxiliary failures must never stop or restart the Poller.
+[Unit]
+Description=Data Platform realtime facts target
+Wants=data-platform-realtime-poller.service data-platform-realtime-registry.service data-platform-realtime-raw-cold.service
+After=network-online.target
+AllowIsolate=no
+
+[Install]
+WantedBy=multi-user.target

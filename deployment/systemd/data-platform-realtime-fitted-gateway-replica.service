@@ -1,0 +1,43 @@
+[Unit]
+Description=Data Platform Legacy Fitted Unix Socket Gateway Replica
+Before=data-platform-realtime-l2-worker.service data-platform-realtime-raw-worker.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-fitted
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+LoadCredential=fitted-ws-token:/etc/data-platform/realtime/credentials/fitted-ws-token
+ExecStart=/usr/bin/env DATA_PLATFORM_FITTED_SOCKET=/run/data-platform-fitted-replica/fitted.sock DATA_PLATFORM_REALTIME_REPLICA_INDEX=1 /opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.role_service --role fitted-gateway
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=15s
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=100%
+CPUWeight=1000
+IOWeight=1000
+MemoryLow=128M
+MemoryMax=1G
+TasksMax=128
+LimitNOFILE=8192
+RuntimeDirectory=data-platform-fitted-replica
+RuntimeDirectoryMode=0755
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0000
+
+[Install]
+WantedBy=data-platform-realtime.target

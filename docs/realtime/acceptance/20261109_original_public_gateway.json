@@ -1,0 +1,52 @@
+{
+  "schema": "original-public-gateway-preparation.v1",
+  "date": "2026-11-09",
+  "timezone": "Asia/Shanghai",
+  "candidate": "59edf98da15676fbd1b77cf7a5de52796a8ceddd",
+  "branch": "codex/optimization-20261017-weekend",
+  "push_confirmed": true,
+  "status": "SUPERSEDED_BY_L1_AND_L2_SEPARATE_GATEWAYS_NOT_DEPLOYED",
+  "superseded_record": "20261109_original_two_gateways.json",
+  "superseded_candidate": "74e4529cdf4f15a530539a05b9447be0423e3c3c",
+  "production_deployment_ready": false,
+  "user_requirement": "Keep current upstream collection unchanged. Failures of derived business queues, functions and interfaces must not propagate into the original four WS; use one dedicated original gateway.",
+  "original_routes": ["/ws/quote", "/ws/poller/l2/quote", "/ws/poller/l2/order", "/ws/poller/l2/transaction"],
+  "implementation": {
+    "entrypoint": "realtime.original_public_gateway",
+    "upstream": "Existing raw.ipc and source-control.ipc, independent SUB connections; no SDK session or supplier subscription change",
+    "raw_delivery": "Existing RawLatest and split-realtime.v1 payload/authentication contract; latest one record per symbol/feed",
+    "ownership": "Dedicated process, owner lock, input sockets, latest pool, connection count and resource cgroup",
+    "excluded_runtime_dependencies": ["L1/Bar service output", "L2/Book service output", "ClickHouse client or credentials", "recovery queries", "fit engine", "database and market WAL writers"],
+    "configuration": "Standalone original-public-gateway.v1 source-bound configuration; reject derived settings or subscription expansion",
+    "http_surface": "Only /health; no Book, Bar, recovery or quote HTTP interface",
+    "cleanup": "15:40 clear only this process's latest memory; later upstream raw messages may repopulate it",
+    "resource_template": "Separate data-platform-original-public.slice; CPUWeight=1000, CPUQuota=200%, MemoryHigh=384M, MemoryMax=512M, TasksMax=64; verify actual capacity before production",
+    "activation": "Explicit --execute only; no automatic production installation or nginx reload"
+  },
+  "tests": {
+    "first_failure": "New tests initially failed because the dedicated module did not exist",
+    "targeted_new": "10 passed",
+    "related_regression": "35 passed",
+    "full_clean_git": "2513 passed, 20 skipped, 14 subtests passed",
+    "full_log_sha256": "894ae28da4a657bee84df51a86ec986f2149d6d8a19cf68c485c7ae0acdb942c",
+    "clean_copy": "C:/Users/94915/Documents/ChatGPT/data_platform/verification/original-public-59edf98",
+    "scenarios": ["Fit, Bar and recovery functions raise without preventing original delivery", "Derived pool lock held and derived connection quota exhausted", "50 actual localhost TCP WebSocket clients", "Bad or unauthorized input does not overwrite known good data", "Owned-memory cleanup only", "Four-location ingress patch preserves Book and Bar blocks", "Reject source subscription expansion and derived credentials/endpoints"],
+    "linux_actual_raw_ipc_lifecycle": "PENDING",
+    "live_market_isolation": "NOT_EXECUTED",
+    "production_fault_injection": "NOT_EXECUTED"
+  },
+  "unresolved_before_production": [
+    "Confirm dedicated externally reachable intranet port, recommended 26002. The implemented server currently binds loopback; do not expose it without a confirmed listener config.",
+    "Sharing public nginx 26001 retains a shared ingress connection/resource failure domain. The optional four-location renderer is compatibility routing, not strict independent-ingress proof.",
+    "Verify Linux raw/control IPC lifecycle and runtime account permissions without changing source/datacenter",
+    "Register the new component's release, PID and health in formal monitoring and acceptance inventories without removing existing monitoring",
+    "Review host resource headroom and derived cgroup limits; separate process limits alone do not guarantee immunity to whole-host exhaustion",
+    "Agree a cutover window and client reconnection. nginx reload alone does not migrate existing WS connections off the old gateway.",
+    "Keep an exact per-component rollback and old-ingress manifest; do not deploy by switching a shared global release"
+  ],
+  "production_mutations_this_step": false,
+  "upstream_source_datacenter_sdk_subscriptions_changed": false,
+  "existing_acceptance_process_changed": false,
+  "shared_host_or_upstream_failure_isolation_claimed": false,
+  "g00_unlocked": false
+}

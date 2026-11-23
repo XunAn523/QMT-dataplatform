@@ -1,0 +1,144 @@
+{
+  "schema": "sealed_original_ws_fixture.v1",
+  "source_run_id": "acceptance-20261019-am-g00-current-r2",
+  "source_final_sha256": "073424938a41b9476d9fbff1224c4304f76c84231547ce61aa96c27e353f3660",
+  "manifest_sha256": "65431f2d1465d79b67705770e11635f21c0fda7aaf77b4ea0cc7374cfc7666a2",
+  "shards": [
+    {
+      "shard": 1,
+      "file": "capture-0001.jsonl.gz",
+      "bytes": 31738699,
+      "sha256": "3c33297bcab82bdbcb669c60c04e86e9292ed9bea280970d1df2974147a16bbb",
+      "lines": 60182,
+      "integrity": "PASS"
+    }
+  ],
+  "routes": {
+    "/ws/quote": {
+      "connections": 1,
+      "disconnects": 1,
+      "frames": 7,
+      "event_counts": {
+        "quote_snapshot": 5,
+        "heartbeat": 2
+      },
+      "first_business_frame": {
+        "shard": 1,
+        "line": 6,
+        "frame_sha256": "0087d1f04dd8bd8572b4210c75da36510563328e5aca4167a4d087d39244d10e"
+      },
+      "last_business_frame": {
+        "shard": 1,
+        "line": 922,
+        "frame_sha256": "7587d865f31bd6664b8bd73a3cca62490154c184db224fc53006a4c2685f264d"
+      },
+      "first_business_identity": {
+        "capture_recv_wall_ns": 1792373611495912100,
+        "capture_recv_monotonic_ns": 175517296000000,
+        "producer_epoch": "6be9aa70-a148-4c70-88a2-11d6df587b05",
+        "event_seq": 20994,
+        "selection_seq": 41998,
+        "route": "/ws/quote"
+      }
+    },
+    "/ws/poller/l2/quote": {
+      "connections": 1,
+      "disconnects": 1,
+      "frames": 5,
+      "event_counts": {
+        "l2_snapshot": 3,
+        "heartbeat": 2
+      },
+      "first_business_frame": {
+        "shard": 1,
+        "line": 1504,
+        "frame_sha256": "231eae0dca6828a86cccac4d21328ca2116efcffc15feb15aa96f61b2f2eac63"
+      },
+      "last_business_frame": {
+        "shard": 1,
+        "line": 2002,
+        "frame_sha256": "470f29de26f8481ddc6370957ebe43c4c484077e6083303d5de6faab5a7fb492"
+      },
+      "first_business_identity": {
+        "capture_recv_wall_ns": 1792373617543871900,
+        "capture_recv_monotonic_ns": 175523343000000,
+        "producer_epoch": "6be9aa70-a148-4c70-88a2-11d6df587b05",
+        "native_callback_seq": 7258713,
+        "period_callback_seq": 139018,
+        "symbol_period_seq": 20996,
+        "qmt_callback_received_ts_ns": 1792373613110973796,
+        "server_received_ts_ns": 1792373613112017159,
+        "server_send_ts_ns": 1792373615669754762,
+        "source_ts_first_ms": 1792373613000,
+        "source_ts_last_ms": 1792373613000,
+        "route": "/ws/poller/l2/quote"
+      }
+    },
+    "/ws/poller/l2/order": {
+      "connections": 1,
+      "disconnects": 1,
+      "frames": 134,
+      "event_counts": {
+        "subscribed": 1,
+        "l2_order_batch": 133
+      },
+      "first_business_frame": {
+        "shard": 1,
+        "line": 2247,
+        "frame_sha256": "2d6cf0e992e1656e379907ec8f6ee3c48efb8fd5b98fb20d62086481caab81b5"
+      },
+      "last_business_frame": {
+        "shard": 1,
+        "line": 3188,
+        "frame_sha256": "e30dd9f6c44e24b6920b17528c8f742e9f99b419ff9548c1c411c7c15b0882dd"
+      },
+      "first_business_identity": {
+        "capture_recv_wall_ns": 1792373623564687800,
+        "capture_recv_monotonic_ns": 175529359000000,
+        "producer_epoch": "6be9aa70-a148-4c70-88a2-11d6df587b05",
+        "native_callback_seq": 7260897,
+        "period_callback_seq": 4237070,
+        "symbol_period_seq": 1019796,
+        "qmt_callback_received_ts_ns": 1792373621680470139,
+        "server_received_ts_ns": 1792373621680891500,
+        "server_send_ts_ns": 1792373621681034575,
+        "source_ts_first_ms": 1792373621450,
+        "source_ts_last_ms": 1792373621450,
+        "route": "/ws/poller/l2/order"
+      }
+    },
+    "/ws/poller/l2/transaction": {
+      "connections": 1,
+      "disconnects": 1,
+      "frames": 88,
+      "event_counts": {
+        "subscribed": 1,
+        "l2_transaction_batch": 87
+      },
+      "first_business_frame": {
+        "shard": 1,
+        "line": 3200,
+        "frame_sha256": "553ba70a5e4aa8828f72f0a02eae94aeaa5d9989b85411cc7df3ea6774e9505d"
+      },
+      "last_business_frame": {
+        "shard": 1,
+        "line": 4169,
+        "frame_sha256": "826f3df634c64a8df5d4a196f18d438218f4822681301096171e3a98938e0b68"
+      },
+      "first_business_identity": {
+        "capture_recv_wall_ns": 1792373629545835000,
+        "capture_recv_monotonic_ns": 175535343000000,
+        "producer_epoch": "6be9aa70-a148-4c70-88a2-11d6df587b05",
+        "native_callback_seq": 7262211,
+        "period_callback_seq": 2732337,
+        "symbol_period_seq": 821143,
+        "qmt_callback_received_ts_ns": 1792373627674523258,
+        "server_received_ts_ns": 1792373627675148575,
+        "server_send_ts_ns": 1792373627675290397,
+        "source_ts_first_ms": 1792373627440,
+        "source_ts_last_ms": 1792373627440,
+        "route": "/ws/poller/l2/transaction"
+      }
+    }
+  }
+}

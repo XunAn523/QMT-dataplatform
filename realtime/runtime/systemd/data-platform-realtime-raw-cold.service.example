@@ -1,0 +1,21 @@
+# Template only. Cold writer loss must only degrade raw-cold, never the Poller.
+[Unit]
+Description=Data Platform raw-cold writer
+After=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/data-platform-realtime-raw-cold
+Restart=on-failure
+RestartSec=5s
+Slice=data-platform-realtime.slice
+CPUQuota=50%
+MemoryMax=1G
+TasksMax=128
+LimitNOFILE=1024
+IOWeight=50
+NoNewPrivileges=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=data-platform-realtime.target

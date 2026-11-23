@@ -1,0 +1,27 @@
+{
+  "schema": "l2-working-increment-user-authorization.v1",
+  "date": "2026-11-19",
+  "timezone": "Asia/Shanghai",
+  "authorization": "已约定的工作合同可执行，进行修改并直接在修改完成后部署，允许重启整个网关",
+  "execution_mode": "USER_APPROVED_WORKING_V1",
+  "independent_market_verification_required": false,
+  "quantity_policy_sha256": "27aa2c1cf00c9ece3f03e8591691ed1ea208528697aef78c1cefb9b40dc50d35",
+  "symbols": [
+    "000333.SZ", "000538.SZ", "000651.SZ", "000858.SZ", "002032.SZ",
+    "300342.SZ", "600519.SH", "600900.SH", "600938.SH", "600941.SH",
+    "601088.SH", "603601.SH", "688126.SH", "688449.SH", "688981.SH"
+  ],
+  "rules": {
+    "quantity": "quote*100; order*1; transaction*1; Book SHARE",
+    "price_key": "FINITE_NATIVE_VALUE_EXACT_V1",
+    "snapshot_rule": "SOURCE_TIME_QUOTE_PRIORITY_V1",
+    "reference_handling": "KNOWN_ORDER_ONLY_V1",
+    "equal_time_post_quote_replay": "original monotonic source_sequence; apply each event once",
+    "no_negative_quantity": true,
+    "no_new_vendor_subscription_or_sdk": true
+  },
+  "deployment_scope": [
+    "data-platform-realtime-split@l2.service",
+    "data-platform-public-l2-features.service"
+  ]
+}

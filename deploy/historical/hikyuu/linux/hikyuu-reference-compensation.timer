@@ -1,0 +1,12 @@
+[Unit]
+Description=Retry Hikyuu reference source failures outside daily market hours
+
+[Timer]
+OnCalendar=*-*-* 18..23:00/15:00 Asia/Shanghai
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=hikyuu-reference-compensation.service
+
+[Install]
+WantedBy=timers.target

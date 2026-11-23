@@ -1,0 +1,19 @@
+QMT Historical Windows 服务部署（不安装 QMT）
+
+准备：
+1. 将整个 ZIP 解压到远程 Windows。
+2. 使用最终长期运行服务的 Windows 用户打开“管理员 PowerShell”。
+3. 进入本解压目录。
+
+安装（自动建路径、环境、虚拟环境、密文和禁用态任务）：
+Set-ExecutionPolicy -Scope Process Bypass
+& '.\INSTALL.ps1'
+
+验收（任务仍保持禁用）：
+& '.\VERIFY.ps1' -RunSyntheticLinuxE2E -SendWecomTest
+
+你完成 QMT 部署并确认输出路径后，正式启用远端服务：
+& '.\GO_LIVE.ps1' -Confirmation REMOTE_WINDOWS_CUTOVER_APPROVED
+
+重要：执行 GO_LIVE 前，必须先确认原 Windows 的两个投递任务已经禁用。
+完整路径见 SERVICE_PATHS.md，详细说明见 README.md。

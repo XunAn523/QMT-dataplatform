@@ -1,0 +1,76 @@
+{
+  "schema": "l2-source-time-only-candidate.v1",
+  "candidate": "c1d2dbea643eff6671e76983454f4f27a0023b4d",
+  "production_deployed": true,
+  "branch": "codex/optimization-20261017-weekend",
+  "policy_revision": "l2-source-time-only.v1",
+  "close_source_time": "15:00:03 Asia/Shanghai",
+  "operational_cleanup": "15:40 Asia/Shanghai, realtime-owned only; exception tables retained",
+  "changed_paths": [
+    "realtime/function_public_gateway.py",
+    "realtime/split_runtime/gateway.py",
+    "realtime/split_runtime/gateway_service.py",
+    "realtime/split_runtime/l2.py",
+    "realtime/split_runtime/l2_source_clock.py",
+    "realtime/split_runtime/service.py",
+    "realtime/streaming/l2_session_admission.py",
+    "realtime/tests/runtime/test_l2_clock_precision.py",
+    "realtime/tests/runtime/test_l2_noon_grace.py",
+    "realtime/tests/runtime/test_l2_source_close.py",
+    "realtime/tests/runtime/test_l2_source_time_only.py",
+    "realtime/tests/runtime/test_split_runtime_lanes.py",
+    "realtime/tests/runtime/test_split_runtime_service.py",
+    "tests/test_l2_session_admission.py"
+  ],
+  "protected_path_diff_empty": [
+    "realtime/original_public_gateway.py",
+    "realtime/streaming/raw_journal.py",
+    "realtime/runtime/role_service.py",
+    "realtime/runtime/live_stages.py",
+    "realtime/providers/qmt"
+  ],
+  "clean_lf_checkout": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\verification\\precise-attribution-8aa3b72",
+  "tests": {
+    "red": "22 failed, 5 passed",
+    "initial_green": "27 passed",
+    "targeted": "205 passed",
+    "immediate_close_and_entry": "28 passed",
+    "full": "2656 passed, 21 skipped, 14 subtests passed",
+    "full_seconds": 102.38,
+    "runner_note": "pytest completed; outer console-tail renderer failed with GBK UnicodeEncodeError; raw log independently inspected; no full rerun",
+    "observed_rejection_replay": {
+      "count": 3271,
+      "unique": 3271,
+      "accepted": 3271,
+      "source_min": 1794280771960000000,
+      "source_max": 1794281399200000000,
+      "lead_min_ns": 5000259,
+      "lead_max_ns": 11072814
+    }
+  },
+  "evidence_root": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l2-clock-raw-gap-20261110",
+  "sha256": {
+    "source-time-only-red.log": "0046c65e19cc1493836d452e7e27e263eb3f042e9ee9cb6e4149be99afa819a3",
+    "source-time-only-green.log": "262c269bf447f6b78504b6f62c95b85494f7d326ed2c8d188cb67ca8623ba55c",
+    "source-only-targeted.log": "cdb1d5bce38349f2ea3923ba7648ec0cb42a57f1949fddcf9ccfbcc6266558ef",
+    "source-only-full-regression.log": "74b50c23f858176d1dc85075c81c2f3294586bd922b92182ab8504f4db93c0e7",
+    "source-only-replay.json": "95a426a2329d297b6dda85dd82d784eecbd63d9ea9410428abc851b9b131f034"
+  },
+  "push_verified": true,
+  "remote_candidate_verified": "c1d2dbea643eff6671e76983454f4f27a0023b4d",
+  "deployment_receipt": "20261110_l2_source_time_deployment.json",
+  "deployment_completed_at": "2026-11-10T15:23:50.953466+08:00",
+  "linux_tests_passed": 200,
+  "predeployment_limits": [
+    "No production switch in this task",
+    "No Linux qualification in this task",
+    "Timestamp admission replay is not full Book replay or correctness PASS",
+    "Source close absent: keep last Book until operational cleanup",
+    "Raw input_gap and strict 1ms latency not fixed by this change"
+  ],
+  "limits": [
+    "Only L2 owner, L2 features gateway and compatibility Book gateway deployed",
+    "Postclose deployment tests do not prove real-market G00 or every-event 1ms",
+    "Raw input_gap is not fixed by this deployment"
+  ]
+}

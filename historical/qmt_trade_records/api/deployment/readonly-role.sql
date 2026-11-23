@@ -1,0 +1,3 @@
+-- Historical template retired: reuse the existing quant connection.
+-- No role creation, GRANT, or ALTER ROLE is needed for this API.
+-- Read-only behavior is enforced by API queries and READ ONLY transactions.

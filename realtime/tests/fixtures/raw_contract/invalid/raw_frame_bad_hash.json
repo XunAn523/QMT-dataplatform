@@ -1,0 +1,25 @@
+{
+  "contract_version": "raw_frame.v1",
+  "lane": "l2quote",
+  "generation": 1,
+  "callback_seq": 42,
+  "lane_seq": 9,
+  "record_index": 1,
+  "callback_batch_size": 2,
+  "received_at_mono_ns": 1000000000,
+  "received_at_utc_ns": 1787270400000000000,
+  "trade_date": "2026-08-21",
+  "market_key": "SH.688525",
+  "symbol": "688525.SH",
+  "exchange": "SH",
+  "subscription_id": "l2quote-primary",
+  "subscription_config_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "payload_encoding": "qmt-json-lossless.v1",
+  "raw_payload_base64": "eyJsYXN0UHJpY2UiOjEyMy40NSwidm9sdW1lIjoxMDAwfQ==",
+  "payload_hash_blake3": "0000000000000000000000000000000000000000000000000000000000000000",
+  "source_metadata": {
+    "callback_type": "subscribe_quote",
+    "qmt_sdk_version": "fixture-1.0",
+    "field_definition_version": "qmt_l2quote.v1"
+  }
+}

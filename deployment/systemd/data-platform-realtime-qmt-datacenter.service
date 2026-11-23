@@ -1,0 +1,48 @@
+[Unit]
+Description=Data Platform Realtime Linux QMT Datacenter
+After=network-online.target
+Before=data-platform-realtime-qmt-source.service
+PartOf=data-platform-realtime.target
+ConditionPathExists=/etc/data-platform/realtime/legacy-source-approved
+OnFailure=data-platform-realtime-qmt-recovery.service
+OnFailureJobMode=replace
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=dp-realtime-qmt
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+Environment=DATA_PLATFORM_REALTIME_SOURCE_RUNTIME=linux
+EnvironmentFile=/etc/data-platform/realtime/core.env
+EnvironmentFile=/etc/data-platform/realtime/qmt.env
+LoadCredential=qmt-token:/etc/data-platform/realtime/credentials/qmt-token
+ExecStartPre=/opt/data-platform/venv-realtime-qmt/bin/python -m realtime.runtime.linux_l2_datacenter --check
+ExecStart=/opt/data-platform/venv-realtime-qmt/bin/python -m realtime.runtime.linux_l2_datacenter
+Restart=no
+TimeoutStartSec=120s
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=100%
+CPUWeight=1000
+IOWeight=1000
+MemoryLow=1G
+MemoryMax=4G
+TasksMax=2048
+LimitNOFILE=8192
+RuntimeDirectory=data-platform/realtime/qmt-datacenter
+WorkingDirectory=/run/data-platform/realtime/qmt-datacenter
+ExecStartPre=/usr/bin/mkdir -p /run/data-platform/realtime/qmt-datacenter/data/log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+SystemCallArchitectures=native
+UMask=0007

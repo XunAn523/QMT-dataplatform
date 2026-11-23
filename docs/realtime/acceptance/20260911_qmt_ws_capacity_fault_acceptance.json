@@ -1,0 +1,119 @@
+{
+  "acceptance": {
+    "archive_passed": true,
+    "fault_matrix_passed": true,
+    "latency_passed": true,
+    "maximum_public_path_p99_ns": 100000000,
+    "minimum_throughput_callbacks_per_second": 30.0,
+    "passed": true,
+    "planned_peak_callbacks_per_second": 20,
+    "profile": "qmt-controlled-production-entry-v1",
+    "required_headroom_ratio": 1.5,
+    "scope_symbols": 1,
+    "throughput_passed": true
+  },
+  "benchmark": "qmt-ws-source-split-ipc-raw-l2-bar-capacity-fault-v1",
+  "callbacks": 400,
+  "elapsed_ns": 7654536300,
+  "environment": {
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.8"
+  },
+  "fault_matrix": {
+    "feed_gap_is_explicit": {
+      "passed": true,
+      "scenario_elapsed_ns": 98281700
+    },
+    "gateway_restart_recovers": {
+      "passed": true,
+      "scenario_elapsed_ns": 106655600
+    },
+    "ipc_capacity_fails_closed": {
+      "passed": true,
+      "scenario_elapsed_ns": 50334900
+    },
+    "l2_worker_restart_recovers": {
+      "passed": true,
+      "scenario_elapsed_ns": 82852000
+    },
+    "reclamation_waits_for_all_derivations": {
+      "passed": true,
+      "scenario_elapsed_ns": 122778500
+    },
+    "slow_consumer_isolated": {
+      "passed": true,
+      "scenario_elapsed_ns": 96494200
+    },
+    "wal_capacity_fails_closed": {
+      "passed": true,
+      "scenario_elapsed_ns": 59089800
+    },
+    "wal_write_failure_recovers_without_loss": {
+      "passed": true,
+      "scenario_elapsed_ns": 64292900
+    }
+  },
+  "integrity": {
+    "accepted": 400,
+    "archived_records": 400,
+    "bar_finals": 1,
+    "bar_updates": 200,
+    "derived_offset": 400,
+    "l2_snapshots": 200,
+    "raw_frames": 400,
+    "sequence_errors": 0
+  },
+  "latency": {
+    "source_accept": {
+      "max_ns": 25525500,
+      "p50_ns": 17250800,
+      "p95_ns": 18890500,
+      "p99_ns": 20612500,
+      "samples": 400
+    },
+    "source_ws_to_bar_update_ws": {
+      "max_ns": 26067200,
+      "p50_ns": 18772500,
+      "p95_ns": 20140700,
+      "p99_ns": 21601500,
+      "samples": 200
+    },
+    "source_ws_to_l2_snapshot_ws": {
+      "max_ns": 27118400,
+      "p50_ns": 18909700,
+      "p95_ns": 20737700,
+      "p99_ns": 24651200,
+      "samples": 200
+    },
+    "source_ws_to_raw_ws": {
+      "max_ns": 26778700,
+      "p50_ns": 18511600,
+      "p95_ns": 20162500,
+      "p99_ns": 22099800,
+      "samples": 400
+    },
+    "watermark_to_bar_final_ws": {
+      "max_ns": 5682600,
+      "p50_ns": 5682600,
+      "p95_ns": 5682600,
+      "p99_ns": 5682600,
+      "samples": 1
+    }
+  },
+  "pairs": 200,
+  "resources": {
+    "archive_and_reclamation_ns": 2348598100,
+    "cpu_time_ns": 5953125000,
+    "cpu_to_wall_ratio": 0.7777250987757417,
+    "ipc_database_bytes": 4746912,
+    "logical_cpu_count": 20,
+    "peak_python_traced_bytes": 6342646,
+    "wal_tree_bytes_after_reclamation": 66106
+  },
+  "scope": "development acceptance using only the internal authenticated source WebSocket; includes QMT normalization, durable local IPC, raw WAL fsync/archive/reclamation, L2/bar checkpoints and public WebSockets; excludes vendor SDK and production network",
+  "sdk_invoked": false,
+  "sdk_modules_loaded": [],
+  "source_id": "qmt",
+  "throughput_callbacks_per_second": 52.256594563409415
+}

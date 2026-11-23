@@ -1,0 +1,826 @@
+{
+  "schema": "l1-clean-lunch-resume-execution.v1",
+  "date": "2026-11-18",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-11-18T15:36:12.677271+08:00",
+  "status": "DEPLOYED_POSTCLOSE_STARTUP_VERIFIED",
+  "candidate": {
+    "candidate": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+    "parent": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+    "development_commit": "88424e434eb1dd1dae9055323dfb54a2aee2a86c",
+    "files": [
+      "realtime/split_runtime/l1.py",
+      "realtime/split_runtime/l1_service.py",
+      "realtime/split_runtime/l1_lunch_resume.py",
+      "realtime/tests/runtime/test_l1_lunch_resume.py"
+    ],
+    "branch": "codex/l1-lunch-resume-isolated-20261118",
+    "pushed": true
+  },
+  "changes": [
+    {
+      "commit": "2d306b837189855c4ec08e9de51f87e4f05073dd",
+      "scope": "Drain-qualified same-day/source lunch-stop checkpoint and lifecycle/source-gap separation",
+      "mock_passed": 33,
+      "pushed": true
+    },
+    {
+      "commit": "e7826795351bb7b317ce27b66f3726a9b25ddb1a",
+      "scope": "Consume matching lunch proof, preserve real sequence/counter checks and report recovery evidence",
+      "mock_passed": 87,
+      "pushed": true
+    },
+    {
+      "commit": "88424e434eb1dd1dae9055323dfb54a2aee2a86c",
+      "scope": "Real worker/DB reopen and first 1m/5m/15m/30m/60m exact-once positive/negative coverage",
+      "mock_passed": 29,
+      "pushed": true
+    }
+  ],
+  "root_causes": [
+    {
+      "file": "realtime/split_runtime/l1_service.py",
+      "cause": "Unconditional PROCESS_STOP source gap after valid noon anchor"
+    },
+    {
+      "file": "realtime/split_runtime/l1.py",
+      "cause": "Late lazy engine initialization marks first PM minute incomplete regardless of clean lunch restart"
+    }
+  ],
+  "production_evidence": {
+    "symbol": "600900.SH",
+    "source_identity": [
+      "cdcf2d6e-583b-49fd-a0f3-cd47e603c57f",
+      205
+    ],
+    "noon_source_time": "2026-11-18T11:30:00+08:00",
+    "noon_sequence": 2600,
+    "noon_quality": "COMPLETE",
+    "process_stop_time": "2026-11-18T11:31:42.933183566+08:00",
+    "first_pm_bar": "202611181301",
+    "first_pm_reasons": [
+      "INPUT_GAP",
+      "CROSS_SESSION_BASELINE_UNVERIFIED"
+    ],
+    "baseline_rejection": "SOURCE_GAP_AFTER_ANCHOR",
+    "consequences": [
+      "13:05 5m HISTORY_PARTIAL",
+      "13:15 15m HISTORY_PARTIAL"
+    ],
+    "origin": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-evidence-wal-20261118\\midday-production-proof.json"
+  },
+  "proof_policy": {
+    "schema": "l1-lunch-resume.v1",
+    "conditions": [
+      "Fully drained input/output/publication/loss/committed-minute state",
+      "Stop after11:30:03 and restart before13:00 on same day/boot/source epoch",
+      "Exact noon-anchor/unit/cursor/prior-gap hashes match; checkpoint not consumed",
+      "No skipped closed PM minute at lazy initialization",
+      "First PM sequence and cumulative counters still pass ordinary checks"
+    ],
+    "failure_policy": "No blanket gap clear or global cross_session_verified override; negative cases remain PARTIAL",
+    "compatibility": "Session metadata adds one versioned key per symbol; old session/WAL formats unchanged",
+    "raw_protection": "No source/datacenter/SDK/subscription/original or public gateway code/restart changes"
+  },
+  "tests": {
+    "local_full": {
+      "passed": 2183,
+      "skipped": 10,
+      "subtests_passed": 9,
+      "duration_seconds": 157.85
+    },
+    "linux": {
+      "candidate": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+      "passed": 235,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 262.89623440400464,
+      "protected_17_unchanged": true
+    },
+    "harness_correction": "Real-worker test now waits for a fresh view after publication, rather than reusing an old zero-pending snapshot"
+  },
+  "deployment": {
+    "authorized_start": "2026-11-18T15:30:00+08:00",
+    "started": true,
+    "units": [
+      "data-platform-realtime-split@l1.service"
+    ],
+    "planned_restart": true,
+    "rollback": "Only L1 unit/config registrations; preserve compatible current DB writes",
+    "success": true,
+    "candidate": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+    "old_release": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+    "old_pid": "3727663",
+    "new_pid": "848955",
+    "protected_16_unchanged": true,
+    "rollback_performed": false,
+    "began_at": "2026-11-18T15:32:44.019436+08:00",
+    "completed_at": "2026-11-18T15:33:11.623320+08:00",
+    "previous_legacy_evidence_failure": false,
+    "previous_legacy_operation_failures": 0,
+    "current_evidence_healthy": true,
+    "market_acceptance": "POSTCLOSE_STARTUP_ONLY; today failed first-PM bars retained; future real lunch-restart scenario unverified",
+    "initial_scheduled_attempt": {
+      "exit_code": 1,
+      "reason": "Operator minute-only time assertion rejected the first invocation before any service mutation",
+      "receipt": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\production-roll.json"
+    },
+    "actual_start_delay_seconds": 164.019436,
+    "continuation_window": "Same authorized postclose release, date-bound start before15:36"
+  },
+  "limitations": [
+    "Today already-published failed bars and dependent missing windows remain historical failure evidence",
+    "No historical WS revision/replay or fabricated repair",
+    "Postclose deployment proves startup/health/compatibility; future real lunch-restart market case remains UNVERIFIED",
+    "L2 latency and independent Book correctness unchanged; no G00/G01 unlock"
+  ],
+  "post_release": {
+    "at": "2026-11-18T15:34:29.436945+08:00",
+    "active": 17,
+    "l1_pid": "848955",
+    "l1_release": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+    "protected_16_unchanged": true,
+    "l1_status_age_seconds": 0.244722819,
+    "l1": {
+      "ready": false,
+      "evidence_failed": false,
+      "evidence_health": {
+        "current_healthy": true,
+        "evidence_failed": false,
+        "historical_failure_attempts_total": 0,
+        "policy": "confirmed_delivery_and_current_status; historical_windows_not_reclassified",
+        "reasons": []
+      },
+      "exception_io": {
+        "delivery": {
+          "attempts_per_task_max": 4,
+          "local_audit_pending": 0,
+          "observed_at_utc_ns": 1794987268203197143,
+          "pending_bytes": 0,
+          "pending_rows": 0,
+          "sync_confirmed_at_utc_ns": 1794987268203127468,
+          "volatile_unpersisted_rows": 0,
+          "worker_failed": false
+        },
+        "failure_evidence": {
+          "current_healthy": true,
+          "failure_attempts_total": 0,
+          "first_failure": null,
+          "identity_omitted_total": 0,
+          "last_failure": null,
+          "recent_failures": [],
+          "recovered_versions_total": 0,
+          "revision": 0,
+          "scope": "exact_key_and_body_hash_ACK; historical_failures_retained; exception_text_redacted",
+          "unresolved_versions": 0
+        },
+        "group_cache_bytes": 0,
+        "operation_failures": 0,
+        "pending_bytes": 0,
+        "pending_keys": 0,
+        "rejected_total": 0,
+        "worker_alive": true
+      },
+      "source_epoch": null,
+      "bar_worker_live": true
+    },
+    "bar_worker": {
+      "failed": false,
+      "midday_fence": 0,
+      "accepted_serial": 0,
+      "processed_serial": 0,
+      "pending_minutes": {
+        "bytes": 0,
+        "items": 0
+      },
+      "persistence_healthy": true,
+      "close_fence": 0,
+      "closing": {},
+      "lunch_resume": {},
+      "stop_checkpoint": {}
+    },
+    "bar_input": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "bar_output": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "formal_at": "2026-11-18T07:29:47.247998Z",
+    "formal_age_seconds": 282.184448,
+    "checks": {
+      "all_units_active": true,
+      "callback_fit_no_measured_violation": true,
+      "four_public_gateway_processes_and_limits": true,
+      "no_callback_overflow": true,
+      "no_live_publish_drop": true,
+      "no_unit_restarts": true,
+      "pressure_policy_preserved": true,
+      "qmt_datacenter_memory_bounded": true,
+      "realtime_disk_free": true,
+      "release_uniform": true,
+      "retired_services_stopped": true,
+      "slice_memory_bounded": true,
+      "source_subscribed": true,
+      "split_every_event_lt_1ms": false,
+      "split_no_unit_restarts": true,
+      "split_processes_and_evidence": true,
+      "split_ws_send_every_event_lt_1ms": false,
+      "worker_processing_every_message_lt_1ms": false,
+      "worker_processing_p99_bounded": false
+    },
+    "source_metrics": {
+      "active_subscription_count": 66.0,
+      "callback_consecutive_overflow": 0.0,
+      "callback_overflow_total": 0.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "would_block_total": 0.0
+    },
+    "public_http": {
+      "l1_raw": {
+        "status": null,
+        "role": "ORIGINAL_L1_ONLY",
+        "connections": 3
+      },
+      "l2_raw": {
+        "status": null,
+        "role": "ORIGINAL_L2_ONLY",
+        "connections": 3
+      },
+      "l1_features": {
+        "status": null,
+        "role": "l1_features",
+        "connections": 3
+      },
+      "l2_features": {
+        "status": null,
+        "role": "l2_features",
+        "connections": 3
+      }
+    },
+    "original_http": {
+      "28801": 200,
+      "28802": 200,
+      "28803": 200,
+      "28804": 200,
+      "28805": 200,
+      "28806": 200,
+      "28807": 200,
+      "28808": 200
+    },
+    "candidate_drop_last": true,
+    "wal_preview": [
+      {
+        "path": "/var/lib/data-platform/realtime-split/2026-11-18/l1-minute-wal-c86efd01f138343510b0d081",
+        "bytes": 1847296,
+        "within_current_day": true
+      }
+    ]
+  },
+  "post_release_split_checks": {
+    "l1_active_release": true,
+    "l1_evidence": true,
+    "l1_receive_bar_pipeline": true,
+    "l1_status_fresh": true,
+    "l1_status_identity": true,
+    "l2_active_release": true,
+    "l2_evidence": true,
+    "l2_input_accounting": true,
+    "l2_quality_provenance_bounded": true,
+    "l2_record_maxima_evidence": true,
+    "l2_status_fresh": true,
+    "l2_status_identity": true
+  },
+  "post_release_phase": "POSTCLOSE",
+  "post_release_latency": {
+    "callback": {
+      "reason": "outside_continuous_window",
+      "status": "UNVERIFIED"
+    },
+    "p99": {
+      "reason": "outside_continuous_window",
+      "status": "UNVERIFIED"
+    },
+    "worker": {
+      "reason": "outside_continuous_window",
+      "status": "UNVERIFIED"
+    },
+    "ws_send": {
+      "measurement": "local_zmq_recv_return_before_envelope_decode_to_gateway_ws_call_before_await",
+      "precise_attribution": {
+        "measurement": "same_event_T1_to_T7_ten_nonoverlapping_stages",
+        "reason": "outside_continuous_window",
+        "scopes": {},
+        "status": "UNVERIFIED"
+      },
+      "reason": "outside_continuous_window",
+      "scope": "streaming_versions_initial_cache_separate",
+      "status": "UNVERIFIED"
+    }
+  },
+  "post_release_changed_units": [],
+  "post_formal": {
+    "at": "2026-11-18T15:35:23.046385+08:00",
+    "active": 17,
+    "l1_pid": "848955",
+    "l1_release": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+    "protected_16_unchanged": true,
+    "l1_status_age_seconds": 0.367963603,
+    "l1": {
+      "ready": false,
+      "evidence_failed": false,
+      "evidence_health": {
+        "current_healthy": true,
+        "evidence_failed": false,
+        "historical_failure_attempts_total": 0,
+        "policy": "confirmed_delivery_and_current_status; historical_windows_not_reclassified",
+        "reasons": []
+      },
+      "exception_io": {
+        "delivery": {
+          "attempts_per_task_max": 4,
+          "local_audit_pending": 0,
+          "observed_at_utc_ns": 1794987321688114438,
+          "pending_bytes": 0,
+          "pending_rows": 0,
+          "sync_confirmed_at_utc_ns": 1794987321688054929,
+          "volatile_unpersisted_rows": 0,
+          "worker_failed": false
+        },
+        "failure_evidence": {
+          "current_healthy": true,
+          "failure_attempts_total": 0,
+          "first_failure": null,
+          "identity_omitted_total": 0,
+          "last_failure": null,
+          "recent_failures": [],
+          "recovered_versions_total": 0,
+          "revision": 0,
+          "scope": "exact_key_and_body_hash_ACK; historical_failures_retained; exception_text_redacted",
+          "unresolved_versions": 0
+        },
+        "group_cache_bytes": 0,
+        "operation_failures": 0,
+        "pending_bytes": 0,
+        "pending_keys": 0,
+        "rejected_total": 0,
+        "worker_alive": true
+      },
+      "source_epoch": null,
+      "bar_worker_live": true
+    },
+    "bar_worker": {
+      "failed": false,
+      "midday_fence": 0,
+      "accepted_serial": 0,
+      "processed_serial": 0,
+      "pending_minutes": {
+        "bytes": 0,
+        "items": 0
+      },
+      "persistence_healthy": true,
+      "close_fence": 0,
+      "closing": {},
+      "lunch_resume": {},
+      "stop_checkpoint": {}
+    },
+    "bar_input": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "bar_output": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 0,
+      "peak_items": 0,
+      "rejected_total": 0,
+      "wait_max_ns": 0
+    },
+    "formal_at": "2026-11-18T07:34:47.262120Z",
+    "formal_age_seconds": 35.779267,
+    "checks": {
+      "all_units_active": true,
+      "callback_fit_no_measured_violation": true,
+      "four_public_gateway_processes_and_limits": true,
+      "no_callback_overflow": true,
+      "no_live_publish_drop": true,
+      "no_unit_restarts": false,
+      "pressure_policy_preserved": true,
+      "qmt_datacenter_memory_bounded": true,
+      "realtime_disk_free": true,
+      "release_uniform": true,
+      "retired_services_stopped": true,
+      "slice_memory_bounded": true,
+      "source_subscribed": true,
+      "split_every_event_lt_1ms": false,
+      "split_no_unit_restarts": false,
+      "split_processes_and_evidence": true,
+      "split_ws_send_every_event_lt_1ms": false,
+      "worker_processing_every_message_lt_1ms": false,
+      "worker_processing_p99_bounded": false
+    },
+    "source_metrics": {
+      "active_subscription_count": 66.0,
+      "callback_consecutive_overflow": 0.0,
+      "callback_overflow_total": 0.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "would_block_total": 0.0
+    },
+    "public_http": {
+      "l1_raw": {
+        "status": null,
+        "role": "ORIGINAL_L1_ONLY",
+        "connections": 3
+      },
+      "l2_raw": {
+        "status": null,
+        "role": "ORIGINAL_L2_ONLY",
+        "connections": 3
+      },
+      "l1_features": {
+        "status": null,
+        "role": "l1_features",
+        "connections": 3
+      },
+      "l2_features": {
+        "status": null,
+        "role": "l2_features",
+        "connections": 3
+      }
+    },
+    "original_http": {
+      "28801": 200,
+      "28802": 200,
+      "28803": 200,
+      "28804": 200,
+      "28805": 200,
+      "28806": 200,
+      "28807": 200,
+      "28808": 200
+    },
+    "candidate_drop_last": true,
+    "wal_preview": [
+      {
+        "path": "/var/lib/data-platform/realtime-split/2026-11-18/l1-minute-wal-c86efd01f138343510b0d081",
+        "bytes": 1847296,
+        "within_current_day": true
+      }
+    ]
+  },
+  "post_formal_split_checks": {
+    "l1_active_release": true,
+    "l1_evidence": true,
+    "l1_receive_bar_pipeline": true,
+    "l1_status_fresh": true,
+    "l1_status_identity": true,
+    "l2_active_release": true,
+    "l2_evidence": true,
+    "l2_input_accounting": true,
+    "l2_quality_provenance_bounded": true,
+    "l2_record_maxima_evidence": true,
+    "l2_status_fresh": true,
+    "l2_status_identity": true
+  },
+  "post_formal_phase": "POSTCLOSE",
+  "post_formal_latency": {
+    "callback": {
+      "reason": "outside_continuous_window",
+      "status": "UNVERIFIED"
+    },
+    "p99": {
+      "reason": "outside_continuous_window",
+      "status": "UNVERIFIED"
+    },
+    "worker": {
+      "reason": "outside_continuous_window",
+      "status": "UNVERIFIED"
+    },
+    "ws_send": {
+      "measurement": "local_zmq_recv_return_before_envelope_decode_to_gateway_ws_call_before_await",
+      "precise_attribution": {
+        "measurement": "same_event_T1_to_T7_ten_nonoverlapping_stages",
+        "reason": "outside_continuous_window",
+        "scopes": {},
+        "status": "UNVERIFIED"
+      },
+      "reason": "outside_continuous_window",
+      "scope": "streaming_versions_initial_cache_separate",
+      "status": "UNVERIFIED"
+    }
+  },
+  "post_formal_changed_units": [
+    "data-platform-realtime-split@l1.service"
+  ],
+  "external_gateway_receipt": {
+    "at": "2026-11-18T15:34:29.410670+08:00",
+    "health": [
+      {
+        "port": 26001,
+        "http": 200,
+        "pid": 3652,
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "ready": true,
+        "role": "ORIGINAL_L1_ONLY",
+        "connections": 3,
+        "max_connections": 10
+      },
+      {
+        "port": 26002,
+        "http": 200,
+        "pid": 3660,
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "ready": true,
+        "role": "ORIGINAL_L2_ONLY",
+        "connections": 3,
+        "max_connections": 10
+      },
+      {
+        "port": 26011,
+        "http": 200,
+        "pid": 3684,
+        "release": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+        "ready": false,
+        "role": "l1_features",
+        "connections": 3,
+        "max_connections": 10
+      },
+      {
+        "port": 26022,
+        "http": 200,
+        "pid": 1242881,
+        "release": "bc63ee24f3458c38629ff12eb63658f596b391e7",
+        "ready": true,
+        "role": "l2_features",
+        "connections": 3,
+        "max_connections": 20
+      }
+    ],
+    "ws": [
+      {
+        "port": 26001,
+        "path": "/ws/poller/l1/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26001,
+        "path": "/ws/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/order",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/transaction",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26011,
+        "path": "/ws/bars",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2-book",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2/book",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      }
+    ],
+    "scope": "Connect/HTTP/WS ACK only; not market data correctness acceptance",
+    "max_concurrent_added_connections": 1
+  },
+  "rollback_receipt": {
+    "roll-result.json": {
+      "began_at": "2026-11-18T15:32:44.019436+08:00",
+      "candidate": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+      "completed_at": "2026-11-18T15:33:11.623320+08:00",
+      "current_evidence_healthy": true,
+      "market_acceptance": "POSTCLOSE_STARTUP_ONLY; today failed first-PM bars retained; future real lunch-restart scenario unverified",
+      "new_pid": "848955",
+      "old_pid": "3727663",
+      "old_release": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+      "planned_restart": true,
+      "previous_legacy_evidence_failure": false,
+      "previous_legacy_operation_failures": 0,
+      "protected_16_unchanged": true,
+      "rollback_performed": false,
+      "success": true
+    },
+    "rollback-manifest.json": {
+      "candidate": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+      "databases": "v4 and exception schema compatible; retain all writes on rollback; backups are evidence only",
+      "files": [
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-lunch-resume-20261118-roll/config-0.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/etc/data-platform/realtime/hot-only-releases.json",
+          "sha256": "c8357c4730a6f7d3f25b84638a65ad70c3490aac6fa48a898b1a6980caaf9639"
+        },
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-lunch-resume-20261118-roll/config-1.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/etc/data-platform/realtime/split-component-releases.json",
+          "sha256": "d5d6de324a73ec57630591bed9e24474454417700ec3c61f686ed9cd82aa69ce"
+        },
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-lunch-resume-20261118-roll/config-2.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/etc/data-platform/realtime/daily-memory.json",
+          "sha256": "9b54ae9931168ad01499b0a24d36c8ef8698858879f437f2dd585b24bc725cce"
+        },
+        {
+          "backup": "/var/lib/data-platform/realtime/deployment/l1-lunch-resume-20261118-roll/config-3.bin",
+          "exists": true,
+          "mode": 384,
+          "path": "/var/lib/data-platform/realtime/daily-memory/last-success.json",
+          "sha256": "acfc0bf482ad6528ecd75f2f752039a4238c694a4e90d88be9b553fc6f8335ac"
+        },
+        {
+          "exists": false,
+          "path": "/etc/systemd/system/data-platform-realtime-split@l1.service.d/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-l1-lunch-resume-20261118.conf"
+        }
+      ],
+      "previous": "61a6450e504b5d90406e43e7bfe96e611b01fbb7",
+      "protected": [
+        "data-platform-original-l2quote-0.service",
+        "data-platform-original-l2quote-1.service",
+        "data-platform-original-order-0.service",
+        "data-platform-original-order-1.service",
+        "data-platform-original-quote-0.service",
+        "data-platform-original-quote-1.service",
+        "data-platform-original-transaction-0.service",
+        "data-platform-original-transaction-1.service",
+        "data-platform-public-l1-features.service",
+        "data-platform-public-l1-raw.service",
+        "data-platform-public-l2-features.service",
+        "data-platform-public-l2-raw.service",
+        "data-platform-realtime-metrics-worker.service",
+        "data-platform-realtime-qmt-datacenter.service",
+        "data-platform-realtime-qmt-source.service",
+        "data-platform-realtime-split@l2.service"
+      ],
+      "unit": "data-platform-realtime-split@l1.service"
+    },
+    "database-evidence.json": [
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l1-lunch-resume-20261118-roll/l1-postclose-state.sqlite3",
+        "bytes": 6799360,
+        "sha256": "0f3897044d9d45dfff07cbbacb9ebe204c605de3dc72df34b1387a9e3265e989",
+        "source": "/var/lib/data-platform/realtime-split/2026-11-18/l1.sqlite3"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l1-lunch-resume-20261118-roll/l1-wal-0.sqlite3",
+        "bytes": 1847296,
+        "sha256": "b1b1a3894efcc569b9d179e3905edcfc565c47fc02df7fba8b10ac08b4697a3f",
+        "source": "/var/lib/data-platform/realtime-split/2026-11-18/l1-minute-wal-c86efd01f138343510b0d081/l1-minute.sqlite3"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l1-lunch-resume-20261118-roll/exception-aggregates-before.sqlite3",
+        "bytes": 4591616,
+        "sha256": "b1036156615464431944118095d8213385e131373fdbe012031fc90ad561359a",
+        "source": "/var/lib/data-platform/realtime-split/l1-exception-aggregates.sqlite3"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\candidate.json",
+      "bytes": 459,
+      "sha256": "942c4c7c6190a7b71961c93f306fffb0d88fe009a9aa6eb6a3e703f44dc90d8b"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\reopen-tests.log",
+      "bytes": 4609,
+      "sha256": "4d4c3da0a14d153f0f88d992a1772b2da2124fdee7aa6318bfddd3d88726db26"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\reopen-tests-r2.log",
+      "bytes": 101,
+      "sha256": "a2f75803311e5ec9db6459c71e8a7f5c45fb4b2a62d489cc62f707c42998f6ef"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\step2-tests.log",
+      "bytes": 183,
+      "sha256": "a23fb95fa0bb87429ed40b4cedcccbb193dd5ca2660384b6121617c9b93c1088"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\full-realtime.log",
+      "bytes": 2581,
+      "sha256": "9c6efc8a1d302c84cfa5e3809924cf35004edac4c492613be04a6ab24d931df4"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\linux-tests.json",
+      "bytes": 5508,
+      "sha256": "f4e51f2b37c055246a36438998015a319af48de914e3c62b0bc92074146bf571"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\roll_l1_1530.py",
+      "bytes": 12525,
+      "sha256": "2d039c637b7a3656cddddfaf1b64360260e46954f9d45a0fb3487dc636f981d7"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\roll_l1_1530_r2.py",
+      "bytes": 12528,
+      "sha256": "2b2fefda902fea5ab76d50eedd21b7c7ffd6c8b12e5d914ad345ecc18a5b775a"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\production-roll.json",
+      "bytes": 229,
+      "sha256": "8cbba8e7e21cb540787abc6df1388e78449da602200986cff55998f765c7c300"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\production-roll-r2.json",
+      "bytes": 726,
+      "sha256": "18b8a0bfe37c84112fb94f36862c866f82cdef76074a9a2284c061df48ec5dd3"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\post-release.json",
+      "bytes": 217123,
+      "sha256": "a6f49af605002c328fca0383c29eadac8e30c92be3fd2daab8c301304d9da2b3"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\post-formal.json",
+      "bytes": 216037,
+      "sha256": "00e03300f817ee49a48ba980202196c0a20ed87f45df1f0fa494726abbedc26e"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\public-after-release.json",
+      "bytes": 8150,
+      "sha256": "7e0928bb88deeb975f8134209df30209eb20f67c0646e91bddf09d3330ca9d4c"
+    },
+    {
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-lunch-resume-20261118\\roll-receipt.json",
+      "bytes": 4301,
+      "sha256": "9f8088826cf8fa78ce25142a167b265807d06ce5e26bdf1143613be997f7e06f"
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "schema": "l2-p0-round2-execution.v1",
+  "status": "DEPLOYED_TWO_L2_COMPONENTS; UPSTREAM_RECOVERED_20261116_1828; L1_BAR_FAILURE_REMAINS; MARKET_UNVERIFIED",
+  "scope": [
+    "L2 owner",
+    "26022 L2 function gateway"
+  ],
+  "R0": {
+    "failed_mock": "2 failed: missing publication edges and batch readiness metrics",
+    "targeted_mock": "9 passed; Windows ZMQ selector compatibility warning retained",
+    "implementation": "Bounded local encoding/cache/send-return evidence and batch readiness delay; send-return is not embedded in an already-sent frame",
+    "limitations": "Diagnostic samples are bounded, not all-event originals; no market latency PASS",
+    "additional_checks": "Independent five-minute maxima with hard identity budget; GC attribution ends at measured worker finish"
+  },
+  "R1": {
+    "failed_mock": "lazy identity contract absent before implementation",
+    "targeted_mock": "26 passed",
+    "implementation": "Reusable stage scalar slots, lazy detailed identities, stable group keys, allocation-free histogram bucket selection; retained evidence is detached",
+    "gc_policy": "Automatic GC remains enabled; no memory-unproven disable/freeze or I/O process switch",
+    "followup": "Reuse encoded identities for multi-stage maxima; original unbounded formatting concern tested"
+  },
+  "R3": {
+    "failed_mock": "3 failures before implementation: symbol filters, exact wire size, shared prepared trace absent; window maxima missing separately reproduced",
+    "targeted_mock": "57 passed",
+    "implementation": "Per-symbol waiter index, bounded dirty-symbol set, no full-pool scan per consumer; cached immutable trace prefix; exact UTF-8 frame size without full re-encode; bounded five-minute maxima",
+    "R0_extension": "Gateway GC correlation and maintenance/batch scheduling counters; preserve lifetime counters"
+  },
+  "server_interruption": {
+    "at": "2026-11-16T15:34:00+08:00",
+    "reason": "SSH and Git ports unavailable; user confirmed server maintenance",
+    "state": "Connectivity restored; pending commits pushed; boot state separately captured before scoped rollout",
+    "last_check": "2026-11-16T16:12:39+08:00 Git port timed out; user confirmed maintenance",
+    "resolved_at": "2026-11-16T16:40:55+08:00",
+    "push_completed": true
+  },
+  "R4": {
+    "implementation": "L2-function-only subscriber reuses an async Poller; original transport source and parameters unchanged",
+    "protocol_change": false,
+    "conditional_work_deferred": "Private byte protocol, resource quota changes and GC strategies require new evidence; no blind switches",
+    "targeted_mock": "29 passed; final full regression covers all 14 new tests"
+  },
+  "protected": "original four WS, source/datacenter, L1, subscriptions and transport limits unchanged",
+  "candidate": "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+  "full_regression": {
+    "passed": 2725,
+    "skipped": 21,
+    "subtests": 11,
+    "log": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l2-p0-round2-20261116\\full-84556ecb.log"
+  },
+  "ab": {
+    "scope": "offline_synthetic; caller_total_includes_diagnostics_and_test_digest; not_market_or_WS_PASS",
+    "inputs_per_side": 12000,
+    "same_book_digest": true,
+    "baseline_caller_mean_ns": 126936.5,
+    "candidate_caller_mean_ns": 105482.75,
+    "mean_reduction_percent": 16.901167118992568,
+    "fit_max_ns": 510200,
+    "fit_ge_1ms": 0,
+    "worker_max_ns": 733900,
+    "worker_ge_1ms": 0,
+    "caller_max_ns": 1020300,
+    "caller_ge_1ms": 1,
+    "retained_earlier_caller_max_ns": 1496700,
+    "strict_market_pass": false
+  },
+  "ten_date_memory": {
+    "rounds": 10,
+    "events_per_round": 3000,
+    "gc_enabled": true,
+    "post_cleanup_traced_growth_bytes": 70010,
+    "bounded_short_experiment": true,
+    "limitation": "Includes retained test reports; does not prove full-session memory plateau or justify disabling GC"
+  },
+  "gateway_microbenchmark": {
+    "baseline": {
+      "scope": "offline_gateway_bookkeeping_microbenchmark; no_socket_IO_or_eventloop_latency_PASS",
+      "rounds": [
+        {
+          "clients": 1,
+          "inputs": 1500,
+          "send_attempts": 1500,
+          "caller_mean_ns": 49366,
+          "caller_max_ns": 402300,
+          "streaming": 1485,
+          "initial": 15
+        },
+        {
+          "clients": 11,
+          "inputs": 1500,
+          "send_attempts": 16500,
+          "caller_mean_ns": 207581,
+          "caller_max_ns": 1502300,
+          "streaming": 16335,
+          "initial": 165
+        },
+        {
+          "clients": 20,
+          "inputs": 1500,
+          "send_attempts": 30000,
+          "caller_mean_ns": 342668,
+          "caller_max_ns": 818500,
+          "streaming": 29700,
+          "initial": 300
+        }
+      ]
+    },
+    "candidate": {
+      "scope": "offline_gateway_bookkeeping_microbenchmark; no_socket_IO_or_eventloop_latency_PASS",
+      "rounds": [
+        {
+          "clients": 1,
+          "inputs": 1500,
+          "send_attempts": 1500,
+          "caller_mean_ns": 49548,
+          "caller_max_ns": 495400,
+          "streaming": 1485,
+          "initial": 15
+        },
+        {
+          "clients": 11,
+          "inputs": 1500,
+          "send_attempts": 16500,
+          "caller_mean_ns": 123738,
+          "caller_max_ns": 514500,
+          "streaming": 16335,
+          "initial": 165
+        },
+        {
+          "clients": 20,
+          "inputs": 1500,
+          "send_attempts": 30000,
+          "caller_mean_ns": 194104,
+          "caller_max_ns": 739500,
+          "streaming": 29700,
+          "initial": 300
+        }
+      ]
+    },
+    "initial_fixture_failure": "Windows coarse monotonic fixture used fictional +1ns edges; replaced by equal nondecreasing edges; original failed logs retained"
+  },
+  "linux_tests": {
+    "candidate": "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+    "exit_code": 0,
+    "tests": [
+      "realtime/tests/runtime/test_l2_second_round.py",
+      "realtime/tests/runtime/test_precise_book_attribution.py",
+      "realtime/tests/runtime/test_book_update_wakeup.py",
+      "realtime/tests/runtime/test_gateway_ipc_readiness.py",
+      "realtime/tests/runtime/test_l2_slow_raw_evidence.py",
+      "realtime/tests/runtime/test_l2_function_only.py",
+      "realtime/tests/runtime/test_l2_encoded_output.py",
+      "realtime/tests/runtime/test_gc_observation.py",
+      "realtime/tests/runtime/test_hotpath_population_accounting.py",
+      "realtime/tests/runtime/test_l2_tail_attribution.py",
+      "realtime/tests/runtime/test_l2_shared_decode.py",
+      "realtime/tests/runtime/test_l2_source_time_only.py",
+      "realtime/tests/runtime/test_l2_source_close.py",
+      "realtime/tests/runtime/test_l2_quantity_contract.py",
+      "realtime/tests/runtime/test_l2_rejection_evidence.py",
+      "realtime/tests/runtime/test_l2_safe_lane.py",
+      "realtime/tests/runtime/test_safe_l2_fitter.py",
+      "realtime/tests/runtime/test_split_l2_stage_timing.py",
+      "realtime/tests/runtime/test_split_hotpath_send.py",
+      "realtime/tests/runtime/test_function_public_gateway.py",
+      "realtime/tests/runtime/test_split_runtime_lanes.py",
+      "realtime/tests/runtime/test_preopen_l2_service.py",
+      "realtime/tests/deployment/test_original_poller_isolation.py",
+      "realtime/tests/contract/test_legacy_source_baseline.py",
+      "realtime/tests/runtime/test_stream_route_isolation.py"
+    ],
+    "summary": "........................................................................ [ 36%]\n........................................................................ [ 73%]\n....................................................                     [100%]\n=============================== warnings summary ===============================\n../../../../home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n../../../../home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/starlette/testclient.py:53\n  /home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n196 passed, 2 warnings in 16.73s\n",
+    "runtime_changed": false
+  },
+  "deployment": {
+    "success": true,
+    "candidate": "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+    "at": "2026-11-16T16:50:36.165182+08:00",
+    "changed_units": [
+      "data-platform-public-l2-features.service",
+      "data-platform-realtime-split@l2.service"
+    ],
+    "new_pids": {
+      "data-platform-public-l2-features.service": "274814",
+      "data-platform-realtime-split@l2.service": "283550"
+    },
+    "old_pids": {
+      "data-platform-public-l2-features.service": "3694",
+      "data-platform-realtime-split@l2.service": "3713"
+    },
+    "protected_unchanged": 15,
+    "rollback_performed": false,
+    "planned_restarts": [
+      "data-platform-public-l2-features.service",
+      "data-platform-realtime-split@l2.service"
+    ],
+    "market_acceptance": "UPSTREAM_INACTIVE; NEXT_REAL_MARKET_AND_STRICT_1MS_UNVERIFIED",
+    "preexisting_inactive": [
+      "data-platform-realtime-qmt-datacenter.service",
+      "data-platform-realtime-qmt-source.service"
+    ],
+    "legacy_guard_healthy": false
+  },
+  "pushed_commits": [
+    "12ea877baeb68df1b910708fe55fbb1c92acea01",
+    "ca7a60f432e19145cf5bef15f6e1971b8e05385f",
+    "a5c543bae8a9b84590b4081cf484ed0cba87d6c5",
+    "98a265f37a79e117a4e17f01826b9acb9bfad6a1",
+    "90ab3c7d96173197df45622fdda3d8ccadf26980",
+    "71d84a204f54f7581b49c6e1c7f11ffb6459fbe8",
+    "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+    "d16b9ef6634a506a9f6f739dfce6a7c295582982"
+  ],
+  "pending_push_commits": [],
+  "artifacts": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l2-p0-round2-20261116",
+  "script_scope": "Git-built immutable candidate; only L2 owner and26022; pending fresh server baseline",
+  "postcheck": {
+    "candidate": "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+    "at": "2026-11-16T16:54:33.152986+08:00",
+    "changed_units": [
+      "data-platform-public-l2-features.service",
+      "data-platform-realtime-split@l2.service"
+    ],
+    "new_pids": {
+      "data-platform-public-l2-features.service": "274814",
+      "data-platform-realtime-split@l2.service": "283550"
+    },
+    "protected_unchanged": 15,
+    "candidate_identity_stable": true,
+    "ws_paths_connected": 8,
+    "ws_control_only": true,
+    "evidence_failed": false,
+    "persistence_healthy": true,
+    "original_inactive": [
+      "data-platform-realtime-qmt-datacenter.service",
+      "data-platform-realtime-qmt-source.service"
+    ],
+    "monitor_timer": "active",
+    "formal_failed": [
+      "all_units_active",
+      "four_public_gateway_processes_and_limits",
+      "no_callback_overflow",
+      "no_live_publish_drop",
+      "release_uniform",
+      "source_subscribed",
+      "split_every_event_lt_1ms",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "monitor_exit_code": 1,
+    "market_acceptance": "UNVERIFIED_POSTCLOSE_AND_UPSTREAM_INACTIVE",
+    "rollback_performed": false
+  },
+  "server_evidence": "/var/lib/data-platform/realtime/deployment/l2-p0-round2-20261116-84556ecb",
+  "old_releases": {
+    "data-platform-public-l2-features.service": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+    "data-platform-realtime-split@l2.service": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3"
+  },
+  "component_registrations_match": true,
+  "deployment_modules_match_git": true,
+  "recovery_needed": {
+    "source": "inactive and disabled after reboot",
+    "datacenter": "inactive after reboot",
+    "boot_before_maintenance": "63afec74-e213-4641-803b-14b8d57e7996",
+    "boot_at_rollout": "279dd5cb-52be-49df-96c4-026bd9a7dfea",
+    "existing_legacy_guard": "8087 /health/ready HTTP503; guard unchanged; before and after fail identically",
+    "scope": "No source/datacenter start/enable, no original gateway change, no whole-stack deployment",
+    "daily_boot_baseline": "Previous boot remains recorded; requires separate upstream recovery review; not silently rebound"
+  },
+  "rollback_manifest": {
+    "candidate": "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+    "files": [
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l2-p0-round2-20261116-84556ecb/config-0.bin",
+        "exists": true,
+        "mode": 384,
+        "path": "/etc/data-platform/realtime/hot-only-releases.json",
+        "sha256": "43454862594a1faff6c7fb6562b774732ec825e2a7aaf5662ce392983b4d4bda"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l2-p0-round2-20261116-84556ecb/config-1.bin",
+        "exists": true,
+        "mode": 384,
+        "path": "/etc/data-platform/realtime/split-component-releases.json",
+        "sha256": "d7e190ebee28b1f6191df14733332a9893582f2b30cd38cb2582d88dbdbbb185"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l2-p0-round2-20261116-84556ecb/config-2.bin",
+        "exists": true,
+        "mode": 384,
+        "path": "/etc/data-platform/realtime/daily-memory.json",
+        "sha256": "586337de9061bd6a9b8c1a39f3621049de4332485962af6f8cc9138cf6b99bdd"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l2-p0-round2-20261116-84556ecb/config-3.bin",
+        "exists": true,
+        "mode": 384,
+        "path": "/etc/data-platform/realtime/public-gateway-releases.json",
+        "sha256": "ea03f7c87bea4bfc5fb473d5f461825103dbd1baf3dd8593eec60fa8ca09035b"
+      },
+      {
+        "backup": "/var/lib/data-platform/realtime/deployment/l2-p0-round2-20261116-84556ecb/config-4.bin",
+        "exists": true,
+        "mode": 384,
+        "path": "/var/lib/data-platform/realtime/daily-memory/last-success.json",
+        "sha256": "841cfe2a3ab32af275cc7c1d801a4b00659df77fa060dbbd4bab6cde985a7063"
+      },
+      {
+        "exists": false,
+        "path": "/etc/systemd/system/data-platform-public-l2-features.service.d/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-l2-round2-20261116.conf"
+      },
+      {
+        "exists": false,
+        "path": "/etc/systemd/system/data-platform-realtime-split@l2.service.d/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-l2-round2-20261116.conf"
+      }
+    ],
+    "old_releases": {
+      "data-platform-public-l2-features.service": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "data-platform-realtime-split@l2.service": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3"
+    },
+    "protected": [
+      "data-platform-original-l2quote-0.service",
+      "data-platform-original-l2quote-1.service",
+      "data-platform-original-order-0.service",
+      "data-platform-original-order-1.service",
+      "data-platform-original-quote-0.service",
+      "data-platform-original-quote-1.service",
+      "data-platform-original-transaction-0.service",
+      "data-platform-original-transaction-1.service",
+      "data-platform-public-l1-features.service",
+      "data-platform-public-l1-raw.service",
+      "data-platform-public-l2-raw.service",
+      "data-platform-realtime-metrics-worker.service",
+      "data-platform-realtime-qmt-datacenter.service",
+      "data-platform-realtime-qmt-source.service",
+      "data-platform-realtime-split@l1.service"
+    ],
+    "units": [
+      "data-platform-public-l2-features.service",
+      "data-platform-realtime-split@l2.service"
+    ]
+  },
+  "operator_receipt_validation": "First receipt check incorrectly used owner key in public marker; corrected schema-specific check passed; no runtime mutation",
+  "startup_recovery_followup": {
+    "receipt": "20261116_hot_only_startup_recovery.json",
+    "as_of": "2026-11-16T18:28:33.619097+08:00",
+    "source_and_datacenter_active": true,
+    "subscriptions": 66,
+    "sdk_handles": 46,
+    "l2_components_not_restarted": true,
+    "original_gateways_not_restarted": true,
+    "market_pass": false,
+    "remaining": "L1 Bar internal ClickHouseBackendError and real-market latency/evidence validation"
+  }
+}

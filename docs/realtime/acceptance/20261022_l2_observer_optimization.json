@@ -1,0 +1,118 @@
+{
+  "schema": "l2-local-optimization-step.v1",
+  "date": "2026-10-22",
+  "branch": "codex/optimization-20261017-weekend",
+  "candidate": "7345f619137004e287d564966064c4dd724c5a24",
+  "baseline_observer": "a9b90f4206df9d3787183624283c526b46ce8cf7",
+  "baseline_algorithm": "6fed32ca0535716040a96eec5cbcdab5bee644ca",
+  "scope": "local only; no production deployment or source/original-WS changes",
+  "steps": [
+    {"commit":"06df657c07b8bc09f9a98b9b61bd63b09e77a4ac","pushed":true,
+     "changes":["lazy per-stage diagnostic defaults","inclusive binary-search buckets","fixed counter boundary validation","bounded offline observer microbenchmark"],
+     "red_junit":"artifacts/l2-hotpath-20261022-observer-red/junit.xml",
+     "targeted_linux":{"passed":69,"skipped":0,"junit":"artifacts/l2-hotpath-20261022-observer-linux-targeted-r2/junit.xml"},
+     "targeted_windows":{"passed":91,"skipped":3,"junit":"artifacts/l2-hotpath-20261022-observer-targeted-r2/junit.xml"}},
+    {"commit":"7345f619137004e287d564966064c4dd724c5a24","pushed":true,
+     "changes":["NUL-delimited literal Git paths; no allowlist expansion"],
+     "red_junit":"artifacts/l2-hotpath-20261022-path-audit-red/junit.xml",
+     "green":{"passed":10,"junit":"artifacts/l2-hotpath-20261022-path-audit-green/junit.xml"}}
+  ],
+  "fixed_clean_LF_copy":"verification/l2-hotpath-20261022-final-clean",
+  "reproduction":{
+    "cwd":"verification/l2-hotpath-20261022-final-clean",
+    "linux_python":"verification/l2-hotpath-linux-env/.venv-acceptance/bin/python",
+    "linux_dependencies":"PYTHONPATH=/opt/data-platform/venv-realtime-core/lib/python3.12/site-packages (LOCAL WSL, not remote production)",
+    "linux_full_tests_extra_env":"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1; CARGO_HOME=/tmp/l2-hotpath-rust-20261021-nuyeJt/cargo; RUSTUP_HOME=/tmp/l2-hotpath-rust-20261021-nuyeJt/rustup; PATH prefix=/tmp/l2-hotpath-rust-20261021-nuyeJt/cargo/bin",
+    "commands_relative_to_clean_copy":[
+      "python -m scripts.verify.benchmark_l2_observer_bookkeeping --baseline ../l2-hotpath-a9b90f4-clean --candidate . --output ../../repo/artifacts/l2-hotpath-20261022-bookkeeping-7345f61.json",
+      "python -m scripts.verify.benchmark_l2_hotpath --samples 10000 --warmup 200 --rounds 5 --max-seconds 180 --output ../../repo/artifacts/l2-hotpath-20261022-worker-observer-7345f61.json",
+      "python -m scripts.verify.benchmark_l2_algorithms --baseline ../l2-hotpath-20261021-baseline/realtime/streaming/l2_fit.py --output ../../repo/artifacts/l2-hotpath-20261022-algorithm-7345f61.json",
+      "python -m cProfile -o ../../repo/artifacts/l2-hotpath-20261022-snapshot-cost-7345f61.pstats -m scripts.verify.benchmark_l2_algorithms --baseline ../l2-hotpath-20261021-baseline/realtime/streaming/l2_fit.py --depths 4096 --scenarios snapshot mixed_zero calibration --rounds 1 --samples 200 --warmup 200 --max-seconds 120 --output ../../repo/artifacts/l2-hotpath-20261022-snapshot-profile-NONACCEPTANCE-7345f61.json",
+      "python -m scripts.verify.verify_original_ws_fault_isolation > ../../repo/artifacts/l2-hotpath-20261022-fault-isolation-7345f61.json"
+    ],
+    "full_pytest_selection":"realtime/tests tests/test_hotpath_baseline.py tests/test_l2_hotpath_analysis.py tests/test_l2_hotpath_probe.py tests/test_l2_hotpath_benchmark.py tests/test_l2_algorithm_benchmark.py tests/test_l2_telemetry_cost.py tests/test_l2_timing_ring.py tests/test_l2_hotpath_runtime.py tests/test_l2_capture_replay.py tests/test_l2_candidate_preparation.py tests/test_l2_production_attribution_compat.py tests/test_join_fit_attribution.py tests/test_precise_fit_latency.py tests/test_l2_observer_bookkeeping.py",
+    "new_output_required":"Preserve all listed original files; choose new output names to reproduce; run timing sequentially, not alongside full tests"
+  },
+  "regression":{
+    "linux":{"passed":1468,"skipped":0,"subtests_passed":12,"seconds":60.90,
+      "path":"artifacts/l2-hotpath-20261022-integration-linux-7345f61/junit.xml",
+      "sha256":"5e5db91675fdb5275566b034124be93edb8ecc2581cc795a80de19446944fc6c"},
+    "windows":{"passed":1457,"skipped":11,"subtests_passed":12,"seconds":37.07,
+      "path":"artifacts/l2-hotpath-20261022-integration-windows-7345f61/junit.xml",
+      "sha256":"f1dc4047ace3560f8cb8f7479d6615765f6214de3aeed164317e27537b43f0d9"}
+  },
+  "microbenchmark":{
+    "path":"artifacts/l2-hotpath-20261022-bookkeeping-7345f61.json",
+    "sha256":"1269b8c2cc7633f69a740e2cff2153417321bc5995a4a05d48fad7e2d31c8f98",
+    "rounds":5,"timed_per_case":10000,"warmup_per_case":200,"total_timed":300000,
+    "scope":"synthetic observer functions only; NOT measured market timestamps",
+    "complete_stable_counters_and_trace_body_match":true,
+    "p99_candidate_baseline_ratios":{
+      "worker_counter":[0.40892786,0.61128860,0.31271298,0.71645416,0.93429158],
+      "attribution_counter":[0.50417531,0.58360004,0.96838165,0.67173462,0.65249035],
+      "attribution_trace":[0.59585386,0.75025096,0.42861355,0.58577311,0.70460614]},
+    "some_candidate_maxima_worse":true,"full_observer_gate":"NOT_SIGNED"
+  },
+  "worker_cycle":{
+    "path":"artifacts/l2-hotpath-20261022-worker-observer-7345f61.json",
+    "sha256":"e3cac354a63af2f728925978036ec71647d7904c4c6bf10ffb4d31ca2ea73e4e",
+    "exit_code":1,"timed":150000,"rounds":5,"payload":"PASS",
+    "ge1ms":{"off":8,"counter":14,"trace":6},
+    "overall_max_ns":2892804,"counter_max_ns":2038290,
+    "strict_cycle":"FAIL","observer_gate":"FAIL",
+    "scope":"worker only, no gateway ring or old attribution activation"
+  },
+  "algorithm":{
+    "path":"artifacts/l2-hotpath-20261022-algorithm-7345f61.json",
+    "sha256":"abe31aa55dd9e56bf379143fce14cbf2ddbde107784d00bad563a3aea1219d5b",
+    "exit_code":1,"matrix_complete":true,"cases":200,"total_timed":2000000,
+    "candidate_timed":1000000,"candidate_ge1ms":518,"candidate_max_ns":10694497,
+    "max_case":{"depth":4096,"scenario":"calibration"},"payload":"PASS","strict":"FAIL",
+    "depth4096_ge1ms":{"snapshot":225,"mixed_zero":196,"calibration":53,"new_delete":0,"order_cancel":0},
+    "other_depth_ge1ms":44,
+    "fitter_code_unchanged_from_a9b90f4":true,
+    "different_run_counts_do_not_prove_specific_OS_GIL_or_algorithm_regression":true
+  },
+  "nonacceptance_call_profile":{
+    "path":"artifacts/l2-hotpath-20261022-snapshot-cost-7345f61.pstats",
+    "sha256":"e93cbe88d9914955806753582e8b86b9114bff2845756069e9a8c3b2e2e179b7",
+    "json":"artifacts/l2-hotpath-20261022-snapshot-profile-NONACCEPTANCE-7345f61.json",
+    "json_sha256":"cba202be8421bf51916988798df9fb1fe8be3a584a5b7e21409b1bff0504f207",
+    "profiler_executor_exit_code":0,"qualifying_sample_size":false,
+    "depth":4096,"scenarios":["snapshot","mixed_zero","calibration"],"rounds":1,
+    "timed_per_case":200,"warmup_per_case":200,
+    "candidate_apply_cumulative_seconds_approx":0.352,
+    "candidate_levels_to_book_cumulative_seconds_approx":0.282,
+    "candidate_output_snapshot_cumulative_seconds_approx":0.016,
+    "interpretation":"local cumulative cost hotspot, not proof of individual slow-event cause or market latency"
+  },
+  "protection":{
+    "path":"artifacts/l2-hotpath-20261022-protection-7345f61.json",
+    "sha256":"353d765f87cd982bc48f935d37a496bc2979815954a63a1f251fc38d7e5a2b19",
+    "frozen_files":34,"protected_role_AST_match":true,"conflicts":[],"verdict":"PASS",
+    "localhost_fault_test":"artifacts/l2-hotpath-20261022-fault-isolation-7345f61.json",
+    "fault_test_sha256":"74be6d3f90a2096b2a2c0ab7bb506f89e79d24ee824eba543931ecd9eedbaa85",
+    "source_cycles":613,"fault_test":"PASS; own localhost child processes only",
+    "production_operations":false,"online_health_signed":false
+  },
+  "release_preparation":{
+    "path":"artifacts/l2-hotpath-20261022-release-preparation-7345f61.json",
+    "sha256":"d6987fa16475754afded99091c2a488aa44b2eb62a25bc3948d863c227afda39",
+    "exit_code":1,
+    "checks":{"protected_files":true,"algorithm_matrix":false,"observer_five_rounds":false,"public_full_population":false,"linux_full_regression":true},
+    "deployment_allowed":false,"g00_receipt":false
+  },
+  "failures_retained":[
+    "Structural and path red tests before fixes",
+    "Initial microbenchmark Windows clock implementation mismatch (runtime guard not weakened)",
+    "Initial Linux microbenchmark unit test used summary count instead of samples; corrected then rerun",
+    "06df657 protection audit misclassified Git-quoted Chinese document paths; original FAIL retained",
+    "All failed strict worker and algorithm matrices, including 20261021 history"
+  ],
+  "next":[
+    "Bounded stage/CPU evidence for large snapshot input -> internal price-index construction; minimum semantic-preserving fix",
+    "Repeat strict all-event algorithm matrix and complete payload/checkpoint/original-four isolation",
+    "Actual paced three-feed dual-worker/book public T0-T9 ledger, capacity and full observer overhead",
+    "Keep P09 blocked and do not deploy until all required gates pass"
+  ]
+}

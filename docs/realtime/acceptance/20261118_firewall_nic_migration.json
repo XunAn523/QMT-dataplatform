@@ -1,0 +1,157 @@
+{
+  "schema": "firewall-interface-migration.v1",
+  "date": "2026-11-18",
+  "timezone": "Asia/Shanghai",
+  "authorization": "Replace all old firewall interface bindings with current intranet NIC",
+  "result": {
+    "success": true,
+    "old_interface": "enp209s0f0np0",
+    "new_interface": "enp210s0f0np0",
+    "migrated_rules": 11,
+    "only_interface_changed": true,
+    "old_active_rules_remaining": 0,
+    "old_persistent_rules_remaining": 0,
+    "protected_17_unchanged": true,
+    "restarted_services": [],
+    "rollback_performed": false,
+    "at": "2026-11-18T11:17:39.612228+08:00",
+    "evidence": "/var/lib/data-platform/realtime/deployment/firewall-nic-20261118-1117"
+  },
+  "external_verification": {
+    "at": "2026-11-18T11:17:59.914018+08:00",
+    "health": [
+      {
+        "port": 26001,
+        "http": 200,
+        "pid": 3652,
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "ready": true,
+        "role": "ORIGINAL_L1_ONLY",
+        "connections": 2,
+        "max_connections": 10
+      },
+      {
+        "port": 26002,
+        "http": 200,
+        "pid": 3660,
+        "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+        "ready": true,
+        "role": "ORIGINAL_L2_ONLY",
+        "connections": 2,
+        "max_connections": 10
+      },
+      {
+        "port": 26011,
+        "http": 200,
+        "pid": 3684,
+        "release": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+        "ready": false,
+        "role": "l1_features",
+        "connections": 2,
+        "max_connections": 10
+      },
+      {
+        "port": 26022,
+        "http": 200,
+        "pid": 1242881,
+        "release": "bc63ee24f3458c38629ff12eb63658f596b391e7",
+        "ready": true,
+        "role": "l2_features",
+        "connections": 2,
+        "max_connections": 20
+      }
+    ],
+    "ws": [
+      {
+        "port": 26001,
+        "path": "/ws/poller/l1/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26001,
+        "path": "/ws/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/quote",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/order",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26002,
+        "path": "/ws/poller/l2/transaction",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26011,
+        "path": "/ws/bars",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2-book",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      },
+      {
+        "port": 26022,
+        "path": "/ws/l2/book",
+        "http": 101,
+        "error_type": null,
+        "events": [
+          "control.subscribed"
+        ]
+      }
+    ],
+    "scope": "Connect/HTTP/WS ACK only; not market data correctness acceptance",
+    "max_concurrent_added_connections": 1
+  },
+  "old_external_result": "All four HTTP/WS connection attempts timed out",
+  "l1_business_status": "Preexisting ready=false pending separately authorized 11:31 candidate",
+  "receipts": [
+    {
+      "path": "artifacts\\l1-evidence-wal-20261118\\firewall-inventory-1116.json",
+      "sha256": "649c0ffd8a1cc202e305f49b0077822e1bfecf5fd6017fbc4266e454c1d24879"
+    },
+    {
+      "path": "artifacts\\l1-evidence-wal-20261118\\firewall-migration.json",
+      "sha256": "44cbdcf58103598d9f908c6b6fa37cf1b06c96574d701f7c43bc51f7e0fd5a31"
+    },
+    {
+      "path": "artifacts\\l1-evidence-wal-20261118\\public-after-firewall.json",
+      "sha256": "d9f61cd383aef7cea5c11d676bd5ffcf4a987c2f569dd913318cd90324fd268e"
+    }
+  ]
+}

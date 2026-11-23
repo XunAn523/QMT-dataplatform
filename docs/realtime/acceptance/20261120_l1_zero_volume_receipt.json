@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-20",
+  "base_commit": "ece8e70ce96b2902d3afc4374b026376415109fa",
+  "scope": "LOCAL_L1_FIX_AND_MOCK_ONLY",
+  "user_contract": {
+    "zero_minute": "Use the latest valid source-time price for all four prices only when volume and amount deltas are both proved zero.",
+    "zero_price": "Carry the most recent positive current-day price; no price means no fabricated Bar.",
+    "rollup": "Aggregate child OHLC normally, even if every child has zero volume and amount.",
+    "auction": "09:15 <= source time < 09:30; zero trading yields a flat 09:30 Bar; traded OHLC uses executed snapshots only. Include the auction in the first higher window.",
+    "unknown_counters": "Missing baseline, rollback and one-sided counter changes remain PARTIAL/null, never fabricated zero."
+  },
+  "steps": [
+    {
+      "step": 1,
+      "change": "Flatten proved zero-delta regular minutes; detect one-sided cumulative changes; preserve ordinary higher-period aggregation.",
+      "failing_mock_before_fix": "7 failed in tests/test_l1_zero_volume_contract.py",
+      "validation": "78 passed in 103.58s using .venv-acceptance, clean LF checkout; snapshot, rollup, WAL minute build, carry-forward and recorded idle recovery suites.",
+      "recorded_sample_note": "The original 2026-11-12 sample has unchanged volume but amount +900. Its raw fixture is retained; the revised contract correctly blocks rollups containing that inconsistent minute. A separate synthetic consistent-counter control still passes.",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "step": 2,
+      "change": "Accept interleaved zero-price auction counter proofs, advance continuity, retain latest zero proof and same-day preauction price, emit proved zero-volume auction Bars, remove the false NO_AUCTION_TRADE_FACTS incident on valid Bars.",
+      "failing_mock_before_fix": "7 failed / 1 passed in tests/test_qmt_zero_volume_auction.py before implementation.",
+      "validation": "533 passed in 183.78s across all L1/QMT unit suites, all 48 L1 runtime suites, source-time invariance, minute fence and gateway route isolation. Additional 14 passed in 3.51s include v1/v2 recovery and preauction price reference under different receipt/server time.",
+      "recorded_values": "Original auction values for 688798.SH sequences 2,3,4,5,6 all accepted with checkpoint round trips. 09:30 OHLC=60.85, volume=0, amount=0, COMPLETE. Private envelope reconstructed; original public-frame hashes and locators retained.",
+      "runtime_mock": "Recorded boundary shape plus explicitly synthetic other-symbol source progress and later minute controls: 09:37 COMPLETE, first 5m/15m/30m/60m each emitted once, no false gaps or rollup failures.",
+      "new_policy": "qmt-zero-volume-flat.v3",
+      "new_checkpoint_schema": "l1-auction-observed-state.v3",
+      "status": "PASS_LOCAL"
+    }
+  ],
+  "step_1_commit": "e8c6aa326e21bf95a656d9bc47bfc6ad1d42a64e",
+  "evidence_root": "C:/Users/94915/Documents/ChatGPT/data_platform/repo/artifacts/l1-zero-volume-fix-20261120-r1",
+  "evidence_sha256": {
+    "recorded-zero-auction-result.json": "cd2675b403a4935bdde87b4fd9cd53c43d648669002e912da5dc275854c05f77",
+    "l1-regression.xml": "17998e7f94762b25447424304c83ebd3173d8ee1ee49bc455ce9f288c803ed9d",
+    "l1-additional.xml": "f0d761d0012cfe902806cf67d5dc95d89b2d09e046aac4945e655effa701f023"
+  },
+  "deployment_requirements": {
+    "status": "DEPLOYED_POSTCLOSE_MARKET_ACCEPTANCE_PENDING",
+    "l1_environment": "DATA_PLATFORM_L1_AUCTION_POLICY=qmt-zero-volume-flat.v3",
+    "wal": "Existing service hashes the policy into its dedicated WAL path. Keep the v2 WAL and old configuration for rollback; do not rewrite them or borrow an old checkpoint silently.",
+    "window": "Activate the new contract before a fresh complete trading window; do not re-push already finalized current-day Bars.",
+    "scope": "Only the L1 business owner needs the candidate. Raw four WS, original gateways, source/datacenter, subscriptions, L2 and dependencies have no code/configuration changes in this fix.",
+    "live_acceptance": "Verify flat zero-delta 1m and 09:30 auction; ordinary higher aggregation; null/PARTIAL on unknown or inconsistent counters; no duplicate WS publications. Today sample target becomes 3751 if all 31 symbols have a valid price, with 5m/15m/30m/60m targets 744/248/124/62. Offline mocks are not market PASS."
+  },
+  "production_changed": true,
+  "market_acceptance": "PENDING",
+  "production": {
+    "completed_at": "2026-11-20T15:34:35.000504+08:00",
+    "component": "data-platform-realtime-split@l1.service",
+    "development_commit": "4a5b7b1ffaa3cbe562a1d2b54969b2c24e0dccd7",
+    "component_commit": "99d20d9e67e6c82e944401ef67ebee0735b2415f",
+    "component_branch": "codex/l1-zero-volume-20261120",
+    "parent": "fc1fde7e527ce7ce1d6fafd12f92b1ab00454fb6",
+    "pid": 2794727,
+    "linux_tests": "502 passed in 307.10s; all 17 protected during tests",
+    "raw_four_ws": "Four connections retained, each with 5 PONGs, no errors; source/DC/original eight and four public gateway identities unchanged",
+    "unchanged_residents": 16,
+    "release_uniform": true,
+    "l1_ready": false,
+    "l1_source_epoch": null,
+    "l1_readiness_reason": "WAITING_FIRST_SOURCE_AFTER_POSTCLOSE_RESTART",
+    "http": "Four health routes HTTP 200; 26011 ready=false and recovery SESSION_CLOSED are recorded explicitly",
+    "ws": "Six deployed WS routes returned HTTP 101 and subscribed ACK; no market correctness inferred",
+    "subscriptions": "L1 31, L2 15, logical 76, SDK handles 46",
+    "daily_memory_binding_updated": true,
+    "rollback_performed": false,
+    "server_evidence": "/var/lib/data-platform/realtime/deployment/l1-zero-volume-20261120-roll",
+    "local_evidence": "C:/Users/94915/Documents/ChatGPT/data_platform/repo/artifacts/l1-zero-volume-deploy-20261120-r1",
+    "initial_verifier_failure": "First client verifier incorrectly required all health ready=true after a source-time-only postclose restart. Original failure retained. Recheck permits only the exact CLOSED / no first source epoch condition and does not classify it as business PASS.",
+    "market_acceptance": "PENDING_REAL_MARKET",
+    "g00_unlocked": false
+  }
+}

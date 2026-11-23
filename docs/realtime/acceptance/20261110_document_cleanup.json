@@ -1,0 +1,1417 @@
+{
+  "schema": "realtime-document-cleanup.v1",
+  "date": "2026-11-10",
+  "scope": "docs/realtime only",
+  "status": "COMPLETED",
+  "base_commit": "75d0a6ad39e26be6bfc5ae6b13f890466aa5b518",
+  "reviewed_markdown_count": 161,
+  "deleted": [
+    {
+      "path": "docs/realtime/20260919_实时行情消费者测试开发一站式交付文档.md",
+      "working_copy_sha256_before": "b70c4b31f32f66bad1544bf1fb6bace15c3da8452fc8f04084457422da7e8751",
+      "git_blob_before": "dd9eea73dfb06cabebff595cfb12f0d1d43d7fb9",
+      "lines": 521,
+      "references_before": [],
+      "reason": "旧mTLS/JWT及l2-fit重复客户端示例，已明确废弃，未包含独立执行回执",
+      "replacement": [
+        "docs/realtime/20261019_数据中台消费者接口调用手册.md",
+        "docs/realtime/20261109_四网关生产接口与部署验收记录.md"
+      ],
+      "restore_argv": [
+        "git",
+        "restore",
+        "--source=75d0a6ad39e26be6bfc5ae6b13f890466aa5b518",
+        "--",
+        "docs/realtime/20260919_实时行情消费者测试开发一站式交付文档.md"
+      ]
+    },
+    {
+      "path": "docs/realtime/20260919_真实行情消费者接入与验收手册.md",
+      "working_copy_sha256_before": "85958b817ba8830963d3976f21a3868f89b545314b4ce9481b36f5180f2ed0b8",
+      "git_blob_before": "ce18cb2ee7f5e33a50ef79f0c048fb6c2cea0f05",
+      "lines": 465,
+      "references_before": [],
+      "reason": "旧mTLS/JWT及l2-fit重复客户端示例，已明确废弃，未包含独立执行回执",
+      "replacement": [
+        "docs/realtime/20261019_数据中台消费者接口调用手册.md",
+        "docs/realtime/20261109_四网关生产接口与部署验收记录.md"
+      ],
+      "restore_argv": [
+        "git",
+        "restore",
+        "--source=75d0a6ad39e26be6bfc5ae6b13f890466aa5b518",
+        "--",
+        "docs/realtime/20260919_真实行情消费者接入与验收手册.md"
+      ]
+    },
+    {
+      "path": "docs/realtime/20260928_26001单端口TLS切换与验收.md",
+      "working_copy_sha256_before": "45345a22469b3d9657d0cb9aa9149bff68794ef751ed555bc62bc0e2e736c286",
+      "git_blob_before": "9ebc53a84cd16d6f78c3408e86b75b94e0d74bba",
+      "lines": 26,
+      "references_before": [],
+      "reason": "单26001 TLS迁移方案已被四端口实际部署与回滚记录替代，不能用于当前入口",
+      "replacement": [
+        "docs/realtime/20261019_数据中台消费者接口调用手册.md",
+        "docs/realtime/20261109_四网关生产接口与部署验收记录.md"
+      ],
+      "restore_argv": [
+        "git",
+        "restore",
+        "--source=75d0a6ad39e26be6bfc5ae6b13f890466aa5b518",
+        "--",
+        "docs/realtime/20260928_26001单端口TLS切换与验收.md"
+      ]
+    },
+    {
+      "path": "docs/realtime/runbooks/step10_realtime_runtime.md",
+      "working_copy_sha256_before": "72057ac67304bc752efbd1490aab969678d7a6d0e79762f6da2f8e86010b40ea",
+      "git_blob_before": "8b279541120e969d7b25d6d8fd3df0e798b8e84b",
+      "lines": 22,
+      "references_before": [],
+      "reason": "早期Step 10模板说明，与保留的Linux运行及拓扑手册和新发布约束重复，无独立运行记录",
+      "replacement": [
+        "docs/realtime/runbooks/linux_l2_production.md",
+        "docs/realtime/runbooks/qmt_process_topology.md",
+        "docs/realtime/20261110_八项遗留问题修复优化与逐步验收方案.md"
+      ],
+      "restore_argv": [
+        "git",
+        "restore",
+        "--source=75d0a6ad39e26be6bfc5ae6b13f890466aa5b518",
+        "--",
+        "docs/realtime/runbooks/step10_realtime_runtime.md"
+      ]
+    }
+  ],
+  "retained_original_count": 157,
+  "retention_rule": "保留所有独立验收报告、JSON回执、失败/部署/回滚/订阅记录、旧协议审计、恢复与安全手册、仍有独立作用的方案；无引用或日期旧不单独构成删除理由。",
+  "new_primary_documents": [
+    "docs/realtime/20261110_八项遗留问题修复优化与逐步验收方案.md",
+    "docs/realtime/20261110_八项遗留问题执行与验收记录.md",
+    "docs/realtime/README.md"
+  ],
+  "preserved_user_changes_manifest": "artifacts/docs-consolidation-20261110/preexisting-modifications.json",
+  "production_actions": [],
+  "validation": {
+    "checked_at": "2026-11-10T16:38:12.003471+08:00",
+    "reviewed_markdown": 161,
+    "deleted_count": 4,
+    "retained_original_count": 157,
+    "preserved_user_files": 11,
+    "preexisting_files_byte_identical": true,
+    "new_broken_links": [],
+    "markdown_links_checked": 52,
+    "repair_groups": 8,
+    "substeps": 25,
+    "test_paths_verified": [
+      "test_book_update_wakeup.py",
+      "test_gateway_ipc_readiness.py",
+      "test_hotpath_population_accounting.py",
+      "test_l1_auction_baseline.py",
+      "test_l1_auction_gap_scope.py",
+      "test_l1_auction_wal_checkpoint.py",
+      "test_l1_close_delivery.py",
+      "test_l1_receive_isolation.py",
+      "test_l1_runtime_epoch_handover.py",
+      "test_l1_startup_handshake.py",
+      "test_l2_book_reference_goldens.py",
+      "test_l2_price_grid.py",
+      "test_l2_quantity_contract.py",
+      "test_live_stages.py",
+      "test_long_run_monitor.py",
+      "test_monitor_acceptance_window.py",
+      "test_monitor_split_trading_day.py",
+      "test_original_public_gateway.py",
+      "test_precise_book_attribution.py",
+      "test_preopen_gateway_reset.py",
+      "test_preopen_l1_worker.py",
+      "test_preopen_l2_service.py",
+      "test_preopen_owned_cache.py",
+      "test_preopen_reset_clock.py",
+      "test_public_gateway_linux_lifecycle.py",
+      "test_qmt_observed_auction.py",
+      "test_raw_group_commit.py",
+      "test_raw_journal.py",
+      "test_safe_l2_fitter.py",
+      "test_split_hotpath_send.py",
+      "test_split_l2_stage_timing.py",
+      "test_split_original_probe.py",
+      "test_split_runtime_lanes.py",
+      "test_wal_reclamation_progress_window.py"
+    ],
+    "proposed_new_test_files": [
+      "test_l1_runtime_epoch_handover.py",
+      "test_wal_reclamation_progress_window.py"
+    ],
+    "consumer_source_time_and_release_aligned": true,
+    "business_code_changed": false,
+    "production_mutations": false,
+    "acceptance_scenarios": 62,
+    "existing_legacy_manual_contract_test": {
+      "command": "python -m pytest -q realtime/tests/deployment/test_secure_realtime_ingress.py::test_consumer_manual_describes_trusted_intranet_and_legacy_entries --tb=short",
+      "passed": 1,
+      "failed": 0,
+      "elapsed_seconds": 0.07,
+      "scope": "preserved legacy audit manual only; no production or new business acceptance"
+    }
+  },
+  "retained": [
+    {
+      "path": "docs/realtime/20260821_实时原始事实链路开发与验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "8c44eeaa32297bc6ac5d51802fdaa5a5a870216390919d32621ef4b80d488042",
+      "sha256_after": "8c44eeaa32297bc6ac5d51802fdaa5a5a870216390919d32621ef4b80d488042",
+      "modified": false,
+      "title": "实时多源原始事实、L2 拟合与多分钟 WebSocket 开发及验收标准"
+    },
+    {
+      "path": "docs/realtime/20260902_实时多源WS实施落地步骤与验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "3e5af656e81fe5d9cfa01a2d68bfbbf13004069069b1b67b67a6f1c93791f764",
+      "sha256_after": "3e5af656e81fe5d9cfa01a2d68bfbbf13004069069b1b67b67a6f1c93791f764",
+      "modified": false,
+      "title": "实时多源 WebSocket 实施落地步骤与验收标准"
+    },
+    {
+      "path": "docs/realtime/20260912_QMT长运行开发与验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "30343c48bdfa34fa25c1bd9f8db380499c8acfac6001cd5537be441d5a2c7762",
+      "sha256_after": "30343c48bdfa34fa25c1bd9f8db380499c8acfac6001cd5537be441d5a2c7762",
+      "modified": false,
+      "title": "QMT 实时链路长运行开发与验收方案"
+    },
+    {
+      "path": "docs/realtime/20260914_Linux独立L2接口生产接入修改方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "36be1cd8b94de6de38a6dc506a7c180224f979f4a1402ddac2be10994b7e2903",
+      "sha256_after": "36be1cd8b94de6de38a6dc506a7c180224f979f4a1402ddac2be10994b7e2903",
+      "modified": false,
+      "title": "Linux 独立 L2 接口生产接入修改方案"
+    },
+    {
+      "path": "docs/realtime/20260914_旧数据中台原端口替换阻断项与验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "1cad82d92daeb82ee1032a8938822bbe241ccc04664696a879079e36ec8b0f46",
+      "sha256_after": "1cad82d92daeb82ee1032a8938822bbe241ccc04664696a879079e36ec8b0f46",
+      "modified": false,
+      "title": "旧数据中台原端口替换阻断项、修改项目与验收标准"
+    },
+    {
+      "path": "docs/realtime/20260915_QMT内部拟合低延时优化方案与验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "2a3e67396ea9d3af96ac1522dcb3e2884bd8a881e9e19de77d5a9853050d6b7a",
+      "sha256_after": "2a3e67396ea9d3af96ac1522dcb3e2884bd8a881e9e19de77d5a9853050d6b7a",
+      "modified": false,
+      "title": "QMT 内部拟合低延时优化方案与验收标准"
+    },
+    {
+      "path": "docs/realtime/20260915_实时数据接口与调用手册.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "a6edd3379574bc03e19ac744c9e44e41159cb21de5180aa07605530f57f62115",
+      "sha256_after": "1e838303ff5ed6b0227df6d859639b174464fe4a1b00b34cebcb54d1040cc1dd",
+      "modified": true,
+      "title": "实时数据接口与调用手册"
+    },
+    {
+      "path": "docs/realtime/20260917_仿真QMT_SDK全链路无感替换方案与验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "38c0c30b40127eb8b7f6caf0647fd6e28c379222f9b8ef4dd7ab793c371aece4",
+      "sha256_after": "38c0c30b40127eb8b7f6caf0647fd6e28c379222f9b8ef4dd7ab793c371aece4",
+      "modified": false,
+      "title": "仿真 QMT SDK 全链路无感替换方案与验收标准"
+    },
+    {
+      "path": "docs/realtime/20260922_内网免证书实时行情接入与验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "453493625cf6f6610f63463be8a09a3b7070cb61cf67e86775db7b01037ab11f",
+      "sha256_after": "69956079505a89c57ace97091e5b071a384acc33b77e81b4b3c10eb686cf3ba9",
+      "modified": true,
+      "title": "内网免证书实时行情接入与验收"
+    },
+    {
+      "path": "docs/realtime/20260922_实时行情消费者接口与验收手册_v2.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "f6878745138c3a4c3c64f6d22688b50a49e42b6faf4485316b39933129d1c71b",
+      "sha256_after": "f98a39a70e2a003b04273902e4bd08a5eb02a2edf52fcdbb1585521ad4f8b3c7",
+      "modified": true,
+      "title": "实时行情消费者接口与验收手册 v2"
+    },
+    {
+      "path": "docs/realtime/20260922_消费者反馈优化修改与验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "8a41ec8328b4d1d7e339b2cc2eb9fef80552e747813a767deb6e611e84ccd3cc",
+      "sha256_after": "8a41ec8328b4d1d7e339b2cc2eb9fef80552e747813a767deb6e611e84ccd3cc",
+      "modified": false,
+      "title": "消费者反馈优化修改与验收标准"
+    },
+    {
+      "path": "docs/realtime/20260924_真实行情消费者测试整改方案与分阶段验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "6282039b23cffbd08c84b5b307568514120a153b97973414f4ec7ff529167a16",
+      "sha256_after": "6282039b23cffbd08c84b5b307568514120a153b97973414f4ec7ff529167a16",
+      "modified": false,
+      "title": "2026-09-24 真实行情消费者测试整改方案与分阶段验收标准"
+    },
+    {
+      "path": "docs/realtime/20260928_QMT_OOM断流恢复修复与部署验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "649d4eeeb7a049772facf8c85ca1a933db5f61398bb4cc8e49799ba302e6ccb5",
+      "sha256_after": "649d4eeeb7a049772facf8c85ca1a933db5f61398bb4cc8e49799ba302e6ccb5",
+      "modified": false,
+      "title": "2026-09-28 QMT OOM 断流恢复修复与部署验收"
+    },
+    {
+      "path": "docs/realtime/20260928_新版实时行情消费者接入手册.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "9ef7b530431476405d2dbf7f9c5a029c02316387c33c99d7a497937fb65caa5c",
+      "sha256_after": "9b4339b8a16db1c9fb0e76a1637f319be5da1f07a607aa5f52b4e85d06ec6889",
+      "modified": true,
+      "title": "新版实时行情消费者接入手册（仅新接口）"
+    },
+    {
+      "path": "docs/realtime/20260929_七路WS同机故障隔离与部署验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "1869df4d6d8c956f00cfeaefa10f89cee96301984b816a292e017ed3c0a69df2",
+      "sha256_after": "1869df4d6d8c956f00cfeaefa10f89cee96301984b816a292e017ed3c0a69df2",
+      "modified": false,
+      "title": "七路 WS 同机故障隔离与部署验收"
+    },
+    {
+      "path": "docs/realtime/20260929_企微告警局部部署验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "383040d71d4354d9a75ac902c2649c6cc4e94e7bd17e47b1d0b90f2b1ebc26a5",
+      "sha256_after": "383040d71d4354d9a75ac902c2649c6cc4e94e7bd17e47b1d0b90f2b1ebc26a5",
+      "modified": false,
+      "title": "2026-09-29 企业微信告警局部部署验收"
+    },
+    {
+      "path": "docs/realtime/20260929_原始四路WS完整旧协议与功能隔离整改验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "18fbc4fcb5286dd72b5aa0621f5d8fd459bcbd1d8c1804c90dda9b11993eee1d",
+      "sha256_after": "18fbc4fcb5286dd72b5aa0621f5d8fd459bcbd1d8c1804c90dda9b11993eee1d",
+      "modified": false,
+      "title": "原始四路 WS 完整旧协议与功能隔离整改验收"
+    },
+    {
+      "path": "docs/realtime/20260929_四路原始Poller_WS隔离整改与验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "3649bc7abc56ab829dc21b58d74e6a7791ebf38e614ed9ae923747181162f50f",
+      "sha256_after": "3649bc7abc56ab829dc21b58d74e6a7791ebf38e614ed9ae923747181162f50f",
+      "modified": false,
+      "title": "四路原始 QMT Poller WS 故障隔离整改与验收"
+    },
+    {
+      "path": "docs/realtime/20260929_四路原始QMT_WS消费者说明.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "1fec790f5fe9011146b66bacf48d2ec87a9c5716c1f346f984ee4ebb44018c90",
+      "sha256_after": "43075f142ba9acd51535b7c050c537953033557d9011c63e012f1be7d12e8664",
+      "modified": true,
+      "title": "四路原始 QMT WS 消费者说明"
+    },
+    {
+      "path": "docs/realtime/20260929_夜间隔离监控与冷查询部署验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "7f9f25f6f15c73c6c85face51d00a7d3f02ee31c71ea4abdce64925ceba5f5d6",
+      "sha256_after": "7f9f25f6f15c73c6c85face51d00a7d3f02ee31c71ea4abdce64925ceba5f5d6",
+      "modified": false,
+      "title": "2026-09-29 夜间隔离、监控与冷查询部署验收"
+    },
+    {
+      "path": "docs/realtime/20260929_延时门禁与五倍容量整改实施及验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "c6ba804edea39f5ac6f478defb9f108392ce14724fe08bdfb89963a2a586418b",
+      "sha256_after": "c6ba804edea39f5ac6f478defb9f108392ce14724fe08bdfb89963a2a586418b",
+      "modified": false,
+      "title": "延时门禁与五倍容量整改实施及验收标准"
+    },
+    {
+      "path": "docs/realtime/20260929_开盘前冷补取与告警最小影响热修复.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "f657b90794c3dd4300f23d169d7801b38032ed6a1c8346a2eec5484c683101c8",
+      "sha256_after": "f657b90794c3dd4300f23d169d7801b38032ed6a1c8346a2eec5484c683101c8",
+      "modified": false,
+      "title": "开盘前冷补取与告警最小影响热修复"
+    },
+    {
+      "path": "docs/realtime/20260929_生产WS优先的压测禁跑边界与验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "7862f3fafa9d0cc4a5cc7a8314d912fc9a2a81896ae44d7e340722d29d5531c1",
+      "sha256_after": "7862f3fafa9d0cc4a5cc7a8314d912fc9a2a81896ae44d7e340722d29d5531c1",
+      "modified": false,
+      "title": "生产 WS 优先：五倍容量测试边界与验收"
+    },
+    {
+      "path": "docs/realtime/20260930_开盘竞价选源修复_未部署.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "cd72d668e851cd05b298e0bc4a75e5f8dd457cc9e1e1784d0d8cca66f423004e",
+      "sha256_after": "cd72d668e851cd05b298e0bc4a75e5f8dd457cc9e1e1784d0d8cca66f423004e",
+      "modified": false,
+      "title": "开盘竞价选源修复（仅代码提交，未部署）"
+    },
+    {
+      "path": "docs/realtime/20260930_盘后优化开发与验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "46313b18f81ddb3edf6429c4bccc555cb238ca1676fd0d741602151b217ed1a6",
+      "sha256_after": "46313b18f81ddb3edf6429c4bccc555cb238ca1676fd0d741602151b217ed1a6",
+      "modified": false,
+      "title": "数据中台盘后优化开发与验收"
+    },
+    {
+      "path": "docs/realtime/20261008_数据中台优化开发与验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "734551255cefce5fedd07e19744b9da45f04e8cb2d4b2ed6f07fcaf34608a724",
+      "sha256_after": "734551255cefce5fedd07e19744b9da45f04e8cb2d4b2ed6f07fcaf34608a724",
+      "modified": false,
+      "title": "数据中台优化开发与验收方案"
+    },
+    {
+      "path": "docs/realtime/20261008_测试员补充取证与复验任务单.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "afde278f0086881a703863ba903731e6a76de0ac1864d1be841e6331fdf38e70",
+      "sha256_after": "afde278f0086881a703863ba903731e6a76de0ac1864d1be841e6331fdf38e70",
+      "modified": false,
+      "title": "数据中台补充取证与复验任务单（测试员执行版）"
+    },
+    {
+      "path": "docs/realtime/20261009_下午验收修复与Mock验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "f2b256626976182ba68d7064474c1e0b29aca0a06e42a36fc83f682ad257af9c",
+      "sha256_after": "f2b256626976182ba68d7064474c1e0b29aca0a06e42a36fc83f682ad257af9c",
+      "modified": false,
+      "title": "2026-10-09 下午验收问题修复与 Mock 验收记录"
+    },
+    {
+      "path": "docs/realtime/20261009_测试脚本开发与执行验收规范.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "a0f93ced0f0d712a52c1a798406d6440376d996379857c396631a6167dfc08f6",
+      "sha256_after": "a0f93ced0f0d712a52c1a798406d6440376d996379857c396631a6167dfc08f6",
+      "modified": false,
+      "title": "数据中台测试脚本开发与执行验收规范（测试员交付版）"
+    },
+    {
+      "path": "docs/realtime/20261010_新版消费者验收标准与本机执行手册.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "78cefe1f80d3faea1bbffdb086d9f5792668d10dedefb2569c86a351eb3439cc",
+      "sha256_after": "78cefe1f80d3faea1bbffdb086d9f5792668d10dedefb2569c86a351eb3439cc",
+      "modified": false,
+      "title": "新版消费者验收标准与本机执行手册"
+    },
+    {
+      "path": "docs/realtime/20261012_本地修复与Mock验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "91305c5584b138e695798f8b771b9b59f9a3a61f88f6c7b9c667a35c17affc09",
+      "sha256_after": "91305c5584b138e695798f8b771b9b59f9a3a61f88f6c7b9c667a35c17affc09",
+      "modified": false,
+      "title": "2026-10-12 本地修复与 Mock 验收记录"
+    },
+    {
+      "path": "docs/realtime/20261013_开源借鉴与渐进优化实施及验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "fca92c390efe87f64219e16afa0aa03655399b52f927c1fedda1dcdcdfd90606",
+      "sha256_after": "fca92c390efe87f64219e16afa0aa03655399b52f927c1fedda1dcdcdfd90606",
+      "modified": false,
+      "title": "数据中台开源借鉴与渐进优化实施及验收方案"
+    },
+    {
+      "path": "docs/realtime/20261013_渐进优化实施记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "f557454fefd326bbc4ea6875df864a5845c4f917ebdbcf0fd330d484d78124bc",
+      "sha256_after": "f557454fefd326bbc4ea6875df864a5845c4f917ebdbcf0fd330d484d78124bc",
+      "modified": false,
+      "title": "2026-10-13 渐进优化实施记录"
+    },
+    {
+      "path": "docs/realtime/20261014_G00收盘后服务器只读验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "484040f66f1289d39756d74742a5cdd1403a8fe7325d67352b601a30fda706a9",
+      "sha256_after": "484040f66f1289d39756d74742a5cdd1403a8fe7325d67352b601a30fda706a9",
+      "modified": false,
+      "title": "G00 收盘后服务器只读验收记录"
+    },
+    {
+      "path": "docs/realtime/20261014_按接口与功能串行修复步骤及验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "c5f7c80db7be044b7d111efc45ff5c6d93e5df51cc2bd171391d45aca43b6f98",
+      "sha256_after": "c5f7c80db7be044b7d111efc45ff5c6d93e5df51cc2bd171391d45aca43b6f98",
+      "modified": false,
+      "title": "数据中台按接口与功能串行修复步骤及验收标准"
+    },
+    {
+      "path": "docs/realtime/20261015_G13逐组件版本监控与隔离验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "4575ee8d843996d636f21c635c89b408ab3a7227a4e6153a26220d3c2413041b",
+      "sha256_after": "4575ee8d843996d636f21c635c89b408ab3a7227a4e6153a26220d3c2413041b",
+      "modified": false,
+      "title": "G13 逐组件版本监控与隔离验收"
+    },
+    {
+      "path": "docs/realtime/20261015_内部延迟1000微秒合同与监控判定.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "e43c4605481ad66c403f3c38b73eaff33bc9da3940498d65c237fed92a6b2acd",
+      "sha256_after": "e43c4605481ad66c403f3c38b73eaff33bc9da3940498d65c237fed92a6b2acd",
+      "modified": false,
+      "title": "内部延迟合同修订与监控判定"
+    },
+    {
+      "path": "docs/realtime/20261015_数据中台优化本地完成与生产发布验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "da69ed67ebfb03fb04ef488c22c7bd5142fe8a8e5878326cb7b5fb154b764951",
+      "sha256_after": "da69ed67ebfb03fb04ef488c22c7bd5142fe8a8e5878326cb7b5fb154b764951",
+      "modified": false,
+      "title": "2026-10-15 数据中台优化本地完成与生产发布验收方案"
+    },
+    {
+      "path": "docs/realtime/20261017_G00后串行验收预编写与启用说明.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "2d672b5e76fd986bf716fdb09e4443e104e57327306f7a618ce03ae63e2da0ae",
+      "sha256_after": "2d672b5e76fd986bf716fdb09e4443e104e57327306f7a618ce03ae63e2da0ae",
+      "modified": false,
+      "title": "G00 后串行验收预编写与启用说明"
+    },
+    {
+      "path": "docs/realtime/20261017_四路原始WS封存数据离线打桩验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "2b1014df658423adbef5e0676c7deb017876eab047e228ca2f2c9e2767465a24",
+      "sha256_after": "2b1014df658423adbef5e0676c7deb017876eab047e228ca2f2c9e2767465a24",
+      "modified": false,
+      "title": "四路原始 WS 封存数据离线打桩验收记录"
+    },
+    {
+      "path": "docs/realtime/20261019_G00剩余项修复与逐步验收执行文档.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "5a78e73071320046bb358abde7327288b5ff5dd6a5ae500531ec3ae49dd5801f",
+      "sha256_after": "5a78e73071320046bb358abde7327288b5ff5dd6a5ae500531ec3ae49dd5801f",
+      "modified": false,
+      "title": "G00 剩余项修复与逐步验收执行文档"
+    },
+    {
+      "path": "docs/realtime/20261019_数据中台消费者接口调用手册.md",
+      "category": "current_consumer_contract",
+      "sha256_before": "550e8588adef7ade1a1a8452be84d6fec254b810547d2d9afb4a486c3805905a",
+      "sha256_after": "bde6cf227a70d9607b91ed32588b190b6230ac630b855232baa19d341d75c948",
+      "modified": true,
+      "title": "数据中台消费者接口调用手册"
+    },
+    {
+      "path": "docs/realtime/20261019_订阅清单切换与恢复验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "6e486f3e3c566ce7801179936c3d6325f4ca6bc7eb8ed42b898706a4029c16b6",
+      "sha256_after": "6e486f3e3c566ce7801179936c3d6325f4ca6bc7eb8ed42b898706a4029c16b6",
+      "modified": false,
+      "title": "2026-10-19 订阅清单切换与恢复验收记录"
+    },
+    {
+      "path": "docs/realtime/20261021_L2实时热路径性能优化实施与逐步验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "84eb3ee5da0d7b6b3f3ebe560143ca5b50e70e6fba7fbac2b4dbdb8ae9d0afdb",
+      "sha256_after": "84eb3ee5da0d7b6b3f3ebe560143ca5b50e70e6fba7fbac2b4dbdb8ae9d0afdb",
+      "modified": false,
+      "title": "L2 实时热路径性能优化实施与逐步验收方案"
+    },
+    {
+      "path": "docs/realtime/20261021_L2性能优化逐步执行与验收记录模板.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "e375b95e693f06dc7c2b367c65ac28a9a999cf4bb6dafa0dc1fd52582d023b94",
+      "sha256_after": "e375b95e693f06dc7c2b367c65ac28a9a999cf4bb6dafa0dc1fd52582d023b94",
+      "modified": false,
+      "title": "L2 性能优化逐步执行与验收记录模板"
+    },
+    {
+      "path": "docs/realtime/20261023_公共Book千只标的扩容代码实施与逐步验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "355f0a647c8a063907952909d8dcd9af581326a8f4b362f0f3a358a7a01a0fd0",
+      "sha256_after": "355f0a647c8a063907952909d8dcd9af581326a8f4b362f0f3a358a7a01a0fd0",
+      "modified": false,
+      "title": "公共 Book 千只标的扩容代码实施与逐步验收方案"
+    },
+    {
+      "path": "docs/realtime/20261023_公共Book扩容逐步执行与验收记录模板.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "f600d989649c5754725131b33462fbe689991cc33dd5a00cf8f144ffb0d663af",
+      "sha256_after": "f600d989649c5754725131b33462fbe689991cc33dd5a00cf8f144ffb0d663af",
+      "modified": false,
+      "title": "公共 Book 扩容逐步执行与验收记录模板"
+    },
+    {
+      "path": "docs/realtime/20261026_archive_worker_OOM_修复与部署验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "e3f455c6cfff7c1cd4d05cf6432e5703433cdc6edb52c5e84f6cbd229f2a1ac4",
+      "sha256_after": "e3f455c6cfff7c1cd4d05cf6432e5703433cdc6edb52c5e84f6cbd229f2a1ac4",
+      "modified": false,
+      "title": "2026-10-26 archive worker OOM 修复与部署验收记录"
+    },
+    {
+      "path": "docs/realtime/20261029_L1_L2全链路分离与L1多周期K线实施验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "e7bdf61d2199354fc82450bf8c46cdaea96b072fe2cb6518f48510c134281da1",
+      "sha256_after": "e7bdf61d2199354fc82450bf8c46cdaea96b072fe2cb6518f48510c134281da1",
+      "modified": false,
+      "title": "L1/L2 全链路分离与 L1 多周期 K 线实施验收方案"
+    },
+    {
+      "path": "docs/realtime/20261029_L1_L2分离逐步执行与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "00297e06384393f22ab69eb4b4631f434218bfb760a41dca23d6617c65ba0cde",
+      "sha256_after": "00297e06384393f22ab69eb4b4631f434218bfb760a41dca23d6617c65ba0cde",
+      "modified": false,
+      "title": "L1/L2 分离逐步执行与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261030_L1接入与分钟K线实时计算代码修改及逐步验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "b66ad2b1b0b3ff12822c5e4b6ab9e6772c5f220e32fd29d23f3b958169f1ae41",
+      "sha256_after": "b66ad2b1b0b3ff12822c5e4b6ab9e6772c5f220e32fd29d23f3b958169f1ae41",
+      "modified": false,
+      "title": "L1 接入与分钟 K 线实时计算：代码修改及逐步验收方案"
+    },
+    {
+      "path": "docs/realtime/20261031_L1实时架构逐步执行与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "1b78bc1cb0910d95e6ed8ac1adf93d59bd94f26d6301074cc3e1065cdebc4c7e",
+      "sha256_after": "1b78bc1cb0910d95e6ed8ac1adf93d59bd94f26d6301074cc3e1065cdebc4c7e",
+      "modified": false,
+      "title": "L1 实时架构逐步执行与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261031_L2实时Book与原始接口设计及阶段验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "b1a834fd6c267d6112e23a6c6b31a3cd6f429927da62bba7e979ea9860b1c2fe",
+      "sha256_after": "b1a834fd6c267d6112e23a6c6b31a3cd6f429927da62bba7e979ea9860b1c2fe",
+      "modified": false,
+      "title": "L2 实时 Book、原始接口与分阶段验收方案"
+    },
+    {
+      "path": "docs/realtime/20261031_L2实时架构逐步执行与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "94c790c01cc1875684fad763aaf2fe401b4aa9e80385c596a7a25746654008d0",
+      "sha256_after": "94c790c01cc1875684fad763aaf2fe401b4aa9e80385c596a7a25746654008d0",
+      "modified": false,
+      "title": "L2 实时架构逐步执行与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261102_L1L2分离架构推送前交付清单.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "aa53deed8be99517ea7e36704d3f53e5acbad5b1c209d5dcab6f18405230f8ac",
+      "sha256_after": "aa53deed8be99517ea7e36704d3f53e5acbad5b1c209d5dcab6f18405230f8ac",
+      "modified": false,
+      "title": "L1/L2 分离架构推送前交付清单"
+    },
+    {
+      "path": "docs/realtime/20261102_L1L2分离架构生产部署与次日验收安排.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "19deab697a0d58c53357a737b21212e89214914e2b068430be39310582e39945",
+      "sha256_after": "19deab697a0d58c53357a737b21212e89214914e2b068430be39310582e39945",
+      "modified": false,
+      "title": "L1/L2 分离架构生产部署与次日验收安排"
+    },
+    {
+      "path": "docs/realtime/20261104_验收未通过项代码修复与逐步验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "39ff43f188d38fab0424cc1f7c1c7d5a74ee593ff0d005c7bf642ec5c81d0bbb",
+      "sha256_after": "39ff43f188d38fab0424cc1f7c1c7d5a74ee593ff0d005c7bf642ec5c81d0bbb",
+      "modified": false,
+      "title": "数据中台验收未通过项代码修复与逐步验收方案"
+    },
+    {
+      "path": "docs/realtime/20261104_验收未通过项修复执行与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "faf1d6f4b347ba536f6eec38da2f0c8c2f48929260f91f935ef3ce1cf77bd431",
+      "sha256_after": "faf1d6f4b347ba536f6eec38da2f0c8c2f48929260f91f935ef3ce1cf77bd431",
+      "modified": false,
+      "title": "数据中台验收未通过项修复执行与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261105_上午问题修复与下午验收执行记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "6a6790b21a5783e2a9f29e17e643240ec86ea0c95a1db46be8dc9924237ab0ac",
+      "sha256_after": "6a6790b21a5783e2a9f29e17e643240ec86ea0c95a1db46be8dc9924237ab0ac",
+      "modified": false,
+      "title": "2026-11-05 上午问题修复与下午验收执行记录"
+    },
+    {
+      "path": "docs/realtime/20261105_实时热路径六项优化代码修改与逐步验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "5f611f3c26e42f32f5c558e0edde2c8b36a01b2335d410f103d83be4f7d3c0b5",
+      "sha256_after": "5f611f3c26e42f32f5c558e0edde2c8b36a01b2335d410f103d83be4f7d3c0b5",
+      "modified": false,
+      "title": "实时热路径六项优化代码修改与逐步验收方案"
+    },
+    {
+      "path": "docs/realtime/20261105_实时热路径六项优化执行与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "e1ded58df8d6ef1373e00c4e46462876c04ddcd2215d75816c42846bc05a65fc",
+      "sha256_after": "e1ded58df8d6ef1373e00c4e46462876c04ddcd2215d75816c42846bc05a65fc",
+      "modified": false,
+      "title": "实时热路径六项优化执行与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261106_L1启动握手修复与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "5b3229247c7515835b312711c0b34703303fa7095d93f7369810369a5a237c1a",
+      "sha256_after": "5b3229247c7515835b312711c0b34703303fa7095d93f7369810369a5a237c1a",
+      "modified": false,
+      "title": "L1启动握手修复与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261106_L2Book代码优化与离线验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "2dab17a93a61c093b96601b76ed9f2feaff2e5aa0aa44e2ed1178074368c0e92",
+      "sha256_after": "2dab17a93a61c093b96601b76ed9f2feaff2e5aa0aa44e2ed1178074368c0e92",
+      "modified": false,
+      "title": "L2 Book代码优化与离线验收记录"
+    },
+    {
+      "path": "docs/realtime/20261106_L2Book质量修复方案与逐步验收标准.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "52018a6c27a0acea333633d24ea02bbf27dffe3100d3a2f423678cb5fc88ecfe",
+      "sha256_after": "52018a6c27a0acea333633d24ea02bbf27dffe3100d3a2f423678cb5fc88ecfe",
+      "modified": false,
+      "title": "L2 Book质量修复方案与逐步验收标准"
+    },
+    {
+      "path": "docs/realtime/20261106_L2原始字段单位标准与实测依据.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "67d158842cbd0325062d9ce53b343458dd13a816ad3cf85ee3cf08621ae49c3f",
+      "sha256_after": "67d158842cbd0325062d9ce53b343458dd13a816ad3cf85ee3cf08621ae49c3f",
+      "modified": false,
+      "title": "L2原始字段单位标准与实测依据"
+    },
+    {
+      "path": "docs/realtime/20261106_QMT每日内存回收修复与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "5a967ee65944a64f9d66ed590b1c14bf04e34798a4f16391c6a25d332722ba2f",
+      "sha256_after": "5a967ee65944a64f9d66ed590b1c14bf04e34798a4f16391c6a25d332722ba2f",
+      "modified": false,
+      "title": "QMT每日内存回收修复与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261106_迅投数据字典全目录检索与实时接口格式对照.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "a5b7e5f2d814ea493eb7bfaa2f9eca29ecf226a59886f11076285b70b46bd4b2",
+      "sha256_after": "a5b7e5f2d814ea493eb7bfaa2f9eca29ecf226a59886f11076285b70b46bd4b2",
+      "modified": false,
+      "title": "迅投数据字典全目录检索与实时接口格式对照"
+    },
+    {
+      "path": "docs/realtime/20261107_L2单位与时间切面推断及待确认决策.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "bf300afaf0faa2468b39f7760862c2343bcf54280a3be14e0dd4958efd25dbbb",
+      "sha256_after": "bf300afaf0faa2468b39f7760862c2343bcf54280a3be14e0dd4958efd25dbbb",
+      "modified": false,
+      "title": "L2单位与时间切面推断及确认决策"
+    },
+    {
+      "path": "docs/realtime/20261107_L2单位合同代码实施与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "70f4042031ee0007d5d96b7a2e2e25ebf4a434bc51db555faf216d55f9e26d58",
+      "sha256_after": "70f4042031ee0007d5d96b7a2e2e25ebf4a434bc51db555faf216d55f9e26d58",
+      "modified": false,
+      "title": "L2单位合同代码实施与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261107_L2单位合同生产部署与后验记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "9db7f14971875e2b2e0967646a260bef40e3e52ab46ead2673a0d41bfe33af8f",
+      "sha256_after": "9db7f14971875e2b2e0967646a260bef40e3e52ab46ead2673a0d41bfe33af8f",
+      "modified": false,
+      "title": "L2单位合同生产部署与后验记录"
+    },
+    {
+      "path": "docs/realtime/20261109_四网关生产接口与部署验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "2beb802511d2f8717fd105a2ac6cbf1093ddf25aceb8b26e08d095b5dc89a793",
+      "sha256_after": "2beb802511d2f8717fd105a2ac6cbf1093ddf25aceb8b26e08d095b5dc89a793",
+      "modified": false,
+      "title": "四网关生产接口与部署验收记录"
+    },
+    {
+      "path": "docs/realtime/20261109_实时热路径C++评估与开源项目借鉴.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "bfd9e44ba7a747e593df21278874a30f236796da79342409915745526f80f514",
+      "sha256_after": "bfd9e44ba7a747e593df21278874a30f236796da79342409915745526f80f514",
+      "modified": false,
+      "title": "实时热路径C++评估与开源项目借鉴"
+    },
+    {
+      "path": "docs/realtime/20261109_未通过接口优化代码实施与逐步验收方案.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "bc7a08e3d97ece651186fe80fe6df6bacbc621789e8b620986db80a5c5a4e8ff",
+      "sha256_after": "3c52d40e5d75cbf6da5f617c60710ed323ba3980bc3fe7bffe32b7bfc1bad54e",
+      "modified": true,
+      "title": "未通过接口优化代码实施与逐步验收方案"
+    },
+    {
+      "path": "docs/realtime/20261109_未通过接口优化逐步执行与验收记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "4232540c4070071064b9cff9b8370cefa3e95c2c5ed85649fddff892c2c98e85",
+      "sha256_after": "1d1a0ba2d5df62a40e259863c18318dc04b2b0e2c3409473c1b289326ee2ced6",
+      "modified": true,
+      "title": "未通过接口优化逐步执行与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261109_精确延迟与缺口归因实施验收.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "731c72a58701199e2af9cfcff85b0fb4e6c8a96f2f318e6150d99d2ec1abd92d",
+      "sha256_after": "731c72a58701199e2af9cfcff85b0fb4e6c8a96f2f318e6150d99d2ec1abd92d",
+      "modified": false,
+      "title": "精确延迟与缺口归因：实施及验收"
+    },
+    {
+      "path": "docs/realtime/20261109_精确归因版本部署与实时状态重置记录.md",
+      "category": "historical_contract_design_or_unique_record",
+      "sha256_before": "c25c6133e010f819cdec13f5ffb1ae63ae7848086b9a6c9946da3f031b7fd33a",
+      "sha256_after": "c25c6133e010f819cdec13f5ffb1ae63ae7848086b9a6c9946da3f031b7fd33a",
+      "modified": false,
+      "title": "精确归因版本部署、实时状态重置与明日验收"
+    },
+    {
+      "path": "docs/realtime/20261110_0850实时缓存二次清理实施与验收记录.md",
+      "category": "current_specific_record",
+      "sha256_before": "3fc211141b4787dce6d6e75d8f9170f11ac85aaed6d534ce945bccb94ed14f1d",
+      "sha256_after": "a88d2422ed00ca270d494fbeefd0b4f6a833611fb706a936dca4b3ffa9704889",
+      "modified": true,
+      "title": "每日08:50实时缓存二次清理"
+    },
+    {
+      "path": "docs/realtime/20261110_L2源时间唯一规则修复与验收记录.md",
+      "category": "current_specific_record",
+      "sha256_before": "411da5b50c6ce522c79818c9a970176b472b8e7239a7cd811e09ee8aca0881ba",
+      "sha256_after": "411da5b50c6ce522c79818c9a970176b472b8e7239a7cd811e09ee8aca0881ba",
+      "modified": false,
+      "title": "2026-11-10 L2源时间唯一规则修复与验收记录"
+    },
+    {
+      "path": "docs/realtime/20261110_首根高周期Bar缺失定位与修复记录.md",
+      "category": "current_specific_record",
+      "sha256_before": "b0039f78221ee64bde1862c56ca2a8b0cf7e113232c9217f5ef899441d12715e",
+      "sha256_after": "b0039f78221ee64bde1862c56ca2a8b0cf7e113232c9217f5ef899441d12715e",
+      "modified": false,
+      "title": "2026-11-10 首根高周期 Bar 缺失定位与修复记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260821_step01_contract_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "aa486b9878659c79e0f61c424a1f079624f06b77940480048a61af29db609e2e",
+      "sha256_after": "aa486b9878659c79e0f61c424a1f079624f06b77940480048a61af29db609e2e",
+      "modified": false,
+      "title": "Step 1 实时原始事实合同预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260821_step02_sealed_replay_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "803f7e3c0841b73c05d00dd67c922def75dd200a500fbe011a9faf6b71326588",
+      "sha256_after": "803f7e3c0841b73c05d00dd67c922def75dd200a500fbe011a9faf6b71326588",
+      "modified": false,
+      "title": "Step 2 封口原始事实回放预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260821_step03_owner_guard_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "c6e448559d0b4e35ee27fd6306ec0d5d537fcc4990b168c04179259a8c327893",
+      "sha256_after": "c6e448559d0b4e35ee27fd6306ec0d5d537fcc4990b168c04179259a8c327893",
+      "modified": false,
+      "title": "Step 3 运行模式、Owner Guard 与回调端口预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step04_native_ingress_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "01fba7a16d95ffeb6797902661a0dc31504a8e29e8e127710dcb0653dc4868a2",
+      "sha256_after": "01fba7a16d95ffeb6797902661a0dc31504a8e29e8e127710dcb0653dc4868a2",
+      "modified": false,
+      "title": "Step 4 原生 ingress 基础设施预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step05_owner_lifecycle_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "70f99fbad0bab6fd5bfbf1021f8009aa499916e6bbad4c97f681308e9c5ab0f8",
+      "sha256_after": "70f99fbad0bab6fd5bfbf1021f8009aa499916e6bbad4c97f681308e9c5ab0f8",
+      "modified": false,
+      "title": "Step 5 Owner 生命周期预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step06_callback_freeze_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "51629d54e7f61000c480f763dc2719b1ea20ac1acb3e1668b33bf941c50fa583",
+      "sha256_after": "51629d54e7f61000c480f763dc2719b1ea20ac1acb3e1668b33bf941c50fa583",
+      "modified": false,
+      "title": "Step 6 Callback 冻结与四 lane 分发预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step07_raw_realtime_registry_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "1f0358c20fb58e0c621c6524c33e79919ccce79d2f5ef6e1a348782cc74f6c42",
+      "sha256_after": "1f0358c20fb58e0c621c6524c33e79919ccce79d2f5ef6e1a348782cc74f6c42",
+      "modified": false,
+      "title": "Step 7 原始 Registry 与受控诊断预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step08_raw_cold_handoff_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "608454c7d44334e432dbb215c4afc4cb41b97d7e4d761d94827aca8ac481430e",
+      "sha256_after": "608454c7d44334e432dbb215c4afc4cb41b97d7e4d761d94827aca8ac481430e",
+      "modified": false,
+      "title": "Step 8 raw-cold 异步 handoff 预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step09_raw_cold_recovery_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "eefb286e1a2d89b393ad722b0ab63cb5ba3db61664531104257f6ae2d9aa5b2c",
+      "sha256_after": "eefb286e1a2d89b393ad722b0ab63cb5ba3db61664531104257f6ae2d9aa5b2c",
+      "modified": false,
+      "title": "Step 9 raw-cold 文件、核验与恢复预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step10_runtime_resources_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "2d4e2cd470ab7141ec9bd82a37b235cc54a8c977b4816a9890640d6282e58b7e",
+      "sha256_after": "2d4e2cd470ab7141ec9bd82a37b235cc54a8c977b4816a9890640d6282e58b7e",
+      "modified": false,
+      "title": "Step 10 运行时健康、资源与 systemd 模板预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260822_step11_raw_fact_replay_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "7048dcf8b02abd290a0d09f8050d77b284644de6dd8829d93c8ce1c47960bb6e",
+      "sha256_after": "7048dcf8b02abd290a0d09f8050d77b284644de6dd8829d93c8ce1c47960bb6e",
+      "modified": false,
+      "title": "Step 11 端到端离线原始事实回放与虚拟 soak 预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260903_ws_source_fit_latency_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "ebd887e401a6ff9866fa5809e0d65ed103f1acd8ea9226e204f322bc79140f46",
+      "sha256_after": "ebd887e401a6ff9866fa5809e0d65ed103f1acd8ea9226e204f322bc79140f46",
+      "modified": false,
+      "title": "WS source 替代与 L2 拟合延迟预验收报告"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_public_ws_security_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "18d59a3a8bc6ac683b1b6c8290712d7f151e8dee2d3ae4acf940dc843ee90da9",
+      "sha256_after": "18d59a3a8bc6ac683b1b6c8290712d7f151e8dee2d3ae4acf940dc843ee90da9",
+      "modified": false,
+      "title": "公共实时 WS 安全与限额预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_bar_calendar_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "9b73ab8fe31f83d21e28ada5d51a82160be92f6395ec5c17c8365c6e80d4d633",
+      "sha256_after": "9b73ab8fe31f83d21e28ada5d51a82160be92f6395ec5c17c8365c6e80d4d633",
+      "modified": false,
+      "title": "QMT bar 输入策略与交易时段预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_bar_checkpoint_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "254ca9ae7c992b883a340f83af86cffef9c0543da7b7043cc36f6dd8316c4697",
+      "sha256_after": "254ca9ae7c992b883a340f83af86cffef9c0543da7b7043cc36f6dd8316c4697",
+      "modified": false,
+      "title": "QMT bar checkpoint 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_bar_rollup_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "f1e9e4230f6985533034567c72ddec801a0894da67bc6258d148f83b39ef81ca",
+      "sha256_after": "f1e9e4230f6985533034567c72ddec801a0894da67bc6258d148f83b39ef81ca",
+      "modified": false,
+      "title": "QMT 1m 向高周期可恢复派生预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_calendar_manifest_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "c7684fffd1fd8baa9451c249813c861cd6a76f01bcba0d6bb49b71c5b828ff36",
+      "sha256_after": "c7684fffd1fd8baa9451c249813c861cd6a76f01bcba0d6bb49b71c5b828ff36",
+      "modified": false,
+      "title": "QMT 生产交易日历 manifest 门禁预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_calendar_scheduler_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "ec57cc9ddaf7c4ee31cb19d047adad39606d1df2e68543e115cd700e41a04055",
+      "sha256_after": "ec57cc9ddaf7c4ee31cb19d047adad39606d1df2e68543e115cd700e41a04055",
+      "modified": false,
+      "title": "QMT 2026 交易日历与 watermark scheduler 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_derived_offset_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "50d99d3504d18a884abb5f9e9415f8e54228b05e855bae848550f9989ddc78ab",
+      "sha256_after": "50d99d3504d18a884abb5f9e9415f8e54228b05e855bae848550f9989ddc78ab",
+      "modified": false,
+      "title": "QMT 持久派生 offset 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_l2_checkpoint_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "90678c863d945d5a8357f39bfdb96a6232f60e8a251f7fed5cfdb7d9ae4f7ec9",
+      "sha256_after": "90678c863d945d5a8357f39bfdb96a6232f60e8a251f7fed5cfdb7d9ae4f7ec9",
+      "modified": false,
+      "title": "QMT L2 checkpoint 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_l2_state_machine_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "3517e37d662f67389d1ab6a517504f763392d663fc8ee6f1476050c042a8e38f",
+      "sha256_after": "3517e37d662f67389d1ab6a517504f763392d663fc8ee6f1476050c042a8e38f",
+      "modified": false,
+      "title": "QMT L2 连续性状态机预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_only_scope_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "ea154925abb5b34eed0ebcbefe5ca7b00d22e40bf1c8fd9f90155bf1bb653cf8",
+      "sha256_after": "ea154925abb5b34eed0ebcbefe5ca7b00d22e40bf1c8fd9f90155bf1bb653cf8",
+      "modified": false,
+      "title": "QMT-only 实施范围门禁预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_persistent_resume_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "2726a0b3ea844861b9d1185ee78b3f1ce0d8290c7651b98d29a7301c380a8aa5",
+      "sha256_after": "2726a0b3ea844861b9d1185ee78b3f1ce0d8290c7651b98d29a7301c380a8aa5",
+      "modified": false,
+      "title": "QMT 三条公共 WS 持久 resume 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_raw_archive_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "aa777ecc4336c753b78f8bcf424660177cd1eb15889cfea8c8f03639e6e0d9fa",
+      "sha256_after": "aa777ecc4336c753b78f8bcf424660177cd1eb15889cfea8c8f03639e6e0d9fa",
+      "modified": false,
+      "title": "QMT 封口 WAL 冷归档预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_raw_fact_bridge_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "da4c2b29113a36dbd5f39bac3e4828379e213597a12d003cfc9cf6a1fe59bf82",
+      "sha256_after": "da4c2b29113a36dbd5f39bac3e4828379e213597a12d003cfc9cf6a1fe59bf82",
+      "modified": false,
+      "title": "QMT canonical Raw 到四 lane 原始事实桥接预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_raw_wal_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "50e7cdc7dad63aaad038c020172665f1af3c11ef91da14e2f76761db3ba6ec4e",
+      "sha256_after": "50e7cdc7dad63aaad038c020172665f1af3c11ef91da14e2f76761db3ba6ec4e",
+      "modified": false,
+      "title": "QMT raw 追加 WAL 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_raw_ws_retention_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "2d535abcdafdb76d4c4fdb6d8298213502223873832d5145b1f79ad29aaf5ce9",
+      "sha256_after": "2d535abcdafdb76d4c4fdb6d8298213502223873832d5145b1f79ad29aaf5ce9",
+      "modified": false,
+      "title": "QMT raw WS retention/resume 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_runtime_composition_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "c6c55d5520ca9fb3abeea3f498e621c815436269a509f54751e14f4b9885507a",
+      "sha256_after": "c6c55d5520ca9fb3abeea3f498e621c815436269a509f54751e14f4b9885507a",
+      "modified": false,
+      "title": "QMT 持久运行组合与 WS 拟合延时预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_wal_derived_recovery_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "3d5c8e53aca1f0cb880867a0d447e595b458e93926f6d21ca487d6895aac8005",
+      "sha256_after": "3d5c8e53aca1f0cb880867a0d447e595b458e93926f6d21ca487d6895aac8005",
+      "modified": false,
+      "title": "QMT 启动时 WAL 派生恢复预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_wal_idempotency_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "c261c7d5eda0d23b238f9879693f6130893e52c8a922aa6453231a14ae2d9fbc",
+      "sha256_after": "c261c7d5eda0d23b238f9879693f6130893e52c8a922aa6453231a14ae2d9fbc",
+      "modified": false,
+      "title": "QMT WAL 稳定幂等重送预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_wal_reclamation_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "5d45addc11028d8f48328da8256c461f70540926bd74cda9f30e03b4255d3686",
+      "sha256_after": "5d45addc11028d8f48328da8256c461f70540926bd74cda9f30e03b4255d3686",
+      "modified": false,
+      "title": "QMT WAL 安全回收与 sequence floor 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_wal_segments_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "bdc71d7e189fe3ca5dcb4c69b3a921917f50ff89fa380637ab4e88ae63cede11",
+      "sha256_after": "bdc71d7e189fe3ca5dcb4c69b3a921917f50ff89fa380637ab4e88ae63cede11",
+      "modified": false,
+      "title": "QMT WAL 有界分段预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_worker_runner_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "f3398aed90d430949cb41e6f0314c610e7bc631d917fc12b3bf11ed268c82626",
+      "sha256_after": "f3398aed90d430949cb41e6f0314c610e7bc631d917fc12b3bf11ed268c82626",
+      "modified": false,
+      "title": "QMT 后台 worker 生命周期预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_ws_capacity_fault_acceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "a13df254040b42c0762b884626516f09d1234c485935f0c21c5884716e40acfe",
+      "sha256_after": "a13df254040b42c0762b884626516f09d1234c485935f0c21c5884716e40acfe",
+      "modified": false,
+      "title": "QMT WS 替代源容量与故障验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260911_qmt_ws_raw_normalizer_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "fdac8a1e303e6839f6342e78f9cda77c93916dee8237d21d9ab02cc35d55edce",
+      "sha256_after": "fdac8a1e303e6839f6342e78f9cda77c93916dee8237d21d9ab02cc35d55edce",
+      "modified": false,
+      "title": "QMT WS 原始字段归一化预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_binary_live_wire_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "ac699a845806df23b606470dc845ff3a8bed1c2639da7961a84ce0a7f7eff050",
+      "sha256_after": "ac699a845806df23b606470dc845ff3a8bed1c2639da7961a84ce0a7f7eff050",
+      "modified": false,
+      "title": "QMT raw binary live wire 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_bounded_state_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "c5267be9ba88300fbcfe79c03be823cb2190e9d437b708f7e9553c069354ec10",
+      "sha256_after": "c5267be9ba88300fbcfe79c03be823cb2190e9d437b708f7e9553c069354ec10",
+      "modified": false,
+      "title": "QMT L2/bar 状态有界与索引预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_checkpoint_watermark_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "588a69731e7972b06fb0c5b25a74d011b9c258839f935bb4b13faaaf85f4a3b0",
+      "sha256_after": "588a69731e7972b06fb0c5b25a74d011b9c258839f935bb4b13faaaf85f4a3b0",
+      "modified": false,
+      "title": "QMT checkpoint journal watermark 连续恢复预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_cold_checkpoint_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "6f8be9d0155cd1ef4bbb209029052007b4ed9d47e55445b7a831eff32f737e87",
+      "sha256_after": "6f8be9d0155cd1ef4bbb209029052007b4ed9d47e55445b7a831eff32f737e87",
+      "modified": false,
+      "title": "QMT 冷路径 checkpoint 进程预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_executable_fault_resource_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "0f8aaeb7e5fe71b095db1e40622c87d986ac16d88a9df6caa4fe8e421a92e965",
+      "sha256_after": "0f8aaeb7e5fe71b095db1e40622c87d986ac16d88a9df6caa4fe8e421a92e965",
+      "modified": false,
+      "title": "QMT 可执行故障矩阵与资源平台预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_internal_live_fit_latency.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "1b084ff2fa704cb42d5ff577a6341e0c50a9df7ba0eecad2f62fdbe4ab1e7b9c",
+      "sha256_after": "1b084ff2fa704cb42d5ff577a6341e0c50a9df7ba0eecad2f62fdbe4ab1e7b9c",
+      "modified": false,
+      "title": "QMT 项目内部 live 拟合延时预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_linux_multiprocess_runner_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "8dcf295560af459e68af2c4ac35649b5de1b71ea2359b2063bea9ee340facdde",
+      "sha256_after": "8dcf295560af459e68af2c4ac35649b5de1b71ea2359b2063bea9ee340facdde",
+      "modified": false,
+      "title": "QMT Linux 多进程 WS 替代源 runner 预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_live_metrics_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "61e84e2f7b4c84bc5a0e76a4668a5b0c77db0bc6d49449f92c1aef816b7300de",
+      "sha256_after": "61e84e2f7b4c84bc5a0e76a4668a5b0c77db0bc6d49449f92c1aef816b7300de",
+      "modified": false,
+      "title": "QMT live 独立指标面预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_live_zmq_ws_capacity_fault_acceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "b12995be6dc5768c385006cb57b2d53e9f113b780ee7e13c39e4502367709afa",
+      "sha256_after": "b12995be6dc5768c385006cb57b2d53e9f113b780ee7e13c39e4502367709afa",
+      "modified": false,
+      "title": "QMT live ZMQ + WS 容量与故障预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_owner_binding_gate_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "b219e692397188a8dbca65d489819bd421c2f5b730a3fbace43c1e3c9b1e5f66",
+      "sha256_after": "b219e692397188a8dbca65d489819bd421c2f5b730a3fbace43c1e3c9b1e5f66",
+      "modified": false,
+      "title": "QMT 真实 binding owner lease 门禁预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_producer_sequence_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "92e7315a4bc368b1697f754df83c2e3dfbd694eb74ad48edb3770636acde5e8e",
+      "sha256_after": "92e7315a4bc368b1697f754df83c2e3dfbd694eb74ad48edb3770636acde5e8e",
+      "modified": false,
+      "title": "QMT live 生产副本序列一致性预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_recovery_ha_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "94b1fb5a48577d6a4ca71e42c8088327028b6fb3e5166d21d75f886a11a7b837",
+      "sha256_after": "94b1fb5a48577d6a4ca71e42c8088327028b6fb3e5166d21d75f886a11a7b837",
+      "modified": false,
+      "title": "QMT 恢复、高可用与滚动维护预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260912_qmt_stage7_accelerated_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "f5cc2dc03f818f2c23359df974cf63196e5ad68d2c1b986f94d36b921045619b",
+      "sha256_after": "f5cc2dc03f818f2c23359df974cf63196e5ad68d2c1b986f94d36b921045619b",
+      "modified": false,
+      "title": "QMT 第七阶段 WS 替代源加速预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260914_linux_legacy_runtime_inventory.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "32a7f7b14c2f51af7f66321c0eb030485b65fa69683f48b5aa1ae9020f36c84e",
+      "sha256_after": "32a7f7b14c2f51af7f66321c0eb030485b65fa69683f48b5aa1ae9020f36c84e",
+      "modified": false,
+      "title": "Linux 旧数据中台与 QMT SDK 只读现场清单"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260914_qmt_blue_green_rollback_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "af42a9f5c6ef13e43f19dca25064034adac595f3303b46dcddc62cee09d7cd2f",
+      "sha256_after": "af42a9f5c6ef13e43f19dca25064034adac595f3303b46dcddc62cee09d7cd2f",
+      "modified": false,
+      "title": "QMT 拟合热路径蓝绿回滚工程预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260914_qmt_cross_runtime_owner_guard_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "7dd173b9d3cdbe666142d862681bd6964ec0d0f8fa7216115770c7e13a6f0a96",
+      "sha256_after": "7dd173b9d3cdbe666142d862681bd6964ec0d0f8fa7216115770c7e13a6f0a96",
+      "modified": false,
+      "title": "QMT 跨运行域 owner guard 工程预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260914_qmt_real_binding_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "6acee54526f7476bdb32fa25633d33a215aa483b410a74c2a648f2d1f276b3f5",
+      "sha256_after": "6acee54526f7476bdb32fa25633d33a215aa483b410a74c2a648f2d1f276b3f5",
+      "modified": false,
+      "title": "QMT 真实 binding 工程预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260914_qmt_stage7_truncated_sample.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "5ada571a85359aa19be075e293e47422862657cf258134d7c38859e60d713c22",
+      "sha256_after": "5ada571a85359aa19be075e293e47422862657cf258134d7c38859e60d713c22",
+      "modified": false,
+      "title": "QMT 第七阶段截断样本验收记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260914_qmt_windows_source_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "a8c244c61a516aabb7b8fcd7d28f2f7fbe05fcc00b2bde8f594d63adbdd0423a",
+      "sha256_after": "a8c244c61a516aabb7b8fcd7d28f2f7fbe05fcc00b2bde8f594d63adbdd0423a",
+      "modified": false,
+      "title": "QMT Windows source 工程预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260915_linux_l2_final_preactivation_readiness.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "82fcd2d488a54ff1d76a6eb0c094420ee5a2598c93ef03497ba8ccced0f67f03",
+      "sha256_after": "82fcd2d488a54ff1d76a6eb0c094420ee5a2598c93ef03497ba8ccced0f67f03",
+      "modified": false,
+      "title": "Linux L2 最终预激活验收记录（不含真实行情验收）"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260915_qmt_raw_binary_server_acceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "33f2cb75d98a8e15ed229119feb1730deef7489277344da5e5fb3f53bf6fc433",
+      "sha256_after": "33f2cb75d98a8e15ed229119feb1730deef7489277344da5e5fb3f53bf6fc433",
+      "modified": false,
+      "title": "QMT raw 二进制帧服务器短时验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260916_QMT实时数据上线就绪验收.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "d3596a98d5f85a4cfe6efbced7f2977c5f7b5e8c4943daddbd0205cbfc848621",
+      "sha256_after": "d3596a98d5f85a4cfe6efbced7f2977c5f7b5e8c4943daddbd0205cbfc848621",
+      "modified": false,
+      "title": "QMT 实时数据上线就绪验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260917_WS热路径优先级与高可用修复部署验收.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "d15151158a71f91b481990cb0312e4b83617f4b6304763196a9757eaaafd5a2b",
+      "sha256_after": "d15151158a71f91b481990cb0312e4b83617f4b6304763196a9757eaaafd5a2b",
+      "modified": false,
+      "title": "WS 热路径优先级与高可用修复部署验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260922_realtime_consumer_contract_preacceptance.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "214b7b7693564b3a98e6ce4de55fcf3df9cf665d1bc5920464f10d42f15015d8",
+      "sha256_after": "214b7b7693564b3a98e6ce4de55fcf3df9cf665d1bc5920464f10d42f15015d8",
+      "modified": false,
+      "title": "2026-09-22 实时消费者合同本地预验收"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260928_消费者整改本地验收与热部署门禁.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "3dfaa7af579ab5b84bcdbd2a4ddbc2b73be8c4c8419fa851d819c85b4192800c",
+      "sha256_after": "3dfaa7af579ab5b84bcdbd2a4ddbc2b73be8c4c8419fa851d819c85b4192800c",
+      "modified": false,
+      "title": "2026-09-28 消费者整改：本地验收与热部署门禁"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260929_Flink隔离处置与延时门禁三轮通过.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "ea236db86d39d095da0a9e315bb6269c103a5883346025f9b36b91e49d62e3fa",
+      "sha256_after": "ea236db86d39d095da0a9e315bb6269c103a5883346025f9b36b91e49d62e3fa",
+      "modified": false,
+      "title": "Flink隔离处置与延时门禁三轮通过"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260929_即时真实行情隔离压测结果.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "4b37ab6ced804612e45be471079549ba1b55c1002a30964e49fddf8b019b7f83",
+      "sha256_after": "4b37ab6ced804612e45be471079549ba1b55c1002a30964e49fddf8b019b7f83",
+      "modified": false,
+      "title": "2026-09-29 即时真实行情隔离压测结果"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260929_实时隔离组件滚动部署与次日实盘待验.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "056ad563347eab24f2f15aba14f5d60872726998a62cf6787863502edfe3d04f",
+      "sha256_after": "056ad563347eab24f2f15aba14f5d60872726998a62cf6787863502edfe3d04f",
+      "modified": false,
+      "title": "2026-09-29 实时隔离组件滚动部署与次日实盘待验"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260929_延时门禁复测与外部CPU竞争阻断.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "1a9f92de2e27d43bf7d77e74c13159800109f0b31d212191c335dc911db9b996",
+      "sha256_after": "1a9f92de2e27d43bf7d77e74c13159800109f0b31d212191c335dc911db9b996",
+      "modified": false,
+      "title": "延时门禁复测与外部 CPU 竞争阻断"
+    },
+    {
+      "path": "docs/realtime/acceptance/20260929_收盘修复复测与生产发布阻断.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "1068a1b09ce30aaab59ecfb7803b237b3ba455188482f27764c0e8d142f59899",
+      "sha256_after": "1068a1b09ce30aaab59ecfb7803b237b3ba455188482f27764c0e8d142f59899",
+      "modified": false,
+      "title": "2026-09-29 收盘修复复测与生产发布阻断"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_L2-03_验收记录.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "05336cc68490e5ad1579042dbd07c1aca139ca2bd0aca0db804460be01d2b261",
+      "sha256_after": "05336cc68490e5ad1579042dbd07c1aca139ca2bd0aca0db804460be01d2b261",
+      "modified": false,
+      "title": "L2-03 验收记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_L2-04_验收记录.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "d596f71cc458546d1220ea1a2f3f8b65aad6509bc84bb8204f75ed9c352d85b9",
+      "sha256_after": "d596f71cc458546d1220ea1a2f3f8b65aad6509bc84bb8204f75ed9c352d85b9",
+      "modified": false,
+      "title": "L2-04 验收记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_L2-05_验收记录.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "b37853a81e119bbef24090ac3618cb1357033f755ecdb1481e039005464318d5",
+      "sha256_after": "b37853a81e119bbef24090ac3618cb1357033f755ecdb1481e039005464318d5",
+      "modified": false,
+      "title": "L2-05 验收记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_L2-06_验收记录.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "69669e3cb1db7d11d3292368a385979471c8ac663c203c77df9b4210f7554ea4",
+      "sha256_after": "69669e3cb1db7d11d3292368a385979471c8ac663c203c77df9b4210f7554ea4",
+      "modified": false,
+      "title": "L2-06 验收记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_g00_l2_01_latency_baseline.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "9228d1c95771fe7a0c00f1e8677760e07e163eb6afc799d4970d02fd1f345709",
+      "sha256_after": "9228d1c95771fe7a0c00f1e8677760e07e163eb6afc799d4970d02fd1f345709",
+      "modified": false,
+      "title": "L2-01 延迟基线封存与预验收记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_g00_l2_02_timestamp_audit.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "da9db1db59b3f0e9eb7e151e1bde34491fb864ee3903feca32e025f7f95bf330",
+      "sha256_after": "da9db1db59b3f0e9eb7e151e1bde34491fb864ee3903feca32e025f7f95bf330",
+      "modified": false,
+      "title": "L2-02 时间戳与测量边界审查记录"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_g00_l2_04_source_stage_metric_contract.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "d34d6b20491a1e61b4c37cc718254a2ff3e61a0eb5529e4ee7d311e91f64a20c",
+      "sha256_after": "d34d6b20491a1e61b4c37cc718254a2ff3e61a0eb5529e4ee7d311e91f64a20c",
+      "modified": false,
+      "title": "L2-04 QMT source 分阶段延迟指标合同"
+    },
+    {
+      "path": "docs/realtime/acceptance/20261019_g00_l2_06_root_cause.md",
+      "category": "acceptance_evidence_or_contract",
+      "sha256_before": "38ab7086793bb1df6546f79fd313f594213120cf13e68c601df5456a273ccd88",
+      "sha256_after": "38ab7086793bb1df6546f79fd313f594213120cf13e68c601df5456a273ccd88",
+      "modified": false,
+      "title": "L2-06 分阶段分析与根因结论"
+    },
+    {
+      "path": "docs/realtime/runbooks/linux_l2_production.md",
+      "category": "independent_operations_or_security",
+      "sha256_before": "6ba11d6cb3eed2f83051a2e7c82dc5ebfc260204f953417021b8bfa2f7e044ee",
+      "sha256_after": "6ba11d6cb3eed2f83051a2e7c82dc5ebfc260204f953417021b8bfa2f7e044ee",
+      "modified": false,
+      "title": "Linux 独立 L2 单 Source 部署、激活与回滚手册"
+    },
+    {
+      "path": "docs/realtime/runbooks/qmt_blue_green_production.md",
+      "category": "independent_operations_or_security",
+      "sha256_before": "edd5b3a71ed42efa8e539c86f4084be79a89df8dee7772b50ec30d40826a84eb",
+      "sha256_after": "edd5b3a71ed42efa8e539c86f4084be79a89df8dee7772b50ec30d40826a84eb",
+      "modified": false,
+      "title": "QMT 实时链路蓝绿发布与回滚"
+    },
+    {
+      "path": "docs/realtime/runbooks/qmt_process_topology.md",
+      "category": "independent_operations_or_security",
+      "sha256_before": "3a5f11ec7b99bd650f658113492eebd19e1e9f56d3c995a35fcebd47992dab6a",
+      "sha256_after": "3a5f11ec7b99bd650f658113492eebd19e1e9f56d3c995a35fcebd47992dab6a",
+      "modified": false,
+      "title": "QMT 实时进程部署与恢复手册"
+    },
+    {
+      "path": "docs/realtime/runbooks/qmt_stage7_long_run.md",
+      "category": "independent_operations_or_security",
+      "sha256_before": "1f60a12702b28fe7141f1422e5ae89ec9ad43e2a45feb7f1431fdcae1a828c1a",
+      "sha256_after": "1f60a12702b28fe7141f1422e5ae89ec9ad43e2a45feb7f1431fdcae1a828c1a",
+      "modified": false,
+      "title": "QMT 第七阶段目标服务器长稳验收手册"
+    },
+    {
+      "path": "docs/realtime/runbooks/qmt_ws_security.md",
+      "category": "independent_operations_or_security",
+      "sha256_before": "39f195dab656eea0f957638b728f72502ef6f4bf9cfeb0bb02247b7690903402",
+      "sha256_after": "39f195dab656eea0f957638b728f72502ef6f4bf9cfeb0bb02247b7690903402",
+      "modified": false,
+      "title": "QMT 公共 WebSocket 安全与审计手册"
+    }
+  ]
+}

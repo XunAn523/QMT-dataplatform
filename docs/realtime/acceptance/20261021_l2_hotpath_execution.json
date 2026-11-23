@@ -1,0 +1,101 @@
+{
+  "schema": "l2-hotpath-execution.v1",
+  "authorization": "local implementation, per-step acceptance and push; no new production deployment window",
+  "baseline_commit": "6fed32ca0535716040a96eec5cbcdab5bee644ca",
+  "branch": "codex/optimization-20261017-weekend",
+  "production_operations": "none",
+  "production_acceptance": "UNVERIFIED",
+  "overall": "IN_PROGRESS_PREDEPLOYMENT_BLOCKED_PERFORMANCE_AND_PUBLIC_COVERAGE",
+  "g00_pass_receipt_created": false,
+  "steps": [
+    {
+      "id": "P00",
+      "status": "PASS_LOCAL_BASELINE",
+      "tests": {"passed": 2, "command": "python -m pytest tests/test_hotpath_baseline.py -q"},
+      "baseline": "artifacts/l2-hotpath-20261021-p00-baseline/baseline.json",
+      "baseline_sha256": "6a5e245dd7f95d4bd25e22de50c331c01a38efcf9fdd265e0f949432fef81f38",
+      "junit": "artifacts/l2-hotpath-20261021-p00-tests/junit.xml",
+      "fixture_sha256": "3781044ce14e62ce54fce935e2c28738769bf7a9cd95fb0e0793604a4b172deb",
+      "protected_files": 26,
+      "clean_lf_copy": "C:/Users/94915/Documents/ChatGPT/data_platform/verification/l2-hotpath-20261021-baseline",
+      "limitations": ["production runtime was not re-probed", "fixture is not independent complete market initial state"],
+      "environment_incident": "initial local clone rejected ownership; retried with command-scoped exact safe.directory entries, without global config changes",
+      "delivery": "commit containing this record; push verified before P01"
+    },
+    {
+      "id": "P01",
+      "status": "PASS_LOCAL_CONTRACT",
+      "previous_commit": "48a293f6fb750557cc4a883c4b7a7eeb82874f9c",
+      "red_tests": "artifacts/l2-hotpath-20261021-p01-red-contract/junit.xml: 25 failures before implementation",
+      "green_tests": "artifacts/l2-hotpath-20261021-p01-final/junit.xml",
+      "scope": "new offline l2-hotpath-trace.v1 analyzer; old server-fit-trace.v1 stays unchanged",
+      "contract": "T9-T0 strictly below 1000000 ns; public trace and whole-population counters are separate",
+      "limitations": ["new schema not yet emitted by production", "counter and witness provenance requires external review", "no G00 receipt"],
+      "production_operations": "none",
+      "passed_tests": 46,
+      "implementation_commit": "a2c317c29bb4ff87ee24cdad305e2341ac72cfac",
+      "delivery": "remote SHA verified before P02"
+    },
+    {
+      "id": "P02-A",
+      "parent_step": "P02",
+      "status": "PASS_FUNCTIONAL_PREACCEPTANCE_ONLY",
+      "implementation_commit": "6a011f428efc8be0339aa80ea27abad745f201cb",
+      "changes": [
+        "opt-in receive timestamp before transport-envelope decode; default remains off",
+        "worker T0/T1/T2/T3/T4/T5/T6/T7/T10 diagnostic boundaries",
+        "bounded exact worker counters separated from sampled detail; unsampled slow records are explicitly incomplete",
+        "new book gateway adopted-producer T8 and public pre-send T9 hooks without public payload changes",
+        "diagnostic clock, snapshot callback and send-observer failures do not interrupt business delivery",
+        "bounded SDK-free localhost inproc diagnostic benchmark; no production endpoint argument"
+      ],
+      "targeted_tests_passed": 20,
+      "clean_lf_regression": {
+        "commit": "6a011f428efc8be0339aa80ea27abad745f201cb",
+        "copy": "C:/Users/94915/Documents/ChatGPT/data_platform/verification/l2-hotpath-6a011f4-clean",
+        "passed": 1352,
+        "skipped": 2,
+        "subtests_passed": 12,
+        "seconds": 37.46,
+        "junit": "artifacts/l2-hotpath-20261021-p02-clean-final/junit.xml",
+        "junit_sha256": "a91e1d6a9ffdaffbcb74ed4dc03bf822576ec365fdde2494a17372daebe7bbe4",
+        "skips": ["Linux-only filesystem admission", "POSIX IPC"],
+        "linux_skip_recheck": "UNVERIFIED: WSL test package setup failed; errors preserved in linux-required-r2/junit.xml; no Linux full-regression claim"
+      },
+      "protection": "No diff against baseline in legacy_compat, poller_owner, source real_binding, raw_journal or checkpoint formats; no production code/config/process was touched",
+      "production_activation": "none; role_service does not enable these optional probes",
+      "delivery": "push only after fixed-SHA clean functional regression; NOT a qualified production performance candidate"
+    },
+    {
+      "id": "P02-B",
+      "parent_step": "P02",
+      "status": "FAIL_PERFORMANCE_GATE",
+      "latest_matrix": "artifacts/l2-hotpath-20261021-p02-linux-overhead-r4-fast-counter.json",
+      "latest_matrix_sha256": "6d27284e728bd9d5ab32d94764ff205b5cd543025db958b7105dbd24ccc726b5",
+      "environment": "local WSL2 dedicated test interpreter; read-only Linux core dependency path; NOT production and NOT dedicated bare-metal Linux",
+      "measured_cycles": 150000,
+      "warmup_cycles": 3000,
+      "rounds": 5,
+      "modes": ["off", "counter", "trace"],
+      "business_output_hash_comparison": "PASS",
+      "observer_p99_and_max_gate": "FAIL; some round ratios exceed 1.05 or maximum worsens",
+      "measured_cycle_ge_1ms": {"off": 14, "counter": 12, "trace": 1},
+      "public_WS_hotpath": "UNVERIFIED; this benchmark measures whole worker cycle, not the public WS route",
+      "previous_failures_preserved": [
+        "artifacts/l2-hotpath-20261021-p02-overhead-r1.json",
+        "artifacts/l2-hotpath-20261021-p02-linux-overhead-r1.json",
+        "artifacts/l2-hotpath-20261021-p02-linux-overhead-r2-production-gc.json",
+        "artifacts/l2-hotpath-20261021-p02-linux-overhead-r3-alone.json"
+      ],
+      "limitations": [
+        "r2 may overlap a regression run; not used as qualifying performance evidence",
+        "r3 and r4 ran without another regression started by this task",
+        "background host scheduling versus algorithm CPU attribution is not proven",
+        "cross-process public T0-T9 provenance joining and full-population witness remain unfinished",
+        "no production deployment, strict performance sign-off or G00 unlock"
+      ],
+      "next_action": "Historical FAIL remains. Independent local P03-P06 functional changes have been prepared, tested and pushed; this does not clear the full P02 or P09 release gate. See 20261021_l2_hotpath_predeployment_progress.json."
+    }
+  ],
+  "remaining": ["P02-B", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12"]
+}

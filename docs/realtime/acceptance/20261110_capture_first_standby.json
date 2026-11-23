@@ -1,0 +1,48 @@
+{
+  "schema": "capture-first-standby.v1",
+  "trade_date": "2026-11-10",
+  "collector": {
+    "verified_at": "2026-11-09T22:36:46.7799798+08:00",
+    "pid": 58436,
+    "parent_pid": 18324,
+    "creation_date": "2026-11-09T22:35:46.302532+08:00",
+    "command_line": "\"C:\\Users\\94915\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -m scripts.verify.monitor_split_trading_day --execute --capture-first --profile C:/Users/94915/Documents/ChatGPT/data_platform/repo/artifacts/acceptance-20261110-capture-first-control/profile.json --output C:/Users/94915/Documents/ChatGPT/data_platform/repo/artifacts/acceptance-20261110-day-r2 --helper D:/xuanling/总项目/data-platform/artifacts/acceptance-20261014-code-v3/local_ssh.py --lock C:/Users/94915/Documents/ChatGPT/data_platform/repo/artifacts/acceptance-production-consumer.lock",
+    "state": "STANDBY_CAPTURE_AT_091430",
+    "capture_first": true,
+    "preflight_required": false,
+    "collector_commit": "ac41f7fb00ecca25966421addbaed15f685a9aab",
+    "production_commit": "5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+    "profile_sha256": "62f1db056408ac7fcda68d3c9dafa4c9266167805d98d7d4f6721322eb6a672a",
+    "code_sha256": "8455e7ad9867b07ea60edaaf3040446b053892150e9d595a48a531b68a8b50a0",
+    "frames": 0,
+    "stop_reason": null,
+    "stderr_bytes": 0,
+    "final_exists": false
+  },
+  "replaced_run": "acceptance-20261110-day-r1",
+  "active_run": "acceptance-20261110-day-r2",
+  "data_capture_start": "2026-11-10T09:14:30+08:00",
+  "market_statistics_start": "2026-11-10T09:15:00+08:00",
+  "end": "2026-11-10T15:41:00+08:00",
+  "preflight_required": false,
+  "remote_snapshot_or_business_failure_stops_capture": false,
+  "contract_failure_preserves_original_and_continues": true,
+  "route_disconnect_only_retries_that_route": true,
+  "original_probe_failure_other_routes_continue": true,
+  "production_restarted": false,
+  "limits": {
+    "max_connections": 4,
+    "max_bytes": 4294967296,
+    "min_free_bytes": 5368709120,
+    "shard_bytes": 67108864,
+    "shard_seconds": 300,
+    "reconnects_per_persistent_route": 3
+  },
+  "qa": {
+    "full_lf_passed": 2565,
+    "skipped": 21,
+    "subtests_passed": 14,
+    "log_sha256": "9c05da79a2b806d6204957c52176a710d58c7cacae5bab2cb347a6f1615bc8b5"
+  },
+  "g00_unlocked": false
+}

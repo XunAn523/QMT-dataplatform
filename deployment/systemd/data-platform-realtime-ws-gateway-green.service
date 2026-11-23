@@ -1,0 +1,42 @@
+[Unit]
+Description=Data Platform Realtime WebSocket Gateway Green Candidate
+After=network-online.target
+Before=data-platform-realtime-l2-worker-green.service data-platform-realtime-l2-worker-green-replica.service data-platform-realtime-bar-worker-green.service data-platform-realtime-bar-worker-green-replica.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-gateway
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+EnvironmentFile=/etc/data-platform/realtime/green.env
+LoadCredential=resume-hmac-secret:/etc/data-platform/realtime/credentials/resume-hmac-secret
+ExecStart=/usr/bin/env DATA_PLATFORM_REALTIME_WS_PORT=28775 DATA_PLATFORM_REALTIME_REPLICA_INDEX=0 DATA_PLATFORM_REALTIME_GATEWAY_AUDIT_ROOT=/var/lib/data-platform/realtime/gateway-audit-green /opt/data-platform/venv-realtime-green/bin/python -m realtime.runtime.role_service --role ws-gateway
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=15s
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=150%
+MemoryMax=2G
+TasksMax=256
+LimitNOFILE=16384
+RuntimeDirectory=data-platform/realtime/gateway-green
+StateDirectory=data-platform/realtime/gateway-audit-green
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=data-platform-realtime.target

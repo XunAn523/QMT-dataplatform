@@ -1,0 +1,28 @@
+[Unit]
+Description=Hikyuu verified daily incremental import
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/data-platform/hikyuu/daily-incremental-enabled
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/data/projects/test_home/data-platform
+Environment=PYTHONDONTWRITEBYTECODE=1
+LoadCredential=wecom_webhook:__WECOM_WEBHOOK_FILE__
+ExecCondition=/usr/bin/test -x /data/projects/test_home/data-platform/deploy/historical/hikyuu/linux/hikyuu-daily-incremental.sh
+ExecStart=/data/projects/test_home/data-platform/deploy/historical/hikyuu/linux/hikyuu-daily-incremental.sh
+# Source waiting ends at 23:30; a late start must not be killed mid-publication.
+# Network calls and metadata subprocesses have their own bounded timeouts.
+TimeoutStartSec=infinity
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+# Official SDKs open rotating Python/native logs before application configuration.
+# Root collects references; xuanling performs the licensed read-only client check.
+ReadWritePaths=/data/projects/test_home/data-platform/artifacts/historical/hikyuu/migration_20240307 /run/lock /root/.hikyuu /home/xuanling/.hikyuu
+UMask=0027
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

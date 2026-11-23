@@ -1,0 +1,39 @@
+[Unit]
+Description=Data Platform Current-Release Legacy Factor WebSocket Replica
+After=network-online.target data-platform-realtime-ws-gateway.service
+Wants=network-online.target
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=simple
+User=xuanling
+Group=xuanling
+WorkingDirectory=/opt/data-platform/venv-realtime-core
+Environment=PYTHONNOUSERSITE=1
+Environment=QUANT_ENV=dev
+Environment=QUANT_CONFIG_DIR=/opt/quant-platform/config
+EnvironmentFile=/etc/data-platform/realtime/core.env
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m uvicorn realtime.legacy_compat.full_app:app --host 127.0.0.1 --port 26014 --workers 1
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=20s
+Slice=data-platform-realtime.slice
+CPUWeight=300
+IOWeight=300
+MemoryMax=4G
+TasksMax=128
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=false
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/quant-platform/config /cold/thinktrader
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0027
+

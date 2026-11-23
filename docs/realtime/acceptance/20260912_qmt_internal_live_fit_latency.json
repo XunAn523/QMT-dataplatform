@@ -1,0 +1,28 @@
+{
+  "benchmark": "qmt-internal-live-fit-latency",
+  "sdk_invoked": false,
+  "public_websocket_included": false,
+  "samples": 2000,
+  "warmup": 100,
+  "pure_l2_fitter_apply": {
+    "samples": 2000,
+    "p50_ns": 10300,
+    "p95_ns": 15800,
+    "p99_ns": 44300,
+    "max_ns": 191100
+  },
+  "callback_raw_zmq_normalize_fit_l2_zmq": {
+    "samples": 2000,
+    "p50_ns": 228800,
+    "p95_ns": 337200,
+    "p99_ns": 386500,
+    "max_ns": 514000
+  },
+  "integrity": {
+    "outputs": 2000,
+    "sequence_errors": 0,
+    "worker_errors": []
+  },
+  "pass": true,
+  "scope": "QmtCallbackAdapter raw publication, raw binary live encoding/ZMQ, L2 worker decode/normalization/apply, derived envelope serialization/ZMQ and output receive; excludes public WebSocket, consumer, disk persistence, vendor SDK and production network"
+}

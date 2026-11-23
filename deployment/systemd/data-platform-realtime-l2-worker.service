@@ -1,0 +1,44 @@
+[Unit]
+Description=Data Platform Realtime L2 Fitting Worker
+Wants=data-platform-realtime-ws-gateway.service
+After=data-platform-realtime-ws-gateway.service
+Before=data-platform-realtime-raw-worker.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-l2
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.role_service --role l2-worker
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=15s
+TimeoutStartSec=10min
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=150%
+CPUWeight=900
+IOWeight=900
+MemoryLow=512M
+MemoryMax=3G
+TasksMax=64
+LimitNOFILE=4096
+RuntimeDirectory=data-platform/realtime/l2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0007
+
+[Install]
+WantedBy=data-platform-realtime.target

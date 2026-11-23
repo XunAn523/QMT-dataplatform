@@ -1,0 +1,47 @@
+G00 L2-03 TDD pre-acceptance evidence
+Date: 2026-10-19
+Timezone: Asia/Shanghai
+
+Scope
+-----
+- Added specification tests only.
+- No production source, payload, message contract, deployment file, dependency,
+  or original four-WS implementation changed.
+- The new source-stage test module is strict XFAIL until L2-04.  L2-04 must
+  remove every XFAIL marker; XPASS is configured as a hard test failure.
+
+Command 1
+---------
+.venv-acceptance/Scripts/python.exe -m pytest realtime/tests/providers/test_qmt_source_stage_latency_spec.py realtime/tests/deployment/test_monitor_latency_contract.py realtime/tests/deployment/test_postclose_monitor.py -q -rxX
+
+Exit code: 0
+Result: 17 passed, 5 xfailed in 1.52s
+
+The passing controls cover:
+- 999,999 ns => PASS
+- 1,000,000 ns => PASS
+- 1,000,001 ns => FAIL
+- insufficient new samples => UNVERIFIED
+- counter reset => UNVERIFIED
+- process identity/PID change => UNVERIFIED
+
+The five strict expected failures define:
+- exact 1 ms source-stage threshold semantics;
+- fixed stage names only: callback_enqueue, queue_wait, source_prepare;
+- bounded fixed metric keys with no symbol or other unbounded labels;
+- negative duration rejection.
+
+Command 2 (modification-before failure proof)
+---------------------------------------------
+.venv-acceptance/Scripts/python.exe -m pytest "realtime/tests/providers/test_qmt_source_stage_latency_spec.py::test_source_stage_latency_uses_exact_one_millisecond_boundary[1000001-1]" -q --runxfail
+
+Exit code: 1 (expected for this evidence command)
+Result: 1 failed in 0.45s
+Failure: AssertionError: source-stage counters are not implemented
+
+Interpretation
+--------------
+The target assertion fails because the bounded source-stage counter type does
+not yet exist.  The same environment passes all 17 existing latency-contract
+controls, so this is a feature-specification failure rather than an interpreter,
+dependency, fixture, or production-network failure.

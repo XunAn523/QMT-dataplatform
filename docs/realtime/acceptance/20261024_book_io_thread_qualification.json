@@ -1,0 +1,96 @@
+{
+  "schema": "book-io-thread-qualification.v1",
+  "date": "2026-10-24",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/optimization-20261017-weekend",
+  "candidate": "4a64a0b1f73e7b8e85af0bb6cee86247e6d3a2a9",
+  "push_remote_verified": true,
+  "change": "dedicated ZMQ I/O thread on the second SMT sibling for each derived Book qualification process",
+  "qualification_mode_only": true,
+  "default_runtime_changed": false,
+  "original_four_ws_code_path_enabled": false,
+  "tests": {
+    "focused": {"passed": 26, "skipped": 2},
+    "book_zmq_and_original_isolation": {"passed": 172, "skipped": 2, "warnings": 1},
+    "ruff_critical": "PASS",
+    "server_fixed_candidate": {"passed": 34}
+  },
+  "qualification": {
+    "run": "book-qualification-20261024-io-pin-r1",
+    "evidence_root": "/var/lib/data-platform/realtime/book-qualification/book-qualification-20261024-io-pin-r1",
+    "summary_sha256": "fb32207fb3c7b96e356948c729b431cde45a2a89caffe7cda467ec9cc35da316",
+    "round_sha256": {
+      "1": "fc16b2c321599e41b17365bc261540e7cc1ce1d76224e9bd0851804b21904d59",
+      "2": "6425273321898d7452b796f6f8fd495a6848cd4665f915bdbaefc246f10bbbae",
+      "3": "410088cee9677fc8a1a82207fab92d25808dd838c6d7d8573ea21c3567f1ca7f",
+      "4": "9e5b165c808331a41861b9c51419dfd6d5f1d439ba9c9271c9263f6cc815c0b0",
+      "5": "27a4a613ea4620b572404d53d3a827da72200bc869e38af3dd8cb5add06d3051"
+    },
+    "exclusive_cpus": "7,18,22-23,30-31,50,103,114,118-119,126-127,146",
+    "thread_receipts": 30,
+    "thread_receipts_all_match_plan": true,
+    "gc_receipts_all_guarded": true,
+    "samples": 2250,
+    "violations_ge_1ms": 5,
+    "max_ns": 1517461,
+    "generator_late": 7,
+    "functional_integrity": "PASS",
+    "strict_performance": "FAIL",
+    "rounds": {
+      "1": {"samples": 450, "violations_ge_1ms": 1, "p99_ns": 410425, "max_ns": 1205785, "generator_late": 2},
+      "2": {"samples": 450, "violations_ge_1ms": 1, "p99_ns": 493228, "max_ns": 1517461, "generator_late": 2},
+      "3": {"samples": 450, "violations_ge_1ms": 1, "p99_ns": 447489, "max_ns": 1409139, "generator_late": 1},
+      "4": {"samples": 450, "violations_ge_1ms": 1, "p99_ns": 421611, "max_ns": 1165775, "generator_late": 0},
+      "5": {"samples": 450, "violations_ge_1ms": 1, "p99_ns": 441601, "max_ns": 1190832, "generator_late": 2}
+    },
+    "stages": {
+      "dispatch_and_worker_wait": {"violations_ge_1ms": 0, "max_ns": 531505},
+      "raw_decode": {"violations_ge_1ms": 0, "max_ns": 71637},
+      "identity_and_normalize": {"violations_ge_1ms": 0, "max_ns": 126579},
+      "fit_and_snapshot": {"violations_ge_1ms": 0, "max_ns": 129164},
+      "output_encode": {"violations_ge_1ms": 0, "max_ns": 58287},
+      "private_publish_and_gateway_transport": {"violations_ge_1ms": 0, "max_ns": 235752},
+      "gateway_queue_and_prepare": {"violations_ge_1ms": 0, "max_ns": 572206}
+    },
+    "remaining_violation_pattern": {
+      "count": 5,
+      "all_are_first_real_event_of_round": true,
+      "source_sequence": 1,
+      "single_stage_violation_ge_1ms": false,
+      "classification": "cumulative cold-start path"
+    }
+  },
+  "comparison_to_compact_transport": {
+    "violations_before": 27,
+    "violations_after": 5,
+    "private_transport_violations_before": 20,
+    "private_transport_violations_after": 0,
+    "private_transport_max_before_ns": 3749574,
+    "private_transport_max_after_ns": 235752,
+    "contract_passed": false
+  },
+  "protected": {
+    "units": 11,
+    "before_after_snapshots_equal": true,
+    "snapshot_sha256": "61445eaa55c476b74f8bd4fa7d0a71346639f4548fec9889c75f61519cde9365",
+    "post_cleanup_live_check_equal": true,
+    "all_active_after": true,
+    "production_services_restarted": [],
+    "original_four_ws_changed": false
+  },
+  "cleanup": {
+    "temporary_unit_absent": true,
+    "slice_inactive": true,
+    "cgroup_absent": true,
+    "authorization_absent": true,
+    "dropin_absent": true,
+    "temporary_acl_absent": true,
+    "temporary_worktree_absent": true,
+    "evidence_preserved": true
+  },
+  "next_target": "explicit pre-initialization and ready gate before the first timed business event, without unmeasured business-frame warm-up",
+  "g00_passed": false,
+  "g01_unlocked": false,
+  "deployment_allowed": false,
+  "resident_business_candidate_deployed": false
+}

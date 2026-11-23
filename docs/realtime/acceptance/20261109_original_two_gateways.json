@@ -1,0 +1,62 @@
+{
+  "schema": "original-two-gateways-preparation.v1",
+  "date": "2026-11-09",
+  "timezone": "Asia/Shanghai",
+  "candidate": "74e4529cdf4f15a530539a05b9447be0423e3c3c",
+  "push_confirmed": true,
+  "status": "SUPERSEDED_BY_USER_FOUR_PORT_ALLOCATION_NOT_DEPLOYED",
+  "approved_port_record": "20261109_four_gateway_ports.json",
+  "supersedes_candidate": "59edf98da15676fbd1b77cf7a5de52796a8ceddd",
+  "user_requirement": "L1 original WS uses one dedicated gateway; L2 original quote/order/transaction share another gateway. Both are independent from derived functions and from each other. Preserve current upstream deployment.",
+  "roles": {
+    "l1": {
+      "routes": ["/ws/quote"],
+      "raw_topics": "Existing L1 source topics only",
+      "state_root": "/var/lib/data-platform/original-public-gateway-l1",
+      "slice": "originalws-l1.slice",
+      "internal_loopback_port": 26291,
+      "default_max_connections": 25
+    },
+    "l2": {
+      "routes": ["/ws/poller/l2/quote", "/ws/poller/l2/order", "/ws/poller/l2/transaction"],
+      "raw_topics": "Existing three L2 source topics only",
+      "state_root": "/var/lib/data-platform/original-public-gateway-l2",
+      "slice": "originalws-l2.slice",
+      "internal_loopback_port": 26292,
+      "default_max_connections": 25
+    }
+  },
+  "isolation": {
+    "two_processes_required": true,
+    "shared_event_loop_between_roles": false,
+    "shared_pool_lock_or_connection_quota_between_roles": false,
+    "separate_raw_subscribers_and_control_subscribers": true,
+    "source_datacenter_sdk_subscriptions_changed": false,
+    "derived_book_bar_clickhouse_or_recovery_initialized": false,
+    "shared_host_or_upstream_fault_immunity_claimed": false,
+    "connection_allocation_note": "Provisional 25+25 preserves the existing total 50 budget. No automatic expansion to 50+50; actual allocation requires capacity review.",
+    "resource_template": "Each role has independent CPUQuota=100%, MemoryHigh=192M, MemoryMax=256M and TasksMax=64. These are undeployed bounds requiring Linux capacity validation, not a performance guarantee.",
+    "configuration_schema": "original-public-gateway.v2 with explicit role; v1 combined configurations are rejected"
+  },
+  "tests": {
+    "failure_first": "12 role-specific tests failed against the former combined implementation",
+    "targeted": "13 passed",
+    "related": "38 passed",
+    "clean_git_full": "2516 passed, 20 skipped, 14 subtests passed",
+    "full_log_sha256": "98d3abf2d0fdb6f6f428715d65dec5c7c888ef4d11b49537361fd156442d1f82",
+    "clean_copy": "C:/Users/94915/Documents/ChatGPT/data_platform/verification/original-two-gateways-74e4529",
+    "additional_scenarios": ["L2 lock held and quota exhausted while L1 delivers", "Wrong-role events cannot enter another role's pool", "25 actual local TCP WS clients on each of two listeners", "Reject extra L1 connection without interrupting an L2 update", "Distinct state directories, ports and systemd resource slices", "Pair builder rejects duplicate ports and total connection budget above 50"]
+  },
+  "unresolved_before_production": [
+    "Confirm independent intranet public endpoints; proposed L1 26002 and L2 26003 are not yet authorized or implemented as externally bound listeners",
+    "Do not claim strict independent ingress if callers continue using the shared nginx 26001 compatibility path",
+    "Validate Linux source IPC lifecycle, source fencing and runtime permissions for both roles without starting another SDK",
+    "Register both new component releases, identities and health in production monitoring and acceptance inventories",
+    "Verify host capacity, cgroup allocations and bounded large-frame startup buffering",
+    "Agree cutover and consumer reconnection; nginx reload alone does not migrate old WS connections"
+  ],
+  "production_deployment_ready": false,
+  "production_changes_this_step": false,
+  "acceptance_process_60264_changed": false,
+  "g00_unlocked": false
+}

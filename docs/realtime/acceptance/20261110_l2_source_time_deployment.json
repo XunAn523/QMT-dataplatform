@@ -1,0 +1,141 @@
+{
+  "schema": "l2-source-time-deployment.v1",
+  "candidate": "c1d2dbea643eff6671e76983454f4f27a0023b4d",
+  "deployment_completed_at": "2026-11-10T15:23:50.953466+08:00",
+  "postverified_at": "2026-11-10T15:27:01.599444+08:00",
+  "server_evidence": "/var/lib/data-platform/realtime/deployment/l2-source-time-20261110-c1d2dbe-1512",
+  "local_evidence": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l2-source-time-deploy-20261110",
+  "deployment_status": "DEPLOYED_SCOPED_L2_SOURCE_TIME",
+  "changed_units": {
+    "data-platform-public-l2-features.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4479034571042",
+      "MainPID": "2826895",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/c1d2dbea643eff6671e76983454f4f27a0023b4d",
+      "release": null,
+      "unit_sha256": "6b8d2ba850d03e15eb2a2ebb842a3a2a51b43463017b9ab9b84fddb93ecbc317",
+      "effective_release": "c1d2dbea643eff6671e76983454f4f27a0023b4d"
+    },
+    "data-platform-realtime-split@gateway.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4479033622050",
+      "MainPID": "2826441",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/c1d2dbea643eff6671e76983454f4f27a0023b4d",
+      "release": null,
+      "unit_sha256": "530bfd13004277f69e8bc7dc194a30ffbf6fece233ff717c719207b622b769d8",
+      "effective_release": "c1d2dbea643eff6671e76983454f4f27a0023b4d"
+    },
+    "data-platform-realtime-split@l2.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4479032643505",
+      "MainPID": "2826177",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/c1d2dbea643eff6671e76983454f4f27a0023b4d",
+      "release": null,
+      "unit_sha256": "8f1dc89eb16bb757a81e46261c28cac57b52c416ac4090e9c0ca70e43ba0a326",
+      "effective_release": "c1d2dbea643eff6671e76983454f4f27a0023b4d"
+    }
+  },
+  "protected_41_unchanged": true,
+  "original_four_connections_uninterrupted": true,
+  "source_datacenter_raw_writer_unchanged": true,
+  "realtime_state_reset": false,
+  "subscriptions": {
+    "l1": [
+      "000333.SZ",
+      "000538.SZ",
+      "000651.SZ",
+      "000858.SZ",
+      "002032.SZ",
+      "300342.SZ",
+      "301551.SZ",
+      "600519.SH",
+      "600900.SH",
+      "600938.SH",
+      "600941.SH",
+      "601088.SH",
+      "601318.SH",
+      "603601.SH",
+      "688126.SH",
+      "688449.SH",
+      "688981.SH",
+      "920029.BJ",
+      "920161.BJ",
+      "920181.BJ",
+      "920189.BJ"
+    ],
+    "l2": [
+      "000333.SZ",
+      "000538.SZ",
+      "000651.SZ",
+      "000858.SZ",
+      "002032.SZ",
+      "300342.SZ",
+      "600519.SH",
+      "600900.SH",
+      "600938.SH",
+      "600941.SH",
+      "601088.SH",
+      "603601.SH",
+      "688126.SH",
+      "688449.SH",
+      "688981.SH"
+    ]
+  },
+  "source_metrics": {
+    "active_subscription_count": 66.0,
+    "sdk_subscription_handle_count": 46.0,
+    "role_up": 1.0
+  },
+  "linux_tests_passed": 200,
+  "local_smoke": {
+    "passed": true,
+    "checks": 24,
+    "http_requests": 9,
+    "ws_paths": 8,
+    "sha256": "1ee7624a4555381f155f18ce9e4e5d7d0d9bb25a9056e578ea5f5fd84048b36a"
+  },
+  "production_time_policy": "L2_SOURCE_TIMESTAMPS_ONLY",
+  "source_timeline": {
+    "closed": true,
+    "day": "2026-11-10",
+    "max_source_time_ns": 1794295617000000000,
+    "policy_revision": "l2-source-time-only.v1",
+    "schema": "l2-source-timeline.v1"
+  },
+  "formal_acceptance_ready": false,
+  "formal_failed_checks": [
+    "no_unit_restarts",
+    "split_every_event_lt_1ms",
+    "split_no_unit_restarts",
+    "split_ws_send_every_event_lt_1ms",
+    "worker_processing_every_message_lt_1ms",
+    "worker_processing_p99_bounded"
+  ],
+  "g00_pass": false,
+  "market_correctness": "UNVERIFIED",
+  "legacy_input_gap_aggregate": 1710,
+  "input_gap_delta": 0,
+  "daily_policy_verified": true,
+  "rollback_triggered": false,
+  "qa_temporary_directory_removed": true,
+  "server_receipt_sha256": {
+    "DEPLOYED.json": "e7e46b48d92a75906225eab8ec700f9fca9ef46c035454cc5b5b061fa9066f31",
+    "POSTVERIFIED.json": "48df109bd4b9a07fa5d20ea8872750695fd757b3967cd69ef873db3ce5a2910d",
+    "plan.json": "b64819491e9aa063547d472013bb443b80ec8323a36c234c1b2807303ed0797d",
+    "rollback-manifest.json": "e81a7be0c4f6aa36761e75eee69a31bd8b290a1124139e02c38ff4902d06ef9c",
+    "actions.jsonl": "8d7bec4a3825d5fc808bf5f73d62cc23e1bdbd69f201955cb411cd76036ff7ee",
+    "qa-source-clock.json": "20413430cc353f5322b326c3c82c0d7bd22510566eee2965b0b6eefc4a34183f",
+    "qa-ipc-and-isolation.json": "51cd81a1ec096ef6a2908ce46ee146657105a0c53d769ef64cb279b98044c872",
+    "BUILT-TESTED.json": "8a57d563995f7f25906959876e17366d8c6a16aa23a1d29c7c09af0990b6b4c7"
+  },
+  "notes": [
+    "Manual component restarts are recorded and not removed from formal monitoring.",
+    "No continuous-trading fit samples after this postclose deployment; strict latency remains unverified.",
+    "Original raw gateway and L1 function releases remain unchanged.",
+    "Unfinished local 08:50 changes not deployed; new preopen strategy disabled.",
+    "Existing r2 market capture ended at 15:00:10; its postclose observer was not restarted."
+  ]
+}

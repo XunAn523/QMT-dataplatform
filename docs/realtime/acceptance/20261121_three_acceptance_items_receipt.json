@@ -1,0 +1,291 @@
+{
+  "schema": "acceptance-three-items.v1",
+  "date": "2026-11-21",
+  "verified_commit": "3892c651a961cb0df6aa11f87e8150cac1d3cbb8",
+  "commits": {
+    "probe": "40710dbf",
+    "probe_cutoff": "ff2d71e1",
+    "resource": "5a277ccc",
+    "network": "3892c651"
+  },
+  "windows": {
+    "passed": 67,
+    "rss": {
+      "schema": "isolated-resource-trend.v1",
+      "observed_cycles": 20,
+      "evaluated_cycles": 15,
+      "warmup_cycles": 5,
+      "baseline_rss_bytes": 132685824,
+      "maximum_sampled_rss_bytes": 132710400,
+      "retained_growth_bytes": 24576,
+      "slope_bytes_per_cycle": 789.9428571428572,
+      "limits": {
+        "max_growth_bytes": 8388608,
+        "max_slope_bytes_per_cycle": 262144
+      },
+      "failures": [],
+      "pass": true,
+      "scope": "post_cleanup_before_forced_gc; sampled_not_continuous_peak; virtual_days_not_production_days"
+    },
+    "network": {
+      "book-consumers-1.json": {
+        "connections": 1,
+        "healthy_clients": 1,
+        "rounds": 8,
+        "final_book_sequence": 8,
+        "population": {
+          "pool_updates": 120,
+          "degradation_updates": 0,
+          "send_attempts": 120,
+          "send_completed": 120,
+          "send_failed": 0,
+          "initial_attempts": 15,
+          "coalesced_versions": 0,
+          "coalescing_unverified": 0,
+          "stale_selections": 0,
+          "inflight_attempts": 0,
+          "scope": "pool_versions_and_per_connection_attempts; initial_cache_separate"
+        },
+        "slow_injection": null,
+        "healthy_finished_before_slow_timeout": false,
+        "active_after_close": 0,
+        "pending_after_close": 0,
+        "watchers_after_close": 0,
+        "pass": true
+      },
+      "book-consumers-20.json": {
+        "connections": 20,
+        "healthy_clients": 19,
+        "rounds": 8,
+        "final_book_sequence": 8,
+        "population": {
+          "pool_updates": 120,
+          "degradation_updates": 0,
+          "send_attempts": 753,
+          "send_completed": 752,
+          "send_failed": 1,
+          "initial_attempts": 106,
+          "coalesced_versions": 88,
+          "coalescing_unverified": 0,
+          "stale_selections": 11,
+          "inflight_attempts": 0,
+          "scope": "pool_versions_and_per_connection_attempts; initial_cache_separate"
+        },
+        "slow_injection": "one ASGI send await held until existing 2s timeout",
+        "healthy_finished_before_slow_timeout": true,
+        "active_after_close": 0,
+        "pending_after_close": 0,
+        "watchers_after_close": 0,
+        "pass": true
+      }
+    }
+  },
+  "linux": {
+    "passed": 67,
+    "duration_seconds": 10.663718891039025,
+    "runtime_matches_production": true,
+    "raw_admission_matches_production": true,
+    "rss": {
+      "schema": "isolated-resource-trend.v1",
+      "observed_cycles": 20,
+      "evaluated_cycles": 15,
+      "warmup_cycles": 5,
+      "baseline_rss_bytes": 77193216,
+      "maximum_sampled_rss_bytes": 77197312,
+      "retained_growth_bytes": 4096,
+      "slope_bytes_per_cycle": 365.7142857142857,
+      "limits": {
+        "max_growth_bytes": 8388608,
+        "max_slope_bytes_per_cycle": 262144
+      },
+      "failures": [],
+      "pass": true,
+      "scope": "post_cleanup_before_forced_gc; sampled_not_continuous_peak; virtual_days_not_production_days"
+    },
+    "network": {
+      "book-consumers-1.json": {
+        "connections": 1,
+        "healthy_clients": 1,
+        "rounds": 8,
+        "final_book_sequence": 8,
+        "population": {
+          "pool_updates": 120,
+          "degradation_updates": 0,
+          "send_attempts": 120,
+          "send_completed": 120,
+          "send_failed": 0,
+          "initial_attempts": 15,
+          "coalesced_versions": 0,
+          "coalescing_unverified": 0,
+          "stale_selections": 0,
+          "inflight_attempts": 0,
+          "scope": "pool_versions_and_per_connection_attempts; initial_cache_separate"
+        },
+        "slow_injection": null,
+        "healthy_finished_before_slow_timeout": false,
+        "active_after_close": 0,
+        "pending_after_close": 0,
+        "watchers_after_close": 0,
+        "pass": true
+      },
+      "book-consumers-20.json": {
+        "connections": 20,
+        "healthy_clients": 19,
+        "rounds": 8,
+        "final_book_sequence": 8,
+        "population": {
+          "pool_updates": 120,
+          "degradation_updates": 0,
+          "send_attempts": 841,
+          "send_completed": 840,
+          "send_failed": 1,
+          "initial_attempts": 106,
+          "coalesced_versions": 0,
+          "coalescing_unverified": 0,
+          "stale_selections": 0,
+          "inflight_attempts": 0,
+          "scope": "pool_versions_and_per_connection_attempts; initial_cache_separate"
+        },
+        "slow_injection": "one ASGI send await held until existing 2s timeout",
+        "healthy_finished_before_slow_timeout": true,
+        "active_after_close": 0,
+        "pending_after_close": 0,
+        "watchers_after_close": 0,
+        "pass": true
+      }
+    }
+  },
+  "historical_403": {
+    "count": 11,
+    "status": "historical_instantaneous_cause_not_fully_proven",
+    "nearby_samples_connections": "9/10",
+    "reproduced_mechanism": "unchanged raw admission at full 10 returns HTTP403; one owned socket released allows bounded retry recovery"
+  },
+  "production": {
+    "components": {
+      "data-platform-original-l2quote-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-quote-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-order-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-transaction-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-transaction-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-realtime-qmt-datacenter.service": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "data-platform-realtime-metrics-worker.service": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "data-platform-realtime-split@l1.service": "70110d1fcebb56b273c9dd7037ad57ebb16a93c3",
+      "data-platform-original-order-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-public-l2-raw.service": "8ebf4f292fff61195d0ff942b85ef86fff3a9af5",
+      "data-platform-realtime-qmt-source.service": "5b310e9eb120fbf87c0dce7e3e4cd069d34e3727",
+      "data-platform-public-l2-features.service": "a2ff69556db7325ff29ceccca005030ba5177a7e",
+      "data-platform-realtime-split@l2.service": "538143ee51d7bf14c9baa0ada1433191166c2083",
+      "data-platform-public-l1-features.service": "2ff63feb5cef33363da491f520db7e1894ae18ac",
+      "data-platform-original-quote-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-l2quote-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-public-l1-raw.service": "8ebf4f292fff61195d0ff942b85ef86fff3a9af5"
+    },
+    "observed_at": "2026-11-21T08:59:59.388148+08:00",
+    "protected_17_unchanged": true,
+    "probes": [
+      {
+        "port": 26001,
+        "route": "/ws/quote",
+        "ack": true,
+        "pong": true
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/quote",
+        "ack": true,
+        "pong": true
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/order",
+        "ack": true,
+        "pong": true
+      },
+      {
+        "port": 26002,
+        "route": "/ws/poller/l2/transaction",
+        "ack": true,
+        "pong": true
+      }
+    ],
+    "max_added_connections": 1,
+    "production_mutated": false
+  },
+  "next_collector": {
+    "old_collector": "092fb1449556cbb9c0b7bf62954c18e525b5821a",
+    "collector": "3892c651a961cb0df6aa11f87e8150cac1d3cbb8",
+    "collector_path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\verification\\long-acceptance-20261113-da9a610",
+    "profile": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\acceptance-20261123-control-three-items-r1\\profile.json",
+    "future_output": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\acceptance-20261123-day-three-items-r1",
+    "trade_date": "2026-11-23",
+    "command_without_execute": [
+      "D:/xuanling/总项目/data-platform/.venv-realtime-dev/Scripts/python.exe",
+      "-m",
+      "scripts.verify.monitor_split_trading_day",
+      "--capture-first",
+      "--profile",
+      "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\acceptance-20261123-control-three-items-r1\\profile.json",
+      "--output",
+      "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\acceptance-20261123-day-three-items-r1",
+      "--helper",
+      "D:\\xuanling\\总项目\\data-platform\\artifacts\\acceptance-20261014-code-v3\\local_ssh.py",
+      "--lock",
+      "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\acceptance-production-consumer.lock"
+    ],
+    "dry_run": {
+      "mode": "DRY_RUN_NO_NETWORK",
+      "prestart": 1795396470.0,
+      "start": 1795396500.0,
+      "end": 1795419660.0,
+      "limits": {
+        "max_connections": 4,
+        "max_bytes": 4294967296,
+        "min_free_bytes": 5368709120,
+        "shard_bytes": 67108864,
+        "shard_seconds": 300,
+        "reconnects": 3
+      },
+      "capture_start": 1795396470.0,
+      "preflight_required": false
+    },
+    "code_sha256": {
+      "scripts/verify/monitor_split_trading_day.py": "a175f8b5d16b41f27efcd160c46c4520c64bc3b97f76d7f6ae717db529353440",
+      "scripts/verify/original_probe_diagnostics.py": "65c588318c655fc6705a9e0eaf770235099900e83ac9e8314fe1214ce34414e5",
+      "scripts/verify/split_acceptance_snapshot.py": "91d1a489e946ce8d6851430283d4b994bfb7e7836290cb18b12208b9e28f212a",
+      "scripts/verify/monitor_acceptance_window.py": "d33344a844ec7db7236cfc784b3c07eb1cf1e17a0867edcc30e80ac0f087d0cd"
+    },
+    "production_component_count": 17,
+    "started": false,
+    "scheduled": false,
+    "old_runs_overwritten": false,
+    "restore_old_code": "git checkout --detach 092fb1449556cbb9c0b7bf62954c18e525b5821a"
+  },
+  "server_evidence": "/var/lib/data-platform/realtime/deployment/acceptance-three-items-20261121-build",
+  "artifact_sha256": {
+    "collector-preparation.json": "a6ab137545d2d064fedb0eafd9f8b83325f7b1c777b978a34af8968cf147d35b",
+    "combined-windows.xml": "811d7c7f87ff839bb5d2ad551a371568fdab1c5874b3ea5c468643d8fe0d917d",
+    "linux-result.json": "b0fbbe502e845569ec7ecc2a5b359d1e10a1c8688275c3b770c2060695f2c7e8",
+    "linux-start.json": "0b690415b5544fe5ed7432ab10a4c73549face719c5abeb8ab754f9073502a09",
+    "network-tests.xml": "6a2a9ee4008d7a9b7ed0381d7be5f6da1dcf10a8fe2bb421d4fa6572dd6f0477",
+    "prior-probe-snapshot-context.json": "8a134b61110dad4dfddf99fe5572ece5de0707936421fb82db1dd0a870f73c02",
+    "probe-tests-final.xml": "e50c2daff5c89ea159108d97374d7689fcdb8840b9637313a5c7951bae8f6179",
+    "probe-tests-green.xml": "0fcfcb75227f83efeba41b03f4a50867c40593551ebe9540685eda724af4f99c",
+    "probe-tests.xml": "e451a9b36191abc0c5a9bee0cd6d020e220fabee0c4d59f89f7df3b6864793bb",
+    "production-readonly.json": "643ebcac6f584c9567f68ce40e7e75be752dcad733deee2561b5627d460a2784",
+    "rss-tests.xml": "154c14c788ea312437e113d6cb150339c4c49f8df08dbafee2d173cfeafa6400",
+    "combined-windows\\book-consumers-1.json": "c2f8983b7d7e488ff5f2b03cd4c3e5e309ae85c569c20fc3c01c0cb9621100cb",
+    "combined-windows\\book-consumers-20.json": "3f59230cabd9a0a1163955d285921b898badfdebaf62fbf5abebf3239b083c0b",
+    "combined-windows\\virtual-day-lifecycle.json": "ed7966e25917065bb1802cb229aea2533b74fed5931fd4e1d12c872588ccff31",
+    "network-windows\\book-consumers-1.json": "eeea9b67c8c685f51ddc3e447ab7d348e8b536e1d2795b95968e69503839cf11",
+    "network-windows\\book-consumers-20.json": "1511281fc321c2751e1152eddfb2d9d6ddc2e3aa68f2522bbda43985f315193a",
+    "rss-windows\\virtual-day-lifecycle.json": "ad1014f5dbc9f0070ac97eef0dfcaf8709a0a23ac84c16204822beb148af8b9e"
+  },
+  "limits": [
+    "historical_403_instant_not_reconstructed",
+    "virtual_day_is_not_production_long_run",
+    "ASGI_fixture_backpressure_is_not_naturally_exhausted_kernel_buffer",
+    "no_new_market_latency_evidence"
+  ],
+  "g00_unlocked": false
+}

@@ -1,0 +1,367 @@
+{
+  "schema": "hot-only-startup-recovery.v1",
+  "status": "UPSTREAM_RECOVERED_AND_IDEMPOTENCE_PASS; L1_BAR_FAILURE_REMAINS; MARKET_UNVERIFIED",
+  "as_of": "2026-11-16T18:28:33.619097+08:00",
+  "candidate": "a0a5b7e726a871e49b0e8c99fa9249cc079621c4",
+  "guard_candidate": "eb76b452c1bada39fd7b12131c920f5e733084b7",
+  "pushed_code_commits": [
+    "bc2b67cd1bb7891af479e38242bc764943bf1811",
+    "885b6be47fc3c92970ab2e3098f3c856f3dbc316",
+    "eb76b452c1bada39fd7b12131c920f5e733084b7",
+    "0a7bdc6a876082dcb7516ecc064579364b7969dc",
+    "a0a5b7e726a871e49b0e8c99fa9249cc079621c4"
+  ],
+  "source_and_datacenter_business_releases_unchanged": true,
+  "subscriptions_changed": false,
+  "causes": [
+    "Prior legacy API readiness503 at boot; recovered to200 before this repair",
+    "Protected filesystem st_dev66307 changed to66308 on the same UUID after reboot",
+    "Legacy global-release/cold-chain recovery incompatible with current HOT_ONLY component map",
+    "Effective source environment overrides were missing from initial subscription validation",
+    "Type=simple PID visible before initial exec environment caused an observation race"
+  ],
+  "initial_boot": "63afec74-e213-4641-803b-14b8d57e7996",
+  "current_boot": "279dd5cb-52be-49df-96c4-026bd9a7dfea",
+  "filesystem_migration": {
+    "paths": [
+      "/opt/projects/quant/releases/ce3be8d",
+      "/opt/quant-platform/config/quant_platform_dev.yaml"
+    ],
+    "filesystem_uuid": "d817811b-1bc2-419a-a96f-7250eab8ecae",
+    "default_exact_retained": true,
+    "content_inode_permissions_and_other_facts_unchanged": true
+  },
+  "tests": {
+    "local": {
+      "passed": 2745,
+      "skipped": 21,
+      "subtests": 11,
+      "warnings": 106,
+      "log": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\startup-recovery-20261116\\full-a0a5b7e7.log"
+    },
+    "linux": {
+      "passed": 83,
+      "summary": "........................................................................ [ 86%]\n...........                                                              [100%]\n83 passed in 0.88s\n"
+    },
+    "module_sha256": {
+      "realtime/maintenance/hot_only_recovery.py": "e81da33faa6e42ccd5af0957e2ba5054c6681f91ac917185f08d15f0f4876a66",
+      "scripts/verify/verify_legacy_platform_guard.py": "3ff9b6a2346e0a99ced1bd13c1ee25e390fcc476c7915a96d2a094c88f89baee",
+      "realtime/tests/deployment/test_hot_only_recovery.py": "013e4ac3b69506e89c748cc26c715e273cbe5920bc4c150f2ec6559db24b94ed",
+      "realtime/tests/deployment/test_guard_filesystem_identity.py": "78338b21fc7caf28ce23520e20c5fd246aef9b93fe292ebd615450fcf52f8811"
+    }
+  },
+  "first_recovery_result": {
+    "MainPID": "0",
+    "Result": "success",
+    "NRestarts": "1",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  "first_recovery_journal_retained": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\startup-recovery-20261116\\observe-first.json",
+  "first_attempt_failure": "owner_release_mismatch for DC before initial process environment was visible; healthy DC retained",
+  "successful_automatic_followup": "/var/lib/data-platform/realtime/deployment/hot-only-startup-20261116T181747-2879781",
+  "final": {
+    "at": "2026-11-16T18:28:33.619097+08:00",
+    "candidate": "a0a5b7e726a871e49b0e8c99fa9249cc079621c4",
+    "recovery": {
+      "MainPID": "0",
+      "Result": "success",
+      "NRestarts": "0",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "idempotent_started": [],
+    "sdk": {
+      "subscriptions": 66,
+      "sdk_handles": 46,
+      "source_release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "boot_id": "279dd5cb-52be-49df-96c4-026bd9a7dfea",
+      "evidence": "/var/lib/data-platform/realtime/deployment/hot-only-startup-20261116T182826-3848011"
+    },
+    "boot_id": "279dd5cb-52be-49df-96c4-026bd9a7dfea",
+    "all_17_identity_unchanged_on_repeat": true,
+    "protected_15_unchanged_during_recovery": true,
+    "owners": {
+      "data-platform-realtime-qmt-datacenter.service": {
+        "MainPID": "2841195",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5905128092",
+        "ActiveState": "active",
+        "release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+        "pythonpath": null,
+        "unit_sha256": "d50c1d71fc9ad39fa2bc3b97b51210f610680db3006618d22bd1787a53f0b41e",
+        "actual_release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6"
+      },
+      "data-platform-realtime-qmt-source.service": {
+        "MainPID": "2883777",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5970981067",
+        "ActiveState": "active",
+        "release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+        "pythonpath": "/opt/data-platform/releases/05674d8b749ed19c887e6a7066aaf1111c59195e",
+        "unit_sha256": "0e362a11fc56465800fe06caf7da2ffe0b8cf406b7095eeb5bd36a258456fdc7",
+        "actual_release": "05674d8b749ed19c887e6a7066aaf1111c59195e"
+      }
+    },
+    "daily_guard_and_boot_registration": true,
+    "boot_target_enabled": true,
+    "ws_handshake_ack_pass": 8,
+    "ws_scope": "POSTCLOSE_CONTROL_ONLY",
+    "monitor_timer": "active",
+    "formal_failed": [
+      "split_every_event_lt_1ms",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "l1_bar_worker": {
+      "aborted_accepted_total": 0,
+      "accepted_serial": 0,
+      "after_close_inputs": 7,
+      "close_fence": 0,
+      "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+      "error_type": "ClickHouseBackendError",
+      "failed": true,
+      "midday_fence": 0,
+      "preopen_resetting": false,
+      "preopen_unadmitted": 0,
+      "processed_serial": 0,
+      "shutdown_errors": [],
+      "stopped": true,
+      "unadmitted_total": 7
+    },
+    "l1_evidence_failed": true,
+    "reboot_executed": false,
+    "market_latency_pass": false
+  },
+  "formal_passed": [
+    "all_units_active",
+    "callback_fit_no_measured_violation",
+    "four_public_gateway_processes_and_limits",
+    "no_callback_overflow",
+    "no_live_publish_drop",
+    "no_unit_restarts",
+    "pressure_policy_preserved",
+    "qmt_datacenter_memory_bounded",
+    "realtime_disk_free",
+    "release_uniform",
+    "retired_services_stopped",
+    "slice_memory_bounded",
+    "source_subscribed",
+    "split_no_unit_restarts"
+  ],
+  "formal_acceptance_ready": false,
+  "idempotence_success": {
+    "boot_id": "279dd5cb-52be-49df-96c4-026bd9a7dfea",
+    "evidence": "/var/lib/data-platform/realtime/deployment/hot-only-startup-20261116T182645-3599570",
+    "market_acceptance": "SDK_READY_ONLY_NOT_MARKET_OR_LATENCY_PASS",
+    "protected_unchanged": 15,
+    "sdk_handles": 46,
+    "source_release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+    "started": [],
+    "subscriptions": 66
+  },
+  "owners": {
+    "data-platform-realtime-qmt-datacenter.service": {
+      "MainPID": "2841195",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5905128092",
+      "ActiveState": "active",
+      "release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "pythonpath": null,
+      "unit_sha256": "d50c1d71fc9ad39fa2bc3b97b51210f610680db3006618d22bd1787a53f0b41e",
+      "actual_release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6"
+    },
+    "data-platform-realtime-qmt-source.service": {
+      "MainPID": "2883777",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5970981067",
+      "ActiveState": "active",
+      "release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "pythonpath": "/opt/data-platform/releases/05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "unit_sha256": "0e362a11fc56465800fe06caf7da2ffe0b8cf406b7095eeb5bd36a258456fdc7",
+      "actual_release": "05674d8b749ed19c887e6a7066aaf1111c59195e"
+    }
+  },
+  "protected_states": {
+    "data-platform-original-l2quote-0.service": {
+      "MainPID": "3030",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5540646",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "c4af5f3ee18438e1d72a7533883f7de8ea7db588989962c989bc93e8e74598ed"
+    },
+    "data-platform-original-l2quote-1.service": {
+      "MainPID": "3033",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5542735",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "cb1e257977aa04bfde45bd9a7940e97ad03a23ef5b9d5d583b2824934d172e3b"
+    },
+    "data-platform-original-order-0.service": {
+      "MainPID": "3038",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5545146",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "5e77decbcff453c7451dcb0a8392ae24879eb3cd7e96d85c64e89b8072cb10ae"
+    },
+    "data-platform-original-order-1.service": {
+      "MainPID": "3040",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5546905",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "f4eecc7dde538a0e412c8c69a077e8b1c7bfda183e796ae53b71e1997822d8c7"
+    },
+    "data-platform-original-quote-0.service": {
+      "MainPID": "3042",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5548607",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "8c71ab14f551460f47c963da13ad9f890c3e481ea2c01e78582067bd42eadada"
+    },
+    "data-platform-original-quote-1.service": {
+      "MainPID": "3044",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5550424",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "28f03090dfff23570f8f15d560c6f5d75409f2702118b27abc366bfcbe58d48d"
+    },
+    "data-platform-original-transaction-0.service": {
+      "MainPID": "3046",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5552179",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "0211b9f4154cb332b109ba103869e4d0b8155a094c5980f55a1c754425184e41"
+    },
+    "data-platform-original-transaction-1.service": {
+      "MainPID": "3051",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5554842",
+      "ActiveState": "active",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "1c244800443b5fcd7af569dcae043be9a5af31aa32bb34fb9bcfc453e7848ffc"
+    },
+    "data-platform-public-l1-features.service": {
+      "MainPID": "3684",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5781779",
+      "ActiveState": "active",
+      "release": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "pythonpath": "/opt/data-platform/releases/247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "unit_sha256": "f47c25e57d8c340eab198e5fa8a4bf315dead3f6ae41caf42f07112d665f8546"
+    },
+    "data-platform-public-l1-raw.service": {
+      "MainPID": "3652",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5774431",
+      "ActiveState": "active",
+      "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "unit_sha256": "43c9b3f446cc3f9c14b76b913cea88923e6cd8faf8eeab59a6a048fce0491df0"
+    },
+    "data-platform-public-l2-features.service": {
+      "MainPID": "274814",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "689337046",
+      "ActiveState": "active",
+      "release": "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+      "pythonpath": "/opt/data-platform/releases/84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+      "unit_sha256": "04d88d4f0c2b9b1ee8ec5cd537f2b3317d6240c0816cfe869c1305b61cd8d518"
+    },
+    "data-platform-public-l2-raw.service": {
+      "MainPID": "3660",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5776262",
+      "ActiveState": "active",
+      "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "unit_sha256": "bc53994d902e9bb9164ef28989e0cbe8c08411655223a277c7b2306a600addd2"
+    },
+    "data-platform-realtime-metrics-worker.service": {
+      "MainPID": "3062",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5566191",
+      "ActiveState": "active",
+      "release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "pythonpath": null,
+      "unit_sha256": "302df1141174f3587c62c021431ff30ad8243f0c2d5a21f8a345b5c20260351f"
+    },
+    "data-platform-realtime-qmt-datacenter.service": {
+      "MainPID": "2841195",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5905128092",
+      "ActiveState": "active",
+      "release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "pythonpath": null,
+      "unit_sha256": "d50c1d71fc9ad39fa2bc3b97b51210f610680db3006618d22bd1787a53f0b41e"
+    },
+    "data-platform-realtime-qmt-source.service": {
+      "MainPID": "2883777",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5970981067",
+      "ActiveState": "active",
+      "release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "pythonpath": "/opt/data-platform/releases/05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "unit_sha256": "0e362a11fc56465800fe06caf7da2ffe0b8cf406b7095eeb5bd36a258456fdc7"
+    },
+    "data-platform-realtime-split@l1.service": {
+      "MainPID": "3704",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "5787344",
+      "ActiveState": "active",
+      "release": "fffd8cc8178b6ce18f919eb61de929038c585cb6",
+      "pythonpath": "/opt/data-platform/releases/fffd8cc8178b6ce18f919eb61de929038c585cb6",
+      "unit_sha256": "6e90aacbd164c57df28e7ca465bdc2e5f9bec0a57ce0b3f821d9fc050618cbfb"
+    },
+    "data-platform-realtime-split@l2.service": {
+      "MainPID": "283550",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "710903058",
+      "ActiveState": "active",
+      "release": "84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+      "pythonpath": "/opt/data-platform/releases/84556ecb49e2c49bbf683d26a06f7ba57c62f5ca",
+      "unit_sha256": "12437521a334aee0d392e112f2fc6e2b674e0f7e2f141a6523f293f72c04d21d"
+    }
+  },
+  "original_raw_ready": {
+    "l1_raw": true,
+    "l2_raw": true
+  },
+  "actual_reboot_tested": false,
+  "market_latency_pass": false,
+  "g00_g01_unlocked": false,
+  "remaining_l1": {
+    "unit": "data-platform-realtime-split@l1.service",
+    "pid": 3704,
+    "error_type": "ClickHouseBackendError",
+    "bar_worker_failed": true,
+    "bar_worker_stopped": true,
+    "evidence_failed": true,
+    "existed_before_this_recovery": true,
+    "restarted_in_this_change": false
+  },
+  "server_evidence": [
+    "/var/lib/data-platform/realtime/deployment/startup-recovery-20261116-eb76b452",
+    "/var/lib/data-platform/realtime/deployment/startup-recovery-20261116-0a7bdc6a",
+    "/var/lib/data-platform/realtime/deployment/startup-recovery-20261116-a0a5b7e7",
+    "/var/lib/data-platform/realtime/deployment/hot-only-startup-20261116T182645-3599570"
+  ],
+  "local_evidence": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\startup-recovery-20261116",
+  "evidence_manifest_sha256": "31d5bc617803e68814947caef424913d37709bfd4cdf37c551bfbcec5f3f7d94"
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Start QMT trade-record import window on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 15:29:00 Asia/Shanghai
+Persistent=true
+Unit=qmt-trade-records.service
+
+[Install]
+WantedBy=timers.target

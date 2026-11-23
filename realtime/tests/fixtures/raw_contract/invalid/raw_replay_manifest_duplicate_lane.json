@@ -1,0 +1,17 @@
+{
+  "contract_version": "raw_replay_manifest.v1",
+  "manifest_id": "raw-replay-fixture-bad-lanes",
+  "created_at_utc": "2026-08-21T00:00:00Z",
+  "mode": "replay",
+  "trade_date": "2026-08-21",
+  "schema_versions": {
+    "raw_frame": "raw_frame.v1",
+    "raw_gap": "raw_gap.v1"
+  },
+  "inputs": [
+    {"lane": "l1tick", "relative_path": "fixtures/l1tick.jsonl", "source_file_sha256": "1111111111111111111111111111111111111111111111111111111111111111", "record_count": 1, "generation": 1, "callback_seq_start": 1, "callback_seq_end": 1, "lane_seq_start": 1, "lane_seq_end": 1},
+    {"lane": "l2quote", "relative_path": "fixtures/l2quote-a.jsonl", "source_file_sha256": "2222222222222222222222222222222222222222222222222222222222222222", "record_count": 1, "generation": 1, "callback_seq_start": 2, "callback_seq_end": 2, "lane_seq_start": 1, "lane_seq_end": 1},
+    {"lane": "l2quote", "relative_path": "fixtures/l2quote-b.jsonl", "source_file_sha256": "3333333333333333333333333333333333333333333333333333333333333333", "record_count": 1, "generation": 1, "callback_seq_start": 3, "callback_seq_end": 3, "lane_seq_start": 2, "lane_seq_end": 2},
+    {"lane": "l2transaction", "relative_path": "fixtures/l2transaction.jsonl", "source_file_sha256": "4444444444444444444444444444444444444444444444444444444444444444", "record_count": 1, "generation": 1, "callback_seq_start": 4, "callback_seq_end": 4, "lane_seq_start": 1, "lane_seq_end": 1}
+  ]
+}

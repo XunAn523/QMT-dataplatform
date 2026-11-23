@@ -1,0 +1,13 @@
+[Unit]
+Description=Run QMT DAILY Linux pipeline every minute
+
+[Timer]
+# Use wall-clock scheduling so re-enabling does not need service activation history.
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+Persistent=true
+RandomizedDelaySec=30
+Unit=qmt-daily-pipeline.service
+
+[Install]
+WantedBy=timers.target

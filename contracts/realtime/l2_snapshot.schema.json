@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/l2_snapshot.schema.json",
+  "title": "L2Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id", "symbol", "exchange", "source_generation", "depth", "fit_revision",
+    "field_schema_revision", "quality_state", "quality", "quality_reasons",
+    "event_time_ns", "received_at_utc_ns", "input_sequence", "source_sequence",
+    "book_sequence", "trigger_feed", "trigger_event_id", "calibrated_by_quote",
+    "bids", "asks", "lineage_sequence_start", "lineage_sequence_end"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1},
+    "source_session_id": {"type": "string", "minLength": 1},
+    "symbol": {"type": "string", "minLength": 1},
+    "exchange": {"type": "string", "minLength": 1},
+    "source_generation": {"type": "integer", "minimum": 1},
+    "depth": {"type": "integer", "minimum": 1},
+    "fit_revision": {"type": "string", "minLength": 1},
+    "field_schema_revision": {"type": "string", "minLength": 1},
+    "quality_state": {"enum": ["WARMING", "READY", "PARTIAL", "GAP", "QUARANTINED"]},
+    "quality": {"enum": ["COMPLETE", "PARTIAL"]},
+    "quality_reasons": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "event_time_ns": {"type": "integer", "minimum": 0},
+    "received_at_utc_ns": {"type": "integer", "minimum": 0},
+    "input_sequence": {"type": "integer", "minimum": 1},
+    "source_sequence": {"type": "integer", "minimum": 1},
+    "book_sequence": {"type": "integer", "minimum": 1, "description": "Sum of accepted per-symbol L2 feed cursors within the source session/generation. Contiguous input advances by one; missing inputs or first observation of a previously unseen feed may jump. Not a replica-local apply counter."},
+    "trigger_feed": {"enum": ["l2_quote", "l2_order", "l2_transaction"]},
+    "trigger_event_id": {"type": "string", "minLength": 1},
+    "calibrated_by_quote": {"type": "boolean"},
+    "input_feed_sequences": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "quality_reason": {"type": ["string", "null"]},
+    "bids": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"$ref": "#/$defs/level"}},
+    "asks": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"$ref": "#/$defs/level"}},
+    "lineage_sequence_start": {"type": "integer", "minimum": 1},
+    "lineage_sequence_end": {"type": "integer", "minimum": 1}
+  },
+  "$defs": {
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "price", "quantity"],
+      "properties": {
+        "level": {"type": "integer", "minimum": 1, "maximum": 10},
+        "price": {"type": "number", "minimum": 0},
+        "quantity": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

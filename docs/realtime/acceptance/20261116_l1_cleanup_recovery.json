@@ -1,0 +1,198 @@
+{
+  "schema": "l1-cleanup-recovery.v1",
+  "status": "L1_DEPLOYED_AND_POSTCLOSE_PIPELINE_PASS; SOURCE_RECOVERED; MARKET_UNVERIFIED",
+  "candidate": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+  "pushed_to": "dev",
+  "as_of": "2026-11-16T23:41:29.197827+08:00",
+  "scope": [
+    "L1 functional owner; later controlled recovery of failed source"
+  ],
+  "root_cause": "Startup after15:40 enters cleanup; ClickHouse request exception terminated the isolated Bar worker permanently",
+  "underlying_first_http_reason": "UNVERIFIED; legacy adapter discarded request diagnostics",
+  "repair": {
+    "classified_sanitized_http_errors": true,
+    "max_attempts": 4,
+    "backoff_seconds": [
+      10,
+      20,
+      30
+    ],
+    "local_cleanup_only_after_remote_confirmation": true,
+    "writer_join_failure_never_retried": true,
+    "sdk_original_transport_subscriptions_unchanged": true
+  },
+  "tests": {
+    "failed_mock_before": 6,
+    "targeted_passed": 23,
+    "local_full_passed": 2751,
+    "skipped": 21,
+    "subtests": 11,
+    "linux_passed": 84,
+    "reproduction": {
+      "baseline": {
+        "failed": true,
+        "cleaned": false,
+        "requests": 1
+      },
+      "candidate": {
+        "failed": false,
+        "cleaned": true,
+        "requests": 2
+      }
+    },
+    "module_sha256": {
+      "realtime/intraday_quote_bars/clickhouse_minute_backend.py": "1e0caea7f1bdeadf71adbd08f29064d901e61ff9bf3ed96d581d3f7564baa2d0",
+      "realtime/split_runtime/cleanup.py": "af569aff3cb790255e4c2a0277170c912385eaaca3bfb12809638898ea0d1d9c",
+      "realtime/split_runtime/l1_service.py": "f93351b75e7e191dc0a1bc9671422d76ba2d57ca9bffa3c276453e194936e6df",
+      "realtime/tests/runtime/test_l1_cleanup_recovery.py": "2b87f1d4d9ea6d43204ae2b804e9acbbd679c4ae4cce0500f0399b91a863c268"
+    }
+  },
+  "deployment": {
+    "success": true,
+    "candidate": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+    "at": "2026-11-16T23:35:51.936798+08:00",
+    "changed_units": [
+      "data-platform-realtime-split@l1.service"
+    ],
+    "old_pid": "3704",
+    "new_pid": "3015207",
+    "protected_unchanged": 16,
+    "cleaned": true,
+    "bar_worker_live": true,
+    "evidence_failed": false,
+    "preexisting_source_failure_unchanged": true,
+    "rollback_performed": false,
+    "market_acceptance": "UNVERIFIED_POSTCLOSE"
+  },
+  "postcheck": {
+    "at": "2026-11-16T23:41:29.197827+08:00",
+    "candidate": "7f69c5b67d3c4b5cc2d7416b871c272094a458d0",
+    "l1_pid": "3015207",
+    "bar_worker_live": true,
+    "bar_worker_failed": false,
+    "cleanup_recovery": {
+      "attempt": 1,
+      "failures": 0,
+      "first_error": null,
+      "last_error": null,
+      "phase": "DONE"
+    },
+    "cleaned": true,
+    "evidence_failed": false,
+    "persistence_healthy": true,
+    "protected_15_unchanged": true,
+    "source_recovered": true,
+    "source_pid": "3100581",
+    "source_nrestarts": "0",
+    "sdk": {
+      "subscriptions": 66,
+      "sdk_handles": 46,
+      "source_release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "boot_id": "279dd5cb-52be-49df-96c4-026bd9a7dfea",
+      "evidence": "/var/lib/data-platform/realtime/deployment/hot-only-startup-20261116T234124-3120565"
+    },
+    "recovery": {
+      "Result": "success",
+      "NRestarts": "0",
+      "ActiveState": "inactive"
+    },
+    "daily_guard_pass": true,
+    "ws_handshake_ack_pass": 8,
+    "formal_failed": [
+      "no_unit_restarts",
+      "split_every_event_lt_1ms",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "l1_postclose_pipeline_pass": true,
+    "monitor_timer": "active",
+    "market_latency_pass": false,
+    "market_bar_correctness": "UNVERIFIED_POSTCLOSE",
+    "rollback_performed": false
+  },
+  "l1_formal_checks": {
+    "l1_active_release": true,
+    "l1_evidence": true,
+    "l1_receive_bar_pipeline": true,
+    "l1_status_fresh": true,
+    "l1_status_identity": true
+  },
+  "source_failure_before_rollout": {
+    "at": "2026-11-16T22:08:00+08:00",
+    "reason": "PostgreSQL connection failed",
+    "state": {
+      "MainPID": "0",
+      "NRestarts": "4",
+      "ExecMainStartTimestampMonotonic": "19835156090",
+      "ActiveState": "failed",
+      "release": null,
+      "pythonpath": null,
+      "unit_sha256": "0e362a11fc56465800fe06caf7da2ffe0b8cf406b7095eeb5bd36a258456fdc7"
+    },
+    "sdk_live_preflight_passed": false
+  },
+  "source_recovery": {
+    "submitted": {
+      "submitted": true,
+      "scope": [
+        "data-platform-realtime-qmt-source.service"
+      ],
+      "datacenter_reused": true
+    },
+    "owner_reconciliation": {
+      "expired_session_closed": true,
+      "lease_valid_before": false,
+      "owner_free_after": true,
+      "sdk_invoked": false
+    },
+    "current": {
+      "MainPID": "3100581",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "25313975094",
+      "ActiveState": "active",
+      "release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "pythonpath": "/opt/data-platform/releases/05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "unit_sha256": "0e362a11fc56465800fe06caf7da2ffe0b8cf406b7095eeb5bd36a258456fdc7"
+    },
+    "business_release_unchanged": true,
+    "datacenter_reused": true,
+    "source_history_restarts": 4
+  },
+  "protected_unchanged": [
+    "data-platform-original-l2quote-0.service",
+    "data-platform-original-l2quote-1.service",
+    "data-platform-original-order-0.service",
+    "data-platform-original-order-1.service",
+    "data-platform-original-quote-0.service",
+    "data-platform-original-quote-1.service",
+    "data-platform-original-transaction-0.service",
+    "data-platform-original-transaction-1.service",
+    "data-platform-public-l1-features.service",
+    "data-platform-public-l1-raw.service",
+    "data-platform-public-l2-features.service",
+    "data-platform-public-l2-raw.service",
+    "data-platform-realtime-metrics-worker.service",
+    "data-platform-realtime-qmt-datacenter.service",
+    "data-platform-realtime-split@l2.service"
+  ],
+  "formal_remaining": [
+    "no_unit_restarts",
+    "split_every_event_lt_1ms",
+    "split_processes_and_evidence",
+    "split_ws_send_every_event_lt_1ms",
+    "worker_processing_every_message_lt_1ms",
+    "worker_processing_p99_bounded"
+  ],
+  "l2_formal_remaining": {
+    "l2_evidence": false,
+    "l2_input_accounting": false
+  },
+  "market_bar_and_latency_pass": false,
+  "g00_g01_unlocked": false,
+  "long_collector_started": false,
+  "local_evidence": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-cleanup-recovery-20261116",
+  "server_evidence": "/var/lib/data-platform/realtime/deployment/l1-cleanup-recovery-20261116-7f69c5b6",
+  "evidence_manifest_sha256": "0da00105871a94077ceca54c96dcc83e94b0753d0d36cebffc3e42a051c6508d"
+}

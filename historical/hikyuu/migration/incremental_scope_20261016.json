@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "decided_at": "2026-10-16",
+  "accepted_history": {
+    "start": "2024-03-07",
+    "through": "2026-10-16",
+    "instruments": ["SH/SZ/BJ equities", "available SH/SZ/BJ indices"],
+    "periods": ["DAY", "1MIN", "5MIN", "WEEK", "MONTH", "QUARTER", "YEAR", "15MIN", "30MIN", "60MIN"]
+  },
+  "daily_boundary": {
+    "rule": "Publish only a completed trading session jointly present and complete on the reviewed Hikyuu official TDX sentinels.",
+    "catch_up_start_exclusive": "2026-10-09",
+    "catch_up_end": "LATEST_COMPLETED_ACCEPTED_TRADING_SESSION",
+    "do_not_infer_holidays_from_empty_source": true
+  },
+  "formal_tables": {
+    "hku_base.version": {"class": "STATIC_OFFICIAL_METADATA", "cadence": "HIKYUU_UPGRADE_ONLY", "write_policy": "NO_DAILY_WRITE"},
+    "hku_base.market": {"class": "KLINE_WATERMARK", "cadence": "AFTER_ACCEPTED_KLINE_PUBLISH", "write_policy": "VERIFY_DAILY; UPDATE_LASTDATE_ONLY_AFTER_ALL_REQUIRED_KLINES_PASS"},
+    "hku_base.stock": {"class": "DAILY_SOURCE_DIFF", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "WRITE_ONLY_REVIEWED_NEW_OR_CHANGED_IDENTITIES"},
+    "hku_base.stkweight": {"class": "DAILY_SOURCE_DIFF", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "APPEND_NEW_REVIEWED_CORPORATE_ACTION_ROWS; CHANGED_EXISTING_VALUES_REQUIRE_A_PINNED_PLAN_AND_TARGETED_REVIEW"},
+    "hku_base.historyfinancefield": {"class": "STATIC_OFFICIAL_METADATA", "cadence": "HIKYUU_UPGRADE_ONLY", "write_policy": "NO_DAILY_WRITE"},
+    "hku_base.historyfinance": {"class": "DAILY_CATALOG_CHECK_EVENT_WRITE", "cadence": "CHECK_DAILY; WRITE_WHEN_NEW_VERIFIED_OFFICIAL_ARCHIVE_APPEARS", "write_policy": "IMPORT_NEW_PINNED_ARCHIVE_MULTISET; NEVER_BROAD_TRUNCATE_OR_REIMPORT"},
+    "hku_base.stkfinance": {"class": "DAILY_SOURCE_DIFF", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "APPEND_NEW_REVIEWED_VALID_DATE_ROWS; CHANGED_EXISTING_VALUES_REQUIRE_A_PINNED_SEPARATE_REVIEW; HOLD_INVALID_DATES"},
+    "hku_base.stocktypeinfo": {"class": "STATIC_OFFICIAL_METADATA", "cadence": "HIKYUU_UPGRADE_ONLY", "write_policy": "NO_DAILY_WRITE"},
+    "hku_base.coderuletype": {"class": "STATIC_OFFICIAL_METADATA", "cadence": "NEW_CODE_RULE_OR_HIKYUU_UPGRADE_ONLY", "write_policy": "NO_DAILY_WRITE"},
+    "hku_base.block": {"class": "EXTERNAL_EXISTING_DATA", "cadence": "SEPARATE_OWNER", "write_policy": "READ_ONLY_FOR_THIS_TASK"},
+    "hku_base.blockindex": {"class": "EXTERNAL_EXISTING_DATA", "cadence": "SEPARATE_OWNER", "write_policy": "READ_ONLY_FOR_THIS_TASK"},
+    "hku_base.zh_bond10": {"class": "EXTERNAL_EXISTING_DATA", "cadence": "SEPARATE_OWNER", "write_policy": "READ_ONLY_FOR_THIS_TASK"},
+    "hku_base.holiday": {"class": "EXTERNAL_EXISTING_CALENDAR", "cadence": "OWNER_COORDINATION_REQUIRED", "write_policy": "READ_ONLY_FOR_THIS_TASK; DAILY_SCHEDULER_USES_TDX_SENTINEL_SESSIONS"},
+    "hku_data.day_k": {"class": "REQUIRED_DAILY_PUBLISH", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "PUBLISH_VERIFIED_EQUITY_AND_AVAILABLE_INDEX_ROWS_IDEMPOTENTLY"},
+    "hku_data.week_k": {"class": "REQUIRED_NATIVE_TDX_PUBLISH", "cadence": "AFTER_EACH_CLOSED_WEEK", "write_policy": "PUBLISH_ONLY_TDX_NATIVE_CLOSED_PERIOD_ROWS_IDEMPOTENTLY"},
+    "hku_data.month_k": {"class": "REQUIRED_NATIVE_TDX_PUBLISH", "cadence": "AFTER_EACH_CLOSED_MONTH", "write_policy": "PUBLISH_ONLY_TDX_NATIVE_CLOSED_PERIOD_ROWS_IDEMPOTENTLY"},
+    "hku_data.quarter_k": {"class": "REQUIRED_NATIVE_TDX_PUBLISH", "cadence": "AFTER_EACH_CLOSED_QUARTER", "write_policy": "PUBLISH_ONLY_TDX_NATIVE_CLOSED_PERIOD_ROWS_IDEMPOTENTLY"},
+    "hku_data.halfyear_k": {"class": "UNAVAILABLE_NO_APPROVED_DIRECT_SOURCE", "cadence": "NO_DAILY_SOURCE", "write_policy": "NO_WRITE"},
+    "hku_data.year_k": {"class": "REQUIRED_NATIVE_TDX_PUBLISH", "cadence": "AFTER_EACH_CLOSED_YEAR", "write_policy": "PUBLISH_ONLY_TDX_NATIVE_CLOSED_PERIOD_ROWS_IDEMPOTENTLY"},
+    "hku_data.min_k": {"class": "REQUIRED_DAILY_PUBLISH", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "PUBLISH_VERIFIED_EQUITY_AND_AVAILABLE_INDEX_ROWS_IDEMPOTENTLY"},
+    "hku_data.min5_k": {"class": "REQUIRED_DAILY_PUBLISH", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "PUBLISH_VERIFIED_EQUITY_AND_AVAILABLE_INDEX_ROWS_IDEMPOTENTLY"},
+    "hku_data.min15_k": {"class": "REQUIRED_DAILY_PUBLISH", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "PUBLISH_VERIFIED_NATIVE_TDX_ROWS_IDEMPOTENTLY"},
+    "hku_data.min30_k": {"class": "REQUIRED_DAILY_PUBLISH", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "PUBLISH_VERIFIED_NATIVE_TDX_ROWS_IDEMPOTENTLY"},
+    "hku_data.min60_k": {"class": "REQUIRED_DAILY_PUBLISH", "cadence": "EACH_COMPLETED_TRADING_DAY", "write_policy": "PUBLISH_VERIFIED_NATIVE_TDX_ROWS_IDEMPOTENTLY"},
+    "hku_data.hour2_k": {"class": "UNAVAILABLE_NO_APPROVED_DIRECT_SOURCE", "cadence": "NO_DAILY_SOURCE", "write_policy": "NO_WRITE"},
+    "hku_data.timeline": {"class": "DEFERRED_INTRADAY_DETAIL", "cadence": "NOT_IN_ACCEPTED_SCOPE", "write_policy": "NO_WRITE"},
+    "hku_data.transdata": {"class": "DEFERRED_INTRADAY_DETAIL", "cadence": "NOT_IN_ACCEPTED_SCOPE", "write_policy": "NO_WRITE"}
+  },
+  "remaining_work": {
+    "required_before_incremental_go_live": [
+      "Catch up stock and available-index DAY/1MIN/5MIN after 2026-10-09 through the latest completed official TDX trading session.",
+      "Implement one idempotent daily pipeline with source pinning, collision checks, exact target verification and licensed Hikyuu client samples.",
+      "Add daily source-diff checks for stock, stkweight and stkfinance, plus a daily official history-finance catalogue check.",
+      "Verify and advance hku_base.market.lastDate only after the corresponding K-line publish is fully accepted.",
+      "Re-run the full migration, cross-account and schema/provenance audits before enabling unattended scheduling."
+    ],
+    "audit_or_owner_decision_required": [
+      "Audit hku_base.holiday coverage and identify its existing owner; do not write it from this task before ownership is resolved.",
+      "Decide whether 2,151 fund identities require DAY/1MIN/5MIN history; current accepted K-line tables contain zero fund rows.",
+      "Keep HALFYEAR and HOUR2 empty until an approved source provides those periods directly; local aggregation is forbidden.",
+      "Timeline and transaction data remain explicitly deferred.",
+      "Unavailable and archive-only index identities remain declared source gaps until an approved source exists.",
+      "History before 2024-03-07 is outside the accepted migration window unless scope is expanded."
+    ],
+    "not_owned_by_this_task": [
+      "hku_base.block",
+      "hku_base.blockindex",
+      "hku_base.zh_bond10",
+      "all factor_* tables and views",
+      "all unattributed auxiliary objects"
+    ]
+  }
+}

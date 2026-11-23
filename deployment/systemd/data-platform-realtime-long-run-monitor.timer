@@ -1,0 +1,11 @@
+[Unit]
+Description=Schedule Data Platform Realtime Long-Run Acceptance Evidence
+
+[Timer]
+OnActiveSec=5min
+OnUnitActiveSec=5min
+AccuracySec=5s
+Unit=data-platform-realtime-long-run-monitor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,70 @@
+[Unit]
+Description=Data Platform Realtime Linux L2 Source Owner
+Wants=data-platform-realtime-raw-worker.service data-platform-realtime-qmt-datacenter.service data-platform-realtime-legacy-parquet-writer.service
+BindsTo=data-platform-realtime-qmt-datacenter.service
+After=network-online.target data-platform-realtime-raw-worker.service data-platform-realtime-qmt-datacenter.service data-platform-realtime-legacy-parquet-writer.service
+ConditionPathExists=/etc/data-platform/realtime/qmt-production-enabled
+ConditionPathExists=/etc/data-platform/realtime/legacy-platform.json
+ConditionPathExists=/var/lib/data-platform/realtime/deployment/legacy-platform-baseline.json
+ConditionPathExists=/var/lib/data-platform/realtime/deployment/legacy-platform-baseline.json.sha256
+PartOf=data-platform-realtime.target
+StartLimitIntervalSec=15min
+StartLimitBurst=3
+
+[Service]
+Type=notify
+User=dp-realtime-qmt
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+Environment=DATA_PLATFORM_REALTIME_SOURCE_RUNTIME=linux
+Environment=DATA_PLATFORM_QMT_SUBSCRIBE_RETRY_ATTEMPTS=5
+Environment=DATA_PLATFORM_QMT_SUBSCRIBE_RETRY_DELAY_MS=1000
+Environment=DATA_PLATFORM_QMT_WHOLE_QUOTE_TIMEOUT_SECONDS=30
+EnvironmentFile=/etc/data-platform/realtime/core.env
+EnvironmentFile=/etc/data-platform/realtime/qmt.env
+LoadCredential=qmt-token:/etc/data-platform/realtime/credentials/qmt-token
+LoadCredential=control-plane-dsn:/etc/data-platform/realtime/credentials/control-plane-dsn
+# The retained fitted socket lives below a 0750 xuanling-owned directory. Run
+# this read-only fingerprint check with host privileges instead of weakening the
+# retained directory permissions or granting the SDK owner access to it.
+ExecStartPre=+/usr/local/libexec/data-platform-realtime-production-legacy-guard
+ExecStartPre=/opt/data-platform/venv-realtime-qmt/bin/python -m realtime.runtime.linux_l2_source --check
+# xtdatacenter's vendor init is synchronous but its service is Type=simple.
+# Gate source startup on the real loopback listener so boot ordering reflects
+# readiness rather than only successful process creation.
+ExecStartPre=/bin/bash -c 'for attempt in {1..120}; do if { exec 3<>/dev/tcp/$${DATA_PLATFORM_QMT_SDK_HOST}/$${DATA_PLATFORM_QMT_SDK_PORT}; } 2>/dev/null; then exec 3>&-; exit 0; fi; sleep 1; done; exit 1'
+ExecStartPre=/opt/data-platform/venv-realtime-qmt/bin/python -m realtime.runtime.linux_l2_source --check-service
+ExecStart=/opt/data-platform/venv-realtime-qmt/bin/python -m realtime.runtime.linux_l2_source
+Restart=on-failure
+RestartSec=2s
+RestartSteps=6
+RestartMaxDelaySec=60s
+WatchdogSec=15s
+TimeoutStartSec=900s
+TimeoutStopSec=45s
+Slice=data-platform-realtime.slice
+CPUQuota=150%
+CPUWeight=1000
+IOWeight=1000
+MemoryLow=512M
+MemoryMax=2G
+TasksMax=64
+LimitNOFILE=8192
+RuntimeDirectory=data-platform/realtime/qmt
+StateDirectory=data-platform/realtime/qmt
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0007
+
+[Install]
+WantedBy=data-platform-realtime.target

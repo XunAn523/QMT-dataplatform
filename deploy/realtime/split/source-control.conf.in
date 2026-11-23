@@ -1,0 +1,5 @@
+[Service]
+WorkingDirectory=@RELEASE@
+EnvironmentFile=/etc/data-platform/realtime/split-source-@SHA@.env
+ExecStart=
+ExecStart=/opt/data-platform/venv-realtime-qmt/bin/python -m realtime.runtime.linux_l2_source

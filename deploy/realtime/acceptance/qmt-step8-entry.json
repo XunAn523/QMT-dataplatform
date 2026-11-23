@@ -1,0 +1,23 @@
+{
+  "version": "qmt_step8_entry.v3",
+  "source_id": "qmt",
+  "profile": "qmt-controlled-production-entry-v1",
+  "status": "capacity_fault_pass_truncated_soak_accepted",
+  "production_enabled": false,
+  "maximum_symbols": 6000,
+  "production_symbols_require_separate_approval": true,
+  "planned_peak_callbacks_per_second": 1000,
+  "measured_callbacks_per_second": 2192,
+  "minimum_throughput_callbacks_per_second": 1000.0,
+  "maximum_callback_to_raw_enqueued_p99_ns": 2000000,
+  "maximum_internal_fit_p99_ns": 10000000,
+  "source_ws_network_included_in_latency_gate": false,
+  "report_path": "docs/realtime/acceptance/20260914_qmt_ws_full_capacity_fault_acceptance.json",
+  "report_sha256": "cd20cd8d3644b66136554ee809df687b788cb3374b496cde8ec6368b27afa098",
+  "stage7_sample_path": "deploy/realtime/acceptance/qmt-stage7-truncated-sample.json",
+  "stage7_sample_sha256": "bb66fc2ac6cddfca21a82cf4fa6794548bf771d0c7e843364df25d8fa07a7f40",
+  "measured_continuous_hours": 11.8702777778,
+  "soak_disposition": "accepted_by_explicit_user_direction_without_claiming_24_hours",
+  "step9_tools_eligible": true,
+  "controlled_production_enabled": false
+}

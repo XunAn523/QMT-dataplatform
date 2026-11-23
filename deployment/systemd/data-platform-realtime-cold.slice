@@ -1,0 +1,13 @@
+[Unit]
+Description=Data Platform Realtime Cold Persistence Resource Slice
+
+[Slice]
+CPUAccounting=true
+MemoryAccounting=true
+TasksAccounting=true
+CPUQuota=200%
+CPUWeight=50
+MemoryHigh=12G
+MemoryMax=14G
+TasksMax=256
+IOWeight=50

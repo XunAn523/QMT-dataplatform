@@ -1,0 +1,10 @@
+{
+  "upstream_project": "data-platform",
+  "upstream_service": "GitLab",
+  "upstream_ref": "dev",
+  "upstream_commit": "820edf54575b55828f54c5f6daa58379096d7549",
+  "export_date": "2026-11-23",
+  "distribution": "L2/L1 QMT C++ and Python hybrid 0.2.0",
+  "history_included": false,
+  "upstream_local_changes_included": false
+}

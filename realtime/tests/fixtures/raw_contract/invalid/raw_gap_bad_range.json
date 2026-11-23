@@ -1,0 +1,15 @@
+{
+  "contract_version": "raw_gap.v1",
+  "generation": 1,
+  "lane": "l2transaction",
+  "callback_seq_start": 44,
+  "callback_seq_end": 43,
+  "lane_seq_start": 11,
+  "lane_seq_end": 10,
+  "reason": "ingress_full",
+  "detection_location": "fast_ingress",
+  "detected_at_utc_ns": 1787270401000000000,
+  "lost_record_upper_bound": 1,
+  "recoverable": false,
+  "incident_id": "raw-gap-fixture-bad-range"
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Data Platform QMT Stage 7 Full Trading-Day WS Gray Acceptance
+Conflicts=data-platform-realtime-qmt-source.service
+ConditionPathExists=!/etc/data-platform/realtime/qmt-production-enabled
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=dp-realtime
+ExecStart=/usr/local/libexec/data-platform-realtime-stage7-gray-day
+TimeoutStartSec=infinity
+TimeoutStopSec=90s
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+UMask=0007

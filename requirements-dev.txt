@@ -1,0 +1,5 @@
+# Contract pre-acceptance dependencies. Keep versions pinned for reproducible fixtures.
+blake3==1.0.8
+jsonschema==4.26.0
+pyarrow==19.0.1
+pytest==9.1.1

@@ -1,0 +1,35 @@
+{
+  "benchmark": "ws-source-live-zmq-capacity-fault",
+  "sdk_invoked": false,
+  "pairs": 200,
+  "latency": {
+    "raw_and_l2": {
+      "samples": 200,
+      "p50_ns": 16595300,
+      "p95_ns": 31496700,
+      "p99_ns": 32266700,
+      "max_ns": 32733600
+    },
+    "bar": {
+      "samples": 200,
+      "p50_ns": 16557000,
+      "p95_ns": 31327500,
+      "p99_ns": 31980200,
+      "max_ns": 32447500
+    }
+  },
+  "integrity": {
+    "accepted": 400,
+    "raw": 400,
+    "l2": 200,
+    "bar": 200,
+    "worker_errors": []
+  },
+  "faults": {
+    "one_l2_replica_stopped": true,
+    "slow_persistence_delay_seconds": 0.002,
+    "slow_consumer_isolated": true
+  },
+  "pass": true,
+  "scope": "internal WS source replacement through actual in-memory ZMQ sockets, dual L2 workers, independent delayed persistence, bar worker, gateway and public WS; no vendor SDK and no production network"
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "g00_l2_06_root_cause.v1",
+  "step": "L2-06",
+  "status": "UNVERIFIED",
+  "observed_at": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "production_baseline": {
+    "path": "docs/realtime/acceptance/20261019_g00_l2_01_latency_baseline.json",
+    "callback_fit": {
+      "primary": {
+        "samples": 25399,
+        "over_1ms": 16033,
+        "over_1ms_ratio": 0.6312453246190795
+      },
+      "replica": {
+        "samples": 25399,
+        "over_1ms": 15612,
+        "over_1ms_ratio": 0.6146698688924761
+      }
+    },
+    "worker_processing_p99_ns": {
+      "primary": 500000,
+      "replica": 500000
+    },
+    "raw_queue_wait": {
+      "primary_p99_upper_bound_ns": 50000001,
+      "primary_max_ns": 440866840,
+      "replica_p99_upper_bound_ns": 50000001,
+      "replica_max_ns": 428261622
+    }
+  },
+  "offline_original_path_analysis": {
+    "artifact": "C:/Users/94915/Documents/ChatGPT/data_platform/artifacts/g00-l2-06-original-path-timing-analysis-20261019.json",
+    "sha256": "82d4884a516f38b3d1410d435cc633d2643a4421224fa4c6aced6a91d7632dc6",
+    "input_shard_sha256": "3c33297bcab82bdbcb669c60c04e86e9292ed9bea280970d1df2974147a16bbb",
+    "samples": 222,
+    "aggregate": {
+      "callback_to_original_server_received": {
+        "p50_ns": 572468,
+        "p95_ns": 973108,
+        "p99_ns": 1327739,
+        "p999_ns": 1953677,
+        "max_ns": 1953677,
+        "over_1ms": 9
+      },
+      "original_server_processing": {
+        "p50_ns": 102183,
+        "p95_ns": 339408,
+        "p99_ns": 427921,
+        "p999_ns": 591016,
+        "max_ns": 591016,
+        "over_1ms": 0
+      },
+      "callback_to_original_server_send": {
+        "p50_ns": 710966,
+        "p95_ns": 1225636,
+        "p99_ns": 1429261,
+        "p999_ns": 2020898,
+        "max_ns": 2020898,
+        "over_1ms": 35,
+        "over_2ms": 1
+      }
+    },
+    "over_1ms_sample_count": 35,
+    "over_1ms_samples_in_artifact": true
+  },
+  "finding": {
+    "confirmed_dominant_stage_group": "derived_pre_worker_raw_queue_wait",
+    "exact_substage": "UNVERIFIED",
+    "unresolved_candidates": [
+      "source_callback_to_enqueue",
+      "source_queue_wait",
+      "source_publication_or_transport",
+      "worker_process_wakeup"
+    ],
+    "reason": "sealed output frames do not contain the new source-local stage counters, and those counters are not deployed because production QMT source is protected",
+    "comparison_limit": "the original WS and derived worker measurements are different routes and windows and cannot be subtracted as paired per-event observations"
+  },
+  "gate": {
+    "l2_07_unlocked": false,
+    "production_deploy_unlocked": false,
+    "required_next_evidence": "two valid real-market windows containing the L2-04 source-local counters and existing worker counters under unchanged process identity, or an approved non-invasive equivalent measurement",
+    "prohibited_shortcuts": [
+      "guessing one unresolved substage",
+      "increasing queue or HWM",
+      "relaxing the 1000us contract",
+      "deploying the source instrumentation without separate source authorization"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+[Unit]
+Description=Data Platform Current-Release Legacy L2 Parquet Writer
+Wants=data-platform-realtime-raw-worker.service
+After=local-fs.target data-platform-realtime-raw-worker.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=simple
+User=xuanling
+Group=xuanling
+SupplementaryGroups=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+Environment=QUANT_ENV=dev
+EnvironmentFile=/etc/data-platform/realtime/core.env
+Environment=QMT_L2_PARQUET_REQUIRED=true
+Environment=QMT_L2_PARQUET_PERIODS=l2quote,l2transaction,l2order
+Environment=QMT_L2_PARQUET_ROOT=/cold/thinktrader
+Environment=QMT_L2_PARQUET_SPOOL_ROOT=/var/lib/xuanling/m1-l2-relay-spool
+Environment=QMT_L2_PARQUET_WORK_ROOT=/cold/thinktrader/_work
+Environment=QMT_COLD_ARCHIVE_SDK_FREE=true
+Environment=DATA_PLATFORM_LEGACY_PARQUET_CURSOR=/var/lib/xuanling/m1-l2-relay-spool/current-platform-cursor.json
+Environment=DATA_PLATFORM_LEGACY_PARQUET_BOOTSTRAP=tail
+Environment=DATA_PLATFORM_LEGACY_PARQUET_RECOVERY_TAIL_RECORDS=16384
+Environment=DATA_PLATFORM_LEGACY_PARQUET_RECOVERY_BATCH_RECORDS=65536
+Environment=DATA_PLATFORM_LEGACY_PARQUET_CURSOR_BATCH_RECORDS=256
+Environment=ARROW_NUM_THREADS=2
+Environment=POLARS_MAX_THREADS=2
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=MALLOC_CONF=background_thread:false,narenas:2
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.legacy_compat.parquet_checkpoint_service
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=120s
+Slice=data-platform-realtime-cold.slice
+CPUWeight=50
+IOWeight=50
+MemoryMax=4G
+TasksMax=256
+LimitNOFILE=8192
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/cold/thinktrader /var/lib/xuanling/m1-l2-relay-spool /run/data-platform-realtime
+ReadOnlyPaths=/var/lib/data-platform/realtime/raw-wal
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0007

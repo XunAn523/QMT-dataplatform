@@ -1,0 +1,43 @@
+[Unit]
+Description=Data Platform Legacy Compatibility Gateway Replica
+Before=data-platform-realtime-l2-worker.service data-platform-realtime-bar-worker.service data-platform-realtime-raw-worker.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-legacy
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+LoadCredential=resume-hmac-secret:/etc/data-platform/realtime/credentials/resume-hmac-secret
+ExecStart=/usr/bin/env DATA_PLATFORM_LEGACY_PORT=28768 DATA_PLATFORM_REALTIME_REPLICA_INDEX=1 DATA_PLATFORM_REALTIME_GATEWAY_AUDIT_ROOT=/var/lib/data-platform/realtime/legacy-gateway-audit-replica /opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.role_service --role legacy-gateway
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=15s
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=150%
+CPUWeight=1000
+IOWeight=1000
+MemoryLow=256M
+MemoryMax=2G
+TasksMax=256
+LimitNOFILE=16384
+RuntimeDirectory=data-platform/realtime/legacy-gateway-replica
+StateDirectory=data-platform/realtime/legacy-gateway-audit-replica
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=data-platform-realtime.target

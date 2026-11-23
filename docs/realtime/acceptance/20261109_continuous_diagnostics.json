@@ -1,0 +1,63 @@
+{
+  "schema": "continuous-readonly-acceptance.v1",
+  "date": "2026-11-09",
+  "timezone": "Asia/Shanghai",
+  "user_requirement": "Start directly; business acceptance failures must not terminate monitoring and leave later failures unobserved",
+  "collector_commit": "05579614a5a0835308d547d3b57e917765627fd3",
+  "collector_push_confirmed": true,
+  "code_sha256": "9bd99c366c4a1c2ffb8573fc7c028f333c34cf8e3dca8af3ddfa7d2a857ddc42",
+  "profile_sha256": "1c9db666335e6d349081710e68fd6e517bacd97a6615ef0401a74c105ea67c35",
+  "production_business_sha_unchanged": "224e7a99c52792c19f35ef705e2629e29d115bf8",
+  "production_changes_in_this_step": false,
+  "mode": "--continuous-diagnostics",
+  "behavior": {
+    "starts_now_without_waiting_for_125930": true,
+    "business_evidence_version_or_latency_failure": "Persist snapshot and findings, continue own bounded WS capture and monitoring; never mask failures or sign acceptance",
+    "pressure_protected_generation_server_gap_or_capture_failure": "Stop only own WS capture; continue same diagnostic process, status and bounded five-minute snapshots; never restart failed capture automatically",
+    "ssh_or_snapshot_failure": "Persist failure and continue diagnostic checks; no production restart",
+    "frame_sink_budget_failure": "Stop frame capture; maintain replacement-only bounded diagnostic status within reserved control budget; do not pretend missing snapshots were persisted",
+    "official_monitor_and_alerts": "UNCHANGED",
+    "max_task_ws_connections": 4,
+    "max_session_bytes": 4294967296,
+    "minimum_free_bytes": 5368709120,
+    "diagnostic_snapshot_interval_seconds": 300,
+    "hard_end": "2026-11-09T15:41:00+08:00"
+  },
+  "tests": {
+    "targeted": "46 passed, 2 subtests passed",
+    "clean_git_full": "2503 passed, 20 skipped, 14 subtests passed",
+    "full_log_sha256": "5227ba359f652315ef0165d5bb9e065c385f783c0d8b852fead82012f93705d7",
+    "scenarios": ["business evidence failure continues capture", "soft finding cannot mask true pressure", "original process drift and new OOM stop only own capture", "snapshot failures retain a live diagnostic loop", "no duplicate receiver or unbounded retry"]
+  },
+  "run": {
+    "id": "acceptance-20261109-direct-r2",
+    "launcher_pid": 34708,
+    "python_pid": 60264,
+    "python_creation_date": "2026-11-09T12:37:00.162761+08:00",
+    "started_at": "2026-11-09T12:37:00.561004+08:00",
+    "last_verified_at": "2026-11-09T12:37:30+08:00",
+    "state": "DIRECT_CAPTURING_WITH_DIAGNOSTICS",
+    "frames": 164,
+    "unpersisted_frames_lower_bound": 0,
+    "single_instance_lock_held": true,
+    "stderr_empty": true,
+    "original_four_serial_probes_received": true,
+    "simultaneous_connections": "3 persistent plus at most 1 serial probe; connected=7 is cumulative, not simultaneous",
+    "noon_payloads": "prior_window_business or heartbeat/control; not afternoon live-market PASS",
+    "evidence_root": "C:/Users/94915/Documents/ChatGPT/data_platform/repo/artifacts/acceptance-20261109-direct-r2",
+    "live_diagnostics": "diagnostic-status.json",
+    "capture_status": "status.json",
+    "stop_method": "Create empty STOP with apply_patch in this run, then verify final.json and exact owned PID exit"
+  },
+  "previous_run": {
+    "id": "acceptance-20261109-afternoon-r1",
+    "python_pid": 37000,
+    "ended_at": "2026-11-09T12:35:13.118026+08:00",
+    "stop_reason": "operator_stop_file",
+    "frames": 0,
+    "threads_still_alive": 0,
+    "old_evidence_preserved": true
+  },
+  "g00_unlocked": false,
+  "market_correctness": "UNVERIFIED"
+}

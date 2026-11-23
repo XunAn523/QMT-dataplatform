@@ -1,0 +1,299 @@
+{
+  "active_states": {
+    "data-platform-original-l2quote-0.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608787383220",
+      "MainPID": "2866339",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "c4af5f3ee18438e1d72a7533883f7de8ea7db588989962c989bc93e8e74598ed"
+    },
+    "data-platform-original-l2quote-1.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608788431510",
+      "MainPID": "2866466",
+      "NRestarts": "1",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "cb1e257977aa04bfde45bd9a7940e97ad03a23ef5b9d5d583b2824934d172e3b"
+    },
+    "data-platform-original-order-0.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608787704234",
+      "MainPID": "2866382",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "5e77decbcff453c7451dcb0a8392ae24879eb3cd7e96d85c64e89b8072cb10ae"
+    },
+    "data-platform-original-order-1.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608785803070",
+      "MainPID": "2866009",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "f4eecc7dde538a0e412c8c69a077e8b1c7bfda183e796ae53b71e1997822d8c7"
+    },
+    "data-platform-original-quote-0.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608787391287",
+      "MainPID": "2866348",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "8c71ab14f551460f47c963da13ad9f890c3e481ea2c01e78582067bd42eadada"
+    },
+    "data-platform-original-quote-1.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608785793852",
+      "MainPID": "2865999",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "28f03090dfff23570f8f15d560c6f5d75409f2702118b27abc366bfcbe58d48d"
+    },
+    "data-platform-original-transaction-0.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608787687528",
+      "MainPID": "2866377",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "0211b9f4154cb332b109ba103869e4d0b8155a094c5980f55a1c754425184e41"
+    },
+    "data-platform-original-transaction-1.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608785786063",
+      "MainPID": "2865989",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "release": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "unit_sha256": "1c244800443b5fcd7af569dcae043be9a5af31aa32bb34fb9bcfc453e7848ffc"
+    },
+    "data-platform-public-l1-features.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4486207034111",
+      "MainPID": "120389",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "unit_sha256": "eac7d3dd88566b0613ab66c5eff2f838522ab9cf56b946070f060881b1e1d929"
+    },
+    "data-platform-public-l1-raw.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4486210354055",
+      "MainPID": "121514",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "unit_sha256": "43c9b3f446cc3f9c14b76b913cea88923e6cd8faf8eeab59a6a048fce0491df0"
+    },
+    "data-platform-public-l2-features.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4486208651373",
+      "MainPID": "120849",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "unit_sha256": "61ad1302bde1f255577c1dc6caee1b4a1a881dcd8ab6a6311aae7a5dc117826c"
+    },
+    "data-platform-public-l2-raw.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4486211956057",
+      "MainPID": "122120",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "unit_sha256": "bc53994d902e9bb9164ef28989e0cbe8c08411655223a277c7b2306a600addd2"
+    },
+    "data-platform-realtime-metrics-worker.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "1608787642075",
+      "MainPID": "2866362",
+      "NRestarts": "0",
+      "pythonpath": null,
+      "release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "unit_sha256": "302df1141174f3587c62c021431ff30ad8243f0c2d5a21f8a345b5c20260351f"
+    },
+    "data-platform-realtime-qmt-datacenter.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4566629436088",
+      "MainPID": "3129269",
+      "NRestarts": "0",
+      "pythonpath": null,
+      "release": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "unit_sha256": "d50c1d71fc9ad39fa2bc3b97b51210f610680db3006618d22bd1787a53f0b41e"
+    },
+    "data-platform-realtime-qmt-source.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4566688103053",
+      "MainPID": "3142563",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "unit_sha256": "0e362a11fc56465800fe06caf7da2ffe0b8cf406b7095eeb5bd36a258456fdc7"
+    },
+    "data-platform-realtime-split@l1.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4643401348072",
+      "MainPID": "83707",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/834dfbbcc4b6f240892c4c8933bf074cece11a29",
+      "release": "834dfbbcc4b6f240892c4c8933bf074cece11a29",
+      "unit_sha256": "c19bd77b892cf05b9bb8e999947d2f57bcace8c70ec38129d347624077a21437"
+    },
+    "data-platform-realtime-split@l2.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "4486203703063",
+      "MainPID": "119137",
+      "NRestarts": "0",
+      "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "unit_sha256": "5e87aa092a83d45f1b432cace1515ddabdc572491a4fed68d3f6a737969efc26"
+    }
+  },
+  "authorization": "Explicit user approval to delete cold functionality and confirmed cold data, retire dependent old interfaces; current four public ports/source/DC/formal monitoring retained",
+  "business_acceptance": "UNVERIFIED; no G00 unlock",
+  "collector": {
+    "code_sha256": "e76992092e0315666e2397be982147c3bd2e6d66831babba3c27390ea2827374",
+    "collector_commit": "1b1a5cb0814fcd5e9c320370f90dbdf223eec4bd",
+    "continuous_capture_gap": "2026-11-12T14:28:47.600700+08:00 through market socket end15:00:10",
+    "end": 1794469260.0,
+    "lock": "HELD",
+    "observer_release": "1b1a5cb0814fcd5e9c320370f90dbdf223eec4bd",
+    "pid": 42260,
+    "profile_sha256": "9e58adaf833f5e7a4dce3286d52b8b62c9a04f342dbbfde8f8b1a2e493a420da",
+    "run_id": "acceptance-20261112-pm-r3",
+    "scope": "POSTCLOSE_DIAGNOSTICS_ONLY_NOT_MARKET",
+    "started_at": "2026-11-12T07:04:56.793302+00:00",
+    "stop": "Create empty STOP in the r3 run directory, then verify final.json and exact PID exit"
+  },
+  "daily": {
+    "components": 17,
+    "exit": 0,
+    "formal_timer": "active",
+    "guard_ok": true,
+    "memory_timer": "active",
+    "mode": "READ_ONLY",
+    "reason": null
+  },
+  "date": "2026-11-12",
+  "delete_executor_release": "755d0f885504535a118d49a1d9c34bffeb81ce4e",
+  "evidence_root": "/var/lib/data-platform/realtime/deployment/cold-retirement-20261112",
+  "observer_release": "1b1a5cb0814fcd5e9c320370f90dbdf223eec4bd",
+  "retired_units": 34,
+  "schema": "cold-retirement-receipt.v1",
+  "tests": {
+    "final_incremental": "37 passed at1b1a5cb",
+    "full_clean_git": "2645 passed,21 skipped,11 subtests at755d0f8",
+    "linux": "104 passed at1b1a5cb"
+  },
+  "verification": {
+    "active_hot": 17,
+    "at": "2026-11-12T15:03:54.718803+08:00",
+    "changed_hot": [],
+    "cold_free_bytes": 12572387622912,
+    "cold_tables_remaining": [],
+    "deleted_apparent_bytes": 774678752313,
+    "deleted_paths": 354,
+    "formal_failed_checks": [
+      "split_every_event_lt_1ms",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "formal_mode": "HOT_ONLY",
+    "monitor_timer": "active",
+    "old_listeners": [],
+    "old_paths_remaining": [],
+    "public_checks": {
+      "four_distinct_processes": true,
+      "function_connection_budget": true,
+      "l1_features_bounded": true,
+      "l1_features_identity": true,
+      "l1_features_ready": true,
+      "l1_raw_bounded": true,
+      "l1_raw_identity": true,
+      "l1_raw_ready": true,
+      "l2_features_bounded": true,
+      "l2_features_identity": true,
+      "l2_features_ready": true,
+      "l2_raw_bounded": true,
+      "l2_raw_identity": true,
+      "l2_raw_ready": true,
+      "original_connection_budget": true,
+      "total_connection_budget": true
+    },
+    "releases": {
+      "data-platform-original-l2quote-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-l2quote-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-order-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-order-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-quote-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-quote-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-transaction-0.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-original-transaction-1.service": "fd9c65b3f68ee621cf9b0f616e68f2a35473a93d",
+      "data-platform-public-l1-features.service": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "data-platform-public-l1-raw.service": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "data-platform-public-l2-features.service": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "data-platform-public-l2-raw.service": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "data-platform-realtime-metrics-worker.service": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "data-platform-realtime-qmt-datacenter.service": "9dfeaa0d91ececb6fb00a0c343e8a805d09c9fe6",
+      "data-platform-realtime-qmt-source.service": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+      "data-platform-realtime-split@l1.service": "834dfbbcc4b6f240892c4c8933bf074cece11a29",
+      "data-platform-realtime-split@l2.service": "b6bd42d2f4854826da42161783c8cb022dcb2797"
+    },
+    "retained_clickhouse_tables": [
+      "l1_bars",
+      "l1_exceptions",
+      "l2_exceptions"
+    ],
+    "retained_live_root_exists": true,
+    "shared_cold_parent_preserved": true,
+    "subscriptions": {
+      "l1": [
+        "000333.SZ",
+        "000538.SZ",
+        "000651.SZ",
+        "000858.SZ",
+        "002032.SZ",
+        "300342.SZ",
+        "301551.SZ",
+        "600519.SH",
+        "600900.SH",
+        "600938.SH",
+        "600941.SH",
+        "601088.SH",
+        "601318.SH",
+        "603601.SH",
+        "688126.SH",
+        "688449.SH",
+        "688981.SH",
+        "920029.BJ",
+        "920161.BJ",
+        "920181.BJ",
+        "920189.BJ"
+      ],
+      "l2": [
+        "000333.SZ",
+        "000538.SZ",
+        "000651.SZ",
+        "000858.SZ",
+        "002032.SZ",
+        "300342.SZ",
+        "600519.SH",
+        "600900.SH",
+        "600938.SH",
+        "600941.SH",
+        "601088.SH",
+        "603601.SH",
+        "688126.SH",
+        "688449.SH",
+        "688981.SH"
+      ]
+    },
+    "unrelated_clickhouse_directory_preserved": true
+  }
+}

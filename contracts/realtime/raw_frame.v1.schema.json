@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/raw_frame.v1.schema.json",
+  "title": "RawFrame.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "lane",
+    "generation",
+    "callback_seq",
+    "lane_seq",
+    "record_index",
+    "callback_batch_size",
+    "received_at_mono_ns",
+    "received_at_utc_ns",
+    "trade_date",
+    "market_key",
+    "symbol",
+    "exchange",
+    "subscription_id",
+    "subscription_config_hash",
+    "payload_encoding",
+    "raw_payload_base64",
+    "payload_hash_blake3",
+    "source_metadata"
+  ],
+  "properties": {
+    "contract_version": {"const": "raw_frame.v1"},
+    "lane": {"enum": ["l1tick", "l2quote", "l2order", "l2transaction"]},
+    "generation": {"type": "integer", "minimum": 1},
+    "callback_seq": {"type": "integer", "minimum": 1},
+    "lane_seq": {"type": "integer", "minimum": 1},
+    "record_index": {"type": "integer", "minimum": 0},
+    "callback_batch_size": {"type": "integer", "minimum": 1},
+    "received_at_mono_ns": {"type": "integer", "minimum": 0},
+    "received_at_utc_ns": {"type": "integer", "minimum": 0},
+    "trade_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "market_key": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,64}$"},
+    "symbol": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,64}$"},
+    "exchange": {"type": "string", "pattern": "^[A-Z0-9]{1,16}$"},
+    "subscription_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "subscription_config_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "payload_encoding": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+    "raw_payload_base64": {"type": "string", "contentEncoding": "base64"},
+    "payload_hash_blake3": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_metadata": {
+      "type": "object",
+      "required": ["callback_type", "qmt_sdk_version", "field_definition_version"],
+      "properties": {
+        "callback_type": {"type": "string", "minLength": 1, "maxLength": 128},
+        "qmt_sdk_version": {"type": "string", "minLength": 1, "maxLength": 128},
+        "field_definition_version": {"type": "string", "minLength": 1, "maxLength": 128}
+      },
+      "additionalProperties": {
+        "type": ["string", "number", "integer", "boolean", "null"]
+      }
+    }
+  }
+}

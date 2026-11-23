@@ -1,0 +1,21 @@
+{
+  "schema": "l2-user-unit-decisions.v1",
+  "decision_date": "2026-11-07",
+  "origin": "USER_APPROVED_INFERENCE",
+  "supplier_confirmed": false,
+  "answers": {
+    "units": "采纳盘口手、委托股（推荐）",
+    "book": "Book统一股：盘口×100（推荐）",
+    "equal_time": "等时quote优先，不重复加减（推荐）"
+  },
+  "quantity_units": {"l2_quote": "LOT_100_SHARES", "l2_order": "SHARE", "l2_transaction": "SHARE"},
+  "quantity_scales_to_share": {"l2_quote": 100, "l2_order": 1, "l2_transaction": 1},
+  "source_timestamp_unit": "epoch_millisecond",
+  "snapshot_profile": "event-time-quote-priority/v1",
+  "snapshot_independently_verified": false,
+  "evidence_sha256": "e967707edf12609a2c852f13de160243f93b540ba0e50c79cdb24d52638a0edc",
+  "scope": ["000333.SZ", "000538.SZ", "000651.SZ", "000858.SZ", "002032.SZ", "300342.SZ", "600519.SH", "600900.SH", "600938.SH", "600941.SH", "601088.SH", "603601.SH", "688126.SH", "688449.SH", "688981.SH"],
+  "raw_ws_conversion": false,
+  "book_contract_cutover": "pending_user_scheduled_production_cutover",
+  "market_acceptance": "UNVERIFIED"
+}

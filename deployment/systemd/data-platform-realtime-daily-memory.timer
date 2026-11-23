@@ -1,0 +1,12 @@
+[Unit]
+Description=Recycle QMT memory after 15:40 cleanup and 15:41 acceptance sealing
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 15:42:00 Asia/Shanghai
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=data-platform-realtime-daily-memory.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+deploy/historical/qmt_kline/linux/* text eol=lf
+deploy/realtime/linux/*.sh text eol=lf
+docs/realtime/acceptance/*.json -text
+docs/realtime/acceptance/*.sha256 -text
+deploy/realtime/acceptance/*.json -text
+deploy/realtime/acceptance/*.sha256 -text
+contracts/realtime/legacy/*.json -text
+contracts/realtime/legacy/fixtures/*.json -text
+contracts/realtime/legacy/SHA256SUMS -text

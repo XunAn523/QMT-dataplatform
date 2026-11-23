@@ -1,0 +1,354 @@
+{
+  "scope": "recorded L1 field projection; captured source counters, synthetic envelope in tests; no SDK replay",
+  "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+  "cases": [
+    {
+      "symbol": "920100.BJ",
+      "label": "10:04",
+      "label_ns": 1795399440000000000,
+      "baseline": {
+        "event_time_ns": 1795399379000000000,
+        "sequence": 2153,
+        "price": "23.21",
+        "cumulative_volume": "6494",
+        "cumulative_amount": "14732100.0",
+        "pvolume": 649435
+      },
+      "facts": [
+        {
+          "event_time_ns": 1795399385000000000,
+          "sequence": 2154,
+          "price": "23.21",
+          "cumulative_volume": "6494",
+          "cumulative_amount": "14732100.0",
+          "pvolume": "649435"
+        },
+        {
+          "event_time_ns": 1795399388000000000,
+          "sequence": 2155,
+          "price": "23.21",
+          "cumulative_volume": "6494",
+          "cumulative_amount": "14732100.0",
+          "pvolume": "649435"
+        },
+        {
+          "event_time_ns": 1795399391000000000,
+          "sequence": 2156,
+          "price": "23.21",
+          "cumulative_volume": "6502",
+          "cumulative_amount": "14750700.0",
+          "pvolume": "650235"
+        },
+        {
+          "event_time_ns": 1795399394000000000,
+          "sequence": 2157,
+          "price": "23.2",
+          "cumulative_volume": "6508",
+          "cumulative_amount": "14764000.0",
+          "pvolume": "650811"
+        },
+        {
+          "event_time_ns": 1795399397000000000,
+          "sequence": 2158,
+          "price": "23.2",
+          "cumulative_volume": "6508",
+          "cumulative_amount": "14764000.0",
+          "pvolume": "650811"
+        },
+        {
+          "event_time_ns": 1795399403000000000,
+          "sequence": 2159,
+          "price": "23.2",
+          "cumulative_volume": "6508",
+          "cumulative_amount": "14764000.0",
+          "pvolume": "650811"
+        },
+        {
+          "event_time_ns": 1795399406000000000,
+          "sequence": 2160,
+          "price": "23.21",
+          "cumulative_volume": "6515",
+          "cumulative_amount": "14779200.0",
+          "pvolume": "651465"
+        },
+        {
+          "event_time_ns": 1795399412000000000,
+          "sequence": 2161,
+          "price": "23.21",
+          "cumulative_volume": "6538",
+          "cumulative_amount": "14832900.0",
+          "pvolume": "653779"
+        },
+        {
+          "event_time_ns": 1795399415000000000,
+          "sequence": 2162,
+          "price": "23.21",
+          "cumulative_volume": "6538",
+          "cumulative_amount": "14833500.0",
+          "pvolume": "653804"
+        },
+        {
+          "event_time_ns": 1795399418000000000,
+          "sequence": 2163,
+          "price": "23.27",
+          "cumulative_volume": "6556",
+          "cumulative_amount": "14874600.0",
+          "pvolume": "655570"
+        },
+        {
+          "event_time_ns": 1795399433000000000,
+          "sequence": 2164,
+          "price": "23.27",
+          "cumulative_volume": "6568",
+          "cumulative_amount": "14903900.0",
+          "pvolume": "656829"
+        },
+        {
+          "event_time_ns": 1795399436000000000,
+          "sequence": 2165,
+          "price": "23.23",
+          "cumulative_volume": "6571",
+          "cumulative_amount": "14909900.0",
+          "pvolume": "657090"
+        },
+        {
+          "event_time_ns": 1795399439000000000,
+          "sequence": 2166,
+          "price": "23.27",
+          "cumulative_volume": "6580",
+          "cumulative_amount": "14930600.0",
+          "pvolume": "657979"
+        }
+      ],
+      "expected_volume": "85.44",
+      "expected_amount": "198500.0",
+      "baseline_location": {
+        "pvolume": 649435,
+        "shard": 10,
+        "byte_offset": 159955817,
+        "wire_sha256": "1bb53a30af5d036e097ba3251af94020ddce8825e3734c9f8a69a55d94e5b583"
+      }
+    },
+    {
+      "symbol": "920005.BJ",
+      "label": "10:04",
+      "label_ns": 1795399440000000000,
+      "baseline": {
+        "event_time_ns": 1795399379000000000,
+        "sequence": 2583,
+        "price": "21.06",
+        "cumulative_volume": "3108",
+        "cumulative_amount": "6579700.0",
+        "pvolume": 310783
+      },
+      "facts": [
+        {
+          "event_time_ns": 1795399382000000000,
+          "sequence": 2584,
+          "price": "21.06",
+          "cumulative_volume": "3108",
+          "cumulative_amount": "6581000.0",
+          "pvolume": "310844"
+        },
+        {
+          "event_time_ns": 1795399385000000000,
+          "sequence": 2585,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6592500.0",
+          "pvolume": "311391"
+        },
+        {
+          "event_time_ns": 1795399388000000000,
+          "sequence": 2586,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6593000.0",
+          "pvolume": "311417"
+        },
+        {
+          "event_time_ns": 1795399391000000000,
+          "sequence": 2587,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6593000.0",
+          "pvolume": "311417"
+        },
+        {
+          "event_time_ns": 1795399409000000000,
+          "sequence": 2588,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6593000.0",
+          "pvolume": "311417"
+        },
+        {
+          "event_time_ns": 1795399415000000000,
+          "sequence": 2589,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6593000.0",
+          "pvolume": "311417"
+        },
+        {
+          "event_time_ns": 1795399424000000000,
+          "sequence": 2590,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6593000.0",
+          "pvolume": "311417"
+        },
+        {
+          "event_time_ns": 1795399427000000000,
+          "sequence": 2591,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6593000.0",
+          "pvolume": "311417"
+        },
+        {
+          "event_time_ns": 1795399436000000000,
+          "sequence": 2592,
+          "price": "21.03",
+          "cumulative_volume": "3114",
+          "cumulative_amount": "6593000.0",
+          "pvolume": "311417"
+        }
+      ],
+      "expected_volume": "6.34",
+      "expected_amount": "13300.0",
+      "baseline_location": {
+        "pvolume": 310783,
+        "shard": 10,
+        "byte_offset": 159948143,
+        "wire_sha256": "e879348bb03391b1a09706251e170fcece41b76177cf9445afb72307d96ad852"
+      }
+    },
+    {
+      "symbol": "920098.BJ",
+      "label": "10:03",
+      "label_ns": 1795399380000000000,
+      "baseline": {
+        "event_time_ns": 1795399319000000000,
+        "sequence": 1276,
+        "price": "14.3",
+        "cumulative_volume": "1287",
+        "cumulative_amount": "1845000.0",
+        "pvolume": 128704
+      },
+      "facts": [
+        {
+          "event_time_ns": 1795399328000000000,
+          "sequence": 1277,
+          "price": "14.3",
+          "cumulative_volume": "1287",
+          "cumulative_amount": "1845000.0",
+          "pvolume": "128704"
+        },
+        {
+          "event_time_ns": 1795399334000000000,
+          "sequence": 1278,
+          "price": "14.3",
+          "cumulative_volume": "1287",
+          "cumulative_amount": "1845000.0",
+          "pvolume": "128704"
+        },
+        {
+          "event_time_ns": 1795399346000000000,
+          "sequence": 1279,
+          "price": "14.3",
+          "cumulative_volume": "1287",
+          "cumulative_amount": "1845000.0",
+          "pvolume": "128704"
+        },
+        {
+          "event_time_ns": 1795399349000000000,
+          "sequence": 1280,
+          "price": "14.3",
+          "cumulative_volume": "1287",
+          "cumulative_amount": "1845000.0",
+          "pvolume": "128704"
+        },
+        {
+          "event_time_ns": 1795399355000000000,
+          "sequence": 1281,
+          "price": "14.3",
+          "cumulative_volume": "1287",
+          "cumulative_amount": "1845500.0",
+          "pvolume": "128739"
+        }
+      ],
+      "expected_volume": "0.35",
+      "expected_amount": "500.0",
+      "baseline_location": {
+        "pvolume": 128704,
+        "shard": 10,
+        "byte_offset": 116410635,
+        "wire_sha256": "00857fb9f8522c2ccaece62f427c6d5c093f26b7aa16fe22b8238fc5dfca9c68"
+      }
+    },
+    {
+      "symbol": "920022.BJ",
+      "label": "10:02",
+      "label_ns": 1795399320000000000,
+      "baseline": {
+        "event_time_ns": 1795399217000000000,
+        "sequence": 1502,
+        "price": "14.120000000000001",
+        "cumulative_volume": "520",
+        "cumulative_amount": "733500.0",
+        "pvolume": 52005
+      },
+      "facts": [
+        {
+          "event_time_ns": 1795399262000000000,
+          "sequence": 1503,
+          "price": "14.120000000000001",
+          "cumulative_volume": "521",
+          "cumulative_amount": "734900.0",
+          "pvolume": "52105"
+        },
+        {
+          "event_time_ns": 1795399301000000000,
+          "sequence": 1504,
+          "price": "14.120000000000001",
+          "cumulative_volume": "521",
+          "cumulative_amount": "734900.0",
+          "pvolume": "52105"
+        },
+        {
+          "event_time_ns": 1795399307000000000,
+          "sequence": 1505,
+          "price": "14.120000000000001",
+          "cumulative_volume": "521",
+          "cumulative_amount": "735200.0",
+          "pvolume": "52130"
+        },
+        {
+          "event_time_ns": 1795399310000000000,
+          "sequence": 1506,
+          "price": "14.120000000000001",
+          "cumulative_volume": "522",
+          "cumulative_amount": "736300.0",
+          "pvolume": "52205"
+        },
+        {
+          "event_time_ns": 1795399316000000000,
+          "sequence": 1507,
+          "price": "14.120000000000001",
+          "cumulative_volume": "522",
+          "cumulative_amount": "736300.0",
+          "pvolume": "52205"
+        }
+      ],
+      "expected_volume": "2",
+      "expected_amount": "2800.0",
+      "baseline_location": {
+        "pvolume": 52005,
+        "shard": 10,
+        "byte_offset": 34393413,
+        "wire_sha256": "e9e43acff3facc89a97419b3df4203e27d9d2f068facf73064843203b8ff4467"
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/raw_replay_manifest.v2.schema.json",
+  "title": "RawReplayManifest.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "manifest_id",
+    "created_at_utc",
+    "mode",
+    "trade_date",
+    "subscription_parity_manifest_sha256",
+    "subscription_config_hash",
+    "schema_versions",
+    "inputs"
+  ],
+  "properties": {
+    "contract_version": {"const": "raw_replay_manifest.v2"},
+    "manifest_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "created_at_utc": {"type": "string", "format": "date-time"},
+    "mode": {"const": "replay"},
+    "trade_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "subscription_parity_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "subscription_config_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "schema_versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_frame", "raw_gap"],
+      "properties": {
+        "raw_frame": {"const": "raw_frame.v1"},
+        "raw_gap": {"const": "raw_gap.v1"}
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lane",
+          "relative_path",
+          "source_file_sha256",
+          "record_count",
+          "generation",
+          "callback_seq_start",
+          "callback_seq_end",
+          "lane_seq_start",
+          "lane_seq_end"
+        ],
+        "properties": {
+          "lane": {"enum": ["l1tick", "l2quote", "l2order", "l2transaction"]},
+          "relative_path": {"type": "string", "minLength": 1, "maxLength": 512},
+          "source_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "record_count": {"type": "integer", "minimum": 1},
+          "generation": {"type": "integer", "minimum": 1},
+          "callback_seq_start": {"type": "integer", "minimum": 1},
+          "callback_seq_end": {"type": "integer", "minimum": 1},
+          "lane_seq_start": {"type": "integer", "minimum": 1},
+          "lane_seq_end": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"properties": {"inputs": {"contains": {"properties": {"lane": {"const": "l1tick"}}, "required": ["lane"]}, "minContains": 1, "maxContains": 1}}},
+    {"properties": {"inputs": {"contains": {"properties": {"lane": {"const": "l2quote"}}, "required": ["lane"]}, "minContains": 1, "maxContains": 1}}},
+    {"properties": {"inputs": {"contains": {"properties": {"lane": {"const": "l2order"}}, "required": ["lane"]}, "minContains": 1, "maxContains": 1}}},
+    {"properties": {"inputs": {"contains": {"properties": {"lane": {"const": "l2transaction"}}, "required": ["lane"]}, "minContains": 1, "maxContains": 1}}}
+  ]
+}

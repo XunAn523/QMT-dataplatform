@@ -1,0 +1,27 @@
+{
+  "schema": "original-l1-explicit-url.v1",
+  "date": "2026-11-09",
+  "timezone": "Asia/Shanghai",
+  "candidate": "048eb6b57bba4169a6a71742130cc84c0725e892",
+  "push_confirmed": true,
+  "interpretation": "The request follows the four-WS URL discussion: add an explicit l1 path identifier, not another payload field. Existing feed_kind=l1_tick and selected_source=L1 are unchanged.",
+  "role": "l1_raw",
+  "public_port": 26001,
+  "canonical_path": "/ws/poller/l1/quote",
+  "compatibility_alias": "/ws/quote",
+  "planned_example": "ws://192.168.251.1:26001/ws/poller/l1/quote?symbols=600900.SH",
+  "semantics": "Both paths use the same endpoint, latest pool, source subscription and payload/event_id. They are not two feeds or two SDK handles.",
+  "l2_gateway_exposes_either_l1_route": false,
+  "tests": {
+    "targeted_role_port_and_function_tests": "31 passed",
+    "alias_equality": "payload and event_id identical across old/new URLs",
+    "optional_compatibility_ingress": "Existing alias block, if present, maps to L1 only; do not require or silently insert it into production nginx",
+    "full_regression_after_alias": "NOT_RERUN; required with Linux lifecycle/monitor validation before production activation",
+    "previous_four_role_full_candidate": "03b51bdd2664dc42b1df99cb048dc7b57f969f7c"
+  },
+  "production_deployed": false,
+  "production_routes_or_components_changed": false,
+  "sdk_or_supplier_subscriptions_changed": false,
+  "current_production_note": "Do not advertise the new canonical URL as already live. The last verified production original gateway path remains /ws/quote; the four-port gateway migration is pending.",
+  "g00_unlocked": false
+}

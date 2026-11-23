@@ -1,0 +1,473 @@
+{
+  "schema": "eight-repairs-execution.v1",
+  "date": "2026-11-10",
+  "business_candidate": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+  "raw_candidate": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+  "commits": {
+    "R01": "3068d18a73c4545d6ee53f7e8a6c0e162c52a8a7",
+    "R03": "c474a0b43da728f46845b5ff6268debe7b2a2f63",
+    "R06": "9c0bc074e7f57ae8d2b6868576b88f7bb8f76bc1",
+    "R08": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+    "capacity": "32ff2c55e8478959406f3524c534981503e8adcd",
+    "ipc": "da80819ad1b0c5ef1f00d92e3895bf3d6d6d6b3a",
+    "fallback": "2eefa7d7af653ab72260706f27caf159ca84dfcc"
+  },
+  "local_clean_lf": {
+    "candidate": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+    "passed": 2688,
+    "skipped": 21,
+    "subtests_passed": 14
+  },
+  "linux": {
+    "candidate": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+    "passed": 320
+  },
+  "postclose_interface": {
+    "checks_passed": 24,
+    "http_requests": 9,
+    "websocket_paths": 8,
+    "business_pass": false
+  },
+  "steps": {
+    "R01.1": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "3068d18a73c4545d6ee53f7e8a6c0e162c52a8a7",
+      "market": "UNVERIFIED"
+    },
+    "R01.2": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "3068d18a73c4545d6ee53f7e8a6c0e162c52a8a7",
+      "market": "UNVERIFIED"
+    },
+    "R01.3": {
+      "status": "DEPLOYED_MARKET_UNVERIFIED",
+      "commit": "3068d18a73c4545d6ee53f7e8a6c0e162c52a8a7",
+      "market": "UNVERIFIED"
+    },
+    "R02.1": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+      "market": "UNVERIFIED"
+    },
+    "R02.2": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+      "market": "UNVERIFIED"
+    },
+    "R02.3": {
+      "status": "DEPLOYED_MARKET_UNVERIFIED",
+      "commit": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+      "market": "UNVERIFIED"
+    },
+    "R03.1": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "c474a0b43da728f46845b5ff6268debe7b2a2f63",
+      "market": "UNVERIFIED"
+    },
+    "R03.2": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "c474a0b43da728f46845b5ff6268debe7b2a2f63",
+      "market": "UNVERIFIED"
+    },
+    "R03.3": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "c474a0b43da728f46845b5ff6268debe7b2a2f63",
+      "market": "UNVERIFIED"
+    },
+    "R03.4": {
+      "status": "WAIT_MARKET",
+      "commit": "c474a0b43da728f46845b5ff6268debe7b2a2f63",
+      "market": "UNVERIFIED"
+    },
+    "R04.1": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R04.2": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R04.3": {
+      "status": "DEPLOYED_MARKET_UNVERIFIED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R05.1": {
+      "status": "UNVERIFIED_EXTERNAL_EVIDENCE",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R05.2": {
+      "status": "SYNTHETIC_MOCK_PASS_REAL_REFERENCE_UNVERIFIED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R05.3": {
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R06.1": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "9c0bc074e7f57ae8d2b6868576b88f7bb8f76bc1",
+      "market": "UNVERIFIED"
+    },
+    "R06.2": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "9c0bc074e7f57ae8d2b6868576b88f7bb8f76bc1",
+      "market": "UNVERIFIED"
+    },
+    "R06.3": {
+      "status": "DEPLOYED_MARKET_UNVERIFIED",
+      "commit": "9c0bc074e7f57ae8d2b6868576b88f7bb8f76bc1",
+      "market": "UNVERIFIED"
+    },
+    "R07.1": {
+      "status": "PROFILE_VERIFIED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R07.2": {
+      "status": "ARMED_STANDBY",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R07.3": {
+      "status": "WAIT_MARKET",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R08.1": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R08.2": {
+      "status": "MOCK_PASS_PUSHED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    },
+    "R08.3": {
+      "status": "DEPLOYED_MARKET_UNVERIFIED",
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "market": "UNVERIFIED"
+    }
+  },
+  "logs": {
+    "clean-lf-full-regression.log": {
+      "bytes": 6039,
+      "sha256": "6d6ff8d9ea965a4610c450e0e97b5159fbc6444ac56954a507f64551a22bc2fa"
+    },
+    "full-regression.log": {
+      "bytes": 6036,
+      "sha256": "29a53f3132ed3dab08220933df0c492e557411a99111e815dcf4350a62b617ec"
+    },
+    "R01-green.log": {
+      "bytes": 101,
+      "sha256": "d13f54f9b298aade1b0667b0ed8f2adaed6d990fb90eab360e6049b024a1e16e"
+    },
+    "R01-integration-final.log": {
+      "bytes": 101,
+      "sha256": "4a4010870e03b10fc75924b914cded65596d2651cd2ed50119c33503104d60b6"
+    },
+    "R01-red.log": {
+      "bytes": 1944,
+      "sha256": "7c915397001dedd16441f6a7719ba01c7a8f5664999686b3af3c72490f431d0c"
+    },
+    "R02-green.log": {
+      "bytes": 101,
+      "sha256": "1aed02a5a17227faea79d01f7db73b891f6c2d714a8fe814a920ecc420d0ee8d"
+    },
+    "R02-rollback-switch.log": {
+      "bytes": 182,
+      "sha256": "7603c534948c87b30aa23625f360c843a3f877614cc5dbcf08a3ba59291f22da"
+    },
+    "R03-final.log": {
+      "bytes": 671,
+      "sha256": "2766cec1c829ab649fd8b420d2ef5c0a80dcd252c7ab3dda99a5b51b777a8fec"
+    },
+    "R03-four-role-capacity.log": {
+      "bytes": 646,
+      "sha256": "7e00e5a20a376f853495fd7c968bb01400302a12a283d962cd648b7f7827317a"
+    },
+    "R03-green.log": {
+      "bytes": 647,
+      "sha256": "aac3d02214a8a7c7890f90c4226bfd7597e26e4f85dea3d334c6104688c73da2"
+    },
+    "R03-integrated.log": {
+      "bytes": 740,
+      "sha256": "9290fc44ac500eb6318422e379c26ec5aeeeaa3c524d22281191bb195a445053"
+    },
+    "R03-red.log": {
+      "bytes": 1421,
+      "sha256": "76311b97071a36f668857ef7146c56d335e6d2d3f626d707dd9e510e6d13f4a8"
+    },
+    "R04-R05.log": {
+      "bytes": 729,
+      "sha256": "9cc49300e72bcfeb8a4d4772b8efacac475c4e565238cb37ec266b21bd6f7c48"
+    },
+    "R06-green.log": {
+      "bytes": 647,
+      "sha256": "0894842b934b5a999fbabceb60df45229b846d0d1f3c3782b7f7d0872fa07138"
+    },
+    "R08-green.log": {
+      "bytes": 101,
+      "sha256": "c611f73cc2c20daef818b2d289e2ad864ac74412ab7b00b25c48c38456759420"
+    },
+    "R08-red-old-implementation.log": {
+      "bytes": 1712,
+      "sha256": "c0ac031b056d7ad901f079c049137b16b51734055a37e8c34a9705d3922c7fa2"
+    },
+    "raw-final-full-regression.log": {
+      "bytes": 6039,
+      "sha256": "754bc9f58ca272c9e654b9806a95126ab0920cdd45fb803eefffffe0843b2ea2"
+    },
+    "skip-reasons.log": {
+      "bytes": 2713,
+      "sha256": "e53e8b78568df5afc98e243c929c002741c6b4ddcb9b8198df6fdfa069451393"
+    }
+  },
+  "deployments": {
+    "core": {
+      "at": "2026-11-10T17:23:26.807613+08:00",
+      "candidate": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "evidence": "/var/lib/data-platform/realtime/deployment/eight-repairs-20261110-b6bd42d-1710-r2",
+      "g00_pass": false,
+      "health_checks": {
+        "four_distinct_processes": true,
+        "function_connection_budget": true,
+        "l1_features_bounded": true,
+        "l1_features_identity": true,
+        "l1_features_ready": true,
+        "l1_raw_bounded": true,
+        "l1_raw_identity": true,
+        "l1_raw_ready": true,
+        "l2_features_bounded": true,
+        "l2_features_identity": true,
+        "l2_features_ready": true,
+        "l2_raw_bounded": true,
+        "l2_raw_identity": true,
+        "l2_raw_ready": true,
+        "original_connection_budget": true,
+        "total_connection_budget": true
+      },
+      "market_correctness": "UNVERIFIED",
+      "no_state_reset": true,
+      "original_public_gateway_switches": 2,
+      "protected_37_unchanged": true,
+      "raw_recovered_cursor": 49984298,
+      "source_datacenter_original_eight_unchanged": true,
+      "states": {
+        "data-platform-public-l1-features.service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "4486207034111",
+          "MainPID": "120389",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "eac7d3dd88566b0613ab66c5eff2f838522ab9cf56b946070f060881b1e1d929"
+        },
+        "data-platform-public-l1-raw.service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "4486210354055",
+          "MainPID": "121514",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "43c9b3f446cc3f9c14b76b913cea88923e6cd8faf8eeab59a6a048fce0491df0"
+        },
+        "data-platform-public-l2-features.service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "4486208651373",
+          "MainPID": "120849",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "61ad1302bde1f255577c1dc6caee1b4a1a881dcd8ab6a6311aae7a5dc117826c"
+        },
+        "data-platform-public-l2-raw.service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "4486211956057",
+          "MainPID": "122120",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "bc53994d902e9bb9164ef28989e0cbe8c08411655223a277c7b2306a600addd2"
+        },
+        "data-platform-realtime-split@gateway.service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "4486205359062",
+          "MainPID": "119813",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "873c7c5e4638439710a0f742108d55d0d409889c776ee8f51cfea7f932cdcbda"
+        },
+        "data-platform-realtime-split@l1.service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "4486201852073",
+          "MainPID": "118504",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "7b823f9e7e9aba6ef984b5ab8f09c052ac126de719aef499028ce9380b5bc8d1"
+        },
+        "data-platform-realtime-split@l2.service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "4486203703063",
+          "MainPID": "119137",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "5e87aa092a83d45f1b432cace1515ddabdc572491a4fed68d3f6a737969efc26"
+        }
+      },
+      "status": "DEPLOYED"
+    },
+    "raw": {
+      "at_ns": 1794303973154139307,
+      "candidate": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+      "checkpoint": {
+        "event_id": "raw-4bb77260331ba82213ac7171109719059f51ab678f050a85ed43f3a974a4cff4",
+        "journal_sequence": 49984298,
+        "offset_sha256": "34eb5efbfd4b8724126186bbffd6422a9698abc1a5d056ce3dc60fa67d175720",
+        "version": "realtime_qmt_derived_offset.v1"
+      },
+      "group_commit_enabled": true,
+      "market_correctness": "UNVERIFIED",
+      "original_four_not_disconnected": true,
+      "protected_43_unchanged": true,
+      "serial_fallback_mock_and_copied_state_pass": true,
+      "source_datacenter_not_restarted": true,
+      "state": {
+        "ActiveState": "active",
+        "ExecMainStartTimestampMonotonic": "4487548612069",
+        "MainPID": "395017",
+        "NRestarts": "0",
+        "pythonpath": "/opt/data-platform/releases/2eefa7d7af653ab72260706f27caf159ca84dfcc",
+        "release": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+        "unit_sha256": "15f130c783921b64aedf4885b6ab243296ecc8eec5dfcd95100d8622fc14b79c"
+      },
+      "status": "RAW_FALLBACK_DEPLOYED",
+      "wal_not_deleted": true
+    }
+  },
+  "source_datacenter_original_eight_unchanged": true,
+  "original_public_switches_authorized": 2,
+  "original_public_connections_briefly_interrupted": true,
+  "raw_previous_gap_total": 1710,
+  "raw_cursor": 49984298,
+  "old_fd9_cold_restore": "OOM_UNSAFE; never use as rollback",
+  "fallback": {
+    "commit": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+    "environment": "DATA_PLATFORM_RAW_GROUP_COMMIT=disabled",
+    "probe": "SERIAL-FALLBACK-TESTED.json",
+    "copied_state_peak_rss_bytes": 918138880,
+    "memory_limit_bytes": 2147483648,
+    "real_wal_untouched": true
+  },
+  "collector": {
+    "run_id": "acceptance-20261111-day-r2",
+    "pid": 62256,
+    "collector_commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+    "profile_sha256": "83d2347affeca32556d7e97039de5d7d7259e604ca97c6414eec24dcd07459c6",
+    "code_sha256": "8455e7ad9867b07ea60edaaf3040446b053892150e9d595a48a531b68a8b50a0",
+    "start": "2026-11-11 09:14:30+08:00",
+    "market_ws_stop": "2026-11-11 15:00:10+08:00",
+    "diagnostics_stop": "2026-11-11 15:41:00+08:00",
+    "max_connections": 4,
+    "current_state": "STANDBY_CAPTURE_AT_091430",
+    "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\acceptance-20261111-day-r2",
+    "stop": "Create empty STOP in that evidence directory; verify final.json and exact PID exit"
+  },
+  "formal_at": "2026-11-10T09:52:02.992468Z",
+  "formal_failed_checks": [
+    "split_every_event_lt_1ms",
+    "split_processes_and_evidence",
+    "split_ws_send_every_event_lt_1ms",
+    "worker_processing_every_message_lt_1ms",
+    "worker_processing_p99_bounded"
+  ],
+  "market_correctness": "UNVERIFIED",
+  "g00_pass": false,
+  "blocked": [
+    "R05 independent price-grid / quote cut / complete reference inputs",
+    "real 5m / 15m / 1h / full-day windows",
+    "next actual 08:50 reset and opening first bars"
+  ],
+  "formal_previous_sample": {
+    "at": "2026-11-10T09:47:02.872331Z",
+    "failed": [
+      "input_gap_attribution_complete",
+      "no_unit_restarts",
+      "split_every_event_lt_1ms",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ]
+  },
+  "final_postclose": {
+    "status": "FINAL_POSTCLOSE_HEALTH_VERIFIED",
+    "component_count": 44,
+    "raw_state": {
+      "MainPID": "395017",
+      "NRestarts": "0",
+      "ExecMainStartTimestampMonotonic": "4487548612069",
+      "ActiveState": "active",
+      "release": "2eefa7d7af653ab72260706f27caf159ca84dfcc",
+      "pythonpath": "/opt/data-platform/releases/2eefa7d7af653ab72260706f27caf159ca84dfcc",
+      "unit_sha256": "15f130c783921b64aedf4885b6ab243296ecc8eec5dfcd95100d8622fc14b79c"
+    },
+    "raw_memory": "MemoryCurrent=382017536\nMemoryPeak=561942528\nMemoryMax=3221225472\n",
+    "group_commit_enabled": true,
+    "formal_at": "2026-11-10T09:52:02.992468Z",
+    "release_uniform": true,
+    "formal_failed": [
+      "split_every_event_lt_1ms",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "formal_acceptance_ready": false,
+    "l2_failed_checks": {
+      "l2_input_accounting": false
+    },
+    "checkpoint": {
+      "event_id": "raw-4bb77260331ba82213ac7171109719059f51ab678f050a85ed43f3a974a4cff4",
+      "journal_sequence": 49984298,
+      "offset_sha256": "34eb5efbfd4b8724126186bbffd6422a9698abc1a5d056ce3dc60fa67d175720",
+      "version": "realtime_qmt_derived_offset.v1"
+    },
+    "public_checks": {
+      "l1_raw_identity": true,
+      "l1_raw_ready": true,
+      "l1_raw_bounded": true,
+      "l2_raw_identity": true,
+      "l2_raw_ready": true,
+      "l2_raw_bounded": true,
+      "l1_features_identity": true,
+      "l1_features_ready": true,
+      "l1_features_bounded": true,
+      "l2_features_identity": true,
+      "l2_features_ready": true,
+      "l2_features_bounded": true,
+      "four_distinct_processes": true,
+      "original_connection_budget": true,
+      "function_connection_budget": true,
+      "total_connection_budget": true
+    },
+    "market_correctness": "UNVERIFIED"
+  },
+  "platform_linux_probe": {
+    "passed": 21,
+    "skipped": 1,
+    "remaining_skip": "native ingress library must be provided explicitly",
+    "sha256": "8e1aaf18f077f84e7d434a1034730719d01fedaa81fef83d411072aa577534d9",
+    "log": "/tmp/eight-repairs-platform-qa-8lfn_j6g/platform.log",
+    "scope": "Windows-skipped cases plus one previously passing TCP branch; overlaps main 320, do not sum"
+  }
+}

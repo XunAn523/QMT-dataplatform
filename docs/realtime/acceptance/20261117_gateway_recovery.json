@@ -1,0 +1,117 @@
+{
+  "schema": "gateway-recovery.v1",
+  "as_of": "2026-11-17T09:13:56.621311+08:00",
+  "status": "TEST_RECORDS_DELETED; SOURCE_RECOVERED; 12_GATEWAYS_ACTIVE; MARKET_UNVERIFIED",
+  "authorization": "Delete data/test records under /var/lib/kungfu-test; recover original eight and four public gateways",
+  "fault": "PostgreSQL DiskFull while source audit write; source failed with NRestarts4 before work",
+  "cleanup": {
+    "at": "2026-11-17T09:06:16.864396+08:00",
+    "deleted_paths": [
+      "/var/lib/kungfu-test/runtime/journal",
+      "/var/lib/kungfu-test/home/archive",
+      "/var/lib/kungfu-test/runtime/log",
+      "/var/lib/kungfu-test/pm2/logs"
+    ],
+    "deleted_allocated_bytes": 349221740544,
+    "deleted_logical_bytes": 350318877643,
+    "entries": 9751,
+    "root_available_bytes": 555474907136,
+    "root_free_bytes": 655347785728,
+    "test_services_stopped": [
+      "kungfu-gateway-test.service",
+      "kungfu-runtime-test.service"
+    ],
+    "config_and_programs_preserved": true,
+    "data_platform_17_processes_unchanged": true,
+    "ext4_reserve_unchanged": true,
+    "evidence": "/var/lib/data-platform/realtime/deployment/gateway-recovery-20261117"
+  },
+  "remaining_record_cleanup": {
+    "at": "2026-11-17T09:12:35.766971+08:00",
+    "removed_record_files": 119,
+    "removed_logical_bytes": 72706137,
+    "preserved_configuration_databases": 6,
+    "root_available_bytes": 555649019904,
+    "remaining_size": "373M\t/var/lib/kungfu-test",
+    "test_services_left_stopped": true
+  },
+  "postcheck": {
+    "at": "2026-11-17T09:09:19.725895+08:00",
+    "source_pid": "744500",
+    "source_nrestarts": "0",
+    "subscriptions": 66,
+    "sdk_handles": 46,
+    "gateways_active": 12,
+    "originals_health_ready": 8,
+    "public_raw_ready": true,
+    "public_feature_ready": {
+      "l1_features": false,
+      "l2_features": false
+    },
+    "data_platform_16_protected_unchanged": true,
+    "ext4_reserve_unchanged": true,
+    "root_available_bytes": 555468410880,
+    "test_services_stopped": {
+      "kungfu-gateway-test.service": "inactive",
+      "kungfu-runtime-test.service": "inactive"
+    },
+    "formal_failed": [
+      "no_unit_restarts",
+      "split_every_event_lt_1ms",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "market_pass": false
+  },
+  "ws_probe": {
+    "at": "2026-11-17T09:13:56.621311+08:00",
+    "tested": 16,
+    "connected": 16,
+    "process_identities_unchanged": true,
+    "root_free_samples": [
+      {
+        "at": 1794878031620821868,
+        "available": 555640307712,
+        "total_free": 655513186304
+      },
+      {
+        "at": 1794878032620933695,
+        "available": 555640332288,
+        "total_free": 655513210880
+      },
+      {
+        "at": 1794878033621056068,
+        "available": 555640328192,
+        "total_free": 655513206784
+      },
+      {
+        "at": 1794878034621146241,
+        "available": 555640328192,
+        "total_free": 655513206784
+      },
+      {
+        "at": 1794878035621227540,
+        "available": 555640295424,
+        "total_free": 655513174016
+      }
+    ],
+    "runtime_changed": false
+  },
+  "gateway_restarts": [],
+  "source_restarted_from_failed": true,
+  "datacenter_restarted": false,
+  "ext4_reserve_changed": false,
+  "program_and_configuration_preserved": true,
+  "other_project_files_deleted": false,
+  "business_code_changed": false,
+  "subscriptions_changed": false,
+  "source_release": "05674d8b749ed19c887e6a7066aaf1111c59195e",
+  "market_pass": false,
+  "g00_g01_unlocked": false,
+  "new_collector_started": false,
+  "local_evidence": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\gateway-recovery-20261117",
+  "server_evidence": "/var/lib/data-platform/realtime/deployment/gateway-recovery-20261117",
+  "evidence_manifest_sha256": "b290a58e175e2052171ce1d6ff3dbe73551da33f22ca992e3eaa8e12cccf546f"
+}

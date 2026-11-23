@@ -1,0 +1,81 @@
+G00 L2-05 deterministic sealed-fixture pre-acceptance
+Date: 2026-10-19
+Timezone: Asia/Shanghai
+
+Source evidence (read only)
+---------------------------
+Root: D:\xuanling\总项目\data-platform\artifacts\acceptance-20261019-am-g00-current-r2
+Run ID: acceptance-20261019-am-g00-current-r2
+Manifest SHA-256: 65431f2d1465d79b67705770e11635f21c0fda7aaf77b4ea0cc7374cfc7666a2
+Final SHA-256: 073424938a41b9476d9fbff1224c4304f76c84231547ce61aa96c27e353f3660
+Selected input: capture-0001.jsonl.gz only
+Selected input bytes: 31,738,699
+Selected input SHA-256: 3c33297bcab82bdbcb669c60c04e86e9292ed9bea280970d1df2974147a16bbb
+Selected JSONL records: 60,182
+
+The other 23 shards were not scanned.  The selected five-minute shard is
+sufficient for all four original routes and prevents this step from becoming
+an all-session historical scan.
+
+Fixture descriptor
+------------------
+Path: realtime/tests/fixtures/replay/sealed/original_ws_20261019_shard1.fixture.json
+SHA-256: 3781044ce14e62ce54fce935e2c28738769bf7a9cd95fb0e0793604a4b172deb
+
+The descriptor freezes, per route:
+- source shard, source line, and frame SHA-256 for first/last business frames;
+- connection, disconnection, frame, and event counts;
+- capture receive wall-clock and monotonic timestamps;
+- producer epoch and available event/callback/period/symbol sequence identity;
+- upstream callback/server/source timestamps carried by the sealed payload.
+
+First run
+---------
+Command:
+.venv-acceptance/Scripts/python.exe -m scripts.verify.simulate_original_ws_acceptance --evidence D:\xuanling\总项目\data-platform\artifacts\acceptance-20261019-am-g00-current-r2 --max-shard 1 --fixture realtime/tests/fixtures/replay/sealed/original_ws_20261019_shard1.fixture.json --output C:\Users\94915\Documents\ChatGPT\data_platform\artifacts\g00-l2-05-original-ws-fixture-validation-20261019.json
+
+Exit code: 0
+Report SHA-256: d14c0764059042c1c7e24248076892d328981fabb326f96616adeb0f1e6e6a7a
+Evidence integrity: PASS
+Fixture validation: PASS
+Joint contract replay: PASS
+Formal serial stage status: UNVERIFIED
+Stage PASS receipt created: false
+
+Second independent output
+-------------------------
+Report SHA-256: 2f5978d81f80a0c6b630764801314d37e9c0762d0480fc91c7c8087253fa8a00
+Semantic comparison after removing only generated_at: equal
+
+Route results
+-------------
+/ws/quote: 1 connection, 1 disconnection, 7 frames,
+  quote_snapshot=5, heartbeat=2
+/ws/poller/l2/quote: 1 connection, 1 disconnection, 5 frames,
+  l2_snapshot=3, heartbeat=2
+/ws/poller/l2/order: 1 connection, 1 disconnection, 134 frames,
+  subscribed=1, l2_order_batch=133
+/ws/poller/l2/transaction: 1 connection, 1 disconnection, 88 frames,
+  subscribed=1, l2_transaction_batch=87
+
+Tests
+-----
+Command:
+.venv-acceptance/Scripts/python.exe -m pytest tests/test_simulate_original_ws_acceptance.py tests/test_accept_g01_original_quote.py tests/test_accept_g02_g04_original_feeds.py tests/test_accept_g05_original_joint_gate.py -q
+
+Exit code: 0
+Result: 45 passed in 0.35s
+
+Command:
+.venv-acceptance/Scripts/python.exe -m compileall -q scripts/verify/simulate_original_ws_acceptance.py tests/test_simulate_original_ws_acceptance.py
+
+Exit code: 0
+Result: PASS
+
+Protection result
+-----------------
+- No network, SSH, credential, SDK, or production process access.
+- Source evidence was verified but never written or replaced.
+- Reports were created exclusively outside the source evidence directory.
+- The replay remains OFFLINE_SIMULATION only; it does not assert current
+  production health, continuous coverage, market correctness, or G00/G01 PASS.

@@ -1,0 +1,26 @@
+[Unit]
+Description=QMT trade-record PostgreSQL import and ACK window
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+Restart=on-failure
+RestartSec=60
+TimeoutStartSec=3h
+User=__SERVICE_USER__
+Group=__SERVICE_GROUP__
+WorkingDirectory=__REPOSITORY_ROOT__
+EnvironmentFile=__ENVIRONMENT_FILE__
+ExecStart=/usr/bin/env bash __RUNNER_PATH__
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__INCOMING_ROOT__ __ACK_ROOT__
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

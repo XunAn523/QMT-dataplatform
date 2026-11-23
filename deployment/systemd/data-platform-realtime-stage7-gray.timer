@@ -1,0 +1,12 @@
+[Unit]
+Description=Data Platform QMT Stage 7 Trading-Day WS Gray Schedule
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:20:00 Asia/Shanghai
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=data-platform-realtime-stage7-gray.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,1316 @@
+{
+  "actual_l1": [
+    "000333.SZ",
+    "000538.SZ",
+    "000651.SZ",
+    "000858.SZ",
+    "002032.SZ",
+    "301551.SZ",
+    "600519.SH",
+    "600938.SH",
+    "600941.SH",
+    "601088.SH",
+    "601318.SH",
+    "688126.SH",
+    "688449.SH",
+    "688798.SH",
+    "688981.SH",
+    "920005.BJ",
+    "920018.BJ",
+    "920022.BJ",
+    "920029.BJ",
+    "920037.BJ",
+    "920086.BJ",
+    "920098.BJ",
+    "920100.BJ",
+    "920101.BJ",
+    "920124.BJ",
+    "920128.BJ",
+    "920156.BJ",
+    "920161.BJ",
+    "920181.BJ",
+    "920189.BJ",
+    "920220.BJ"
+  ],
+  "actual_l2": [
+    "600900.SH",
+    "603601.SH",
+    "688126.SH",
+    "688449.SH",
+    "688981.SH",
+    "600519.SH",
+    "600938.SH",
+    "600941.SH",
+    "601088.SH",
+    "300342.SZ",
+    "000333.SZ",
+    "000538.SZ",
+    "000651.SZ",
+    "000858.SZ",
+    "002032.SZ"
+  ],
+  "date": "2026-11-18",
+  "development_commit": "2f6e1fb6527124f9ca9027bd37d3e1a0dece458f",
+  "development_pushed_to": "target/dev",
+  "evidence": [
+    {
+      "bytes": 167,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\atomic-permissions-test.json",
+      "sha256": "a00533b2c40bb350596611e5e4033089d3efeb4b84fcdc89ee16edd945d2816a"
+    },
+    {
+      "bytes": 105807,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\baseline.json",
+      "sha256": "ec0e24d3b840c1de461760367e5cba764694b4103c0bf4be486a7d5b785c20a5"
+    },
+    {
+      "bytes": 5501,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\bindings.json",
+      "sha256": "32345f6c6efdce87bdc8f2f9caa2c6a3714c653cb5ca828998c2c7763424df90"
+    },
+    {
+      "bytes": 4831,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\build_linux.py",
+      "sha256": "c609e7d0a9cab6b10a0162e983041e7392d0e1d0f74f923c02aeb331eb6baf8f"
+    },
+    {
+      "bytes": 1694,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\candidates.json",
+      "sha256": "97ee670a285219a17067ad56c1b16509b7bb5290c4e02b26328002bddc243e51"
+    },
+    {
+      "bytes": 118,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\collector-tests.log",
+      "sha256": "e24a0e4706ff7d85923c52771009d820299f4e0a1cab2527ab7b3e1fc86920f8"
+    },
+    {
+      "bytes": 384,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\daily-entry.json",
+      "sha256": "04cbc017082d151476fe60fc9221f002013e2fdf8399ea88791dc4ae6d9fe5ba"
+    },
+    {
+      "bytes": 8053,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\failure.json",
+      "sha256": "3779caae4d89679393fbb2299b8cadb2129bf4d3a598b13ddc131d9ae9c54542"
+    },
+    {
+      "bytes": 5078,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\full-tests.log",
+      "sha256": "55feed11a7e368e8fb904d8cf2f515a8b710d3e7523b8904cfe15f3de5389386"
+    },
+    {
+      "bytes": 3100,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\isolate_candidates.py",
+      "sha256": "0cfe3f1dc740842b42e4abc3b705734971aad473411600a52fa00ea4e0dc2869"
+    },
+    {
+      "bytes": 2784,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\linux-build-r2.json",
+      "sha256": "8bdb78e6c34fac95cf6eecb39890f74d8f31cd6d8b5ad3fb4d6112652560f19a"
+    },
+    {
+      "bytes": 2066,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\linux-build.json",
+      "sha256": "5a316d417e7b71c7c0c33595aec79054e8d17a5fdae5423b49573805b9e248bb"
+    },
+    {
+      "bytes": 7285,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\permission-recovery.json",
+      "sha256": "0f87521354ac0c99377d0e03649fa0fd52ca6139b3b70243dec12b1b6384dee7"
+    },
+    {
+      "bytes": 4901,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\permissions-r2.json",
+      "sha256": "e3349f068cb127f4ff56f3f2623e82bef7f52a6d2101165e75bd26152918f185"
+    },
+    {
+      "bytes": 231,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\permissions.json",
+      "sha256": "7aca4ecada28ba794393a1444d46eb605a6efd3450227845c85faff8e52fafad"
+    },
+    {
+      "bytes": 3688,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\prepare_remote.py",
+      "sha256": "2f7c38771bb28e0d39a61f66fa01ee997ef9740ab0f225280dd78ff891c297cd"
+    },
+    {
+      "bytes": 14353,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\public-after.json",
+      "sha256": "5a81e203c6df1044f517e686c4d95f25fb0abb6326f74e0bef8c74064fc61ca0"
+    },
+    {
+      "bytes": 2428,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\public_probe.py",
+      "sha256": "19db1ae063b04b4b091f63e8caa31c3baf80b811fecf1cdd44f29aadd7144864"
+    },
+    {
+      "bytes": 2445,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\read_baseline.py",
+      "sha256": "ad28dcc2433325cad58f8b4e4dbb7948f8ab9d3bdfd48c571454cd08be508be3"
+    },
+    {
+      "bytes": 1696,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\read_bindings.py",
+      "sha256": "364a031bb97a573a25cebd94088a97fb04c9ef2e121b44ab05d560ae438feaa2"
+    },
+    {
+      "bytes": 237,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\read_daily_entry.py",
+      "sha256": "45242e1e4ff7c1013481288ec575293fe6b29cb42c9b529ba5296608dec6a49e"
+    },
+    {
+      "bytes": 1311,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\read_failure.py",
+      "sha256": "7ce28525cca291ad13a7d8e32dfd5a76c854378d382fd61da71ab3192d4c555a"
+    },
+    {
+      "bytes": 1491,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\read_permissions.py",
+      "sha256": "7b2fe7cc355f3d3aadb56aa04a6baf5b73c09c5696724add7c38964bd3803962"
+    },
+    {
+      "bytes": 4320,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\recover_permissions.py",
+      "sha256": "47af3cea694f5251199f4fb44bebfedac9e573d9113decccdf218d4cfbc801ee"
+    },
+    {
+      "bytes": 543,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\roll-r2.json",
+      "sha256": "2d4cd1d2f094e3bb061864d8aca7e207bcf0a10954f6721808c8efea2fc5368b"
+    },
+    {
+      "bytes": 7313,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\roll-r3.json",
+      "sha256": "fb78b90a245731ae3ed400ff407a7611c265c93111ea60c0858f30bad3003f4c"
+    },
+    {
+      "bytes": 537,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\roll.json",
+      "sha256": "b461aaa46a48dc153ce05a0e7f4fbf46903babc587d5e3ab2a3628b3ebec471e"
+    },
+    {
+      "bytes": 15062,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\roll_subscriptions.py",
+      "sha256": "c56a956e1e42528c7619a664ea9930d50928e01b31851d855fa48309c30d7d74"
+    },
+    {
+      "bytes": 1920,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\targeted-tests.log",
+      "sha256": "9f276e85f081a976094972a59c6a9a8291c4383ab56832183c57d4d219d13ac6"
+    },
+    {
+      "bytes": 1459,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\test_atomic_permissions.py",
+      "sha256": "4c2fe5b6f9b3dab77ec7d6df0cc6e92dd67b96bd828c8aec8dd8d5e36e93382d"
+    },
+    {
+      "bytes": 1137,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\verified-r2.json",
+      "sha256": "4dd789cea448cbdc98c80efefb0791131b373d02420767875a74fbfe2f66ca36"
+    },
+    {
+      "bytes": 3576,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\verified-r3.json",
+      "sha256": "c900a8945b653299cd8e982b81c2970f679c942fc04a9d2caef2b89fccf7d590"
+    },
+    {
+      "bytes": 270,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\verified.json",
+      "sha256": "10ea98822d1bdf57f96aaa8b67d265a4dda480ddb9ba2839061e6b97eb881cc7"
+    },
+    {
+      "bytes": 3146,
+      "path": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-subscriptions-20261118\\verify_after.py",
+      "sha256": "621e83af68341f7b9ad0070472d92b8cca1fd0372cc9e652988d3d83d2d09723"
+    }
+  ],
+  "failures_and_recovery": [
+    {
+      "cause": "pytest -k runtime also matched runtime directory, selecting unrelated unpatched loaders",
+      "correction": "explicit node IDs per deployed component; no production process changed",
+      "stage": "offline Linux scoped test selection"
+    },
+    {
+      "cause": "evidence writer reserialized prepared manifest, changing its SHA256",
+      "correction": "preserve exact candidate bytes; no services stopped in this failed attempt",
+      "stage": "pre-release SDK-plan validation"
+    },
+    {
+      "autonomous_source_retries_before_recovery": 2,
+      "cause": "operator atomic replacement did not retain root:dp-realtime group; source could not read approval/configuration",
+      "correction": "restore old bytes; restore read access consistent with unchanged root:dp-realtime 0640 peer contracts; retain UID/GID/mode/xattrs on subsequent replacements; application-user read checks",
+      "impact": "source and six controlled application components stopped; original eight gateways/datacenter/metrics stayed unchanged",
+      "preserved_server_evidence": "/var/lib/data-platform/realtime/deployment/l1-subscriptions-20261118-roll",
+      "recovered_old_scope": {
+        "handles": 46,
+        "l1": 21,
+        "l2": 15,
+        "logical": 66
+      },
+      "reset_failed_once": true,
+      "reset_meaning": "only clear exhausted existing start limit after fixing permission; history retained, not a fix metric",
+      "stage": "initial production attempt"
+    }
+  ],
+  "final_verification": {
+    "acceptance_ready": false,
+    "active_count": 17,
+    "at": "2026-11-18T09:39:54.490238+00:00",
+    "daily_memory_bindings_verified": true,
+    "enabled": {
+      "data-platform-original-l2quote-0.service": "enabled",
+      "data-platform-original-l2quote-1.service": "enabled",
+      "data-platform-original-order-0.service": "enabled",
+      "data-platform-original-order-1.service": "enabled",
+      "data-platform-original-quote-0.service": "enabled",
+      "data-platform-original-quote-1.service": "enabled",
+      "data-platform-original-transaction-0.service": "enabled",
+      "data-platform-original-transaction-1.service": "enabled",
+      "data-platform-public-l1-features.service": "enabled",
+      "data-platform-public-l1-raw.service": "enabled",
+      "data-platform-public-l2-features.service": "enabled",
+      "data-platform-public-l2-raw.service": "enabled",
+      "data-platform-realtime-metrics-worker.service": "disabled",
+      "data-platform-realtime-qmt-datacenter.service": "static",
+      "data-platform-realtime-qmt-source.service": "disabled",
+      "data-platform-realtime-split@l1.service": "enabled",
+      "data-platform-realtime-split@l2.service": "enabled"
+    },
+    "formal_at": "2026-11-18T09:39:54.296854Z",
+    "formal_checks": {
+      "all_units_active": true,
+      "callback_fit_no_measured_violation": true,
+      "four_public_gateway_processes_and_limits": true,
+      "no_callback_overflow": true,
+      "no_live_publish_drop": true,
+      "no_unit_restarts": true,
+      "pressure_policy_preserved": true,
+      "qmt_datacenter_memory_bounded": true,
+      "realtime_disk_free": true,
+      "release_uniform": true,
+      "retired_services_stopped": true,
+      "slice_memory_bounded": true,
+      "source_subscribed": true,
+      "split_every_event_lt_1ms": false,
+      "split_no_unit_restarts": true,
+      "split_processes_and_evidence": true,
+      "split_ws_send_every_event_lt_1ms": false,
+      "worker_processing_every_message_lt_1ms": false,
+      "worker_processing_p99_bounded": false
+    },
+    "formal_invocation_exit": 1,
+    "l1": {
+      "bar_failed": false,
+      "bar_worker_live": true,
+      "evidence_failed": false,
+      "manifest_sha256": "00a71b0388dc846f370b5b863e02b7604934912dffbb2a3b8cfad0e266b3f1cc",
+      "pid": 4056637,
+      "ready": false,
+      "source_epoch": null
+    },
+    "l2": {
+      "bar_failed": null,
+      "bar_worker_live": null,
+      "evidence_failed": false,
+      "manifest_sha256": "00a71b0388dc846f370b5b863e02b7604934912dffbb2a3b8cfad0e266b3f1cc",
+      "pid": 4056646,
+      "ready": false,
+      "source_epoch": null
+    },
+    "original8_datacenter_metrics_unchanged": true,
+    "phase": "POSTCLOSE",
+    "source_epoch": null,
+    "source_metrics": {
+      "active_subscription_count": 76.0,
+      "callback_consecutive_overflow": 0.0,
+      "callback_overflow_total": 0.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "would_block_total": 0.0
+    },
+    "subscriptions": {
+      "l1": [
+        "000333.SZ",
+        "000538.SZ",
+        "000651.SZ",
+        "000858.SZ",
+        "002032.SZ",
+        "301551.SZ",
+        "600519.SH",
+        "600938.SH",
+        "600941.SH",
+        "601088.SH",
+        "601318.SH",
+        "688126.SH",
+        "688449.SH",
+        "688798.SH",
+        "688981.SH",
+        "920005.BJ",
+        "920018.BJ",
+        "920022.BJ",
+        "920029.BJ",
+        "920037.BJ",
+        "920086.BJ",
+        "920098.BJ",
+        "920100.BJ",
+        "920101.BJ",
+        "920124.BJ",
+        "920128.BJ",
+        "920156.BJ",
+        "920161.BJ",
+        "920181.BJ",
+        "920189.BJ",
+        "920220.BJ"
+      ],
+      "l2": [
+        "000333.SZ",
+        "000538.SZ",
+        "000651.SZ",
+        "000858.SZ",
+        "002032.SZ",
+        "300342.SZ",
+        "600519.SH",
+        "600900.SH",
+        "600938.SH",
+        "600941.SH",
+        "601088.SH",
+        "603601.SH",
+        "688126.SH",
+        "688449.SH",
+        "688981.SH"
+      ]
+    },
+    "success": true
+  },
+  "l1_added": [
+    "688798.SH",
+    "920005.BJ",
+    "920018.BJ",
+    "920022.BJ",
+    "920037.BJ",
+    "920086.BJ",
+    "920098.BJ",
+    "920100.BJ",
+    "920101.BJ",
+    "920124.BJ",
+    "920128.BJ",
+    "920156.BJ",
+    "920220.BJ"
+  ],
+  "l1_count": 31,
+  "l1_removed": [
+    "300342.SZ",
+    "600900.SH",
+    "603601.SH"
+  ],
+  "l2_count": 15,
+  "l2_full_lane_documents_unchanged": true,
+  "limitations": [
+    "Post-close connectivity/manifest/SDK subscription count acceptance only",
+    "New symbols real market callbacks, L1 Bar correctness and latency require a trading-session sample",
+    "Existing L2 owner-to-26022 latency and worker-tail issues are not fixed by this subscription change",
+    "Formal acceptance_ready remains false; no market/G00 pass claimed",
+    "Existing enabled/static/disabled unit-file states retained; no new boot policy introduced"
+  ],
+  "logical_subscriptions": 76,
+  "maintenance": {
+    "daily_memory_configuration_and_generation_bindings_updated": true,
+    "daily_memory_guard_snapshot_subscriptions_verified": true,
+    "exception_tables_and_history_unchanged": true,
+    "source_datacenter_daily_schedule_unchanged": true
+  },
+  "production_candidates": {
+    "l1-features": {
+      "branch": "codex/l1-watchlist-20261118-l1-features",
+      "candidate": "fe81e5f9ac0ef7724fe4bb1f181872827c2eba3b",
+      "files": [
+        "deploy/realtime/linux/subscription_watchlist_20261118.py",
+        "realtime/function_public_gateway.py",
+        "realtime/tests/runtime/test_independent_subscription_scopes.py"
+      ],
+      "parent": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "pushed": true
+    },
+    "l1-owner": {
+      "branch": "codex/l1-watchlist-20261118-l1-owner",
+      "candidate": "660dc46a92b1436da6912aa0e488ba926e8bfe10",
+      "files": [
+        "deploy/realtime/linux/subscription_watchlist_20261118.py",
+        "realtime/split_runtime/config.py",
+        "realtime/tests/runtime/test_independent_subscription_scopes.py"
+      ],
+      "parent": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+      "pushed": true
+    },
+    "l2": {
+      "branch": "codex/l1-watchlist-20261118-l2",
+      "candidate": "11cca56cbefcecce5c608d2315f6d3b1cf2f647c",
+      "files": [
+        "deploy/realtime/linux/subscription_watchlist_20261118.py",
+        "realtime/function_public_gateway.py",
+        "realtime/split_runtime/config.py",
+        "realtime/tests/runtime/test_independent_subscription_scopes.py"
+      ],
+      "parent": "bc63ee24f3458c38629ff12eb63658f596b391e7",
+      "pushed": true
+    },
+    "raw": {
+      "branch": "codex/l1-watchlist-20261118-raw",
+      "candidate": "8ebf4f292fff61195d0ff942b85ef86fff3a9af5",
+      "files": [
+        "deploy/realtime/linux/subscription_watchlist_20261118.py",
+        "realtime/original_public_gateway.py",
+        "realtime/tests/runtime/test_independent_subscription_scopes.py"
+      ],
+      "parent": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "pushed": true
+    }
+  },
+  "production_rollout": {
+    "completed_at": "2026-11-18T17:37:48.476574+08:00",
+    "components": {
+      "data-platform-public-l1-features.service": {
+        "after": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176339480078",
+          "MainPID": "4056662",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/fe81e5f9ac0ef7724fe4bb1f181872827c2eba3b",
+          "release": "fe81e5f9ac0ef7724fe4bb1f181872827c2eba3b",
+          "unit_sha256": "45d9680d2142c3c87e5f2e3af7864a7dc9775698641671c9ba4f450ef0c674de"
+        },
+        "before": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176173303055",
+          "MainPID": "3999478",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+          "release": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+          "unit_sha256": "f47c25e57d8c340eab198e5fa8a4bf315dead3f6ae41caf42f07112d665f8546"
+        }
+      },
+      "data-platform-public-l1-raw.service": {
+        "after": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176339462369",
+          "MainPID": "4056652",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/8ebf4f292fff61195d0ff942b85ef86fff3a9af5",
+          "release": "8ebf4f292fff61195d0ff942b85ef86fff3a9af5",
+          "unit_sha256": "049bfdde147f33240cc0293c0472d964a39d716e123e65b4595ea3a047508ce6"
+        },
+        "before": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176173316956",
+          "MainPID": "3999499",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "43c9b3f446cc3f9c14b76b913cea88923e6cd8faf8eeab59a6a048fce0491df0"
+        }
+      },
+      "data-platform-public-l2-features.service": {
+        "after": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176339485118",
+          "MainPID": "4056667",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/11cca56cbefcecce5c608d2315f6d3b1cf2f647c",
+          "release": "11cca56cbefcecce5c608d2315f6d3b1cf2f647c",
+          "unit_sha256": "1350698e03b8960c61e39adf3f7133cf38b59a6f10c79953cc3c670c2a5d0cf7"
+        },
+        "before": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176173322428",
+          "MainPID": "3999503",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/bc63ee24f3458c38629ff12eb63658f596b391e7",
+          "release": "bc63ee24f3458c38629ff12eb63658f596b391e7",
+          "unit_sha256": "7702eb7d703d7061f35e99ee5936a1c0e9db7d4bac73974c8eb0a285e1f16f0f"
+        }
+      },
+      "data-platform-public-l2-raw.service": {
+        "after": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176339475241",
+          "MainPID": "4056659",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/8ebf4f292fff61195d0ff942b85ef86fff3a9af5",
+          "release": "8ebf4f292fff61195d0ff942b85ef86fff3a9af5",
+          "unit_sha256": "991e10ccb482ebfdbbeecca414a4a83eec97194e37f45c9b17f9225b066405a2"
+        },
+        "before": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176173327400",
+          "MainPID": "3999505",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+          "unit_sha256": "bc53994d902e9bb9164ef28989e0cbe8c08411655223a277c7b2306a600addd2"
+        }
+      },
+      "data-platform-realtime-qmt-source.service": {
+        "after": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176316146137",
+          "MainPID": "4048567",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/5b310e9eb120fbf87c0dce7e3e4cd069d34e3727",
+          "release": "5b310e9eb120fbf87c0dce7e3e4cd069d34e3727",
+          "unit_sha256": "5559ee8681dbf963672f3182c4576525e66c4a48062bc4786694903e745e1691"
+        },
+        "before": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176164304068",
+          "MainPID": "3996635",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/5b310e9eb120fbf87c0dce7e3e4cd069d34e3727",
+          "release": "5b310e9eb120fbf87c0dce7e3e4cd069d34e3727",
+          "unit_sha256": "5559ee8681dbf963672f3182c4576525e66c4a48062bc4786694903e745e1691"
+        }
+      },
+      "data-platform-realtime-split@l1.service": {
+        "after": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176339445059",
+          "MainPID": "4056637",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/660dc46a92b1436da6912aa0e488ba926e8bfe10",
+          "release": "660dc46a92b1436da6912aa0e488ba926e8bfe10",
+          "unit_sha256": "9f8b7c7091479306a861168f991a8d5b999028f1913af7fba877cbf5a24b1814"
+        },
+        "before": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176173332939",
+          "MainPID": "3999518",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+          "release": "24385f2f8d145c71db988a13a4b5c22783ef5d8e",
+          "unit_sha256": "f694bf552c20865e3c312b389de069752b193f60af8245e1349312de04277e6c"
+        }
+      },
+      "data-platform-realtime-split@l2.service": {
+        "after": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176339457130",
+          "MainPID": "4056646",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/11cca56cbefcecce5c608d2315f6d3b1cf2f647c",
+          "release": "11cca56cbefcecce5c608d2315f6d3b1cf2f647c",
+          "unit_sha256": "c2c466a7f3bcf46bb1225f0aab9de302546616fa57ddc0b93cd833fe40e761e7"
+        },
+        "before": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "176173338888",
+          "MainPID": "3999530",
+          "NRestarts": "0",
+          "pythonpath": "/opt/data-platform/releases/bc63ee24f3458c38629ff12eb63658f596b391e7",
+          "release": "bc63ee24f3458c38629ff12eb63658f596b391e7",
+          "unit_sha256": "e810c6267bdc376aa5a7267625d180fb6ac2bfa0ee962592570dc6763b5136c2"
+        }
+      }
+    },
+    "l1": [
+      "000333.SZ",
+      "000538.SZ",
+      "000651.SZ",
+      "000858.SZ",
+      "002032.SZ",
+      "301551.SZ",
+      "600519.SH",
+      "600938.SH",
+      "600941.SH",
+      "601088.SH",
+      "601318.SH",
+      "688126.SH",
+      "688449.SH",
+      "688798.SH",
+      "688981.SH",
+      "920005.BJ",
+      "920018.BJ",
+      "920022.BJ",
+      "920029.BJ",
+      "920037.BJ",
+      "920086.BJ",
+      "920098.BJ",
+      "920100.BJ",
+      "920101.BJ",
+      "920124.BJ",
+      "920128.BJ",
+      "920156.BJ",
+      "920161.BJ",
+      "920181.BJ",
+      "920189.BJ",
+      "920220.BJ"
+    ],
+    "l2": [
+      "600900.SH",
+      "603601.SH",
+      "688126.SH",
+      "688449.SH",
+      "688981.SH",
+      "600519.SH",
+      "600938.SH",
+      "600941.SH",
+      "601088.SH",
+      "300342.SZ",
+      "000333.SZ",
+      "000538.SZ",
+      "000651.SZ",
+      "000858.SZ",
+      "002032.SZ"
+    ],
+    "l2_lanes_unchanged": true,
+    "market_acceptance": "POSTCLOSE_STARTUP_AND_SCOPE_ONLY; real market delivery pending",
+    "new_manifest_sha256": "a07199637b535c4846a2a13f19f5b1e2a413d025bfda4f5a5b11a808a1cb1fd8",
+    "planned_restarts": [
+      "data-platform-realtime-split@l1.service",
+      "data-platform-realtime-split@l2.service",
+      "data-platform-public-l1-raw.service",
+      "data-platform-public-l2-raw.service",
+      "data-platform-public-l1-features.service",
+      "data-platform-public-l2-features.service",
+      "data-platform-realtime-qmt-source.service"
+    ],
+    "protected_10_unchanged": true,
+    "rollback_performed": false,
+    "source_metrics": {
+      "active_subscription_count": 76.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "telemetry_age_seconds": 0.467639
+    },
+    "success": true
+  },
+  "public_verification": {
+    "acceptance": "POSTCLOSE_CONNECTIVITY_AND_APPROVED_SCOPE_ONLY; real market callbacks not verified",
+    "health": [
+      {
+        "connections": 4,
+        "http": 200,
+        "max_connections": 10,
+        "pid": 4056652,
+        "port": 26001,
+        "ready": true,
+        "release": "8ebf4f292fff61195d0ff942b85ef86fff3a9af5"
+      },
+      {
+        "connections": 5,
+        "http": 200,
+        "max_connections": 10,
+        "pid": 4056659,
+        "port": 26002,
+        "ready": true,
+        "release": "8ebf4f292fff61195d0ff942b85ef86fff3a9af5"
+      },
+      {
+        "connections": 4,
+        "http": 200,
+        "max_connections": 10,
+        "pid": 4056662,
+        "port": 26011,
+        "ready": false,
+        "release": "fe81e5f9ac0ef7724fe4bb1f181872827c2eba3b"
+      },
+      {
+        "connections": 4,
+        "http": 200,
+        "max_connections": 20,
+        "pid": 4056667,
+        "port": 26022,
+        "ready": false,
+        "release": "11cca56cbefcecce5c608d2315f6d3b1cf2f647c"
+      }
+    ],
+    "max_added_concurrent_connections": 1,
+    "scope": [
+      {
+        "exact": true,
+        "http": 200,
+        "l1_count": 31,
+        "l2_count": 15,
+        "port": 26011
+      },
+      {
+        "exact": true,
+        "http": 200,
+        "l1_count": 31,
+        "l2_count": 15,
+        "port": 26022
+      }
+    ],
+    "ws": [
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ",
+              "301551.SZ",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "601318.SH",
+              "688126.SH",
+              "688449.SH",
+              "688798.SH",
+              "688981.SH",
+              "920005.BJ",
+              "920018.BJ",
+              "920022.BJ",
+              "920029.BJ",
+              "920037.BJ",
+              "920086.BJ",
+              "920098.BJ",
+              "920100.BJ",
+              "920101.BJ",
+              "920124.BJ",
+              "920128.BJ",
+              "920156.BJ",
+              "920161.BJ",
+              "920181.BJ",
+              "920189.BJ",
+              "920220.BJ"
+            ]
+          },
+          "published_at_utc_ns": 1794994722242374897,
+          "source_id": "qmt",
+          "stream": "l1_tick",
+          "symbols": [
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ",
+            "301551.SZ",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "601318.SH",
+            "688126.SH",
+            "688449.SH",
+            "688798.SH",
+            "688981.SH",
+            "920005.BJ",
+            "920018.BJ",
+            "920022.BJ",
+            "920029.BJ",
+            "920037.BJ",
+            "920086.BJ",
+            "920098.BJ",
+            "920100.BJ",
+            "920101.BJ",
+            "920124.BJ",
+            "920128.BJ",
+            "920156.BJ",
+            "920161.BJ",
+            "920181.BJ",
+            "920189.BJ",
+            "920220.BJ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:43.123058+08:00",
+        "path": "/ws/poller/l1/quote",
+        "port": 26001,
+        "symbol_count": 31
+      },
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ",
+              "301551.SZ",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "601318.SH",
+              "688126.SH",
+              "688449.SH",
+              "688798.SH",
+              "688981.SH",
+              "920005.BJ",
+              "920018.BJ",
+              "920022.BJ",
+              "920029.BJ",
+              "920037.BJ",
+              "920086.BJ",
+              "920098.BJ",
+              "920100.BJ",
+              "920101.BJ",
+              "920124.BJ",
+              "920128.BJ",
+              "920156.BJ",
+              "920161.BJ",
+              "920181.BJ",
+              "920189.BJ",
+              "920220.BJ"
+            ]
+          },
+          "published_at_utc_ns": 1794994723277071336,
+          "source_id": "qmt",
+          "stream": "l1_tick",
+          "symbols": [
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ",
+            "301551.SZ",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "601318.SH",
+            "688126.SH",
+            "688449.SH",
+            "688798.SH",
+            "688981.SH",
+            "920005.BJ",
+            "920018.BJ",
+            "920022.BJ",
+            "920029.BJ",
+            "920037.BJ",
+            "920086.BJ",
+            "920098.BJ",
+            "920100.BJ",
+            "920101.BJ",
+            "920124.BJ",
+            "920128.BJ",
+            "920156.BJ",
+            "920161.BJ",
+            "920181.BJ",
+            "920189.BJ",
+            "920220.BJ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:44.148458+08:00",
+        "path": "/ws/quote",
+        "port": 26001,
+        "symbol_count": 31
+      },
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "600900.SH",
+              "603601.SH",
+              "688126.SH",
+              "688449.SH",
+              "688981.SH",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "300342.SZ",
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ"
+            ]
+          },
+          "published_at_utc_ns": 1794994724296721597,
+          "source_id": "qmt",
+          "stream": "l2_quote",
+          "symbols": [
+            "600900.SH",
+            "603601.SH",
+            "688126.SH",
+            "688449.SH",
+            "688981.SH",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "300342.SZ",
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:45.168909+08:00",
+        "path": "/ws/poller/l2/quote",
+        "port": 26002,
+        "symbol_count": 15
+      },
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "600900.SH",
+              "603601.SH",
+              "688126.SH",
+              "688449.SH",
+              "688981.SH",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "300342.SZ",
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ"
+            ]
+          },
+          "published_at_utc_ns": 1794994725315685693,
+          "source_id": "qmt",
+          "stream": "l2_order",
+          "symbols": [
+            "600900.SH",
+            "603601.SH",
+            "688126.SH",
+            "688449.SH",
+            "688981.SH",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "300342.SZ",
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:46.187141+08:00",
+        "path": "/ws/poller/l2/order",
+        "port": 26002,
+        "symbol_count": 15
+      },
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "600900.SH",
+              "603601.SH",
+              "688126.SH",
+              "688449.SH",
+              "688981.SH",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "300342.SZ",
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ"
+            ]
+          },
+          "published_at_utc_ns": 1794994726334795232,
+          "source_id": "qmt",
+          "stream": "l2_transaction",
+          "symbols": [
+            "600900.SH",
+            "603601.SH",
+            "688126.SH",
+            "688449.SH",
+            "688981.SH",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "300342.SZ",
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:47.206432+08:00",
+        "path": "/ws/poller/l2/transaction",
+        "port": 26002,
+        "symbol_count": 15
+      },
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ",
+              "301551.SZ",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "601318.SH",
+              "688126.SH",
+              "688449.SH",
+              "688798.SH",
+              "688981.SH",
+              "920005.BJ",
+              "920018.BJ",
+              "920022.BJ",
+              "920029.BJ",
+              "920037.BJ",
+              "920086.BJ",
+              "920098.BJ",
+              "920100.BJ",
+              "920101.BJ",
+              "920124.BJ",
+              "920128.BJ",
+              "920156.BJ",
+              "920161.BJ",
+              "920181.BJ",
+              "920189.BJ",
+              "920220.BJ"
+            ]
+          },
+          "published_at_utc_ns": 1794994727355474536,
+          "source_id": "qmt",
+          "stream": "bars",
+          "symbols": [
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ",
+            "301551.SZ",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "601318.SH",
+            "688126.SH",
+            "688449.SH",
+            "688798.SH",
+            "688981.SH",
+            "920005.BJ",
+            "920018.BJ",
+            "920022.BJ",
+            "920029.BJ",
+            "920037.BJ",
+            "920086.BJ",
+            "920098.BJ",
+            "920100.BJ",
+            "920101.BJ",
+            "920124.BJ",
+            "920128.BJ",
+            "920156.BJ",
+            "920161.BJ",
+            "920181.BJ",
+            "920189.BJ",
+            "920220.BJ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:48.226968+08:00",
+        "path": "/ws/bars",
+        "port": 26011,
+        "symbol_count": 31
+      },
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "600900.SH",
+              "603601.SH",
+              "688126.SH",
+              "688449.SH",
+              "688981.SH",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "300342.SZ",
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ"
+            ]
+          },
+          "published_at_utc_ns": 1794994728378295104,
+          "source_id": "qmt",
+          "stream": "l2-book",
+          "symbols": [
+            "600900.SH",
+            "603601.SH",
+            "688126.SH",
+            "688449.SH",
+            "688981.SH",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "300342.SZ",
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:49.249619+08:00",
+        "path": "/ws/l2-book",
+        "port": 26022,
+        "symbol_count": 15
+      },
+      {
+        "first_frame": {
+          "contract_revision": "split-realtime.v1",
+          "event_type": "control.subscribed",
+          "payload": {
+            "periods": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "60m"
+            ],
+            "symbols": [
+              "600900.SH",
+              "603601.SH",
+              "688126.SH",
+              "688449.SH",
+              "688981.SH",
+              "600519.SH",
+              "600938.SH",
+              "600941.SH",
+              "601088.SH",
+              "300342.SZ",
+              "000333.SZ",
+              "000538.SZ",
+              "000651.SZ",
+              "000858.SZ",
+              "002032.SZ"
+            ]
+          },
+          "published_at_utc_ns": 1794994729405360648,
+          "source_id": "qmt",
+          "stream": "l2-book",
+          "symbols": [
+            "600900.SH",
+            "603601.SH",
+            "688126.SH",
+            "688449.SH",
+            "688981.SH",
+            "600519.SH",
+            "600938.SH",
+            "600941.SH",
+            "601088.SH",
+            "300342.SZ",
+            "000333.SZ",
+            "000538.SZ",
+            "000651.SZ",
+            "000858.SZ",
+            "002032.SZ"
+          ]
+        },
+        "http": 101,
+        "observed_at": "2026-11-18T17:38:50.280968+08:00",
+        "path": "/ws/l2/book",
+        "port": 26022,
+        "symbol_count": 15
+      }
+    ]
+  },
+  "remote_dev_advance_preserved": "ff46a6aa unrelated historical holdings update; rebased without changing its files",
+  "request": "Replace L1 exactly with user table; preserve L2; deploy/restart data platform",
+  "schema": "l1-subscription-cutover-execution.v1",
+  "sdk_handles": 46,
+  "server_evidence": {
+    "build": "/var/lib/data-platform/realtime/deployment/l1-subscriptions-20261118-build-r2",
+    "successful_rollout": "/var/lib/data-platform/realtime/deployment/l1-subscriptions-20261118-roll-r3"
+  },
+  "source_code_unchanged": true,
+  "source_release": "5b310e9eb120fbf87c0dce7e3e4cd069d34e3727",
+  "tests": {
+    "atomic_permissions": "server test preserves UID/GID/mode and verifies application-user readability",
+    "collector": "53 passed, 2 subtests passed",
+    "failing_mock": "5 independent loader cases rejected old L2-subset-of-L1 check",
+    "full_realtime": "2193 passed, 10 skipped, 9 subtests passed",
+    "linux_scoped_candidates": "raw 4, L1 features 4, L1 owner 3, L2 6 passed; 17 total",
+    "targeted": "46 passed"
+  },
+  "timezone": "Asia/Shanghai"
+}

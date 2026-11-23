@@ -1,0 +1,69 @@
+{
+  "schema": "four-public-gateway-port-contract.v1",
+  "date": "2026-11-09",
+  "timezone": "Asia/Shanghai",
+  "user_approved_public_host": "192.168.251.1",
+  "candidate": "03b51bdd2664dc42b1df99cb048dc7b57f969f7c",
+  "port_contract_commit": "6ee5135836f0ccf9c94fe9f2d194d3e264fe6e0e",
+  "push_confirmed": true,
+  "status": "LOCAL_FOUR_ROLE_IMPLEMENTATION_VERIFIED_NOT_DEPLOYED",
+  "l1_explicit_url_followup": "20261109_l1_explicit_url.json",
+  "roles": {
+    "l1_raw": {"port": 26001, "entrypoint": "realtime.original_public_gateway", "role": "l1", "routes": ["/ws/quote"], "input": "unchanged source raw IPC, L1 topics only"},
+    "l2_raw": {"port": 26002, "entrypoint": "realtime.original_public_gateway", "role": "l2", "routes": ["/ws/poller/l2/quote", "/ws/poller/l2/order", "/ws/poller/l2/transaction"], "input": "unchanged source raw IPC, L2 topics only"},
+    "l1_features": {"port": 26011, "entrypoint": "realtime.function_public_gateway", "routes": ["/ws/bars", "/api/v1/quote/realtime", "/api/v1/quote/realtime/batch", "/api/v1/realtime/bars/recover", "/api/realtime/bars", "/api/v1/realtime/bars/history"], "input": "existing split.l1 output only", "clickhouse_recovery": true},
+    "l2_features": {"port": 26022, "entrypoint": "realtime.function_public_gateway", "routes": ["/ws/l2-book", "/ws/l2/book"], "input": "existing split.l2 output only", "clickhouse_recovery": false}
+  },
+  "invariants": {
+    "four_independent_processes_required": true,
+    "raw_gateways_read_derived_queues": false,
+    "l1_and_l2_function_gateways_share_event_loop_or_pool": false,
+    "source_datacenter_sdk_subscriptions_changed": false,
+    "new_sdk_sessions": 0,
+    "whole_host_or_upstream_failure_immunity_claimed": false,
+    "direct_public_bind": "Only the explicit intranet address; reject wildcard binds and wrong role ports",
+    "common_function_metadata": ["/health", "/api/v1/realtime/subscriptions", "/api/realtime/subscriptions"]
+  },
+  "observed_current_listeners": {
+    "192.168.251.1:26001": "nginx.service, shared live ingress; controlled handoff required",
+    "127.0.0.1:26001": "nginx.service; do not stop the entire nginx service",
+    "127.0.0.1:26011": "data-platform-realtime-legacy-api.service, PID 226873; retain unchanged",
+    "192.168.251.1:26011": "No listener observed; can coexist with loopback legacy listener",
+    "192.168.251.1:26002": "No listener observed",
+    "192.168.251.1:26022": "No listener observed"
+  },
+  "tests": {
+    "port_and_original_contract": "23 passed",
+    "related_four_role_regression": "53 passed",
+    "full_clean_git": "2532 passed, 20 skipped, 14 subtests passed",
+    "full_log_sha256": "120b7b68acf72098cbb5d03b735d0ffdd0ff38891a5fecde8ac0180fa567df36",
+    "clean_copy": "C:/Users/94915/Documents/ChatGPT/data_platform/verification/four-gateways-03b51bd",
+    "failure_isolation": "L1 ClickHouse recovery failure or function pool lock does not prevent either original gateway's local delivery; L2 function config rejects CH settings and original interfaces",
+    "linux_live_ipc_and_market_validation": "PENDING"
+  },
+  "remaining_before_activation": [
+    "Review migration for all old 26001 non-L1-raw paths, including legacy raw/factor/auth/history/default HTTP routes; do not silently drop or move unrelated historical services",
+    "Controlled release of only the intranet 26001 nginx listener and consumer reconnection; a reload alone does not migrate old WS connections",
+    "Keep legacy 127.0.0.1:26011 API unchanged; no wildcard new bind and no forced port owner termination",
+    "Update formal monitoring, exact component release/generation registrations and acceptance collector route-to-port mapping before switching traffic",
+    "Validate Linux IPC lifecycle, permissions, resource bounds and total connection allocation; per-role draft limits are not a proven capacity guarantee",
+    "Record a four-component and listener-specific rollback plan and obtain the production cutover window"
+  ],
+  "production_changes_this_step": false,
+  "production_deployment_ready": false,
+  "g00_unlocked": false,
+  "incidental_acceptance_observation": {
+    "run": "acceptance-20261109-direct-r2",
+    "pid": 60264,
+    "state": "DIAGNOSTICS_ONLY_CAPTURE_STOPPED",
+    "failure_at": "2026-11-09T14:16:04.570941+08:00",
+    "route": "/ws/poller/l2/transaction",
+    "error_type": "TimeoutError",
+    "last_business_receipt": "2026-11-09T14:16:04.885110+08:00",
+    "frames": 423076,
+    "interpretation": "Periodic connection probe failed; this alone does not prove missing supplier trades or a sustained original WS outage. Same process continues bounded diagnostic snapshots; no auto restart performed.",
+    "evidence": "artifacts/acceptance-20261109-direct-r2/capture-0020.jsonl.gz",
+    "shard_sha256": "63ff66a8f8a5c50cc210de75cbba7874088490a65e3b408f85160616156448e7",
+    "uncompressed_byte_offset": 54976992
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Schedule Data Platform Realtime Real-Market Acceptance on 2026-09-21
+
+[Timer]
+OnCalendar=2026-09-21 09:35:00 Asia/Shanghai
+AccuracySec=1s
+Persistent=true
+Unit=data-platform-realtime-real-market-acceptance-20260921.service
+
+[Install]
+WantedBy=timers.target

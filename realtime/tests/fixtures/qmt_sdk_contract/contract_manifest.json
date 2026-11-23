@@ -1,0 +1,75 @@
+{
+  "version": "qmt_sdk_contract.v1",
+  "captured_at_utc": "2026-09-17T00:00:00Z",
+  "capture_mode": "read_only_sftp_and_static_ast",
+  "callback_io_policy": "fixtures_are_captured_after_the_existing_async_handoff; no fixture write is permitted in the SDK callback",
+  "provider_api": "xtquant.xtdata.v1",
+  "datacenter": {
+    "source_path": "/opt/projects/quant/dev/infrastructure/qmt_sdk/xtquant/xtdatacenter.py",
+    "sha256": "bf4985033d82b48cf993ade4e05a24f1161002da91975bb32724e7d2e6db1bb7",
+    "size": 11755,
+    "calls": [
+      {"name": "set_token", "parameters": ["token"]},
+      {"name": "set_index_mirror_enabled", "parameters": ["enable"]},
+      {"name": "init", "parameters": ["start_local_service"]},
+      {"name": "listen", "parameters": ["ip", "port"]},
+      {"name": "shutdown", "parameters": []}
+    ]
+  },
+  "market_data": {
+    "source_path": "/opt/projects/quant/dev/infrastructure/qmt_sdk/xtquant/xtdata.py",
+    "sha256": "4c462c574ed28822152fdf112805d1753f8e9b7c1e3a3ca29c0cd0788fa7c474",
+    "size": 174176,
+    "calls": [
+      {"name": "connect", "parameters": ["ip", "port", "remember_if_success"]},
+      {"name": "run", "parameters": []},
+      {"name": "subscribe_whole_quote", "parameters": ["code_list", "callback", "timeout_second"]},
+      {"name": "subscribe_quote", "parameters": ["stock_code", "period", "start_time", "end_time", "count", "callback"]},
+      {"name": "unsubscribe_quote", "parameters": ["seq"]},
+      {"name": "disconnect", "parameters": []}
+    ],
+    "connect_result": "client exposing is_connected()",
+    "subscribe_result": "positive integer subscription id; L1 targets use one subscribe_whole_quote handle and L2 targets use subscribe_quote handles",
+    "forbidden_subscription_calls": ["subscribe_quote_async"],
+    "callback_shape": {"type": "mapping", "key": "stock_code", "value": "record or list of records"},
+    "callback_transport": "vendor bytes are BSON-decoded before the Python callback",
+    "run_requirement": "run() is a blocking event pump and must be alive before the binding is ready"
+  },
+  "legacy_runtime": {
+    "release": "/opt/projects/quant/releases/ce3be8d",
+    "qmt_adapter": {
+      "path": "/opt/projects/quant/releases/ce3be8d/quant/data_platform/sources/qmt_adapter.py",
+      "sha256": "b18bc31b3ab03a89412ff64af41e80aa44a1762b2dfc6322e782aa9e5fb674d4",
+      "size": 39694
+    },
+    "qmt_poller": {
+      "path": "/opt/projects/quant/releases/ce3be8d/quant/data_platform/services/qmt_poller.py",
+      "sha256": "b8d85d9832a980b6fad2e6b0a9336740315b3192ec187e3ad9d951e132f03666",
+      "size": 85476
+    },
+    "startup_order": [
+      "xtdatacenter.set_token",
+      "xtdatacenter.set_index_mirror_enabled",
+      "xtdatacenter.init",
+      "xtdatacenter.listen",
+      "xtdata.connect",
+      "xtdata.run_thread_start",
+      "xtdata.subscribe_quote"
+    ],
+    "shutdown_order": [
+      "xtdata.unsubscribe_quote",
+      "callback_gate_drain",
+      "xtdata.disconnect",
+      "xtdatacenter.shutdown",
+      "xtdata.run_thread_join"
+    ],
+    "periods": ["tick", "l2quote", "l2order", "l2transaction"]
+  },
+  "sealed_fixtures": [
+    {"path": "realtime/tests/fixtures/replay/sealed/l1tick.jsonl", "lane": "l1tick", "records": 1, "size": 749, "sha256": "237f477c39b4f693b1137330f07b1d75ee556e33c61337f458e21634e6c0ff0c"},
+    {"path": "realtime/tests/fixtures/replay/sealed/l2quote.jsonl", "lane": "l2quote", "records": 2, "size": 1530, "sha256": "2d9456d6868e29a399158b25ecb553bd86c1333d3511235fcaa729fc67d29945"},
+    {"path": "realtime/tests/fixtures/replay/sealed/l2order.jsonl", "lane": "l2order", "records": 1, "size": 745, "sha256": "2a9937830963194a9fff14b8ce6bcc4364f2e10692aa3373c64f2a8e1be83243"},
+    {"path": "realtime/tests/fixtures/replay/sealed/l2transaction.jsonl", "lane": "l2transaction", "records": 1, "size": 778, "sha256": "a422ab8017b6ea7d9c1f316cf625fa5e1db0fde916ec76a0b773aebd02e56e12"}
+  ],
+  "forbidden_material": ["password", "private_key", "qmt_token", "access_token"]
+}

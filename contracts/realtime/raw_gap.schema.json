@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/raw_gap.schema.json",
+  "title": "RawGap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_session_id", "source_generation", "feed_kind", "symbol",
+    "source_sequence_start", "source_sequence_end",
+    "sequence_start", "sequence_end", "reason", "detected_at_utc_ns"
+  ],
+  "properties": {
+    "source_session_id": {"type": "string", "minLength": 1},
+    "source_generation": {"type": "integer", "minimum": 1},
+    "feed_kind": {"enum": ["l1_tick", "l2_quote", "l2_order", "l2_transaction"]},
+    "symbol": {"type": ["string", "null"]},
+    "source_sequence_start": {"type": "integer", "minimum": 1},
+    "source_sequence_end": {"type": "integer", "minimum": 1},
+    "sequence_start": {"type": "integer", "minimum": 1},
+    "sequence_end": {"type": "integer", "minimum": 1},
+    "reason": {"type": "string", "minLength": 1},
+    "detected_at_utc_ns": {"type": "integer", "minimum": 0},
+    "transport_topic": {"type": "string", "minLength": 1},
+    "producer_replica_id": {"type": "string", "minLength": 1},
+    "producer_boot_epoch": {"type": "string", "minLength": 1}
+  },
+  "dependentRequired": {
+    "transport_topic": ["producer_replica_id", "producer_boot_epoch"],
+    "producer_replica_id": ["transport_topic", "producer_boot_epoch"],
+    "producer_boot_epoch": ["transport_topic", "producer_replica_id"]
+  }
+}

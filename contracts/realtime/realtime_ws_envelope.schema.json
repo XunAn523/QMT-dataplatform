@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/realtime_ws_envelope.schema.json",
+  "title": "RealtimeWsEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "event_id", "source_id", "stream", "published_at_utc_ns", "payload"],
+  "properties": {
+    "event_type": {"type": "string", "minLength": 1},
+    "event_id": {"type": "string", "minLength": 1},
+    "subscription_id": {"type": ["string", "null"]},
+    "source_id": {"type": ["string", "null"]},
+    "stream": {"enum": ["raw", "l2-book", "bars"]},
+    "published_at_utc_ns": {"type": "integer", "minimum": 0},
+    "payload": {"type": "object"},
+    "resume_token": {"type": "string", "minLength": 1}
+  }
+}

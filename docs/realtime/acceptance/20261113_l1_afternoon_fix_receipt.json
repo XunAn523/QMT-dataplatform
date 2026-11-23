@@ -1,0 +1,279 @@
+{
+  "schema": "l1-afternoon-fix-receipt.v1",
+  "trade_date": "2026-11-13",
+  "candidate": "1cc7920dd7738e02c5d0f1eba32d3c365397b576",
+  "branch": "codex/optimization-20261017-weekend",
+  "steps": [
+    {
+      "commit": "4964a34f43cc16a7ffe9f0e339e462df719a656c",
+      "pushed": true,
+      "purpose": "prove adjacent same-generation native daily counters across lunch",
+      "targeted_passed": 67
+    },
+    {
+      "commit": "1cc7920dd7738e02c5d0f1eba32d3c365397b576",
+      "pushed": true,
+      "purpose": "retain bounded idle-minute proof and precise rollup child failure evidence",
+      "targeted_passed": 78
+    }
+  ],
+  "original_afternoon": {
+    "minute_expected": 2520,
+    "minute_stored": 2516,
+    "minute_complete": 2511,
+    "minute_partial": 5,
+    "minute_missing": 4,
+    "affected_minutes": [
+      {
+        "symbol": "600941.SH",
+        "count": 120,
+        "complete": 119,
+        "partial_labels": [
+          "2026-11-13T13:01:00+08:00"
+        ],
+        "missing": []
+      },
+      {
+        "symbol": "601318.SH",
+        "count": 120,
+        "complete": 119,
+        "partial_labels": [
+          "2026-11-13T13:01:00+08:00"
+        ],
+        "missing": []
+      },
+      {
+        "symbol": "920029.BJ",
+        "count": 117,
+        "complete": 117,
+        "partial_labels": [],
+        "missing": [
+          "2026-11-13T13:03:00+08:00",
+          "2026-11-13T13:46:00+08:00",
+          "2026-11-13T13:50:00+08:00"
+        ]
+      },
+      {
+        "symbol": "920161.BJ",
+        "count": 120,
+        "complete": 119,
+        "partial_labels": [
+          "2026-11-13T13:01:00+08:00"
+        ],
+        "missing": []
+      },
+      {
+        "symbol": "920181.BJ",
+        "count": 119,
+        "complete": 118,
+        "partial_labels": [
+          "2026-11-13T13:01:00+08:00"
+        ],
+        "missing": [
+          "2026-11-13T13:05:00+08:00"
+        ]
+      },
+      {
+        "symbol": "920189.BJ",
+        "count": 120,
+        "complete": 119,
+        "partial_labels": [
+          "2026-11-13T13:01:00+08:00"
+        ],
+        "missing": []
+      }
+    ],
+    "bar_emission_failures_by_period": {
+      "5m": {
+        "failed_windows": 5,
+        "symbols": [
+          "600941.SH",
+          "601318.SH",
+          "920029.BJ",
+          "920161.BJ",
+          "920189.BJ"
+        ],
+        "reasons": {
+          "HISTORY_PARTIAL": 4,
+          "HISTORY_MISSING_COMMITTED_MINUTE": 1
+        },
+        "labels": [
+          "2026-11-13T13:05:00+08:00"
+        ]
+      },
+      "15m": {
+        "failed_windows": 7,
+        "symbols": [
+          "600941.SH",
+          "601318.SH",
+          "920029.BJ",
+          "920161.BJ",
+          "920181.BJ",
+          "920189.BJ"
+        ],
+        "reasons": {
+          "HISTORY_PARTIAL": 4,
+          "HISTORY_MISSING_COMMITTED_MINUTE": 3
+        },
+        "labels": [
+          "2026-11-13T13:15:00+08:00",
+          "2026-11-13T14:00:00+08:00"
+        ]
+      },
+      "30m": {
+        "failed_windows": 7,
+        "symbols": [
+          "600941.SH",
+          "601318.SH",
+          "920029.BJ",
+          "920161.BJ",
+          "920181.BJ",
+          "920189.BJ"
+        ],
+        "reasons": {
+          "HISTORY_PARTIAL": 4,
+          "HISTORY_MISSING_COMMITTED_MINUTE": 3
+        },
+        "labels": [
+          "2026-11-13T13:30:00+08:00",
+          "2026-11-13T14:00:00+08:00"
+        ]
+      },
+      "60m": {
+        "failed_windows": 6,
+        "symbols": [
+          "600941.SH",
+          "601318.SH",
+          "920029.BJ",
+          "920161.BJ",
+          "920181.BJ",
+          "920189.BJ"
+        ],
+        "reasons": {
+          "HISTORY_PARTIAL": 4,
+          "HISTORY_MISSING_COMMITTED_MINUTE": 2
+        },
+        "labels": [
+          "2026-11-13T14:00:00+08:00"
+        ]
+      }
+    }
+  },
+  "confirmed_policy": "keep unproven missing minutes and block affected higher periods; recover zero volume only with proof",
+  "tests": {
+    "clean_lf_copy": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\verification\\l1-afternoon-1cc7920-lf",
+    "realtime_passed": 2668,
+    "realtime_skipped": 21,
+    "subtests_passed": 11,
+    "linux": {
+      "candidate": "1cc7920dd7738e02c5d0f1eba32d3c365397b576",
+      "exit_code": 0,
+      "summary": "........................................................................ [ 67%]\n...................................                                      [100%]\n107 passed in 34.29s\n",
+      "evidence": "/var/lib/data-platform/realtime/deployment/l1-afternoon-20261113-1cc7920/linux-tests.log",
+      "runtime_switched": false
+    },
+    "unrestricted_repo_collection": "FAILED: historical/qmt_trade_records/api requires unavailable psycopg; no dependency installed",
+    "logs": {
+      "midday-before-fix.log": {
+        "sha256": "7c59dffec4b27b6047238b8ed9d47d43f778f0bc45dcfdd9e72484cd5368d1b0",
+        "bytes": 2141
+      },
+      "step1-targeted.log": {
+        "sha256": "2b7bb19aecfdbf53c4caac073039dfcddde86ca344702d4e671fad28cc928403",
+        "bytes": 102
+      },
+      "idle-evidence-before.log": {
+        "sha256": "fb2998236f75cf5f6b0685f30917056bef2fdc52e37770aa53620bd9eec26023",
+        "bytes": 3745
+      },
+      "rollup-evidence-before.log": {
+        "sha256": "09325bcc3bce1745df2e874f9a5437be947dd8a62413fffdfd59f6b58cf8445f",
+        "bytes": 834
+      },
+      "step2-targeted.log": {
+        "sha256": "050624a3c028951f55b1a8eaa12a5a1e4b4cbd74208529321a2e2323670e254f",
+        "bytes": 183
+      },
+      "full-regression-lf.log": {
+        "sha256": "68cabd15b7464932a5ae714eb661e59e13eb68a11041a596989931a02ad95b01",
+        "bytes": 1763
+      },
+      "realtime-regression-lf.log": {
+        "sha256": "b1e6cb8cc00350198cc9ac6c175d821e8f0e2a4130e3b7ab6821e3e05f573bc4",
+        "bytes": 5531
+      }
+    }
+  },
+  "deployment": {
+    "success": true,
+    "candidate": "1cc7920dd7738e02c5d0f1eba32d3c365397b576",
+    "changed_units": [
+      "data-platform-realtime-split@l1.service"
+    ],
+    "old_pid": "3481946",
+    "new_pid": "3885348",
+    "protected_unchanged": 16,
+    "planned_restart": true,
+    "rollback_performed": false,
+    "market_acceptance": "PENDING_NEXT_TRADING_SESSION"
+  },
+  "postcheck": {
+    "candidate": "1cc7920dd7738e02c5d0f1eba32d3c365397b576",
+    "server_time": "2026-11-13T16:11:50.530218+08:00",
+    "l1_pid": "3885348",
+    "protected_unchanged": 16,
+    "monitor_state": "Result=exit-code\nExecMainStatus=1\nActiveState=failed\n",
+    "inactive": [],
+    "public_failed": [],
+    "release_uniform": true,
+    "formal_failed": [
+      "no_unit_restarts",
+      "split_every_event_lt_1ms",
+      "split_no_unit_restarts",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "l1_worker_failed": false,
+    "l1_evidence_failed": false,
+    "source_metrics": {
+      "active_subscription_count": 66.0,
+      "callback_consecutive_overflow": 0.0,
+      "callback_overflow_total": 0.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "would_block_total": 0.0
+    },
+    "cleanup_objects": {
+      "l1": {
+        "book_rows": 0,
+        "outbox_rows": 0
+      },
+      "l2": {
+        "book_rows": 0,
+        "outbox_rows": 0
+      },
+      "wal_facts": 0,
+      "clickhouse_bars": 0
+    },
+    "market_acceptance": "PENDING_NEXT_TRADING_SESSION"
+  },
+  "server_evidence": "/var/lib/data-platform/realtime/deployment/l1-afternoon-20261113-1cc7920",
+  "local_evidence": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\acceptance-20261113-pm-review",
+  "rollback_manifest": "/var/lib/data-platform/realtime/deployment/l1-afternoon-20261113-1cc7920/rollback-manifest.json",
+  "market_acceptance": "PENDING_NEXT_TRADING_SESSION",
+  "g00_passed": false,
+  "unresolved_historical_missing": 4,
+  "historical_replay_performed": false,
+  "scope_exclusions": [
+    "raw four gateways",
+    "source",
+    "datacenter",
+    "L2 owner",
+    "SDK subscriptions",
+    "transport parameters",
+    "shared entry",
+    "latency optimization",
+    "dependency installation"
+  ]
+}

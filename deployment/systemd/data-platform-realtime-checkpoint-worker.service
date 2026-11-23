@@ -1,0 +1,42 @@
+[Unit]
+Description=Data Platform Realtime Cold Checkpoint Worker
+After=data-platform-realtime-raw-worker.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-checkpoint
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.role_service --role checkpoint-worker
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=120s
+TimeoutStartSec=10min
+TimeoutStopSec=45s
+Slice=data-platform-realtime-cold.slice
+CPUWeight=100
+IOWeight=100
+CPUQuota=100%
+MemoryMax=8G
+TasksMax=64
+LimitNOFILE=8192
+RuntimeDirectory=data-platform/realtime/checkpoint
+ReadWritePaths=/var/lib/data-platform/realtime/l2 /var/lib/data-platform/realtime/bars /var/lib/data-platform/realtime/checkpoint-offset
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=data-platform-realtime.target

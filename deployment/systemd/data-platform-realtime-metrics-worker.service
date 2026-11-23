@@ -1,0 +1,38 @@
+[Unit]
+Description=Data Platform Realtime Prometheus Metrics Aggregator
+Before=data-platform-realtime-qmt-source.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-metrics
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.role_service --role metrics-worker
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=15s
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=50%
+MemoryMax=256M
+TasksMax=64
+LimitNOFILE=1024
+RuntimeDirectory=data-platform/realtime/metrics
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0007
+
+[Install]
+WantedBy=data-platform-realtime.target

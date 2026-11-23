@@ -1,0 +1,124 @@
+groups:
+  - name: data-platform-realtime
+    rules:
+      - alert: RealtimeUnitDown
+        expr: data_platform_realtime_monitor_check{check="all_units_active"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime unit is not active"
+      - alert: RealtimeIpcCapacityHigh
+        expr: data_platform_realtime_callback_queue_depth / data_platform_realtime_callback_queue_capacity >= 0.80
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime durable IPC topic exceeds 80%"
+      - alert: RealtimeDiskFreeLow
+        expr: data_platform_realtime_wal_disk_free_bytes < 2.147483648e+10 or data_platform_realtime_wal_disk_free_inodes < 100000
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime storage has less than 20% free"
+      - alert: RealtimeUnitRestarting
+        expr: data_platform_realtime_monitor_check{check="no_unit_restarts"} == 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Realtime unit restarted"
+      - alert: RealtimeSliceMemoryHigh
+        expr: data_platform_realtime_monitor_slice_memory_current_bytes / data_platform_realtime_monitor_slice_memory_max_bytes >= 0.80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Realtime slice memory exceeds 80%"
+      - alert: RealtimeQmtDatacenterMemoryHigh
+        expr: data_platform_realtime_monitor_qmt_datacenter_memory_current_bytes / data_platform_realtime_monitor_qmt_datacenter_memory_max_bytes >= 0.70
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "QMT datacenter is approaching its cgroup memory limit"
+      - alert: RealtimeTelemetryStale
+        expr: data_platform_realtime_role_up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime role telemetry is stale"
+      - alert: RealtimeLiveTransportGap
+        expr: increase(data_platform_realtime_input_gap_total[5m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime live transport detected a sequence gap"
+      - alert: RealtimeLivePublishDrop
+        expr: increase(data_platform_realtime_output_would_block_total[5m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime live output was dropped at a bounded HWM"
+      - alert: RealtimeCheckpointLag
+        expr: max(data_platform_realtime_persisted_total{role="raw-worker"}) - max(data_platform_realtime_journal_watermark{role="checkpoint-worker"}) > 4096
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime checkpoint journal watermark is lagging WAL"
+      - alert: RealtimeQmtSourceUnsubscribed
+        expr: data_platform_realtime_active_subscription_count{role="qmt-source"} < 1
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "QMT source has no active SDK subscriptions"
+      - alert: RealtimeCallbackOverflow
+        expr: increase(data_platform_realtime_callback_overflow_total{role="qmt-source"}[5m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "QMT callback boundary overflowed"
+      - alert: RealtimeInternalFitP99High
+        expr: data_platform_realtime_internal_fit_total_latency_p99_ns{role="qmt-source"} > 10000000
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Internal QMT fit path P99 exceeds 10 ms"
+      - alert: RealtimeLongRunMonitorFailed
+        expr: node_systemd_unit_state{name="data-platform-realtime-long-run-monitor.service",state="failed"} == 1
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime long-run acceptance monitor failed"
+      - alert: RealtimeLongRunTimerDown
+        expr: node_systemd_unit_state{name="data-platform-realtime-long-run-monitor.timer",state="active"} != 1
+        for: 6m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime long-run acceptance timer is not active"
+      - alert: RealtimeColdArchiveLag
+        expr: data_platform_realtime_monitor_archive_watermark < data_platform_realtime_monitor_sealed_high
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cold archive has not caught up with sealed WAL"
+      - alert: RealtimeSafeWalReclamationStalled
+        expr: data_platform_realtime_monitor_reclaimable_segments > 0 and data_platform_realtime_monitor_reclamation_age_seconds > 900
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Safe WAL reclamation has stopped progressing"
+      - alert: RealtimeSecureIngressMissing
+        expr: data_platform_realtime_monitor_secure_ingress_ready == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Formal TLS/mTLS realtime ingress is not active"

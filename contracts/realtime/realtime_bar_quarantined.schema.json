@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/realtime_bar_quarantined.schema.json",
+  "title": "RealtimeBarQuarantined",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id", "source_session_id", "symbol", "exchange", "source_generation",
+    "status", "reason", "input_feed_kind", "approved_input_feed_kind",
+    "event_time_ns", "received_at_utc_ns", "calendar_revision",
+    "lineage_sequence_start", "lineage_sequence_end"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1},
+    "source_session_id": {"type": "string", "minLength": 1},
+    "symbol": {"type": "string", "minLength": 1},
+    "exchange": {"type": "string", "minLength": 1},
+    "source_generation": {"type": "integer", "minimum": 1},
+    "status": {"const": "QUARANTINED"},
+    "reason": {"type": "string", "minLength": 1},
+    "input_feed_kind": {"enum": ["l1_tick", "l2_quote", "l2_order", "l2_transaction"]},
+    "approved_input_feed_kind": {
+      "type": ["string", "null"],
+      "enum": ["l1_tick", "l2_transaction", null]
+    },
+    "event_time_ns": {"type": "integer", "minimum": 0},
+    "received_at_utc_ns": {"type": "integer", "minimum": 0},
+    "calendar_revision": {"type": "string", "minLength": 1},
+    "lineage_sequence_start": {"type": "integer", "minimum": 1},
+    "lineage_sequence_end": {"type": "integer", "minimum": 1}
+  }
+}

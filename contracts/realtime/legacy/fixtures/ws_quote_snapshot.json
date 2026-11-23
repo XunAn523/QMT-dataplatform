@@ -1,0 +1,1 @@
+{"type":"quote_snapshot","partial":false,"server_ts":1789349460000,"data":{"688981.SH":{"symbol":"688981.SH","selected_source":"L2","source_state":"L2_DIRECT","level_count":10,"source_ts_ms":1789349460000,"source_age_ms":0,"stale":false,"last_price":10.0,"bids":[{"price":9.99,"volume":100.0}],"asks":[{"price":10.01,"volume":120.0}]}}}

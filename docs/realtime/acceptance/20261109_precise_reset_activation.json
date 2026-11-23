@@ -1,0 +1,233 @@
+{
+  "schema": "precise-empty-reset-activation.v1",
+  "date": "2026-11-09",
+  "commit": "5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+  "deployment": {
+    "status": "DEPLOYED_AND_REALTIME_STATE_EMPTY",
+    "at": "2026-11-09T18:46:11.296627+08:00",
+    "commit": "5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+    "changed_units": [
+      "data-platform-realtime-split@l1.service",
+      "data-platform-realtime-split@l2.service",
+      "data-platform-realtime-split@gateway.service",
+      "data-platform-public-l1-features.service",
+      "data-platform-public-l2-features.service"
+    ],
+    "new_states": {
+      "data-platform-realtime-split@l1.service": {
+        "MainPID": "3976099",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "4404769474061",
+        "ActiveState": "active",
+        "release": null,
+        "pythonpath": "/opt/data-platform/releases/5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+        "unit_sha256": "a55ab4f9f1a2be95fb9e9e64551c060a3abeea72fc34b24f3d057739cef51e73"
+      },
+      "data-platform-realtime-split@l2.service": {
+        "MainPID": "3976546",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "4404770932389",
+        "ActiveState": "active",
+        "release": null,
+        "pythonpath": "/opt/data-platform/releases/5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+        "unit_sha256": "53ce8352a729c353da402df53eb7f1bc7f63483415a392be844ca8a56f9d57d5"
+      },
+      "data-platform-realtime-split@gateway.service": {
+        "MainPID": "3977046",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "4404772381045",
+        "ActiveState": "active",
+        "release": null,
+        "pythonpath": "/opt/data-platform/releases/5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+        "unit_sha256": "102b57d2108f45da66fcd1a4845d669b871d2285c01e84bb2429c0296bd0df3f"
+      },
+      "data-platform-public-l1-features.service": {
+        "MainPID": "3977543",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "4404773822045",
+        "ActiveState": "active",
+        "release": null,
+        "pythonpath": "/opt/data-platform/releases/5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+        "unit_sha256": "b37c080e0a923c46327ea0701ca49edaed0e495a76045fb18b507d23b2e13ad7"
+      },
+      "data-platform-public-l2-features.service": {
+        "MainPID": "3977928",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "4404775295061",
+        "ActiveState": "active",
+        "release": null,
+        "pythonpath": "/opt/data-platform/releases/5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+        "unit_sha256": "5652073924a16f3869ef593d020b5640b1d75f1319499ee725b8e245f9bee2a1"
+      }
+    },
+    "protected_39_unchanged": true,
+    "original_four_uninterrupted": true,
+    "source_datacenter_raw_writer_unchanged": true,
+    "one_function_reset_failed_recorded": true,
+    "start_limits_unchanged": true,
+    "realtime_clickhouse_wal_book_outbox_function_pools_zero": true,
+    "exception_tables_preserved": true,
+    "raw_latest_after_cleanup_allowed": true,
+    "raw_latest_pools": {
+      "l1_raw": {
+        "bytes": 51541,
+        "stats": {
+          "input": 21,
+          "published": 21,
+          "unauthorized": 0,
+          "invalid": 0,
+          "upstream_gaps": 0,
+          "cleanups": 1
+        }
+      },
+      "l2_raw": {
+        "bytes": 0,
+        "stats": {
+          "input": 0,
+          "published": 0,
+          "unauthorized": 0,
+          "invalid": 0,
+          "upstream_gaps": 0,
+          "cleanups": 1
+        }
+      }
+    },
+    "daily_policy_refreshed": true,
+    "monitor_timer": "active",
+    "g00_pass": false,
+    "market_correctness": "UNVERIFIED",
+    "linux_qa_passed": 99,
+    "qa_temporary_directory_removed": true
+  },
+  "postverify": {
+    "status": "POSTCLOSE_DEPLOYMENT_CHECKS_PASS",
+    "formal_at": "2026-11-09T10:47:18.515666Z",
+    "monitor_exit_codes": [
+      1,
+      1
+    ],
+    "failed_checks": [
+      "split_every_event_lt_1ms",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "current_latency": {
+      "callback": {
+        "reason": "outside_continuous_window",
+        "status": "UNVERIFIED"
+      },
+      "p99": {
+        "reason": "outside_continuous_window",
+        "status": "UNVERIFIED"
+      },
+      "worker": {
+        "reason": "outside_continuous_window",
+        "status": "UNVERIFIED"
+      },
+      "ws_send": {
+        "measurement": "local_zmq_recv_return_before_envelope_decode_to_gateway_ws_call_before_await",
+        "precise_attribution": {
+          "measurement": "same_event_T1_to_T7_ten_nonoverlapping_stages",
+          "reason": "outside_continuous_window",
+          "scopes": {},
+          "status": "UNVERIFIED"
+        },
+        "reason": "outside_continuous_window",
+        "scope": "streaming_versions_initial_cache_separate",
+        "status": "UNVERIFIED"
+      }
+    },
+    "input_gap_aggregate": 1554,
+    "input_gap_delta": 0,
+    "input_gap_identity_complete": true,
+    "protected_39_unchanged": true,
+    "candidate_pids_stable": true,
+    "daily_guard_and_policy_pass": true,
+    "precise_schema": "book-send-attribution.v2",
+    "market_latency_samples": 0,
+    "subscriptions": {
+      "l1": [
+        "000333.SZ",
+        "000538.SZ",
+        "000651.SZ",
+        "000858.SZ",
+        "002032.SZ",
+        "300342.SZ",
+        "301551.SZ",
+        "600519.SH",
+        "600900.SH",
+        "600938.SH",
+        "600941.SH",
+        "601088.SH",
+        "601318.SH",
+        "603601.SH",
+        "688126.SH",
+        "688449.SH",
+        "688981.SH",
+        "920029.BJ",
+        "920161.BJ",
+        "920181.BJ",
+        "920189.BJ"
+      ],
+      "l2": [
+        "000333.SZ",
+        "000538.SZ",
+        "000651.SZ",
+        "000858.SZ",
+        "002032.SZ",
+        "300342.SZ",
+        "600519.SH",
+        "600900.SH",
+        "600938.SH",
+        "600941.SH",
+        "601088.SH",
+        "603601.SH",
+        "688126.SH",
+        "688449.SH",
+        "688981.SH"
+      ]
+    },
+    "cleanup": {
+      "l1": {
+        "book_rows": 0,
+        "outbox_rows": 0
+      },
+      "l2": {
+        "book_rows": 0,
+        "outbox_rows": 0
+      },
+      "wal_facts": 0,
+      "clickhouse_bars": 0
+    },
+    "acceptance_ready": false,
+    "market_correctness": "UNVERIFIED"
+  },
+  "evidence": "/var/lib/data-platform/realtime/deployment/precise-reset-20261109-5e7f716-recovery",
+  "attempts": [
+    "precise-reset-20261109-5e7f716",
+    "precise-reset-20261109-5e7f716-r2",
+    "precise-reset-20261109-5e7f716-r3"
+  ],
+  "linux_qa": {
+    "tests_passed": 99,
+    "sha256": "6ba9971805c5d9390fca2599fe6456df68992b1e61db48ed1d329c24f2d76fc4",
+    "retained_log": "/var/lib/data-platform/realtime/deployment/precise-reset-20261109-5e7f716-recovery/qa/pytest.log"
+  },
+  "next_acceptance": {
+    "date": "2026-11-10",
+    "pid": 54248,
+    "launcher_pid": 59932,
+    "state": "STANDBY_UNTIL_091430",
+    "code_commit": "5e7f7164640ef9643d31f51baf84eec7c6ce0bb0",
+    "script_sha256": "985b2c154a250d526738a9d98886354510c3df4adcc474eb69b45a89df094ab3",
+    "profile_sha256": "9a678d3d3dba635219c876c774c6ff2b48030a2ae5a4407007e6d5a12917412a",
+    "run": "artifacts/acceptance-20261110-day-r1",
+    "profile": "artifacts/acceptance-20261110-control/profile.json",
+    "prestart": "09:14:30",
+    "market_start": "09:15:00",
+    "end": "15:41:00",
+    "g00_unlocked": false
+  }
+}

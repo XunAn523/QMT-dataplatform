@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Hikyuu daily incremental after market close
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 15:30:00 Asia/Shanghai
+AccuracySec=1s
+Persistent=true
+Unit=hikyuu-daily-incremental.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "local_kline_aggregation_allowed": false,
+  "periods": [
+    {
+      "name": "DAY",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "day_k",
+      "tdx_category": 9,
+      "client_ktype": "day_k"
+    },
+    {
+      "name": "1MIN",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "min_k",
+      "tdx_category": 8,
+      "client_ktype": "min_k"
+    },
+    {
+      "name": "5MIN",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "min5_k",
+      "tdx_category": 0,
+      "client_ktype": "min5_k"
+    },
+    {
+      "name": "WEEK",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "week_k",
+      "tdx_category": 5,
+      "client_ktype": "week_k"
+    },
+    {
+      "name": "MONTH",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "month_k",
+      "tdx_category": 6,
+      "client_ktype": "month_k"
+    },
+    {
+      "name": "QUARTER",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "quarter_k",
+      "tdx_category": 10,
+      "client_ktype": "quarter_k"
+    },
+    {
+      "name": "HALFYEAR",
+      "enabled": false,
+      "handler": "NO_APPROVED_DIRECT_SOURCE",
+      "target_table": "halfyear_k"
+    },
+    {
+      "name": "YEAR",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "year_k",
+      "tdx_category": 11,
+      "client_ktype": "year_k"
+    },
+    {
+      "name": "15MIN",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "min15_k",
+      "tdx_category": 1,
+      "client_ktype": "min15_k"
+    },
+    {
+      "name": "30MIN",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "min30_k",
+      "tdx_category": 2,
+      "client_ktype": "min30_k"
+    },
+    {
+      "name": "60MIN",
+      "enabled": true,
+      "handler": "HIKYUU_OFFICIAL_TDX",
+      "target_table": "min60_k",
+      "tdx_category": 3,
+      "client_ktype": "min60_k"
+    },
+    {
+      "name": "2HOUR",
+      "enabled": false,
+      "handler": "NO_APPROVED_DIRECT_SOURCE",
+      "target_table": "hour2_k"
+    }
+  ]
+}

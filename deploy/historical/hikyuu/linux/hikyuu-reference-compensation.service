@@ -1,0 +1,21 @@
+[Unit]
+Description=Hikyuu reference source compensation
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/data-platform/hikyuu/reference-round2.env
+LoadCredential=wecom_webhook:__WECOM_WEBHOOK_FILE__
+ExecStart=__COMPENSATION_SCRIPT__ ${HIKYUU_ROUND2_SDK_ROOT}
+TimeoutStartSec=infinity
+TimeoutStopSec=infinity
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/data/projects/test_home/data-platform/artifacts/historical/hikyuu/migration_20240307 /data/projects/test_home/deliveries/historical /run/lock
+ReadWritePaths=-/root/.hikyuu -/home/xuanling/.hikyuu
+UMask=0027
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

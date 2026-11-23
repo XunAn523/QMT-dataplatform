@@ -1,0 +1,73 @@
+{
+  "schema": "book-compact-transport-qualification.v1",
+  "date": "2026-10-24",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/optimization-20261017-weekend",
+  "candidate": "420541d9e3508bdc219b1a4fb60245102a5432b9",
+  "push_remote_verified": true,
+  "change": "opt-in single-frame compact binary transport for derived Book worker-to-gateway only",
+  "default_transport_changed": false,
+  "original_four_ws_code_path_enabled": false,
+  "tests": {
+    "focused": {"passed": 26, "skipped": 1},
+    "book_zmq_and_original_isolation": {"passed": 172, "skipped": 1},
+    "server_fixed_candidate": {"passed": 33}
+  },
+  "qualification": {
+    "run": "book-qualification-20261024-compact-r1",
+    "evidence_root": "/var/lib/data-platform/realtime/book-qualification/book-qualification-20261024-compact-r1",
+    "summary_sha256": "dee69fc97f2645f6f3929fc837ea42798781b49fe2603819d0cb69ea06812afe",
+    "round_sha256": {
+      "1": "51f9d1a91bc57f001373fec4c335a37d730a81fa549e4c0ffc289822625f6bc3",
+      "2": "53b21c9fb278934933a7de0e651fcec249a5967ce4e102a399f0e9182cb9faaa",
+      "3": "3287c064de0bd8587a87497841663c4a9ec1ae2026e754bbd569671f6b955f63",
+      "4": "4085d7a63c9eb7b6d485d6a98c5b5820f5eb6b4c47c5e207b3f108755cac3eb6",
+      "5": "15971acfb577b29450829dc7601abf3c5ee5bfb2b68d345b29567a77bcebda2e"
+    },
+    "private_transport": "compact_binary_single_frame_v1",
+    "samples": 2250,
+    "violations_ge_1ms": 27,
+    "max_ns": 4331053,
+    "generator_late": 6,
+    "functional_integrity": "PASS",
+    "strict_performance": "FAIL",
+    "stages": {
+      "dispatch_and_worker_wait": {"violations_ge_1ms": 0, "max_ns": 603522},
+      "raw_decode": {"violations_ge_1ms": 0, "max_ns": 55553},
+      "identity_and_normalize": {"violations_ge_1ms": 0, "max_ns": 116744},
+      "fit_and_snapshot": {"violations_ge_1ms": 0, "max_ns": 101322},
+      "output_encode": {"violations_ge_1ms": 0, "max_ns": 50395},
+      "private_publish_and_gateway_transport": {"violations_ge_1ms": 20, "max_ns": 3749574},
+      "gateway_queue_and_prepare": {"violations_ge_1ms": 0, "max_ns": 523282}
+    }
+  },
+  "comparison_to_gcguard": {
+    "violations_before": 30,
+    "violations_after": 27,
+    "generator_late_before": 8,
+    "generator_late_after": 6,
+    "private_transport_violations_before": 21,
+    "private_transport_violations_after": 20,
+    "contract_passed": false
+  },
+  "protected": {
+    "units": 11,
+    "before_after_snapshots_equal": true,
+    "all_active_after": true,
+    "production_services_restarted": [],
+    "original_four_ws_changed": false
+  },
+  "cleanup": {
+    "temporary_unit_absent": true,
+    "slice_inactive": true,
+    "cgroup_absent": true,
+    "authorization_absent": true,
+    "dropin_absent": true,
+    "temporary_acl_absent": true,
+    "temporary_worktree_absent": true
+  },
+  "g00_passed": false,
+  "g01_unlocked": false,
+  "deployment_allowed": false,
+  "resident_business_candidate_deployed": false
+}

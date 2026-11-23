@@ -1,0 +1,85 @@
+{
+  "schema": "wiki-overview-publication.v1",
+  "date": "2026-11-16",
+  "url": "http://60.190.249.91:8080/projects/xlquant/wiki/data-platformshu-ju-zhong-tai-wen-dang",
+  "code_baseline": "40c767ae55c37899b6d67b4ef44dcae4337c3df7",
+  "wiki_lock_version": 4,
+  "saved": true,
+  "readback_equal_after_standard_newline_decoding": true,
+  "source_sha256": "5bc033961cd6aca0b6cde062558a73f008a755bb869426e4556cb3cdc1494b68",
+  "sections": 10,
+  "rendered_headings": 15,
+  "rendered_tables": 9,
+  "images": {
+    "architecture": {
+      "id": 538,
+      "fileName": "data-platform-20261116-40c767ae-architecture-v2.png",
+      "content_type": "image/png",
+      "href": "/api/v3/attachments/538/content",
+      "sha256": "67940a6615f387ac66123cf2988e2712e50961eb09962ae23062d0bece00d6c6",
+      "bytes": 281820,
+      "reused": false
+    },
+    "realtime-flow": {
+      "id": 536,
+      "fileName": "data-platform-20261116-40c767ae-realtime-flow.png",
+      "content_type": "image/png",
+      "href": "/api/v3/attachments/536/content",
+      "sha256": "8bf9af6a8ea2fd67b20aa1c3e83e45fd0632a23c5b9a3da896ad5dee24e5630b",
+      "bytes": 375160,
+      "reused": false
+    },
+    "historical-flow": {
+      "id": 539,
+      "fileName": "data-platform-20261116-40c767ae-historical-flow-v2.png",
+      "content_type": "image/png",
+      "href": "/api/v3/attachments/539/content",
+      "sha256": "e999be1993a2da14db65356ce6ddc64625b0812bad834f484d99646328c498c5",
+      "bytes": 317085,
+      "reused": false
+    }
+  },
+  "linked_handbooks": [
+    {
+      "path": "/projects/xlquant/wiki/hikyuushu-ju-ku-li-shi-kxian-cha-xun-shou-ce",
+      "changed": true,
+      "verified": true,
+      "before_sha256": "1adcea5c151e7f5c594c86e4b0f68dd5ad7e5f72e11be3f57477b8aedd6fb856",
+      "after_sha256": "44a221e9e94df16b5c8d8d1a80a56beec45bbe29289d12207593758b24d45999"
+    },
+    {
+      "path": "/projects/xlquant/wiki/li-shi-jiao-yi-ji-lu-wei-tuo-cheng-jiao-qmtyuan-cha-xun-jie-kou",
+      "changed": true,
+      "verified": true,
+      "before_sha256": "0cd1945e355c6156dcaff09614ce4b281e28e3f20a5f7475600fc843b389e2de",
+      "after_sha256": "65b12d6f70829513fa0734e7813353881b18e006bcfab240320253828af5843a"
+    },
+    {
+      "path": "/projects/xlquant/wiki/shu-ju-zhong-tai-xiao-fei-zhe-jie-kou-diao-yong-shou-ce",
+      "changed": true,
+      "verified": true,
+      "before_sha256": "c0419ce725b29535277986475eae9502be04ac11ca385100cccc482b15c44590",
+      "after_sha256": "e0127537097b86bff41acaa4f0f89a3f20e38761e87b64393776056f1a340497"
+    },
+    {
+      "path": "/projects/xlquant/wiki/li-shi-kxian-qmtyuan-cha-xun-jie-kou",
+      "link_present_on_readback": true,
+      "verification": "authenticated edit source GET; no repeated write after timeout"
+    }
+  ],
+  "optional_range_article_backlink": "UNVERIFIED_READBACK_TIMEOUT; not counted among four verified handbooks",
+  "preserved_superseded_image_ids": [
+    535,
+    537
+  ],
+  "repo_document": "docs/overview/数据中台概览.md",
+  "image_renderer": "scripts/docs/render_data_platform_overview.py",
+  "credentials_cookies_csrf_saved": false,
+  "production_runtime_changed": false,
+  "realtime_regression": {
+    "passed": 2711,
+    "skipped": 21
+  },
+  "historical_new_failed_nodes": 0,
+  "latest_historical_linux_tests": 17
+}

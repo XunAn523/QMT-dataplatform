@@ -1,0 +1,79 @@
+{
+  "schema": "book-gcguard-qualification.v1",
+  "date": "2026-10-24",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/optimization-20261017-weekend",
+  "non_trading_day_policy": "deployment is allowed only when the approved calendar is closed and original four WS are proven unaffected; candidate-specific gates remain fail-closed",
+  "candidate": "a0636341ff227fb7921721708b02642903278007",
+  "push_remote_verified": true,
+  "change": "enable HotPathGcGuard in the isolated derived Book router, four workers and gateway benchmark processes",
+  "protected_source_changes": false,
+  "protected_gateway_changes": false,
+  "local_tests": {
+    "focused": {"passed": 33, "skipped": 1},
+    "book_and_original_route_isolation": {"passed": 142, "skipped": 1},
+    "server_fixed_candidate": {"passed": 149, "warnings": 2}
+  },
+  "setup_failures_retained": [
+    {"run": "book-qualification-20261024-gcguard-r1", "benchmark_started": false, "reason": "authorization file unreadable by one-shot user"},
+    {"run": "book-qualification-20261024-gcguard-r2", "benchmark_started": false, "reason": "authorization parent directory not traversable by one-shot user"},
+    {"run": "book-qualification-20261024-gcguard-r3", "benchmark_started": false, "reason": "output parent directory not traversable by one-shot user"}
+  ],
+  "qualification": {
+    "run": "book-qualification-20261024-gcguard-r4",
+    "evidence_root": "/var/lib/data-platform/realtime/book-qualification/book-qualification-20261024-gcguard-r4",
+    "summary_sha256": "0de04b1f7afc6f5cbb8fe430f0ebf82e54aedab23d18663e5ac8e65f7b52b354",
+    "round_sha256": {
+      "1": "7e81969fa71862d058bceef8e9f34f78592697ae823b0b8a8678d8551efb373b",
+      "2": "f2ce85feb1d1ec29e4bf126cbc26bc537d7c6ba30500c3d19db7b60552a92759",
+      "3": "cbca98e565b11bdd69ebcc774502ae2547a92609655c66fa8ea5bff1c62460a8",
+      "4": "2a316444f4d422718dc03555482e16c7095c2f69b84ed70762b6a7d1cc08fa11",
+      "5": "5219248ca398f827ea3c5149efb8abd8cc7a1b9b59064e7c20676e36f0184da9"
+    },
+    "samples": 2250,
+    "violations_ge_1ms": 30,
+    "max_ns": 3987890,
+    "generator_late": 8,
+    "functional_integrity": "PASS",
+    "strict_performance": "FAIL",
+    "gc_process_receipts": 30,
+    "gc_all_guarded": true,
+    "stages": {
+      "dispatch_and_worker_wait": {"samples": 2250, "violations_ge_1ms": 0, "max_ns": 730688},
+      "raw_decode": {"samples": 2250, "violations_ge_1ms": 0, "max_ns": 61702},
+      "identity_and_normalize": {"samples": 2250, "violations_ge_1ms": 0, "max_ns": 114532},
+      "fit_and_snapshot": {"samples": 2250, "violations_ge_1ms": 0, "max_ns": 108673},
+      "output_encode": {"samples": 2250, "violations_ge_1ms": 0, "max_ns": 51697},
+      "private_publish_and_gateway_transport": {"samples": 2250, "violations_ge_1ms": 21, "max_ns": 3456422},
+      "gateway_queue_and_prepare": {"samples": 2250, "violations_ge_1ms": 0, "max_ns": 544578}
+    }
+  },
+  "comparison_to_55c1d65": {
+    "violations_before": 47,
+    "violations_after": 30,
+    "private_transport_violations_before": 34,
+    "private_transport_violations_after": 21,
+    "improved": true,
+    "contract_passed": false
+  },
+  "protected": {
+    "units": 11,
+    "before_after_snapshots_equal": true,
+    "all_active_after": true,
+    "production_services_restarted": [],
+    "original_four_ws_changed": false
+  },
+  "cleanup": {
+    "temporary_unit_absent": true,
+    "slice_inactive": true,
+    "cgroup_absent": true,
+    "authorization_absent": true,
+    "dropin_absent": true,
+    "temporary_acl_absent": true,
+    "temporary_worktree_absent": true
+  },
+  "g00_passed": false,
+  "g01_unlocked": false,
+  "deployment_allowed": false,
+  "resident_business_candidate_deployed": false
+}

@@ -1,0 +1,37 @@
+{
+  "color": "green",
+  "expected_owner_instance_id": "REPLACE_WITH_FIXED_WINDOWS_OWNER_ID",
+  "health_urls": [
+    "http://127.0.0.1:8775/healthz",
+    "http://127.0.0.1:8776/healthz"
+  ],
+  "maximum_internal_fit_p99_ns": 10000000,
+  "public_paths": [
+    "/ws/raw",
+    "/ws/l2-book",
+    "/ws/bars"
+  ],
+  "release_commit": "0000000000000000000000000000000000000000",
+  "required_role_replicas": [
+    ["raw-worker", "r0"],
+    ["checkpoint-worker", "r0"],
+    ["l2-worker", "green-s0-r0"],
+    ["l2-worker", "green-s0-r1"],
+    ["bar-worker", "green-s0-r0"],
+    ["bar-worker", "green-s0-r1"],
+    ["ws-gateway", "green-r0"],
+    ["ws-gateway", "green-r1"]
+  ],
+  "systemd_units": [
+    "data-platform-realtime-raw-worker.service",
+    "data-platform-realtime-checkpoint-worker.service",
+    "data-platform-realtime-l2-worker-green.service",
+    "data-platform-realtime-l2-worker-green-replica.service",
+    "data-platform-realtime-bar-worker-green.service",
+    "data-platform-realtime-bar-worker-green-replica.service",
+    "data-platform-realtime-ws-gateway-green.service",
+    "data-platform-realtime-ws-gateway-green-replica.service"
+  ],
+  "upstream_snippet": "/etc/data-platform/realtime/nginx/upstreams/green.conf",
+  "version": "qmt-blue-green.v1"
+}

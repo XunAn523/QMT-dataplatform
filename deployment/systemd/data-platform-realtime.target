@@ -1,0 +1,21 @@
+[Unit]
+Description=Data Platform QMT Realtime Stack
+Wants=network-online.target
+Wants=data-platform-realtime-metrics-worker.service data-platform-realtime-ws-gateway.service data-platform-realtime-ws-gateway-replica.service
+Wants=data-platform-realtime-legacy-gateway.service data-platform-realtime-legacy-gateway-replica.service
+Wants=data-platform-realtime-fitted-gateway.service data-platform-realtime-fitted-gateway-replica.service
+Wants=data-platform-realtime-compat-writer.service data-platform-realtime-l2-worker.service data-platform-realtime-l2-worker-replica.service
+Wants=data-platform-realtime-bar-worker.service data-platform-realtime-bar-worker-replica.service data-platform-realtime-raw-worker.service
+Wants=data-platform-realtime-checkpoint-worker.service data-platform-realtime-archive-worker.service
+Wants=data-platform-realtime-cold-query.service
+Wants=data-platform-realtime-legacy-api.service data-platform-realtime-legacy-api-replica.service
+Wants=data-platform-realtime-legacy-factor-api.service data-platform-realtime-legacy-factor-api-replica.service
+Wants=data-platform-realtime-legacy-parquet-writer.service
+# Enter the vendor SDK stack only through the fenced recovery transaction.
+# The recovery helper drains stale TCP state, verifies the retained source is
+# quiescent, starts datacenter before source, and proves ownership/readiness.
+Wants=data-platform-realtime-qmt-recovery.service
+After=network-online.target systemd-tmpfiles-setup.service data-platform-realtime-qmt-recovery.service
+
+[Install]
+WantedBy=multi-user.target

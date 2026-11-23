@@ -1,0 +1,18 @@
+{
+  "schema": "l2-book-policy.v2",
+  "symbols": ["000333.SZ", "000538.SZ", "000651.SZ", "000858.SZ", "002032.SZ", "300342.SZ", "600519.SH", "600900.SH", "600938.SH", "600941.SH", "601088.SH", "603601.SH", "688126.SH", "688449.SH", "688981.SH"],
+  "quantity_units": {"l2_quote": "LOT_100_SHARES", "l2_order": "SHARE", "l2_transaction": "SHARE"},
+  "quantity_scales": {"l2_quote": 100, "l2_order": 1, "l2_transaction": 1},
+  "book_quantity_unit": "SHARE",
+  "units_approved": true,
+  "semantics_verified": false,
+  "snapshot_profile": "event-time-quote-priority/v1",
+  "snapshot_verified": false,
+  "price_ticks": {},
+  "approval_ref": "docs/realtime/acceptance/20261107_l2_unit_decisions.json; user approved inference and quote-priority boundary",
+  "evidence_origin": "USER_APPROVED_INFERENCE",
+  "evidence_sha256": {
+    "units": "5ca05a74a544ea3550127b43a9efb984480a451b498d76be627cb8868a824aad",
+    "snapshot": "5ca05a74a544ea3550127b43a9efb984480a451b498d76be627cb8868a824aad"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/trading_calendar_manifest.schema.json",
+  "title": "RealtimeTradingCalendarManifestV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version", "market_key", "timezone_name", "revision", "valid_from", "valid_through",
+    "sessions", "closed_dates", "approval_ref", "manifest_sha256"
+  ],
+  "properties": {
+    "version": {"const": "realtime_trading_calendar_manifest.v1"},
+    "market_key": {"type": "string", "minLength": 1},
+    "timezone_name": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "minLength": 1},
+    "valid_from": {"type": "string", "format": "date"},
+    "valid_through": {"type": "string", "format": "date"},
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "start", "end"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "start": {"type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$"},
+          "end": {"type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$"}
+        }
+      }
+    },
+    "closed_dates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "format": "date"}
+    },
+    "approval_ref": {"type": "string", "minLength": 1},
+    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

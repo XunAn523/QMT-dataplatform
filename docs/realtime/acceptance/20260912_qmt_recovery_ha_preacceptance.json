@@ -1,0 +1,27 @@
+{
+  "acceptance": "qmt-recovery-ha-rolling",
+  "date": "2026-09-12",
+  "result": "PASS",
+  "sdk_invoked": false,
+  "tests": {
+    "realtime_pytest_passed": 272,
+    "subtests_passed": 12,
+    "focused_recovery_lease_process_passed": 27,
+    "topology_verification": "PASS",
+    "runtime_isolation": "PASS"
+  },
+  "recovery": {
+    "checkpoint_read_only": true,
+    "wal_tail_read_only": true,
+    "ready_after_recovery": true,
+    "gateway_snapshot_before_listen": true,
+    "bounded_latest_cache": true
+  },
+  "ha": {
+    "hard_realtime_service_dependencies": 0,
+    "fit_replicas": 2,
+    "gateway_replicas": 2,
+    "owner_fencing_token": "opaque lease_id",
+    "generation_monotonic": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "saved": true,
+  "verified": true,
+  "url": "http://60.190.249.91:8080/projects/xlquant/wiki/shu-ju-zhong-tai-xiao-fei-zhe-jie-kou-diao-yong-shou-ce",
+  "section": "2 / WebSocket连接条数计算与配额（2026-11-16补充）",
+  "scope": "only insert connection-count rules; preserve all other wiki content",
+  "expected_sha256": "c0419ce725b29535277986475eae9502be04ac11ca385100cccc482b15c44590",
+  "readback_sha256": "39a14200084f435226f4f3e2b27fd8140fb0e0b6db8f15728bf5f3a05529c297",
+  "readback_difference": "one leading newline in editable-source representation",
+  "credential_or_session_material_saved": false,
+  "production_configuration_changed": false
+}

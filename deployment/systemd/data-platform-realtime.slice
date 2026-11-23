@@ -1,0 +1,13 @@
+[Unit]
+Description=Data Platform Realtime Resource Slice
+
+[Slice]
+CPUAccounting=true
+MemoryAccounting=true
+TasksAccounting=true
+CPUQuota=1600%
+CPUWeight=900
+MemoryLow=6G
+MemoryMax=24G
+TasksMax=4096
+IOWeight=900

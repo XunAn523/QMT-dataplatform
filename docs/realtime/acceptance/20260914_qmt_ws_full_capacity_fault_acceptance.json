@@ -1,0 +1,142 @@
+{
+  "acceptance": "linux-l2-sdk-free-deployability",
+  "capacity_fault": {
+    "benchmark": "ws-source-live-zmq-capacity-fault",
+    "faults": {
+      "one_l2_replica_stopped": true,
+      "slow_consumer_isolated": true,
+      "slow_persistence_delay_seconds": 0.002
+    },
+    "integrity": {
+      "accepted": 4000,
+      "bar": 1000,
+      "feeds_covered": [
+        "l1_tick",
+        "l2_quote",
+        "l2_order",
+        "l2_transaction"
+      ],
+      "l2": 2000,
+      "raw": 4000,
+      "snapshot_and_delta_covered": true,
+      "worker_errors": []
+    },
+    "pairs": 1000,
+    "pass": true,
+    "public_ws_round_trip_observation_only": {
+      "bar": {
+        "max_ns": 3995900,
+        "p50_ns": 2081100,
+        "p95_ns": 2542100,
+        "p99_ns": 3069100,
+        "samples": 1000
+      },
+      "raw_and_l2": {
+        "max_ns": 40468600,
+        "p50_ns": 2299200,
+        "p95_ns": 2852500,
+        "p99_ns": 3522000,
+        "samples": 2000
+      }
+    },
+    "scope": "internal WS source replacement with all four feeds and snapshot/delta through actual in-memory ZMQ sockets, dual L2 workers, independent delayed persistence, bar worker, gateway and public WS; no vendor SDK and no production network. WS round-trip observations are reported but excluded from the latency gate; project-internal latency is gated separately",
+    "sdk_invoked": false,
+    "source_ws_network_included_in_gate": false,
+    "symbols": 500
+  },
+  "deployment_boundary": "Code and SDK-free WS replacement are deployable and project-internal fitting latency excludes source/public WebSocket transfer; supplier ABI, license, real callback shape and target-server measurements remain production gates.",
+  "internal_fit": {
+    "benchmark": "qmt-internal-live-fit-latency",
+    "callback_raw_zmq_normalize_fit_l2_zmq": {
+      "max_ns": 53811400,
+      "p50_ns": 435800,
+      "p95_ns": 525100,
+      "p99_ns": 641300,
+      "samples": 24000
+    },
+    "callback_to_raw_enqueued": {
+      "max_ns": 1838700,
+      "p50_ns": 133900,
+      "p95_ns": 182600,
+      "p99_ns": 328300,
+      "samples": 24000
+    },
+    "integrity": {
+      "outputs": 24000,
+      "sequence_errors": 0,
+      "worker_errors": []
+    },
+    "internal_timeline": {
+      "callback_received": "t0: immediately before callback adapter entry",
+      "fit_completed": "t3: L2 fitter returned",
+      "fit_send_enqueued": "t4: fitted ZMQ publication returned",
+      "raw_enqueued": "t1: source raw ZMQ publication returned",
+      "raw_worker_visible": "t2: L2 worker decoded the immutable raw frame"
+    },
+    "measured_callbacks_per_second": 2192,
+    "pass": true,
+    "public_websocket_included": false,
+    "pure_l2_fitter_apply": {
+      "max_ns": 1911100,
+      "p50_ns": 12300,
+      "p95_ns": 23300,
+      "p99_ns": 69200,
+      "samples": 24000
+    },
+    "samples": 24000,
+    "scope": "QmtCallbackAdapter raw publication, raw binary live encoding/ZMQ, L2 worker decode/normalization/apply, derived envelope serialization/ZMQ and output receive; excludes public WebSocket, source-WS transport, consumer, disk persistence, vendor SDK and production network; symbol cardinality is generated deterministically",
+    "sdk_invoked": false,
+    "symbols": 6000,
+    "warmup": 1000,
+    "worker_stage_latency": {
+      "fit_ns": {
+        "max_ns": 442600,
+        "p50_ns": 39100,
+        "p95_ns": 46700,
+        "p99_ns": 61500,
+        "samples": 24000
+      },
+      "normalize_ns": {
+        "max_ns": 332500,
+        "p50_ns": 31300,
+        "p95_ns": 37000,
+        "p99_ns": 43100,
+        "samples": 24000
+      },
+      "output_publish_ns": {
+        "max_ns": 1263100,
+        "p50_ns": 73500,
+        "p95_ns": 91700,
+        "p99_ns": 202200,
+        "samples": 24000
+      },
+      "raw_decode_ns": {
+        "max_ns": 419700,
+        "p50_ns": 24600,
+        "p95_ns": 28500,
+        "p99_ns": 34600,
+        "samples": 24000
+      },
+      "total_ns": {
+        "max_ns": 1365500,
+        "p50_ns": 169100,
+        "p95_ns": 205900,
+        "p99_ns": 321300,
+        "samples": 24000
+      }
+    }
+  },
+  "passed": true,
+  "production_network_used": false,
+  "release_commit": "1d820750ce26e13bd266c073f876c8da626d3b85",
+  "scope": {
+    "callback_to_raw_enqueued_p99_limit_ns": 2000000,
+    "fault_pairs": 1000,
+    "internal_p99_limit_ns": 10000000,
+    "minimum_callbacks_per_second": 1000,
+    "samples": 24000,
+    "symbols": 6000
+  },
+  "sdk_invoked": false,
+  "version": "linux_l2_deploy_acceptance.v1"
+}

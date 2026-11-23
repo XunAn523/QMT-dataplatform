@@ -1,0 +1,75 @@
+{
+  "schema": "opening-auction-qa.v1",
+  "candidate": "580c21feecbea81c8dac1aba7b3098e109369c88",
+  "branch": "codex/optimization-20261017-weekend",
+  "code_steps": [
+    "03b5c7a19c3e0bef39bb066154570872392a700a",
+    "5395b518c1aa7102dfe09e2bd1eb0aab66e9153f",
+    "01f3ce32e4d22eef7fffdf89bcc584230f575c5a",
+    "580c21feecbea81c8dac1aba7b3098e109369c88"
+  ],
+  "production_deployed": false,
+  "activation_env": {
+    "DATA_PLATFORM_L1_AUCTION_POLICY": "qmt-traded-observed-zero.v2"
+  },
+  "windows": {
+    "passed": 2593,
+    "skipped": 21,
+    "subtests_passed": 14,
+    "receipt": "artifacts\\l2-unit-implementation-20261107\\bar-auction-final-full-lf.json",
+    "log_sha256": "d5a488d8908365ae8c1f1df67aa3b8b625c18ceb3a4619782454f0e476b6eabc"
+  },
+  "linux": {
+    "passed": 83,
+    "groups": [
+      {
+        "group": "a",
+        "passed": 57,
+        "log_receipt": "artifacts\\precise-deploy-reset-20261109\\bar-auction-linux-group-a.json",
+        "receipt_sha256": "e5b9f048e64d13ea3855455309869b3f4465e6ec364659f93179d7f0d1b95b49",
+        "output_sha256": "d4a3474edf95d1fded7a544a2f20a9d5692b740a533475b4e75b1c03b4463436",
+        "elapsed_ns": 6774753310,
+        "temporary_path_removed": true
+      },
+      {
+        "group": "b",
+        "passed": 10,
+        "log_receipt": "artifacts\\precise-deploy-reset-20261109\\bar-auction-linux-group-b.json",
+        "receipt_sha256": "0a6d0c27df8935cb1467acfe1e9ce65335668e2ae828d5e7c4b5bf5782287e84",
+        "output_sha256": "56d11fbfbe077d5b465169dd92aa070bbcacf8e4471f1e8ee64f4a68fee9205c",
+        "elapsed_ns": 67864776931,
+        "temporary_path_removed": true
+      },
+      {
+        "group": "c",
+        "passed": 6,
+        "log_receipt": "artifacts\\precise-deploy-reset-20261109\\bar-auction-linux-group-c.json",
+        "receipt_sha256": "2b446ba6b47d0ec50959a3502750b8e641e419fb4026b173d239bdcbecdaf200",
+        "output_sha256": "fdd0c50dd1dbcae94a440833889a6137ba1f62c322bde3b81adbc292b0b0856e",
+        "elapsed_ns": 50262889512,
+        "temporary_path_removed": true
+      },
+      {
+        "group": "d",
+        "passed": 10,
+        "log_receipt": "artifacts\\precise-deploy-reset-20261109\\bar-auction-linux-group-d.json",
+        "receipt_sha256": "ed08cb9ced568f5c518e3b14cd2db11e12f43150530c03426e7e5a6b441b9aa5",
+        "output_sha256": "a12a2fe0ece0911515260117982834db0ce8d017780edd29e3f719f5b44dae93",
+        "elapsed_ns": 8910341767,
+        "temporary_path_removed": true
+      }
+    ],
+    "failed_batches_preserved": [
+      "artifacts/precise-deploy-reset-20261109/bar-auction-linux-final.json",
+      "artifacts/precise-deploy-reset-20261109/bar-auction-linux-diagnose.json"
+    ]
+  },
+  "collector": {
+    "at": "2026-11-10T03:24:34.920905+00:00",
+    "pid": 58436,
+    "state": "CAPTURING_DATA_FIRST",
+    "frames": 1607132,
+    "stop_reason": null
+  },
+  "market_validation": "PENDING_NEXT_SESSION"
+}

@@ -1,0 +1,49 @@
+[Unit]
+Description=Data Platform Realtime Raw WAL Worker
+Wants=data-platform-realtime-ws-gateway.service data-platform-realtime-ws-gateway-replica.service data-platform-realtime-l2-worker.service data-platform-realtime-l2-worker-replica.service data-platform-realtime-bar-worker.service data-platform-realtime-bar-worker-replica.service data-platform-realtime-checkpoint-worker.service
+After=data-platform-realtime-ws-gateway.service data-platform-realtime-ws-gateway-replica.service data-platform-realtime-l2-worker.service data-platform-realtime-l2-worker-replica.service data-platform-realtime-bar-worker.service data-platform-realtime-bar-worker-replica.service
+Before=data-platform-realtime-qmt-source.service data-platform-realtime-archive-worker.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-raw
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+ExecStart=/opt/data-platform/venv-realtime-core/bin/python -m realtime.runtime.role_service --role raw-worker
+Restart=on-failure
+RestartSec=2s
+# Raw persistence is deliberately outside the hot path and may wait for a
+# bounded fsync during host storage stalls.  Keep the watchdog longer than the
+# hot workers so a transient cold-disk pause does not manufacture a restart.
+WatchdogSec=120s
+TimeoutStartSec=10min
+TimeoutStopSec=45s
+Slice=data-platform-realtime.slice
+CPUQuota=150%
+CPUWeight=900
+IOWeight=900
+MemoryLow=512M
+MemoryMax=3G
+TasksMax=64
+LimitNOFILE=8192
+RuntimeDirectory=data-platform/realtime/raw
+StateDirectory=data-platform/realtime/raw-wal
+StateDirectoryMode=0770
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0007
+
+[Install]
+WantedBy=data-platform-realtime.target

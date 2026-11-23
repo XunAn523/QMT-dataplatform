@@ -1,0 +1,20 @@
+[Unit]
+Description=Independent QMT trade-record completeness watchdog
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=__SERVICE_USER__
+Group=__SERVICE_GROUP__
+WorkingDirectory=__REPOSITORY_ROOT__
+EnvironmentFile=__ENVIRONMENT_FILE__
+Environment=QMT_TRADE_RECORDS_ACCOUNT_IDS=__ACCOUNT_IDS__
+LoadCredential=wecom_webhook:__WECOM_FILE__
+ExecStart=__REPOSITORY_ROOT__/historical/qmt_trade_records/.venv-linux/bin/python -m historical.qmt_trade_records.operations.linux_watchdog
+TimeoutStartSec=90
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__INCOMING_ROOT__
+UMask=0077

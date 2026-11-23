@@ -1,0 +1,25 @@
+# Prepared for the confirmed Linux host; not installed automatically.
+[Unit]
+Description=QMT trade records internal read-only API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xuanling
+WorkingDirectory=/data/projects/test_home/data-platform
+EnvironmentFile=/data/projects/test_home/config/historical/qmt_trade_records/environment.env
+Environment=QMT_API_HOST=192.168.251.1
+Environment=QMT_API_PORT=8086
+ExecStart=/data/projects/test_home/data-platform/historical/qmt_trade_records/api/.venv/bin/python -m historical.qmt_trade_records.api
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

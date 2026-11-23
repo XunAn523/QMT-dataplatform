@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "reviewed_at": "2026-10-21",
+  "entries": [
+    {
+      "market": "BJ",
+      "code": "920196",
+      "name": "南方乳业",
+      "type": 11,
+      "valid": 1,
+      "startDate": 20261016,
+      "endDate": 99999999,
+      "official_names": [
+        "南方乳业",
+        "N南乳"
+      ],
+      "evidence": [
+        "https://www.csrc.gov.cn/csrc/c101830/c7656788/content.shtml",
+        "https://www.cfi.net.cn/p20261014001870.html",
+        "https://finance.eastmoney.com/a/202610163897854550.html"
+      ]
+    },
+    {
+      "market": "BJ",
+      "code": "920296",
+      "name": "文峰光电",
+      "type": 11,
+      "valid": 1,
+      "startDate": 20261021,
+      "endDate": 99999999,
+      "official_names": ["文峰光电", "N文峰"],
+      "evidence": [
+        "https://www.csrc.gov.cn/csrc/c101830/c7658095/content.shtml",
+        "https://www.cnstock.com/commonDetail/804735"
+      ]
+    }
+  ]
+}

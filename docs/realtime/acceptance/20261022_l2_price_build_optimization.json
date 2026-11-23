@@ -1,0 +1,104 @@
+{
+  "schema": "l2-local-optimization-step.v1",
+  "date": "2026-10-22",
+  "branch": "codex/optimization-20261017-weekend",
+  "candidate": "ee68ad24035a65b25311da132e3574c01497ac80",
+  "runtime_change": "5552c3d067fa54927c4288cb3b10046570d78edf",
+  "test_contract_change": "ee68ad24035a65b25311da132e3574c01497ac80",
+  "both_commits_pushed_and_remote_ref_verified": true,
+  "scope": "local only; no production deployment, restart, subscriptions, original-four WS or runtime limit changes",
+  "algorithm_change": {
+    "description": "One private dictionary write per nonzero level; reject duplicate nonzero keys by count before constructing or exposing the price index",
+    "kept": ["single input pass", "zero entries ignored", "duplicate nonzero entries rejected", "4096 capacity", "complete payload", "checkpoint format"],
+    "bounded_error_order_change": "Duplicate rejection occurs after at most capacity-bounded traversal, not at first duplicate; no invalid private book returned",
+    "hash_calls_in_4096_mixed_zero_test": {"before":6552,"after":3276},
+    "red": {"path":"artifacts/l2-hotpath-20261022-price-build-red/junit.xml","sha256":"0162b022e8921cdd13104b15d833ea300766f886c093eb6af98d50c2d809e041"},
+    "windows_targeted":{"passed":228,"path":"artifacts/l2-hotpath-20261022-price-build-targeted/junit.xml","sha256":"96e769d056292999a92e34b3198ae3f021aebc30c81842da484f3d34abdec23e"},
+    "linux_targeted":{"passed":58,"path":"artifacts/l2-hotpath-20261022-price-build-linux-targeted/junit.xml","sha256":"5731bf2128e134a0cf9a2bf7c42a924fb3dc2e3d3f47cd3b43756a471b2ca58f"}
+  },
+  "assertion_contract_fix": {
+    "existing_runtime_p99_limit_ns":1000000,
+    "obsolete_test_literal_ns":500000,
+    "proven_ntfs_r3_failure_ns":507727,
+    "worker_max_comparison":"elapsed_ns < 1000000; equality FAIL",
+    "runtime_thresholds_and_alerts_changed":false,
+    "red":{"path":"artifacts/l2-hotpath-20261022-live-fit-contract-red/junit.xml","sha256":"602d99f053ab1e380ac5242da9b7a8815b06924bc5c18b0dae9a60abe6acf34e"},
+    "windows_targeted":{"passed":48,"path":"artifacts/l2-hotpath-20261022-live-fit-contract-green/junit.xml","sha256":"9a48f7aea85b0514f6f69c0d7df574342b4258755a22a57fed1aacaadad2830e"},
+    "linux_targeted":{"passed":48,"path":"artifacts/l2-hotpath-20261022-live-fit-contract-linux-green/junit.xml","sha256":"e743e039c002a74a92cfeff8b23f7530e617c1e5a72ef21c94cc18315aa3f59e"},
+    "synthetic_assertion_fixtures_are_not_latency_samples":true
+  },
+  "full_regression": {
+    "windows":{"passed":1465,"skipped":11,"subtests_passed":12,"seconds":35.61,"path":"artifacts/l2-hotpath-20261022-integration-windows-ee68ad2/junit.xml","sha256":"37202cb62c3f2bcb08114ced0632a0a9e5cf710489104aedb7a19fe3a8a41b8e"},
+    "linux_ext4":{"passed":1476,"skipped":0,"subtests_passed":12,"seconds":32.03,"path":"artifacts/l2-hotpath-20261022-integration-linux-ext4-ee68ad2/junit.xml","sha256":"2f5caa4b0a8941ed366080f619fc997ef75aef1ee121f95653f03eda1b448238"},
+    "linux_ntfs_failed":{"passed":1475,"failed":1,"seconds":90.00,"path":"artifacts/l2-hotpath-20261022-integration-linux-ee68ad2/junit.xml","sha256":"b705ade9490aed7cc877f7175937e339f9ae23e9e41eaeacf21788e8f0df2732","failure":"separate-process IPC test raw.qmt. test-only subscription startup barrier timed out at 5 seconds before measured sampling"},
+    "isolated_ipc_recheck":{"passed":3,"path":"artifacts/l2-hotpath-20261022-ipc-diagnostic-ee68ad2/junit.xml","sha256":"7a0b597760c013936a993d1e4a2a07f79e1f503246f3708f7e773ddaaedb46bf","does_not_replace_failed_full_run":true},
+    "ntfs_startup_root_cause":"UNVERIFIED; environment difference is not proof of causation"
+  },
+  "algorithm_matrix": {
+    "path":"artifacts/l2-hotpath-20261022-algorithm-ee68ad2.json",
+    "sha256":"74ab629de87b0053f8693e0d3bf44b0a1a8fc99484b82c6bf26ede213757d740",
+    "candidate_commit":"ee68ad24035a65b25311da132e3574c01497ac80",
+    "baseline_commit":"6fed32ca0535716040a96eec5cbcdab5bee644ca",
+    "matrix_complete":true,"cases":200,"total_timed":2000000,"candidate_timed":1000000,
+    "rounds":5,"per_case_timed":10000,"per_case_warmup":200,
+    "payload":"PASS","strict":"FAIL","exit_code":1,
+    "candidate_ge1ms":15,"candidate_max_ns":2408153,"max_case":{"depth":1000,"scenario":"calibration"},
+    "violations":{"4096_snapshot":10,"4096_mixed_zero":1,"4096_calibration":3,"1000_calibration":1},
+    "comparison":"elapsed_ns < 1000000; equality FAIL",
+    "not_public_WS_or_independent_market_correctness":true
+  },
+  "same_runtime_previous_batch": {
+    "path":"artifacts/l2-hotpath-20261022-algorithm-5552c3d.json",
+    "sha256":"6856ed545651f65b4edc4dd52579f657ad6758b582902f89f9109594ea190676",
+    "candidate_ge1ms":53,"candidate_max_ns":10452382,"strict":"FAIL",
+    "runtime_streaming_git_diff_5552c3d_to_ee68ad2_empty":true,
+    "batch_count_change_is_not_proven_code_improvement_or_scheduler_cause":true
+  },
+  "worker_observer": {
+    "path":"artifacts/l2-hotpath-20261022-worker-observer-ee68ad2.json",
+    "sha256":"cb186ebace1432a7db15f125d38460b16d36132949f9c16e866ae3103ffea153",
+    "scope":"worker_only_not_gateway_ring; old attribution not activated",
+    "timed":150000,"rounds":5,"per_case_timed":10000,"per_case_warmup":200,
+    "payload":"PASS","observer_gate":"FAIL","strict_cycle":"FAIL","exit_code":1,
+    "ge1ms":{"off":0,"counter":0,"trace":2},
+    "max_ns":{"off":814499,"counter":931763,"trace":1285337},
+    "public_hotpath":"UNVERIFIED"
+  },
+  "protection": {
+    "path":"artifacts/l2-hotpath-20261022-protection-ee68ad2.json","sha256":"353d765f87cd982bc48f935d37a496bc2979815954a63a1f251fc38d7e5a2b19",
+    "frozen_files":34,"protected_live_role_AST_match":true,"conflicts":[],"verdict":"PASS",
+    "fault_test":{"path":"artifacts/l2-hotpath-20261022-fault-isolation-ee68ad2.json","sha256":"f0bc45a7afcefbae5331e7f3d93e4a7cb3d0425146392b567c579476f148cc24","passed":true,"source_cycles":539,"scope":"own localhost children only, not shared-source or host failure"},
+    "production_touched":false,"online_health_signed":false
+  },
+  "release_preparation": {
+    "path":"artifacts/l2-hotpath-20261022-release-preparation-ee68ad2.json",
+    "sha256":"bf834fcbe0ce24a4a83780bc762e489f14766aa4bb11bf5b7b08308bef531af4",
+    "checks":{"protected_files":true,"algorithm_matrix":false,"observer_five_rounds":false,"public_full_population":false,"linux_full_regression":true},
+    "exit_code":1,"deployment_allowed":false,"g00_receipt":false
+  },
+  "environments": {
+    "clean_ntfs_copy":"verification/l2-hotpath-price-build-final-clean",
+    "clean_linux_ext4_copy":"/home/xunan/data-platform-verification/l2-hotpath-ee68ad2-clean",
+    "windows_python":"D:/xuanling/总项目/data-platform/.venv-acceptance/Scripts/python.exe",
+    "linux_python":"verification/l2-hotpath-linux-env/.venv-acceptance/bin/python",
+    "local_linux_dependencies":"PYTHONPATH=/opt/data-platform/venv-realtime-core/lib/python3.12/site-packages; LOCAL WSL only",
+    "rust":"1.85.0 fixed; verification/l2-hotpath-linux-tools/rust-1.85.0/{cargo,rustup}; command-scoped CARGO_HOME/RUSTUP_HOME/PATH, no global PATH edit",
+    "rustup_init_sha256":"dda7234360b7f578ca8b0ddcb80145646fa61a67c1720a5abc7051b35c9fcb71",
+    "native_ext4_pycache":"/home/xunan/data-platform-verification/pycache-ee68ad2",
+    "production_dependencies_changed":false
+  },
+  "failures_and_incomplete_runs_retained": [
+    "5552c3d first Linux full regression: 1471 passed, 1 failed, 1 Cargo unavailable error; latency cause not wholly explained by later stale assertion",
+    "5552c3d r2: execution session lost, no final JUnit, no residual process; INCOMPLETE",
+    "5552c3d r3: 1472 passed, 1 failed; 507727ns P99 rejected by stale 500000ns test literal",
+    "ee68ad2 NTFS full regression IPC pre-sampling startup timeout; isolated PASS and ext4 PASS do not erase it",
+    "Exploratory dirty CRLF working-tree matrix is not a qualified receipt",
+    "Both full algorithm strict failures and final trace-mode cycle failure"
+  ],
+  "next": [
+    "Stay in P03/P02: same-event wall/thread CPU and internal price-build boundary witnesses before choosing further algorithm or native-kernel changes",
+    "Repeat strict all-event comparisons without reducing depth/count or raising limits",
+    "Complete actual paced dual-worker/book public T0-T9 ledger, capacity and full observer cost before P09 approval",
+    "No production or new automation until explicitly authorized and all required gates pass"
+  ]
+}

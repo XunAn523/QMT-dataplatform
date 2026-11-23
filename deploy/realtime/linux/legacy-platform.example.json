@@ -1,0 +1,28 @@
+{
+  "version": "legacy_platform_guard.v1",
+  "protected_paths": [
+    {"path": "/opt/projects/quant/releases/ce3be8d", "kind": "directory", "sha256": false, "git": true},
+    {"path": "/opt/quant-platform/config/quant_platform_dev.yaml", "kind": "file", "sha256": true},
+    {"path": "/cold/thinktrader", "kind": "directory", "sha256": false},
+    {"path": "/var/lib/xuanling/m1-l2-relay-spool", "kind": "directory", "sha256": false},
+    {"path": "/run/m1-l2-fitted", "kind": "directory", "sha256": false, "identity": "volatile"},
+    {"path": "/run/m1-l2-fitted/m1-l2-fitted-ws.sock", "kind": "socket", "sha256": false, "identity": "volatile"}
+  ],
+  "units": [
+    "m1-l2-fitted.service",
+    "quant-qmt-cold-archive.service",
+    "quant-qmt-poller-tmux.service",
+    {"name": "quant-qmt-poller.service", "comparison": "active-state"},
+    {"name": "qmt-daily-pipeline.timer", "comparison": "timer-active"},
+    {"name": "qmt-stream-backfill.service", "comparison": "transient-optional"},
+    {"name": "qmt-trade-records-api.service", "comparison": "active-state"},
+    {"name": "qmt-trade-records-watchdog.timer", "comparison": "timer-active"},
+    {"name": "qmt-trade-records.timer", "comparison": "timer-active"},
+    {"name": "qmt-kline-api.service", "comparison": "active-state"}
+  ],
+  "tcp_ports": [26001, 8086, 8087],
+  "health_urls": [
+    "http://192.168.251.1:8086/health/ready",
+    "http://192.168.251.1:8087/health/ready"
+  ]
+}

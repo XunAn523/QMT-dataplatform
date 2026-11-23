@@ -1,0 +1,9 @@
+# Template only. It is not installed or enabled by offline acceptance.
+[Unit]
+Description=Data Platform realtime resource slice
+
+[Slice]
+CPUQuota=300%
+MemoryMax=3G
+TasksMax=384
+IOWeight=100

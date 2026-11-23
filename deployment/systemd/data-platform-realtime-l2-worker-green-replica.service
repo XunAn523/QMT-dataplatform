@@ -1,0 +1,38 @@
+[Unit]
+Description=Data Platform Realtime L2 Fitting Worker Green Candidate Replica
+Wants=data-platform-realtime-ws-gateway-green.service data-platform-realtime-ws-gateway-green-replica.service
+After=data-platform-realtime-ws-gateway-green.service data-platform-realtime-ws-gateway-green-replica.service
+PartOf=data-platform-realtime.target
+
+[Service]
+Type=notify
+User=dp-realtime-l2
+Group=dp-realtime
+Environment=PYTHONNOUSERSITE=1
+EnvironmentFile=/etc/data-platform/realtime/core.env
+EnvironmentFile=/etc/data-platform/realtime/green.env
+ExecStart=/usr/bin/env DATA_PLATFORM_REALTIME_REPLICA_INDEX=1 /opt/data-platform/venv-realtime-green/bin/python -m realtime.runtime.role_service --role l2-worker
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=15s
+TimeoutStartSec=10min
+TimeoutStopSec=30s
+Slice=data-platform-realtime.slice
+CPUQuota=150%
+MemoryMax=2G
+TasksMax=64
+LimitNOFILE=4096
+RuntimeDirectory=data-platform/realtime/l2-green-replica
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+UMask=0007

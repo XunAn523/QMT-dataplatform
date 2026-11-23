@@ -1,0 +1,250 @@
+{
+  "candidate": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3",
+  "recorded_at": "2026-11-16T11:35:40.202929+08:00",
+  "branch": "codex/optimization-20261017-weekend",
+  "local_passed": 2711,
+  "local_skipped": 21,
+  "local_subtests": 11,
+  "linux_passed": 164,
+  "local_log_sha256": "a4e96d7a2cf9c3363fc539e1ccb301641973e364de29a5acd7bec79baca82b13",
+  "ab": {
+    "candidate": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3",
+    "wire_messages": 20,
+    "scope": "synthetic isolated quote pipeline; includes test digest and diagnostics; no SDK/network/WS SLA claim",
+    "rounds": [
+      {
+        "round": 0,
+        "mode": "legacy",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 4000,
+        "ipc_bytes": 3765592,
+        "mean_ns": 160104,
+        "p99_ns": 398000,
+        "max_ns": 801700,
+        "ge_1ms": 0
+      },
+      {
+        "round": 0,
+        "mode": "function_only",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 2000,
+        "ipc_bytes": 2682913,
+        "mean_ns": 131943,
+        "p99_ns": 352900,
+        "max_ns": 816600,
+        "ge_1ms": 0
+      },
+      {
+        "round": 1,
+        "mode": "function_only",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 2000,
+        "ipc_bytes": 2682913,
+        "mean_ns": 122445,
+        "p99_ns": 287900,
+        "max_ns": 621300,
+        "ge_1ms": 0
+      },
+      {
+        "round": 1,
+        "mode": "legacy",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 4000,
+        "ipc_bytes": 3765592,
+        "mean_ns": 165547,
+        "p99_ns": 408200,
+        "max_ns": 1010800,
+        "ge_1ms": 1
+      },
+      {
+        "round": 2,
+        "mode": "legacy",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 4000,
+        "ipc_bytes": 3765592,
+        "mean_ns": 164370,
+        "p99_ns": 422200,
+        "max_ns": 658100,
+        "ge_1ms": 0
+      },
+      {
+        "round": 2,
+        "mode": "function_only",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 2000,
+        "ipc_bytes": 2682913,
+        "mean_ns": 120665,
+        "p99_ns": 325400,
+        "max_ns": 555600,
+        "ge_1ms": 0
+      },
+      {
+        "round": 3,
+        "mode": "function_only",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 2000,
+        "ipc_bytes": 2682913,
+        "mean_ns": 118979,
+        "p99_ns": 299900,
+        "max_ns": 685900,
+        "ge_1ms": 0
+      },
+      {
+        "round": 3,
+        "mode": "legacy",
+        "input": 2000,
+        "books": 2000,
+        "book_digest": "4b4407a592c88d1d4096e4c923bc7c3187ac44766a6668a3bacc5460b158ef69",
+        "ipc_messages": 4000,
+        "ipc_bytes": 3765592,
+        "mean_ns": 162838,
+        "p99_ns": 380000,
+        "max_ns": 873600,
+        "ge_1ms": 0
+      }
+    ]
+  },
+  "roll": {
+    "success": true,
+    "candidate": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3",
+    "at": "2026-11-16T11:31:47.698463+08:00",
+    "changed_units": [
+      "data-platform-realtime-split@l2.service"
+    ],
+    "new_pids": {
+      "data-platform-realtime-split@l2.service": "2358614"
+    },
+    "old_pids": {
+      "data-platform-realtime-split@l2.service": "3488463"
+    },
+    "protected_unchanged": 16,
+    "rollback_performed": false,
+    "planned_restarts": [
+      "data-platform-realtime-split@l2.service"
+    ],
+    "market_acceptance": "PENDING_AFTERNOON_REAL_MARKET; STRICT_1MS_NOT_PROVEN"
+  },
+  "postcheck": {
+    "candidate": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3",
+    "server_time": "2026-11-16T11:32:35.692010+08:00",
+    "protected_unchanged": 16,
+    "inactive": [],
+    "public_failed": [],
+    "release_uniform": true,
+    "l2_pid": 2358614,
+    "l2_gateway_pid": 120849,
+    "l2_gateway_release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+    "ignored_raw_l2_delta_10s": 0,
+    "ipc_received_delta_10s": 10,
+    "evidence_failed": false,
+    "source_metrics": {
+      "active_subscription_count": 66.0,
+      "callback_consecutive_overflow": 0.0,
+      "callback_overflow_total": 0.0,
+      "role_up": 1.0,
+      "sdk_subscription_handle_count": 46.0,
+      "would_block_total": 0.0
+    },
+    "monitor_exit_code": 1,
+    "formal_failed": [
+      "no_unit_restarts",
+      "split_every_event_lt_1ms",
+      "split_no_unit_restarts",
+      "split_processes_and_evidence",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms",
+      "worker_processing_p99_bounded"
+    ],
+    "market_acceptance": "PENDING_AFTERNOON; LUNCH_CACHE_NOT_MARKET_PASS"
+  },
+  "postcheck_details": {
+    "l2_ready": false,
+    "l2_keys": [
+      "book_policy",
+      "cache_reset_epoch_ns",
+      "cleaned",
+      "day",
+      "evidence_failed",
+      "exception_io",
+      "input_population",
+      "manifest_sha256",
+      "market_correctness",
+      "persistence_healthy",
+      "pid",
+      "preopen_reset",
+      "quality_category_totals",
+      "quality_reason_totals",
+      "ready",
+      "release",
+      "sampled_at_utc_ns",
+      "source_control",
+      "source_timeline",
+      "stage_histograms",
+      "stats",
+      "worker_histogram"
+    ],
+    "split_keys": [
+      "baseline_available",
+      "changed_units",
+      "checks",
+      "current_latency",
+      "latency_every_event_lt_1ms",
+      "market_correctness",
+      "phase",
+      "samples",
+      "states"
+    ],
+    "split_details": {
+      "checks": {
+        "l1_active_release": true,
+        "l1_evidence": true,
+        "l1_receive_bar_pipeline": true,
+        "l1_status_fresh": true,
+        "l1_status_identity": true,
+        "l2_active_release": true,
+        "l2_evidence": true,
+        "l2_input_accounting": false,
+        "l2_quality_provenance_bounded": true,
+        "l2_record_maxima_evidence": true,
+        "l2_status_fresh": true,
+        "l2_status_identity": true
+      },
+      "phase": "LUNCH"
+    },
+    "l2_health": {
+      "ready": false,
+      "pid": 2358614,
+      "release": "6eaf1184181f4878897c9bc0bf33b9729d4fd2c3",
+      "evidence_failed": false,
+      "persistence_healthy": true,
+      "source_available": null,
+      "fence": null
+    },
+    "l2_population": {},
+    "rollback_available": true
+  },
+  "initial_workflow_error": "f31ce45 pushed despite failing envelope fixture; corrected in59e46e0; neither deployed",
+  "earlier_synthetic_run": {
+    "candidate": "d9514a6a797c27face0406256c869796b5672202",
+    "source": "retained tool output, summary only; original JSON was replaced by final candidate rerun",
+    "function_only_max_ns": 1903000,
+    "function_only_ge_1ms": 2
+  },
+  "strict_market_latency": "UNVERIFIED; no production pressure/replay; lunch does not prove market latency",
+  "conditional_S4": "Deferred until same-event GC/CPU/raw evidence proves cause; no blind GC/quota change",
+  "capture_run": "acceptance-20261116-day-r1; existing immutable profile/code unchanged"
+}

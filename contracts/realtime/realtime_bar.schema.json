@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/contracts/realtime/realtime_bar.schema.json",
+  "title": "RealtimeBar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id", "symbol", "exchange", "source_generation", "period", "bar_start_ns", "bar_end_ns", "bar_label_ns",
+    "open", "high", "low", "close", "volume", "amount", "status", "quality", "quality_reasons", "revision",
+    "bar_algorithm_revision", "lineage_sequence_start", "lineage_sequence_end", "lineage_generation_start", "lineage_generation_end", "lineage_current_generation_sequence_end"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1},
+    "source_session_id": {"type": "string", "minLength": 1},
+    "symbol": {"type": "string", "minLength": 1},
+    "exchange": {"type": "string", "minLength": 1},
+    "source_generation": {"type": "integer", "minimum": 1},
+    "input_feed_kind": {"enum": ["l1_tick", "l2_transaction"]},
+    "trading_date": {"type": "string", "format": "date"},
+    "session_name": {"type": "string", "minLength": 1},
+    "calendar_revision": {"type": "string", "minLength": 1},
+    "allowed_lateness_ns": {"type": "integer", "minimum": 0},
+    "period": {"enum": ["1m", "5m", "15m", "30m", "60m"]},
+    "bar_start_ns": {"type": "integer", "minimum": 0},
+    "bar_end_ns": {"type": "integer", "minimum": 1},
+    "bar_label_ns": {"type": "integer", "minimum": 1},
+    "open": {"type": "number", "exclusiveMinimum": 0},
+    "high": {"type": "number", "exclusiveMinimum": 0},
+    "low": {"type": "number", "exclusiveMinimum": 0},
+    "close": {"type": "number", "exclusiveMinimum": 0},
+    "volume": {"type": "number", "exclusiveMinimum": 0},
+    "amount": {"type": "number", "minimum": 0},
+    "status": {"enum": ["FORMING", "FINAL", "REVISED", "GAP", "QUARANTINED"]},
+    "quality": {"enum": ["COMPLETE", "PARTIAL"]},
+    "quality_reasons": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "revision": {"type": "integer", "minimum": 1},
+    "bar_algorithm_revision": {"type": "string", "minLength": 1},
+    "lineage_sequence_start": {"type": "integer", "minimum": 1},
+    "lineage_sequence_end": {"type": "integer", "minimum": 1},
+    "lineage_generation_start": {"type": "integer", "minimum": 1},
+    "lineage_generation_end": {"type": "integer", "minimum": 1},
+    "lineage_current_generation_sequence_end": {"type": "integer", "minimum": 1},
+    "gap_reason": {"type": "string", "minLength": 1},
+    "gap_sequence_start": {"type": "integer", "minimum": 1},
+    "gap_sequence_end": {"type": "integer", "minimum": 1}
+  }
+}

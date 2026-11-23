@@ -1,0 +1,82 @@
+{
+  "version": "qmt_stage7_truncated_sample.v1",
+  "acceptance": "qmt-stage7-truncated-ws-replacement-sample",
+  "status": "accepted_by_explicit_user_direction",
+  "source_id": "qmt",
+  "transport": "ws-replacement",
+  "commit": "8414e07a95ea84cc0b1ec22d3c8c436f08adf7d0",
+  "started_at": "2026-09-13T22:43:11+08:00",
+  "sample_captured_at": "2026-09-14T10:35:07+08:00",
+  "stopped_at": "2026-09-14T10:35:24+08:00",
+  "observed_continuous_seconds": 42733,
+  "observed_continuous_hours": 11.8702777778,
+  "original_required_continuous_hours": 24,
+  "gray_trading_days_observed": 0,
+  "sdk_invoked": false,
+  "production_marker_present": false,
+  "passed_for_controlled_step8_preparation": true,
+  "step8_eligible": false,
+  "load": {
+    "configured_concurrent_consumers": 100,
+    "steady_pairs_per_second": 5,
+    "feeds": [
+      "l1_tick",
+      "l2_quote",
+      "l2_order",
+      "l2_transaction"
+    ]
+  },
+  "integrity": {
+    "raw_journal_watermark_baseline": 1670291,
+    "raw_journal_watermark_final": 2518283,
+    "checkpoint_watermark_final": 2518283,
+    "persisted_callbacks": 847992,
+    "last_source_sequence": 847992,
+    "watermarks_aligned": true
+  },
+  "latency": {
+    "scope": "callback raw publication through internal L2 fit output; excludes public WS, vendor SDK and production network",
+    "internal_fit_p99_ns": 500000,
+    "maximum_accepted_internal_fit_p99_ns": 10000000
+  },
+  "faults_and_backpressure": {
+    "role_restarts": 0,
+    "failure_total": 0,
+    "transport_gap_total": 0,
+    "reconciliation_deferred_total": 0,
+    "checkpoint_would_block_total": 0,
+    "derived_output_would_block_total": 0,
+    "intentional_slow_consumer_resync_total": 1
+  },
+  "role_exit": {
+    "all_roles_stopped_cleanly": true,
+    "all_exec_main_status_zero": true,
+    "all_results_success": true
+  },
+  "role_memory_peak_bytes": {
+    "raw-worker": 472784896,
+    "l2-worker-primary": 502882304,
+    "l2-worker-replica": 451899392,
+    "bar-worker-primary": 478302208,
+    "bar-worker-replica": 472383488,
+    "checkpoint-worker": 497901568,
+    "ws-gateway-primary": 99930112,
+    "ws-gateway-replica": 115658752,
+    "metrics-worker": 40726528
+  },
+  "linked_evidence": {
+    "preflight_report_sha256": "fc70a3dca07be827b084a5731984ddfab53346e666ee7f5186967263157f73a3",
+    "code_acceptance_report_sha256": "d7511e769d25b1f07c65135d136ffd53ac8d2ab0771b4160bd69ad221c5c6454"
+  },
+  "explicit_direction": {
+    "recorded_date": "2026-09-14",
+    "decision": "terminate the 24-hour acceptance and judge the current sample",
+    "scope": "accept the captured WS-replacement sample for engineering judgment and controlled Step 8 preparation",
+    "does_not_claim": [
+      "24-hour wall-clock completion",
+      "five gray trading days",
+      "real QMT SDK validation",
+      "production traffic validation"
+    ]
+  }
+}

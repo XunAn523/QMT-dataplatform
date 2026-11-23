@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv-*/
+venv/
+build/
+*.egg-info/
+*.pyd
+*.so
+*.dylib
+dist/
+
+# Rust
+target/
+
+# Runtime and secrets
+.env
+.env.*
+!.env.example
+/artifacts/
+/runtime/
+/historical/qmt_kline/.venv/
+*.log
+
+# Editor and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,190 @@
+{
+  "schema": "l1-normal-idle-receipt.v1",
+  "record_date": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "candidate": "fffd8cc8178b6ce18f919eb61de929038c585cb6",
+  "branch": "codex/optimization-20261017-weekend",
+  "pushed": true,
+  "user_contract": {
+    "no_snapshot_minute": "NORMAL_BUSINESS",
+    "fill": "last_valid_price_flat_ohlc_zero_volume_zero_amount",
+    "lineage_marker": "informational_not_an_anomaly",
+    "alone_causes_partial": false,
+    "alone_causes_incident": false,
+    "alone_causes_acceptance_failure": false,
+    "participates_in_higher_periods": true
+  },
+  "root_cause": "PM cumulative baseline validation ran before empty-minute fill and emitted NO_FIRST_PM_FACT despite normal COMPLETE bar",
+  "fix": "defer PM cumulative boundary verification when carry-forward enabled and no actual fact exists; retain all real-fact counter/sequence/gap checks",
+  "code_files": [
+    "realtime/split_runtime/l1.py",
+    "realtime/tests/runtime/test_l1_carry_forward_runtime.py"
+  ],
+  "tests": {
+    "before": {
+      "failed": 4,
+      "passed": 15
+    },
+    "targeted": {
+      "passed": 83,
+      "seconds": 44.03
+    },
+    "clean_lf_realtime": {
+      "candidate": "fffd8cc8178b6ce18f919eb61de929038c585cb6",
+      "passed": 2705,
+      "skipped": 21,
+      "subtests_passed": 11,
+      "seconds": 119.18,
+      "scope": "pytest -q tests realtime/tests; not full historical business repository"
+    },
+    "linux_passed": 121,
+    "linux_batches": {
+      "candidate": "fffd8cc8178b6ce18f919eb61de929038c585cb6",
+      "batches": [
+        {
+          "batch": "core",
+          "budget": 55,
+          "exit_code": 0,
+          "summary": "........................................................................ [ 67%]\n...................................                                      [100%]\n107 passed in 40.84s\n"
+        },
+        {
+          "batch": "normal-focus",
+          "budget": 55,
+          "exit_code": 0,
+          "summary": ".......                                                                  [100%]\n7 passed, 12 deselected in 11.41s\n"
+        },
+        {
+          "batch": "function",
+          "budget": 20,
+          "exit_code": 0,
+          "summary": ".......                                                                  [100%]\n=============================== warnings summary ===============================\n../../../../home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n../../../../home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/starlette/testclient.py:53\n  /home/xuanling/data-platform-acceptance/.venv-acceptance/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 2 warnings in 0.43s\n"
+        }
+      ],
+      "prior_carry_timeout_retained": true,
+      "runtime_changed": false
+    },
+    "prior_linux_carry_timeout": {
+      "budget_seconds": 65,
+      "passed": false,
+      "retained": true,
+      "no_orphan_pytest": true
+    },
+    "first_targeted_invocation": "nonexistent test path, zero tests collected; corrected invocation separately retained"
+  },
+  "deployment": {
+    "server_evidence": "/var/lib/data-platform/realtime/deployment/l1-normal-idle-20261114-fffd8cc",
+    "result": {
+      "success": true,
+      "candidate": "fffd8cc8178b6ce18f919eb61de929038c585cb6",
+      "changed_units": [
+        "data-platform-realtime-split@l1.service"
+      ],
+      "old_pid": "2683218",
+      "new_pid": "3387021",
+      "protected_unchanged": 16,
+      "rollback_performed": false,
+      "market_acceptance": "PENDING_NEXT_TRADING_SESSION",
+      "planned_restarts": [
+        "data-platform-realtime-split@l1.service"
+      ]
+    },
+    "postcheck": {
+      "candidate": "fffd8cc8178b6ce18f919eb61de929038c585cb6",
+      "server_time": "2026-11-14T10:48:17.590922+08:00",
+      "phase": "NONTRADING",
+      "protected_unchanged": 16,
+      "inactive": [],
+      "public_failed": [],
+      "release_uniform": true,
+      "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+      "l1_pid": 3387021,
+      "gateway_pid": 2674887,
+      "gateway_release": "247f41b19dcf3f2242d62d43248e2dc15b467cc9",
+      "worker_failed": false,
+      "evidence_failed": false,
+      "source_metrics": {
+        "active_subscription_count": 66.0,
+        "callback_consecutive_overflow": 0.0,
+        "callback_overflow_total": 0.0,
+        "role_up": 1.0,
+        "sdk_subscription_handle_count": 46.0,
+        "would_block_total": 0.0
+      },
+      "monitor_exit_code": 1,
+      "monitor_timer": "active",
+      "formal_failed": [
+        "split_every_event_lt_1ms",
+        "split_processes_and_evidence",
+        "split_ws_send_every_event_lt_1ms",
+        "worker_processing_every_message_lt_1ms",
+        "worker_processing_p99_bounded"
+      ],
+      "normal_fill_classification": "normal_business_lineage_not_an_incident",
+      "market_acceptance": "PENDING_NEXT_TRADING_SESSION"
+    },
+    "public_gateways_restarted": false,
+    "source_datacenter_subscriptions_changed": false,
+    "global_release_changed": false,
+    "dependencies_changed": false,
+    "ddl_changed": false
+  },
+  "verdict": {
+    "normal_carry_forward_behavior": "PASS_MOCK",
+    "scoped_runtime_rollout": "PASS",
+    "market_acceptance": "PENDING_NEXT_TRADING_SESSION",
+    "g00": "NOT_PASSED",
+    "existing_formal_failures_retained": true
+  },
+  "evidence": [
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-before.log",
+      "bytes": 3129,
+      "sha256": "3a1256878ec8c0e6f0233c3d49019a824bcda3c4d6c7cd21a79402d5a7070dc6"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-after.log",
+      "bytes": 123,
+      "sha256": "30ac2d8ff915ec6b729b40f783ac3e1ef203749024b29edf4fdf471906f656d8"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-targeted.log",
+      "bytes": 183,
+      "sha256": "eaab9b3c757088c1d2af745afb035c7a3a575b68c3ddf1146af24c16711b1914"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-full-lf.log",
+      "bytes": 5613,
+      "sha256": "58f7a02b6576f4a18b8f1689e3bfd5cc22006e3a6813eb6e71ba850a5f20a944"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-build.parsed.json",
+      "bytes": 956,
+      "sha256": "7e116cb72889ae8d5ac5af6bb6c8ccb8720622a6e9bd65c15692ce620dc8d250"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-linux.json",
+      "bytes": 488,
+      "sha256": "5d5183ef4427a152639c67a6540b73948affb86a772ecd7b516a7ac50a580054"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-test-inspection.parsed.json",
+      "bytes": 712,
+      "sha256": "94652bdc5049f4f384620db6cd6a0976426224dbed59f4f5c1ada355451a37c3"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-linux-focus.parsed.json",
+      "bytes": 1915,
+      "sha256": "210ec53bdb0ac6f54cf5b3250bca6dcf4465d3a76dab1e42ed9efa9807d196af"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-roll.parsed.json",
+      "bytes": 404,
+      "sha256": "6a35224714b0b2b6fc3bb7f735493f321f9489ac266601d9c06a1d7f88fb3244"
+    },
+    {
+      "path": "artifacts/l1-carry-forward-20261114/normal-minute-postcheck.parsed.json",
+      "bytes": 1131,
+      "sha256": "03b567b2f4b6202eb3d1e274561ac20ff4a8efc74177fcecd3b840287f76a530"
+    }
+  ]
+}

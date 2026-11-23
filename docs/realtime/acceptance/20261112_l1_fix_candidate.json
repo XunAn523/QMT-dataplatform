@@ -1,0 +1,194 @@
+{
+  "schema": "l1-fix-candidate.v1",
+  "date": "2026-11-12",
+  "timezone": "Asia/Shanghai",
+  "candidate_commit": "834dfbbcc4b6f240892c4c8933bf074cece11a29",
+  "branch": "codex/optimization-20261017-weekend",
+  "candidate_pushed": true,
+  "business_steps": [
+    {
+      "id": "L1_INITIAL_SEQUENCE",
+      "commit": "2e11f0c3af6484e9ed293331451bf2dc1885d5e6",
+      "status": "MOCK_PASS_PUSHED"
+    },
+    {
+      "id": "L1_NO_UPDATE_MINUTE",
+      "commit": "e2ac905e0e9ec64046388adebba0f62f7e6f30fd",
+      "status": "MOCK_PASS_PUSHED"
+    },
+    {
+      "id": "L1_MIDDAY_BASELINE",
+      "commit": "b292d79df40e4ed10a8068e006143cd55b6dbd5e",
+      "status": "MOCK_PASS_PUSHED"
+    }
+  ],
+  "recorded_regression": {
+    "test": "realtime/tests/runtime/test_l1_recorded_idle_rollups.py",
+    "test_sha256": "ea16746f79557d3451304e75dac87e6de2699724988952111ca12f7c5b423e6a",
+    "production_mock": {
+      "commit": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+      "failed": 2,
+      "passed": 2,
+      "import_provenance": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\repo\\artifacts\\l1-fixes-20261112\\production-b6-code\\realtime\\split_runtime\\l1.py",
+      "log_sha256": "50d9b30a8e3f670edf6a902ddf54f2a137b0fcf030868346db3141a3943716e1"
+    },
+    "candidate_mock": {
+      "passed": 4
+    },
+    "provenance": "Boundary snapshots recorded for 920029.BJ; older history synthetic; no production SDK or replay"
+  },
+  "prior_targeted_tests": {
+    "passed": 65,
+    "files": [
+      "test_l1_initial_sequence.py",
+      "test_l1_no_update_recovery.py",
+      "test_l1_midday_baseline.py"
+    ]
+  },
+  "full_regression": {
+    "passed": 2757,
+    "skipped": 21,
+    "subtests_passed": 14,
+    "commit": "834dfbbcc4b6f240892c4c8933bf074cece11a29",
+    "clean_git_copy": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\verification\\l1-bar-recovery-e2ac905",
+    "clean_before": true,
+    "lf_verified_scope": [
+      "realtime",
+      "tests",
+      "scripts",
+      "shared",
+      "quant",
+      "contracts"
+    ],
+    "untouched_historical_crlf_files": [
+      "historical/qmt_kline/delivery/holdings_discrepancy_pipeline.py",
+      "historical/qmt_kline/prototypes/backfill/PROTOTYPE_holdings_probe.py",
+      "historical/qmt_kline/prototypes/backfill/test_holdings_probe.py",
+      "historical/qmt_kline/tests/test_amount_precision_repair.py",
+      "historical/qmt_kline/tests/test_backfill_amount.py"
+    ],
+    "command": [
+      "D:/xuanling/总项目/data-platform/.venv-acceptance/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "realtime/tests",
+      "-rs"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 101.04134917259216,
+    "finished_at": "2026-11-12T04:50:57.344596+00:00",
+    "log_sha256": "0a32aa899ba18fa936051ab8853cf0b3eb4ead8c37d0b0900a95fb066b200e04",
+    "clean_after": true
+  },
+  "production": {
+    "status": "DEPLOYED",
+    "currently_observed_l1_release": "b6bd42d2f4854826da42161783c8cb022dcb2797",
+    "intended_component": "data-platform-realtime-split@l1.service",
+    "mutations_this_turn": true,
+    "linux_followup": "84_PASSED",
+    "real_market_acceptance": "PARTIAL_SHORT_OBSERVATION_ONLY",
+    "g00_unlocked": false,
+    "authorization": "2026-11-12 user: deploy production now; supersedes earlier after-close plan",
+    "actual_release": "834dfbbcc4b6f240892c4c8933bf074cece11a29",
+    "actual_pid": "83707",
+    "finished_at": "2026-11-12T05:03:09.866641+00:00",
+    "changed_units": [
+      "data-platform-realtime-split@l1.service"
+    ],
+    "protected_components_unchanged": 43,
+    "server_evidence": "/var/lib/data-platform/realtime/deployment/l1-fixes-20261112-834dfbb-r2"
+  },
+  "evidence_root": "artifacts/l1-fixes-20261112",
+  "user_rule": "Keep actual raw four WS and source/datacenter unchanged; use original QMT lots/CNY; publish each Bar once; preserve anomalies and real gaps",
+  "deployment_attempts": [
+    {
+      "evidence_root": "/var/lib/data-platform/realtime/deployment/l1-fixes-20261112-834dfbb",
+      "passed": false,
+      "rollback_performed": true,
+      "error": "argument of type 'NoneType' is not iterable",
+      "rollback_errors": []
+    },
+    {
+      "evidence_root": "/var/lib/data-platform/realtime/deployment/l1-fixes-20261112-834dfbb-r2",
+      "passed": true,
+      "rollback_performed": false
+    }
+  ],
+  "linux_tests": {
+    "passed": 84,
+    "exit_code": 0,
+    "log_sha256": "65131687da5d7c4ceff5e288509dfe60f370825659a6899654d4e38ece589037",
+    "first_environment_attempt": "production core Python has no pytest; failure retained; acceptance venv used without installing dependencies"
+  },
+  "postdeploy": {
+    "checked_at": "2026-11-12T13:04:35.288927+08:00",
+    "stable_20s": true,
+    "all_four_original_probes": "RAW_LATEST_RECEIVED_BEFORE_AFTER",
+    "subscriptions_equal": true,
+    "l1_ready": true,
+    "persistence_healthy": true,
+    "evidence_failed": false,
+    "source_rejected_total": 0,
+    "pending_outbox": 0,
+    "preserved_baseline_rows": 21,
+    "noon_proof_rows": 0,
+    "formal_failed": [
+      "callback_fit_no_measured_violation",
+      "no_unit_restarts",
+      "split_every_event_lt_1ms",
+      "split_no_unit_restarts",
+      "split_ws_send_every_event_lt_1ms",
+      "worker_processing_every_message_lt_1ms"
+    ],
+    "sample_bars": [
+      {
+        "amount": 55336800,
+        "amount_unit": "CNY",
+        "bar_end_ns": 1794459840000000000,
+        "bar_label_ns": 1794459840000000000,
+        "child_labels": [],
+        "child_revisions": [],
+        "close": 29.64,
+        "code": "600900",
+        "date": 202611121304,
+        "exact_decimal": {
+          "amount": "55336800.0",
+          "close": "29.64",
+          "high": "29.650000000000002",
+          "low": "29.63",
+          "open": "29.64",
+          "volume": "18682"
+        },
+        "final": true,
+        "high": 29.650000000000002,
+        "label_ns": 1794459840000000000,
+        "low": 29.63,
+        "market": "SH",
+        "open": 29.64,
+        "period": "1m",
+        "quality": "COMPLETE",
+        "quality_scope": "OBSERVED_L1_SNAPSHOTS_ONLY",
+        "revision": 1,
+        "source": "L1_SNAPSHOT",
+        "source_generation": 195,
+        "source_id": "qmt",
+        "status": "FINAL",
+        "symbol": "600900.SH",
+        "unit_contract": "qmt-l1-native-lots-cny.v1",
+        "volume": 18682,
+        "volume_unit": "lot"
+      }
+    ]
+  },
+  "limitations": [
+    "Morning missing/partial Bar decisions are retained, not replayed or republished",
+    "Noon proof absent in old state is not fabricated during hot deployment",
+    "Planned L1 stops/starts retained in formal-monitor evidence",
+    "Opening auction and noon-transition correctness require a subsequent actual window",
+    "The pre-existing r1 Book reconnect exhaustion remains unrelated and unresolved"
+  ]
+}
