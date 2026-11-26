@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-26",
+  "version": "0.2.1",
+  "cpp_standard": 20,
+  "cpp_language_macro": 202002,
+  "tests": {
+    "windows-cpp": {
+      "passed": 1022,
+      "skipped": 11,
+      "subtests_passed": 2,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 26.794
+    },
+    "windows-python": {
+      "passed": 1022,
+      "skipped": 11,
+      "subtests_passed": 2,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 21.186
+    },
+    "linux-cpp": {
+      "passed": 1032,
+      "skipped": 1,
+      "subtests_passed": 2,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 69.958
+    },
+    "linux-python": {
+      "passed": 1032,
+      "skipped": 1,
+      "subtests_passed": 2,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 32.013
+    }
+  },
+  "cpp17_compile_rejection": "PASS",
+  "old_binary_startup_rejection": "PASS",
+  "windows_isolated_wheel_smoke": "PASS",
+  "native_wheel_sha256": "84256c6c71fe3c52eddc9626b9cb5860876ce2a0cfd313efd325800b5749ce64",
+  "cpp17_cpp20_payload_equivalence": "PASS",
+  "production_market_acceptance": "NOT_RUN"
+}

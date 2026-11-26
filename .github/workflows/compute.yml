@@ -26,7 +26,9 @@ jobs:
       - name: Validate C++ backend
         env:
           DATA_PLATFORM_COMPUTE_BACKEND: cpp
-        run: python -m pytest realtime/tests/streaming tests realtime/tests/runtime/test_safe_l2_fitter.py realtime/tests/runtime/test_l2_working_increment.py realtime/tests/runtime/test_l2_price_grid.py realtime/tests/runtime/test_l2_quantity_contract.py -q --import-mode=importlib
+        run: |
+          python -c "from realtime.compute import backend_info; info=backend_info(); print(info); assert info['active']=='cpp' and info['cxx_standard']==20"
+          python -m pytest realtime/tests/streaming tests realtime/tests/runtime/test_safe_l2_fitter.py realtime/tests/runtime/test_l2_working_increment.py realtime/tests/runtime/test_l2_price_grid.py realtime/tests/runtime/test_l2_quantity_contract.py -q --import-mode=importlib
       - name: Validate Python backend
         env:
           DATA_PLATFORM_COMPUTE_BACKEND: python

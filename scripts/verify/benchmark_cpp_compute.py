@@ -31,7 +31,7 @@ def timed(call, count):
 
 
 def worker(samples):
-    from realtime.compute import BACKEND, reduce_rollup
+    from realtime.compute import BACKEND, backend_info, reduce_rollup
     from realtime.streaming.l2_fit import L2Fitter, _PriceBook
     from realtime.split_runtime.safe_l2_fitter import SafeL2Fitter
     from realtime.split_runtime.l2_book_policy import L2BookPolicy
@@ -74,7 +74,7 @@ def worker(samples):
         rows['l1_decimal_reduce_60'] = timed(lambda: reduce_rollup(bars), samples)
     rows['l1_rollup_60'] = timed(lambda: build_rollup(start_ns=start, period_minutes=60,
                   history=bars[:-1], current=bars[-1], include_opening_auction=False), samples)
-    return {'backend': BACKEND, 'rows': rows}
+    return {'backend': BACKEND, 'backend_info': backend_info(), 'rows': rows}
 
 
 def main(argv=None):

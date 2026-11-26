@@ -29,12 +29,17 @@ if _extension is not None and (getattr(_extension, "ABI_REVISION", None) != 1 or
              "encode_price_levels", "normalize_quantity_levels"))):
     raise RuntimeError("incompatible C++ compute ABI revision; rebuild the extension")
 
+if _extension is not None and getattr(_extension, "CXX_STANDARD", None) != 20:
+    raise RuntimeError("C++20 compute backend is required; rebuild the extension")
+
 BACKEND = "cpp" if _extension is not None else "python"
 
 
 def backend_info():
     return {"requested": REQUESTED_BACKEND, "active": BACKEND,
-            "abi_revision": getattr(_extension, "ABI_REVISION", None)}
+            "abi_revision": getattr(_extension, "ABI_REVISION", None),
+            "cxx_standard": getattr(_extension, "CXX_STANDARD", None),
+            "cxx_version": getattr(_extension, "CXX_VERSION", None)}
 
 
 def reduce_rollup(bars):

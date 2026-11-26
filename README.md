@@ -1,6 +1,6 @@
 # QMT Data Platform
 
-**面向量化研究与交易系统的 L1 / L2 行情数据中台，采用 C++17 与 Python 混合架构。**
+**面向量化研究与交易系统的 L1 / L2 行情数据中台，采用 C++20 与 Python 混合架构。**
 
 QMT Data Platform 连接行情采集、实时计算、数据服务和历史入库，为下游提供原始行情、分钟 K 线与最新订单簿。
 C++ 承担批量数值计算，Python 负责 QMT 接入、业务状态、数据质量与服务编排。
@@ -40,7 +40,7 @@ flowchart LR
 
 | 层次 | 实现 | 职责 |
 | --- | --- | --- |
-| 计算内核 | C++17 / pybind11 | L2 价格网格校验、批量数量换算、快照构建、顶部档位读取与投影；L1 高周期聚合 |
+| 计算内核 | C++20 / pybind11 | L2 价格网格校验、批量数量换算、快照构建、顶部档位读取与投影；L1 高周期聚合 |
 | 行情与业务状态 | Python | SDK 适配、订单引用、交易时段、分钟归属、连续性和质量判定 |
 | 服务与调度 | Python | 分片 Worker、消息通道、WebSocket、HTTP、存储、审计与发布管理 |
 
@@ -76,7 +76,7 @@ URL 筛选从已有上游订阅中选择标的。原始流与 Book 采用最新�
 
 ## 快速开始
 
-推荐使用 **CPython 3.12**。编译 C++ 内核需要支持 C++17 的编译器和 Python 开发头文件；
+推荐使用 **CPython 3.12**。编译 C++ 内核需要支持 C++20 的编译器和 Python 开发头文件；
 Windows 可使用 Visual Studio 2022 C++ Build Tools，Linux 可使用 GCC 或 Clang。
 
 ```bash
@@ -106,7 +106,7 @@ $env:DATA_PLATFORM_COMPUTE_BACKEND='cpp'
 .\.venv\Scripts\python.exe -c "from realtime.compute import backend_info; print(backend_info())"
 ```
 
-输出中的 `active` 应为 `cpp`，表示当前进程已装载 C++ 内核。
+输出中的 `active` 应为 `cpp`、`cxx_standard` 应为 `20`，表示当前进程已装载 C++20 内核。
 以上步骤完成本地开发环境安装；连接行情源前，还需配置 QMT SDK、订阅清单、交易日历、消息通道和存储连接。
 服务配置与部署脚本见 [实时部署目录](deploy/realtime/linux/) 和 [混合架构与构建说明](docs/architecture/CPP_PYTHON.md)。
 
@@ -137,22 +137,22 @@ python -m scripts.verify.benchmark_cpp_compute --samples 2000 --rounds 3 --outpu
 基准在独立进程中交替运行两个后端，比较计算输出哈希并记录各轮耗时。
 输出文件需使用新路径。完整 CI 测试集合见 [计算内核工作流](.github/workflows/compute.yml)。
 
-下表为本地离线合成样本的 Python / C++ 中位耗时比，数值越大表示该用例的 C++ 计算越快：
+下表为 C++20 构建的本地离线合成样本的 Python / C++ 中位耗时比，数值越大表示该用例的 C++ 计算越快：
 
 | 用例 | Windows | Ubuntu WSL2 |
 | --- | ---: | ---: |
-| SafeL2Fitter 10 档快照（含价格网格） | 1.28× | 1.24× |
-| SafeL2Fitter 4096 档快照（含价格网格） | 2.26× | 2.23× |
-| L1 60 分钟 Decimal 聚合内核 | 1.48× | 1.27× |
-| L1 完整 60 分钟聚合（含业务校验） | 1.01× | 0.99× |
+| SafeL2Fitter 10 档快照（含价格网格） | 1.13× | 1.27× |
+| SafeL2Fitter 4096 档快照（含价格网格） | 2.27× | 2.21× |
+| L1 60 分钟 Decimal 聚合内核 | 1.51× | 1.25× |
+| L1 完整 60 分钟聚合（含业务校验） | 1.00× | 1.00× |
 
-完整结果包含所有加速与退化用例，见 [测试与性能报告](docs/benchmarks/20261123_ACCEPTANCE.md)。
+完整结果包含所有加速与退化用例，见 [测试与性能报告](docs/benchmarks/20261126_ACCEPTANCE.md)。
 这些数据描述离线计算性能；实际行情处理能力与延迟需要结合标的数量、策略、硬件及交易时段验证。
 
 ## 项目结构
 
 ```text
-native/                         C++17 计算内核
+native/                         C++20 计算内核
 realtime/
   compute/                      后端选择与 Python/C++ 调用边界
   providers/                    行情供应商适配
@@ -189,4 +189,5 @@ QMT SDK 接入及历史采集、交付与导入流程遵循各模块的平台要
 - [实时数据模式与合同](contracts/realtime/README.md)
 - [QMT 历史 K 线交付与入库](deploy/historical/qmt_kline/README.md)
 - [QMT 历史交易记录](deploy/historical/qmt_trade_records/README.md)
-- [测试与性能报告](docs/benchmarks/20261123_ACCEPTANCE.md)
+- [测试与性能报告](docs/benchmarks/20261126_ACCEPTANCE.md)
+- [优化检查与执行优先级](docs/architecture/20261126_OPTIMIZATION_REVIEW.md)

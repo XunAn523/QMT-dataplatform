@@ -1,5 +1,13 @@
 // Stateless calculation kernels. Mutable market state stays with its Python
 // owner; cross the language boundary per batch, not per mapping operation.
+#if defined(_MSVC_LANG)
+#define DATA_PLATFORM_CXX_VERSION _MSVC_LANG
+#else
+#define DATA_PLATFORM_CXX_VERSION __cplusplus
+#endif
+static_assert(DATA_PLATFORM_CXX_VERSION >= 202002L,
+              "QMT Data Platform native kernels require C++20 or later");
+
 #include <pybind11/pybind11.h>
 #include <algorithm>
 #include <cmath>
@@ -204,6 +212,8 @@ static py::tuple reduce_rollup(const py::tuple& bars, py::object zero) {
 PYBIND11_MODULE(_native, m) {
     m.doc() = "Exact L1 reductions and batch L2 calculation primitives";
     m.attr("ABI_REVISION") = 1;
+    m.attr("CXX_STANDARD") = 20;
+    m.attr("CXX_VERSION") = DATA_PLATFORM_CXX_VERSION;
     m.def("build_price_book", &build_price_book);
     m.def("top_price_levels", &top_price_levels);
     m.def("project_levels", &project_levels);

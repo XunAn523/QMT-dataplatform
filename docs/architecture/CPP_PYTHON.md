@@ -9,17 +9,20 @@
 | 部分 | 实现 | 保留的合同 |
 | --- | --- | --- |
 | QMT SDK、采集回调、原始行情 | Python / 原供应商 SDK | 采集进程与计算进程隔离 |
-| L2 非零快照构建、重复价检查、有序价格索引 | C++17 批量内核；不足 64 档沿用 Python 路径 | 零数量过滤、容量检查先行、单次遍历、每个非零价一次哈希 |
-| L2 顶部档位读取与补齐投影 | C++17 | 档位次序、独立输出容器、补零格式保持一致 |
-| L2 已获批准的价格网格校验、批量数量换算 | C++17 | 保留四 ULP 容差、重复价格拒绝、整数股上限；小数手数沿用 Decimal 精确路径 |
+| L2 非零快照构建、重复价检查、有序价格索引 | C++20 批量内核；不足 64 档沿用 Python 路径 | 零数量过滤、容量检查先行、单次遍历、每个非零价一次哈希 |
+| L2 顶部档位读取与补齐投影 | C++20 | 档位次序、独立输出容器、补零格式保持一致 |
+| L2 已获批准的价格网格校验、批量数量换算 | C++20 | 保留四 ULP 容差、重复价格拒绝、整数股上限；小数手数沿用 Decimal 精确路径 |
 | L2 订单引用、缺口、单位、行情时间和质量判定 | Python | 不推断未获证明的连续性或快照边界 |
-| L1 高周期 OHLC、成交量与金额聚合 | C++17 循环，调用原生 Decimal 运算 | 全程 Decimal，调用方 `localcontext(prec=128)`，无 float 转换 |
+| L1 高周期 OHLC、成交量与金额聚合 | C++20 循环，调用原生 Decimal 运算 | 全程 Decimal，调用方 `localcontext(prec=128)`，无 float 转换 |
 | L1 分钟归属、交易日历、竞价、血缘、提交门禁 | Python | 原有验证全部在计算前执行 |
 | WebSocket、审计、存储、控制面、发布权 | Python | 原接口与权限边界 |
 
 价格网格只读取既有策略，不推断 tick；非标准数值子类继续使用原 Python 校验。
 32 档以上的数量批次使用 C++ 整数换算；非整数手数调用原 `_shares` 的 Decimal 算法，
 不因性能调整改变换算精度或批准范围。
+
+所有原生源文件统一按 C++20 编译；源码中的静态断言拒绝 C++17 等旧标准。
+`backend_info()` 的 `cxx_standard` 应为 `20`，启动时也会拒绝未标识标准或以旧标准编译的扩展。
 
 计算扩展位于 `native/compute.cpp`，通过 pybind11 装载到
 `realtime.compute._native`。Python 继续持有价格簿和订单状态，C++ 只进行批量计算，
@@ -51,7 +54,7 @@ CPU 并行使用现有的标的亲和多进程拓扑，保留进程间隔离及�
 ## 构建
 
 开发基线：CPython 3.12；Windows 使用 Visual Studio 2022 C++ Build Tools，
-Linux 使用具备 Python 开发头文件的 GCC/Clang C++17 工具链。
+Linux 使用具备 Python 开发头文件的 GCC/Clang C++20 工具链。
 构建依赖 pybind11 固定为 3.0.1，wheel 固定为 0.45.1；运行依赖沿用项目元数据。
 
 Linux：
@@ -78,7 +81,7 @@ $env:DATA_PLATFORM_COMPUTE_BACKEND='cpp'
 
 ```bash
 DATA_PLATFORM_BUILD_CPP=1 python -m pip wheel --no-deps --wheel-dir dist/native .
-python -m pip install --no-index --no-deps dist/native/data_platform-0.2.0-*.whl
+python -m pip install --no-index --no-deps dist/native/data_platform-0.2.1-*.whl
 ```
 
 生产安装前应预装按职责锁定的依赖。Windows `.pyd` 和 Linux `.so` 不可混用，

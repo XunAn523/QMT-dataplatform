@@ -1,0 +1,355 @@
+{
+  "date": "2026-11-26",
+  "factor_cross_symbol": {
+    "input": [
+      {
+        "symbol": "A",
+        "date": "2026-01-01",
+        "close": 100.0
+      },
+      {
+        "symbol": "A",
+        "date": "2026-01-02",
+        "close": 110.0
+      },
+      {
+        "symbol": "B",
+        "date": "2026-01-01",
+        "close": 1000.0
+      },
+      {
+        "symbol": "B",
+        "date": "2026-01-02",
+        "close": 1010.0
+      }
+    ],
+    "output": [
+      {
+        "date": "2026-01-02",
+        "symbol": "A",
+        "factor_name": "momentum_1d",
+        "factor_value": 0.10000000000000009
+      },
+      {
+        "date": "2026-01-01",
+        "symbol": "B",
+        "factor_name": "momentum_1d",
+        "factor_value": 8.090909090909092
+      },
+      {
+        "date": "2026-01-02",
+        "symbol": "B",
+        "factor_name": "momentum_1d",
+        "factor_value": 0.010000000000000009
+      }
+    ],
+    "unexpected_row": "B first date contains return calculated from A last close"
+  },
+  "insufficient_lookback": {
+    "requested_date": "2026-11-23",
+    "requested_factor": "momentum_120d",
+    "fetch_start": "2026-09-14",
+    "available_business_day_rows": 51,
+    "output_rows": 0
+  },
+  "profile": {
+    "l1": {
+      "total_profiled_seconds": 1.0704164,
+      "functions": [
+        {
+          "file": "<stdin>",
+          "line": 16,
+          "function": "<lambda>",
+          "calls": 1000,
+          "self_seconds": 0.0031072,
+          "cumulative_seconds": 1.0703982
+        },
+        {
+          "file": "rollup.py",
+          "line": 115,
+          "function": "build_rollup",
+          "calls": 1000,
+          "self_seconds": 0.06614260000000001,
+          "cumulative_seconds": 1.067291
+        },
+        {
+          "file": "rollup.py",
+          "line": 87,
+          "function": "_validate_bar",
+          "calls": 60000,
+          "self_seconds": 0.2579095,
+          "cumulative_seconds": 0.9405687
+        },
+        {
+          "file": "rollup.py",
+          "line": 77,
+          "function": "_decimal",
+          "calls": 360000,
+          "self_seconds": 0.23504930000000002,
+          "cumulative_seconds": 0.506923
+        },
+        {
+          "file": "rollup.py",
+          "line": 108,
+          "function": "<genexpr>",
+          "calls": 300000,
+          "self_seconds": 0.0539689,
+          "cumulative_seconds": 0.39439270000000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'as_tuple' of 'decimal.Decimal' objects>",
+          "calls": 360000,
+          "self_seconds": 0.0956367,
+          "cumulative_seconds": 0.1967982
+        },
+        {
+          "file": "<string>",
+          "line": 1,
+          "function": "<lambda>",
+          "calls": 360000,
+          "self_seconds": 0.05692270000000001,
+          "cumulative_seconds": 0.1011615
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.isinstance>",
+          "calls": 966000,
+          "self_seconds": 0.07274850000000001,
+          "cumulative_seconds": 0.07274850000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method __new__ of type object at 0x00007FFBE5FC38F0>",
+          "calls": 360000,
+          "self_seconds": 0.0442388,
+          "cumulative_seconds": 0.0442388
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'is_finite' of 'decimal.Decimal' objects>",
+          "calls": 360000,
+          "self_seconds": 0.0249906,
+          "cumulative_seconds": 0.0249906
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'adjusted' of 'decimal.Decimal' objects>",
+          "calls": 360000,
+          "self_seconds": 0.0248109,
+          "cumulative_seconds": 0.0248109
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'strip' of 'str' objects>",
+          "calls": 180000,
+          "self_seconds": 0.0197834,
+          "cumulative_seconds": 0.0197834
+        },
+        {
+          "file": "__init__.py",
+          "line": 40,
+          "function": "reduce_rollup",
+          "calls": 1000,
+          "self_seconds": 0.0006307,
+          "cumulative_seconds": 0.017920000000000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method realtime.compute._native.reduce_rollup>",
+          "calls": 1000,
+          "self_seconds": 0.0172893,
+          "cumulative_seconds": 0.0172893
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.any>",
+          "calls": 2000,
+          "self_seconds": 0.007952500000000001,
+          "cumulative_seconds": 0.0168627
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.max>",
+          "calls": 60000,
+          "self_seconds": 0.0140572,
+          "cumulative_seconds": 0.0140572
+        },
+        {
+          "file": "rollup.py",
+          "line": 68,
+          "function": "validate_minute_lineage",
+          "calls": 60000,
+          "self_seconds": 0.0123881,
+          "cumulative_seconds": 0.0123881
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.min>",
+          "calls": 60000,
+          "self_seconds": 0.010708500000000001,
+          "cumulative_seconds": 0.010708500000000001
+        }
+      ]
+    },
+    "l2": {
+      "total_profiled_seconds": 0.07540210000000001,
+      "functions": [
+        {
+          "file": "safe_l2_fitter.py",
+          "line": 97,
+          "function": "apply",
+          "calls": 1000,
+          "self_seconds": 0.004846700000000001,
+          "cumulative_seconds": 0.0790439
+        },
+        {
+          "file": "safe_l2_fitter.py",
+          "line": 294,
+          "function": "_snapshot",
+          "calls": 1000,
+          "self_seconds": 0.008968100000000001,
+          "cumulative_seconds": 0.0274001
+        },
+        {
+          "file": "l2_fit.py",
+          "line": 478,
+          "function": "_mark_trigger",
+          "calls": 1000,
+          "self_seconds": 0.0009831,
+          "cumulative_seconds": 0.014885200000000001
+        },
+        {
+          "file": "l2_fit.py",
+          "line": 804,
+          "function": "_snapshot",
+          "calls": 1000,
+          "self_seconds": 0.005736000000000001,
+          "cumulative_seconds": 0.0146365
+        },
+        {
+          "file": "raw_journal.py",
+          "line": 105,
+          "function": "raw_fact_event_id",
+          "calls": 1000,
+          "self_seconds": 0.0008886,
+          "cumulative_seconds": 0.013612500000000001
+        },
+        {
+          "file": "safe_l2_fitter.py",
+          "line": 168,
+          "function": "_encode",
+          "calls": 1000,
+          "self_seconds": 0.000505,
+          "cumulative_seconds": 0.0129621
+        },
+        {
+          "file": "l2_price_grid.py",
+          "line": 45,
+          "function": "encode_event",
+          "calls": 1000,
+          "self_seconds": 0.0007477,
+          "cumulative_seconds": 0.0123128
+        },
+        {
+          "file": "safe_l2_fitter.py",
+          "line": 188,
+          "function": "_append_delta",
+          "calls": 1000,
+          "self_seconds": 0.0035417,
+          "cumulative_seconds": 0.0107256
+        },
+        {
+          "file": "raw_journal.py",
+          "line": 1929,
+          "function": "_stable_event_id",
+          "calls": 1000,
+          "self_seconds": 0.00098,
+          "cumulative_seconds": 0.0099886
+        },
+        {
+          "file": "dataclasses.py",
+          "line": 1540,
+          "function": "replace",
+          "calls": 1000,
+          "self_seconds": 0.0036214000000000003,
+          "cumulative_seconds": 0.0081039
+        },
+        {
+          "file": "raw_journal.py",
+          "line": 1911,
+          "function": "_canonical_bytes",
+          "calls": 1000,
+          "self_seconds": 0.0006994000000000001,
+          "cumulative_seconds": 0.0078251
+        },
+        {
+          "file": "__init__.py",
+          "line": 183,
+          "function": "dumps",
+          "calls": 1000,
+          "self_seconds": 0.0011421,
+          "cumulative_seconds": 0.0068868
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.repr>",
+          "calls": 1000,
+          "self_seconds": 0.0012279,
+          "cumulative_seconds": 0.005555200000000001
+        },
+        {
+          "file": "encoder.py",
+          "line": 183,
+          "function": "encode",
+          "calls": 1000,
+          "self_seconds": 0.0010227,
+          "cumulative_seconds": 0.0054742
+        },
+        {
+          "file": "safe_l2_fitter.py",
+          "line": 258,
+          "function": "_apply_delta",
+          "calls": 1000,
+          "self_seconds": 0.0018096000000000002,
+          "cumulative_seconds": 0.004620900000000001
+        },
+        {
+          "file": "dataclasses.py",
+          "line": 255,
+          "function": "wrapper",
+          "calls": 1500,
+          "self_seconds": 0.0015661000000000002,
+          "cumulative_seconds": 0.0043273
+        },
+        {
+          "file": "encoder.py",
+          "line": 205,
+          "function": "iterencode",
+          "calls": 1000,
+          "self_seconds": 0.0040471000000000005,
+          "cumulative_seconds": 0.0040471000000000005
+        },
+        {
+          "file": "l2_price_grid.py",
+          "line": 22,
+          "function": "key",
+          "calls": 1000,
+          "self_seconds": 0.0022253,
+          "cumulative_seconds": 0.0034612
+        }
+      ]
+    }
+  }
+}

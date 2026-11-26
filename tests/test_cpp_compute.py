@@ -18,6 +18,33 @@ def native_module():
     return pytest.importorskip("realtime.compute._native")
 
 
+def test_native_binary_reports_cpp20_compilation():
+    native = native_module()
+    assert native.CXX_STANDARD == 20
+    assert native.CXX_VERSION >= 202002
+
+
+@pytest.mark.parametrize('backend', ['auto', 'cpp'])
+@pytest.mark.parametrize('old_standard', [None, 17])
+def test_cpp17_or_unmarked_binary_is_rejected(backend, old_standard):
+    code = """
+import sys, types
+binary = types.ModuleType('realtime.compute._native')
+binary.ABI_REVISION = 1
+for name in ('build_price_book', 'top_price_levels', 'project_levels', 'reduce_rollup',
+             'encode_price_levels', 'normalize_quantity_levels'):
+    setattr(binary, name, lambda *args: None)
+if OLD_STANDARD is not None:
+    binary.CXX_STANDARD = OLD_STANDARD
+sys.modules['realtime.compute._native'] = binary
+import realtime.compute
+""".replace('OLD_STANDARD', repr(old_standard))
+    result = subprocess.run([sys.executable, '-c', code], env=dict(os.environ, DATA_PLATFORM_COMPUTE_BACKEND=backend),
+                            capture_output=True, text=True, timeout=20)
+    assert result.returncode != 0
+    assert 'C++20 compute backend is required' in result.stderr
+
+
 def test_native_price_keys_preserve_integers_and_python_numeric_equality():
     native = native_module()
     keys = [0, -0.0, 1, 1.0, -1.5, 2**53, 2**53+1, 2**63-1,
