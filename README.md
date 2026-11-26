@@ -192,3 +192,4 @@ QMT SDK 接入及历史采集、交付与导入流程遵循各模块的平台要
 - [测试与性能报告](docs/benchmarks/20261126_ACCEPTANCE.md)
 - [优化检查与执行优先级](docs/architecture/20261126_OPTIMIZATION_REVIEW.md)
 - [按优先级逐项检查结果](docs/architecture/20261126_PRIORITY_CHECK.md)
+- [后续完整实施方案](docs/architecture/20261126_IMPLEMENTATION_PLAN.md)
