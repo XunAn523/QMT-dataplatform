@@ -1,0 +1,18 @@
+{
+  "scope": "prioritized check only; business algorithms unchanged",
+  "status": "ACTION_REQUIRED",
+  "contract_tests": {
+    "passed": 148,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 36.288,
+    "platform": "Windows",
+    "compute_backend": "C++20"
+  },
+  "factor_audit_platform": "Windows",
+  "realtime_audit_platforms": [
+    "Windows",
+    "Ubuntu WSL2"
+  ],
+  "live_provider_or_database_access": false
+}

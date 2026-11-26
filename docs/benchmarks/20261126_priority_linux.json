@@ -1,0 +1,479 @@
+{
+  "schema": "optimization-priority-check.v1",
+  "scope": "OFFLINE_READ_ONLY_BUSINESS_ALGORITHMS",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "samples": 500,
+  "rounds": 3,
+  "p1": null,
+  "p2_l1": {
+    "status": "CONFIRMED",
+    "result": {
+      "sent": [
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "60m"
+      ],
+      "suppressed": [],
+      "errors": [],
+      "persistence_queued": true
+    },
+    "history_rollups": 4,
+    "emission_rollups": 4,
+    "bar_validation_calls": 220,
+    "distinct_minute_labels": 60,
+    "maximum_checks_of_one_minute": 8,
+    "cache_metrics": {
+      "rows": 59,
+      "bytes": 31978,
+      "dirty": 0,
+      "fetch_completed": 0,
+      "fetch_failed": 0,
+      "fetch_work": {
+        "count": 0,
+        "total_ns": 0,
+        "max_ns": 0,
+        "scope": "async_operation_including_decode",
+        "failures": 0
+      }
+    }
+  },
+  "p2_identity": {
+    "path": "PartitionWorker (separate from split-runtime L2Lane)",
+    "worker_id_calls": 1,
+    "fitter_id_calls": 1,
+    "computed_ids_equal": true,
+    "status": "CONFIRMED"
+  },
+  "p2_l2": {
+    "comparisons": [
+      {
+        "depth_per_side": 10,
+        "payload_match": true,
+        "python_p50_ns": 39148.0,
+        "cpp_p50_ns": 35887.5,
+        "native_calls_per_snapshot": {
+          "top_price_levels": 2,
+          "project_levels": 1
+        }
+      },
+      {
+        "depth_per_side": 16,
+        "payload_match": true,
+        "python_p50_ns": 42534.0,
+        "cpp_p50_ns": 40126.5,
+        "native_calls_per_snapshot": {
+          "normalize_quantity_levels": 2,
+          "top_price_levels": 2,
+          "project_levels": 1
+        }
+      },
+      {
+        "depth_per_side": 64,
+        "payload_match": true,
+        "python_p50_ns": 88887.5,
+        "cpp_p50_ns": 79634.0,
+        "native_calls_per_snapshot": {
+          "normalize_quantity_levels": 2,
+          "build_price_book": 2,
+          "top_price_levels": 2,
+          "project_levels": 1
+        }
+      },
+      {
+        "depth_per_side": 1000,
+        "payload_match": true,
+        "python_p50_ns": 955747.5,
+        "cpp_p50_ns": 824043.5,
+        "native_calls_per_snapshot": {
+          "normalize_quantity_levels": 2,
+          "build_price_book": 2,
+          "top_price_levels": 2,
+          "project_levels": 1
+        }
+      }
+    ],
+    "raw_backends": {
+      "python": {
+        "backend": {
+          "requested": "python",
+          "active": "python",
+          "abi_revision": null,
+          "cxx_standard": null,
+          "cxx_version": null
+        },
+        "policy_schema": "l2-book-policy.v2",
+        "policy_sha256": "27aa2c1cf00c9ece3f03e8591691ed1ea208528697aef78c1cefb9b40dc50d35",
+        "price_grid_configured": false,
+        "quantity_scale": 100,
+        "working_increments": false,
+        "cases": [
+          {
+            "depth_per_side": 10,
+            "native_calls_per_snapshot": {},
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 39485.5,
+                  "p95_ns": 95093,
+                  "p99_ns": 163290,
+                  "max_ns": 300884,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 39148.0,
+                  "p95_ns": 75248,
+                  "p99_ns": 143954,
+                  "max_ns": 462953,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 36953.0,
+                  "p95_ns": 56214,
+                  "p99_ns": 159110,
+                  "max_ns": 414371,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          },
+          {
+            "depth_per_side": 16,
+            "native_calls_per_snapshot": {},
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 42534.0,
+                  "p95_ns": 63049,
+                  "p99_ns": 126934,
+                  "max_ns": 337736,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 44910.5,
+                  "p95_ns": 95087,
+                  "p99_ns": 176915,
+                  "max_ns": 449935,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 42476.5,
+                  "p95_ns": 62010,
+                  "p99_ns": 88074,
+                  "max_ns": 499883,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          },
+          {
+            "depth_per_side": 64,
+            "native_calls_per_snapshot": {},
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 88887.5,
+                  "p95_ns": 142773,
+                  "p99_ns": 275594,
+                  "max_ns": 727613,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 93382.5,
+                  "p95_ns": 183909,
+                  "p99_ns": 333024,
+                  "max_ns": 836162,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 85967.0,
+                  "p95_ns": 111278,
+                  "p99_ns": 163043,
+                  "max_ns": 317825,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          },
+          {
+            "depth_per_side": 1000,
+            "native_calls_per_snapshot": {},
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 950421.5,
+                  "p95_ns": 1471203,
+                  "p99_ns": 1861545,
+                  "max_ns": 2703216,
+                  "ge_1ms": 172,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 955747.5,
+                  "p95_ns": 1329299,
+                  "p99_ns": 1819189,
+                  "max_ns": 3861879,
+                  "ge_1ms": 178,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 969486.5,
+                  "p95_ns": 1399436,
+                  "p99_ns": 1682680,
+                  "max_ns": 2192869,
+                  "ge_1ms": 197,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          }
+        ],
+        "synthetic": true,
+        "quote_processing_only": true
+      },
+      "cpp": {
+        "backend": {
+          "requested": "cpp",
+          "active": "cpp",
+          "abi_revision": 1,
+          "cxx_standard": 20,
+          "cxx_version": 202002
+        },
+        "policy_schema": "l2-book-policy.v2",
+        "policy_sha256": "27aa2c1cf00c9ece3f03e8591691ed1ea208528697aef78c1cefb9b40dc50d35",
+        "price_grid_configured": false,
+        "quantity_scale": 100,
+        "working_increments": false,
+        "cases": [
+          {
+            "depth_per_side": 10,
+            "native_calls_per_snapshot": {
+              "top_price_levels": 2,
+              "project_levels": 1
+            },
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 35887.5,
+                  "p95_ns": 67182,
+                  "p99_ns": 137675,
+                  "max_ns": 371724,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 36809.0,
+                  "p95_ns": 52359,
+                  "p99_ns": 98127,
+                  "max_ns": 261474,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 35635.5,
+                  "p95_ns": 53157,
+                  "p99_ns": 143250,
+                  "max_ns": 179052,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          },
+          {
+            "depth_per_side": 16,
+            "native_calls_per_snapshot": {
+              "normalize_quantity_levels": 2,
+              "top_price_levels": 2,
+              "project_levels": 1
+            },
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 41400.0,
+                  "p95_ns": 71327,
+                  "p99_ns": 147662,
+                  "max_ns": 287143,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 40126.5,
+                  "p95_ns": 61411,
+                  "p99_ns": 103896,
+                  "max_ns": 534711,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 38907.5,
+                  "p95_ns": 50813,
+                  "p99_ns": 58740,
+                  "max_ns": 144853,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          },
+          {
+            "depth_per_side": 64,
+            "native_calls_per_snapshot": {
+              "normalize_quantity_levels": 2,
+              "build_price_book": 2,
+              "top_price_levels": 2,
+              "project_levels": 1
+            },
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 79634.0,
+                  "p95_ns": 129613,
+                  "p99_ns": 267054,
+                  "max_ns": 583959,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 79304.0,
+                  "p95_ns": 134029,
+                  "p99_ns": 248388,
+                  "max_ns": 1174098,
+                  "ge_1ms": 1,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 79980.0,
+                  "p95_ns": 108604,
+                  "p99_ns": 190511,
+                  "max_ns": 324951,
+                  "ge_1ms": 0,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          },
+          {
+            "depth_per_side": 1000,
+            "native_calls_per_snapshot": {
+              "normalize_quantity_levels": 2,
+              "build_price_book": 2,
+              "top_price_levels": 2,
+              "project_levels": 1
+            },
+            "rounds": [
+              {
+                "latency": {
+                  "p50_ns": 824043.5,
+                  "p95_ns": 1197882,
+                  "p99_ns": 1488324,
+                  "max_ns": 1979393,
+                  "ge_1ms": 62,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 810646.0,
+                  "p95_ns": 1124379,
+                  "p99_ns": 1752357,
+                  "max_ns": 2462559,
+                  "ge_1ms": 59,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              },
+              {
+                "latency": {
+                  "p50_ns": 836710.0,
+                  "p95_ns": 1270633,
+                  "p99_ns": 1977284,
+                  "max_ns": 3110262,
+                  "ge_1ms": 101,
+                  "samples": 500
+                },
+                "output_sha256": "4180f81205f07e895504ebcd9bacc1457bb638c009af98fe8d8ca2d5fa65d6ed"
+              }
+            ]
+          }
+        ],
+        "synthetic": true,
+        "quote_processing_only": true
+      }
+    },
+    "interpretation": "v2/no-grid fixture from repository example; not a live deployment measurement"
+  },
+  "overall": "ACTION_REQUIRED",
+  "source_sha256": {
+    "quant/factor_platform/compute.py": "2f9d66476d8e6e50e69752e96ea61923466369d0152bfef19e3af2476b564865",
+    "realtime/intraday_quote_bars/rollup.py": "f0d946b2c300cf9f20114d36bc1f287939fbc4ffcdffd2abbc80196ccd69876a",
+    "realtime/intraday_quote_bars/l1_committed_history.py": "2e04b026747d4d99878d2ec37e9e935c03cf21988777e2d373625274ccb2e55a",
+    "realtime/intraday_quote_bars/emit_coordinator.py": "8eca2aef90dc674b6c75c7389b18a4a5444b2a7bb7257e99173b5173ff4db47d",
+    "realtime/split_runtime/l1_history.py": "e3312174aa463e5a7392f354aa10740646047e765b8f26b93b108b329e146936",
+    "realtime/split_runtime/l2_quantity.py": "a0d63461d2de9dd91e338e8ffad93e2112d852990413d7983884e145f3215393",
+    "realtime/split_runtime/l2_price_grid.py": "af5253ded90efd90236b34d04aa77d0921ed04b4da1a07bbd13d170ee82ee77a",
+    "native/compute.cpp": "4c895ad460709c70c5f68923175793d39eb81fc0c2171270b7ab32bccbc96fdb",
+    "deploy/realtime/linux/l2-book-policy.user-approved-20261107.example.json": "b1243272e2b8173e7d67e359a84e039b1e3910d8151ed3b7fb2bae56e2b82e05",
+    "scripts/verify/check_optimization_priorities.py": "8aeddd8f32ecf5211a7bcd344b79c5ef396c9659d696f196488d19506d22b9e6"
+  }
+}
