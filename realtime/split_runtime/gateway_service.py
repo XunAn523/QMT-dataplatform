@@ -17,9 +17,10 @@ from realtime.split_runtime.protocol import MINUTE, bar_document, day_of, labels
 from realtime.ws_gateway.security import TrustedIntranetIdentityProvider
 
 
-def restore_bars(config, backend, day, symbol, period, limit, *, deadline=None):
+def restore_bars(config, backend, day, symbol, period, limit, *, deadline=None, clock=None):
     deadline = time.monotonic() + 5 if deadline is None else deadline
-    available = tuple(label for label in labels(day) if label + 3_000_000_000 <= time.time_ns())
+    observed = (clock or time.time_ns)()
+    available = tuple(label for label in labels(day) if label + 3_000_000_000 <= observed)
     rows = []
     # At most 241 current-day minute labels for one stock; no historical scan.
     for offset in range(0, len(available), 60):

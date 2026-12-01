@@ -1,0 +1,21 @@
+{
+  "artifacts": [
+    {
+      "path": "t06.txt",
+      "sha256": "dda4e4a8c50bffcefa1b9cef07bc0b7791b90a218eaf821c1a0066fcd4b59268"
+    },
+    {
+      "path": "t06.junit.xml",
+      "sha256": "253907068c8675b12fbe33f0032bbe36a5f0783aa8475bbc57899749fca9c9f3"
+    }
+  ],
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 4
+  },
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+  "status": "PASS"
+}

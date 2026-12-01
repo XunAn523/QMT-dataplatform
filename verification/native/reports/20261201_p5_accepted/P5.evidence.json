@@ -1,0 +1,86 @@
+{
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "cases": [
+    {
+      "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+      "id": "integrated_t06",
+      "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+      "report": "integrated_t06",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+      "id": "inventory",
+      "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+      "report": "inventory",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+      "id": "consumer_regression",
+      "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+      "report": "consumer_regression",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+      "id": "p4_storage_regression",
+      "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+      "report": "p4_storage_regression",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+      "id": "p2_p3_differential",
+      "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+      "report": "p2_p3_differential",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+      "id": "native_contracts",
+      "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+      "report": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+      "id": "address_sanitizer",
+      "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+      "report": "address_sanitizer",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "address_sanitizer": {
+      "path": "address_sanitizer.json",
+      "sha256": "4fe75b590a7e206d449058d89daf9fef414f6e90213a852dae0d6fbe18c21783"
+    },
+    "consumer_regression": {
+      "path": "consumer_regression.json",
+      "sha256": "906929e5260a273bbd98c11fb858f42b028afcfbf0bccaf429beb2f189a64174"
+    },
+    "integrated_t06": {
+      "path": "integrated_t06.json",
+      "sha256": "12cd948439880a564d1231e47f522f249ed7537d10f93fec2e4a721a8e92b38e"
+    },
+    "inventory": {
+      "path": "inventory.json",
+      "sha256": "7a27d46f6b71e0f61a8c5adfb092af64b925a44537eb4ca738b1878f42d9364c"
+    },
+    "native_contracts": {
+      "path": "native_contracts.json",
+      "sha256": "ef7a952f60dc1ab6a39c5eab3883966df750f2b72ccb000b844ad9989936c75f"
+    },
+    "p2_p3_differential": {
+      "path": "p2_p3_differential.json",
+      "sha256": "9dbe024844968b9731844be77c62293af340caf0a0cca7fa9b3035aecc8d2344"
+    },
+    "p4_storage_regression": {
+      "path": "p4_storage_regression.json",
+      "sha256": "a56fdab369b263bbfe9a0d18f11edc0164c3be4f7417dded8d2fa346379eb761"
+    }
+  },
+  "plan_sha256": "22accceeac9b795b6a2873b4fdf589bd75095f27c6664824cf672f6aef660dbd",
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3"
+}

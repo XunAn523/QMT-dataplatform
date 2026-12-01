@@ -1,0 +1,138 @@
+"""Validated profile for one application owner and loopback endpoints."""
+
+import hashlib
+import json
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from realtime.intraday_quote_bars.clickhouse_schema import validate_database
+from realtime.intraday_quote_bars.qmt_l1_units import validate_l1_unit_contract
+from realtime.streaming.trading_calendar import china_a_share_calendar, load_trading_calendar_manifest
+
+
+def pairs(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("duplicate JSON field")
+        result[key] = value
+    return result
+
+
+def sha_file(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def exact(value, names):
+    if not isinstance(value, dict) or value.keys() != set(names.split()):
+        raise ValueError("unexpected or missing profile field")
+
+
+def symbols(values, maximum):
+    if (not isinstance(values, list) or not 1 <= len(values) <= maximum
+            or not all(isinstance(s, str) and re.fullmatch(r"[0-9]{6}\.(SH|SZ|BJ)", s) for s in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("invalid symbol scope")
+    return tuple(values)
+
+
+def bounded(value, lo, hi):
+    if type(value) is not int or not lo <= value <= hi:
+        raise ValueError("integer outside configured bounds")
+    return value
+
+
+def local_endpoint(value):
+    if re.fullmatch(r"tcp://127\.0\.0\.1:[1-9][0-9]{0,4}", value):
+        bounded(int(value.rsplit(":", 1)[1]), 1024, 65535)
+        return
+    if value.startswith("ipc://") and Path(value[6:]).is_absolute() and len(value) <= 150:
+        return
+    raise ValueError("owner endpoints must use loopback TCP or local absolute IPC")
+
+
+def load(path):
+    path = Path(path).resolve()
+    with path.open("rb") as reader:
+        data = reader.read(256 * 1024 + 1)
+    if len(data) > 256 * 1024:
+        raise ValueError("profile too large")
+    cfg = json.loads(data, object_pairs_hook=pairs)
+    exact(cfg, "schema root native_bin port max_connections queue_capacity l1_symbols l2_symbols "
+          "unit_contract auction_policy auction_confirmed baseline_zero_verified cross_session_verified "
+          "clickhouse l2_policy source")
+    if cfg["schema"] != "qmt.standalone.v1":
+        raise ValueError("unsupported standalone profile")
+    cfg["l1_symbols"] = symbols(cfg["l1_symbols"], 4096)
+    cfg["l2_symbols"] = symbols(cfg["l2_symbols"], 10000)
+    for key, limits in {"port": (0, 65535), "max_connections": (1, 50),
+                        "queue_capacity": (1, 4096)}.items():
+        bounded(cfg[key], *limits)
+    validate_l1_unit_contract(cfg["unit_contract"])
+    for key in ("auction_confirmed", "baseline_zero_verified", "cross_session_verified"):
+        if type(cfg[key]) is not bool:
+            raise ValueError("evidence switches must be boolean")
+    from realtime.intraday_quote_bars.qmt_observed_auction import POLICY
+    if cfg["auction_policy"] not in ("legacy", POLICY):
+        raise ValueError("unsupported auction policy")
+    cfg["root"] = (path.parent / cfg["root"]).resolve()
+    if cfg["root"].name != "qmt-standalone" or cfg["root"].is_symlink():
+        raise ValueError("dedicated qmt-standalone root required")
+    cfg["native_bin"] = (path.parent / cfg["native_bin"]).resolve()
+    if cfg["l2_policy"] is not None:
+        exact(cfg["l2_policy"], "path sha256")
+        policy = cfg["l2_policy"]
+        policy["path"] = (path.parent / policy["path"]).resolve()
+    clickhouse = cfg["clickhouse"]
+    exact(clickhouse, "url database")
+    address = urlsplit(clickhouse["url"])
+    if (address.scheme not in {"http", "https"} or address.hostname != "127.0.0.1"
+            or address.username or address.password or address.query or address.fragment
+            or address.path not in {"", "/"}):
+        raise ValueError("dedicated local ClickHouse endpoint required")
+    bounded(address.port, 1024, 65535)
+    validate_database(clickhouse["database"])
+    source = cfg["source"]
+    if source.get("kind") == "replay":
+        exact(source, "kind path sha256 day")
+        if date.fromisoformat(source["day"]).isoformat() != source["day"]:
+            raise ValueError("canonical replay date required")
+        source["path"] = (path.parent / source["path"]).resolve()
+        if sha_file(source["path"]) != source["sha256"]:
+            raise ValueError("replay input hash mismatch")
+        if "_it_" not in clickhouse["database"]:
+            raise ValueError("replay requires an isolated ClickHouse test namespace")
+        cfg["calendar"] = china_a_share_calendar()
+    elif source.get("kind") == "owner":
+        exact(source, "kind raw control manifest manifest_sha256 calendar calendar_sha256 market_key")
+        local_endpoint(source["raw"])
+        local_endpoint(source["control"])
+        if source["raw"] == source["control"]:
+            raise ValueError("source endpoints must differ")
+        for key in ("manifest", "calendar"):
+            source[key] = (path.parent / source[key]).resolve()
+        if sha_file(source["manifest"]) != source["manifest_sha256"]:
+            raise ValueError("source manifest checksum mismatch")
+        from realtime.poller_owner.replay_callback_adapter import load_subscription_parity_manifest
+        manifest = load_subscription_parity_manifest(source["manifest"])
+        target = {row["lane"]: set(row["symbols"]) for row in manifest["subscriptions"]}
+        if target != dict(l1tick=set(cfg["l1_symbols"]), **{
+            lane: set(cfg["l2_symbols"]) for lane in ("l2quote", "l2order", "l2transaction")
+        }):
+            raise ValueError("SDK subscription scope differs from the approved manifest")
+        cfg["calendar"] = load_trading_calendar_manifest(
+            source["calendar"], expected_market_key=source["market_key"],
+            expected_manifest_sha256=source["calendar_sha256"])
+        if not cfg["calendar"].approved_for_production:
+            raise ValueError("owner mode requires an approved calendar")
+    else:
+        raise ValueError("choose replay or existing SDK owner")
+    return cfg
+
+
+def native_binary(cfg, name):
+    import os
+    return cfg["native_bin"] / (name + (".exe" if os.name == "nt" else ""))

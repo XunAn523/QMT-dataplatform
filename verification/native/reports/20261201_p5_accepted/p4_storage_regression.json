@@ -1,0 +1,21 @@
+{
+  "artifacts": [
+    {
+      "path": "p4.txt",
+      "sha256": "dfaa53a0f5c0f0cd8253d84bdf804e31e79f487ed05d5049887ef4af5f0de326"
+    },
+    {
+      "path": "p4.junit.xml",
+      "sha256": "9830e17254fb7116b68cf6a9d8161a5274a4a8b7b54ddd4859356dc83c3f4bff"
+    }
+  ],
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 20
+  },
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+  "status": "PASS"
+}

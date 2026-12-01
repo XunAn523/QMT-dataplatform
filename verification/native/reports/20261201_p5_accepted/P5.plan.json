@@ -1,0 +1,25 @@
+{
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+  "required_cases": [
+    "integrated_t06",
+    "inventory",
+    "consumer_regression",
+    "p4_storage_regression",
+    "p2_p3_differential",
+    "native_contracts",
+    "address_sanitizer"
+  ],
+  "required_evidence": [
+    "integrated_t06",
+    "inventory",
+    "consumer_regression",
+    "p4_storage_regression",
+    "p2_p3_differential",
+    "native_contracts",
+    "address_sanitizer"
+  ],
+  "schema": "qmt.acceptance-plan.v1",
+  "scope": "repository_development_windows_standalone_recorded_owner_http_websocket_clickhouse",
+  "stage": "P5"
+}

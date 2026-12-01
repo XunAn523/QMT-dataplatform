@@ -100,7 +100,7 @@ def build_wal_minute(*, wal, symbol: str, minute: int, baseline: MinuteFact | No
                      coverage_verified: bool, cumulative_verified: bool, unit_contract: str,
                      cross_session_baseline_verified: bool = False, revision: int = 1,
                      recover_no_update: bool = False, include_midday_tail: bool = False,
-                     carry_forward_empty: bool = False) -> BuiltWalMinute:
+                     carry_forward_empty: bool = False, kernel=None) -> BuiltWalMinute:
     if (not callable(getattr(wal, 'snapshot', None)) or not isinstance(symbol, str) or not symbol
             or type(minute) is not int or minute <= 0 or not isinstance(coverage_verified, bool)
             or not isinstance(cumulative_verified, bool) or not isinstance(cross_session_baseline_verified, bool)
@@ -132,7 +132,8 @@ def build_wal_minute(*, wal, symbol: str, minute: int, baseline: MinuteFact | No
         if tail_records:
             facts = facts + tail_facts
             midday_snapshot = minute + 1, tail_hash
-    result = build_snapshot_minute(symbol=symbol, trading_date=local_end.date().isoformat(),
+    minute_builder = build_snapshot_minute if kernel is None else kernel.minute
+    result = minute_builder(symbol=symbol, trading_date=local_end.date().isoformat(),
         start_ns=start, end_ns=end, facts=facts, baseline=baseline, coverage_complete=coverage_verified,
         unit_contract=unit_contract if cumulative_verified else 'UNVERIFIED',
         include_closing_instant=(local_end.hour, local_end.minute) == (15, 0),
@@ -140,7 +141,8 @@ def build_wal_minute(*, wal, symbol: str, minute: int, baseline: MinuteFact | No
         include_midday_tail=include_midday_tail)
     if (carry_forward_empty and result.bar is None and result.reasons==('NO_L1_FACTS',)
             and cumulative_verified and unit_contract.strip().upper()!='UNVERIFIED'):
-        prices=carry_forward_prices(baseline=baseline,symbol=symbol,start_ns=start,end_ns=end,generation=wal.source_identity[1])
+        carry = carry_forward_prices if kernel is None else kernel.carry_prices
+        prices=carry(baseline=baseline,symbol=symbol,start_ns=start,end_ns=end,generation=wal.source_identity[1])
         if prices is not None:
             filled=MinuteBar(symbol=symbol,trading_date=local_end.date().isoformat(),label_ns=end,
                 generation=wal.source_identity[1],open=prices[0],high=prices[1],low=prices[2],close=prices[3],
@@ -155,7 +157,8 @@ def build_wal_minute(*, wal, symbol: str, minute: int, baseline: MinuteFact | No
             following_records, _ = wal.snapshot(symbol, minute + 1)
             following_facts = tuple(project_l1_snapshot(decode_buffered_l1(record,unit_contract=projection),unit_contract=projection).fact for record in following_records)
         following = min(following_facts, key=lambda item: item.sequence) if following_facts else None
-        checks = _no_update_checks(symbol=symbol, baseline=baseline, following=following,
+        check = _no_update_checks if kernel is None else kernel.no_update
+        checks = check(symbol=symbol, baseline=baseline, following=following,
             start=start, end=end, generation=wal.source_identity[1])
         disabled = tuple(reason for reason, passed in (
             ('RECOVERY_NOT_AUTHORIZED', recover_no_update),

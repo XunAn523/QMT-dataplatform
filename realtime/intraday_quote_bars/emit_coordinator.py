@@ -19,7 +19,8 @@ class EmissionResult:
     persistence_queued: bool
 
 
-def emit_minute(*, current: MinuteBar, periods: tuple[int, ...], gate, history, send, persist) -> EmissionResult:
+def emit_minute(*, current: MinuteBar, periods: tuple[int, ...], gate, history, send, persist,
+                rollup=build_rollup) -> EmissionResult:
     if not isinstance(current, MinuteBar) or not isinstance(periods, tuple):
         raise ValueError('invalid minute emission arguments')
     if len(set(periods)) != len(periods) or any(type(p) is not int or p not in {5, 15, 30, 60} for p in periods):
@@ -88,7 +89,7 @@ def emit_minute(*, current: MinuteBar, periods: tuple[int, ...], gate, history, 
                     from realtime.intraday_quote_bars.l1_committed_history import HistoryUnavailable
                     raise HistoryUnavailable('current minute partial', code='CURRENT_PARTIAL')
                 prior = history(period=period, current=current)
-                value = build_rollup(start_ns=start, period_minutes=period, history=prior,
+                value = rollup(start_ns=start, period_minutes=period, history=prior,
                                      current=current,
                                      include_opening_auction=(start_local.hour, start_local.minute) == (9, 30))
             except Exception as error:

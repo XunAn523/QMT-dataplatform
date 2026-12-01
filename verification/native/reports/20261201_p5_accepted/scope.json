@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "integrated_t06",
+    "inventory",
+    "consumer_regression",
+    "p4_storage_regression",
+    "p2_p3_differential",
+    "native_contracts",
+    "address_sanitizer"
+  ],
+  "consumer_tests": [
+    "realtime/tests/runtime/test_split_runtime_gateway.py",
+    "realtime/tests/runtime/test_l1_source_sealing.py",
+    "realtime/tests/runtime/test_l1_closing_finalization.py",
+    "realtime/tests/runtime/test_l1_wal_minute_commit.py",
+    "realtime/tests/runtime/test_l1_minute_commit.py",
+    "realtime/tests/runtime/test_qmt_l1_precise_units.py",
+    "realtime/tests/runtime/test_function_public_gateway.py",
+    "realtime/tests/runtime/test_original_public_gateway.py",
+    "realtime/tests/streaming/test_ws_gateway.py",
+    "realtime/tests/contract/test_full_legacy_app.py",
+    "realtime/tests/providers/test_qmt_normalizer.py",
+    "realtime/tests/contract/test_subscription_parity_manifest.py"
+  ],
+  "scope": "repository_development_windows_standalone_recorded_owner_http_websocket_clickhouse",
+  "source_mode": "pinned replay and binary owner fixture"
+}

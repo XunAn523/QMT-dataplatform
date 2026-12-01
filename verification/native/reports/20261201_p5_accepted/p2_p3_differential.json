@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "path": "p2.txt",
+      "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+    },
+    {
+      "path": "p3.txt",
+      "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+    }
+  ],
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "p2": {
+    "cases": 209,
+    "steps": 7572
+  },
+  "p3": {
+    "cases": 40,
+    "steps": 3659
+  },
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+  "status": "PASS"
+}

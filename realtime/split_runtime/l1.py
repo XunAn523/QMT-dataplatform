@@ -14,7 +14,7 @@ from realtime.intraday_quote_bars.l1_input_stage import decode_buffered_l1
 from realtime.intraday_quote_bars.l1_wal_minute_build import build_wal_minute
 from realtime.intraday_quote_bars.opening_auction import OpeningAuction
 from realtime.intraday_quote_bars.qmt_l1_projection import project_l1_snapshot
-from realtime.intraday_quote_bars.rollup import CARRY_FORWARD_POLICY
+from realtime.intraday_quote_bars.rollup import CARRY_FORWARD_POLICY, build_rollup
 from realtime.intraday_quote_bars.rollup import CARRY_FORWARD_SCOPE
 from realtime.intraday_quote_bars.snapshot_minute import MIDDAY_TAIL_NS, MinuteFact
 from realtime.intraday_quote_bars.two_minute_buffer import L1Fact, _fact_minute
@@ -49,13 +49,15 @@ class L1Lane:
     def __init__(self, *, day, symbols, wal, state, history, io, emit, incident, now_ns,
                  unit_contract='UNVERIFIED', auction_confirmed=False, baseline_zero_verified=False,
                  cross_session_verified=False, trading_day=True, publish_raw=True, can_persist=None,
-                 auction_policy='legacy', empty_minute_policy='proof_only', process_started_at_ns=None):
+                 auction_policy='legacy', empty_minute_policy='proof_only', process_started_at_ns=None,
+                 kernel=None):
         from realtime.intraday_quote_bars.qmt_observed_auction import POLICY, ObservedOpeningAuction
         if auction_policy not in ('legacy', POLICY):
             raise ValueError('unknown L1 auction policy')
         if auction_policy == POLICY and unit_contract not in QMT_L1_UNIT_CONTRACTS:
             raise ValueError('observed auction policy requires native QMT L1 contract')
         self.day, self.symbols, self.wal, self.state = day, tuple(symbols), wal, state
+        self.kernel = kernel
         if empty_minute_policy not in ('proof_only',CARRY_FORWARD_POLICY):
             raise ValueError('unknown empty-minute policy')
         self.empty_minute_policy=empty_minute_policy
@@ -448,13 +450,16 @@ class L1Lane:
         Long source stalls leave later empty decisions to bounded tick work;
         they must not discard already accepted, unbuilt source facts first.
         """
-        if self._watermark is None or new_minute <= self._watermark+1:
+        if self._watermark is None or new_minute <= self._watermark:
             return
         through=min((self._watermark+1)*MINUTE,(new_minute-1)*MINUTE)
         for symbol in self.symbols:
             for _ in range(2):
                 index=self.next[symbol]
                 if index>=len(self.ends) or self.ends[index]>through:break
+                if new_minute == self._watermark + 1 and self.ends[index] in (
+                        timestamp(self.day, 11, 30), timestamp(self.day, 15)):
+                    break  # The ordered worker owns the special tail fences.
                 self._finish(symbol,self.ends[index],source_now)
 
     def _recover_no_update_minute(self, symbol, clock_minute, now_ns):
@@ -554,10 +559,15 @@ class L1Lane:
                 self.state.put('baseline:' + symbol, last)
             from realtime.intraday_quote_bars.qmt_observed_auction import ObservedOpeningAuction
             confirmed = self.auction_confirmed or (self.auction_policy != 'legacy' and isinstance(builder, ObservedOpeningAuction))
-            bar = builder.finish(auction_price_confirmed=confirmed) if builder else None
+            if builder is not None and self.kernel is not None:
+                bar, native_reasons = self.kernel.auction(builder.checkpoint(), confirmed)
+            else:
+                bar = builder.finish(auction_price_confirmed=confirmed) if builder else None
+                native_reasons = None
             bar = replace(bar, revision=revision) if bar is not None else None
             snapshot = None
-            build_reasons = (getattr(builder,'final_reasons',tuple(sorted(builder.reasons)))
+            build_reasons = ((native_reasons if native_reasons is not None else
+                getattr(builder,'final_reasons',tuple(sorted(builder.reasons))))
                 if bar is not None else
                 ('AUCTION_UNVERIFIED',) if not confirmed else ('NO_AUCTION_PRICE_FACTS',))
         else:
@@ -579,7 +589,7 @@ class L1Lane:
                 unit_contract=self.unit_contract, cross_session_baseline_verified=cross_session_verified,
                 revision=revision, recover_no_update=recover_no_update,
                 include_midday_tail=end == timestamp(self.day, 11, 30),
-                carry_forward_empty=self.empty_minute_policy==CARRY_FORWARD_POLICY)
+                carry_forward_empty=self.empty_minute_policy==CARRY_FORWARD_POLICY,kernel=self.kernel)
             bar, snapshot = built.bar, built.input_sha256
             last_fact=built.last_fact
             build_reasons = built.reasons
@@ -633,7 +643,8 @@ class L1Lane:
                 for period in due_periods(end): prepare(period=period, current=bar)
             result = emit_minute(current=bar, periods=due_periods(end), gate=self.state,
                 history=self.history,
-                send=lambda period, item: self.emit('bars', bar_document(item, period)), persist=persist)
+                send=lambda period, item: self.emit('bars', bar_document(item, period)), persist=persist,
+                rollup=build_rollup if self.kernel is None else self.kernel.rollup)
             if result.errors:
                 dependencies = {}
                 diagnose = getattr(self.history, 'failure_evidence', None)

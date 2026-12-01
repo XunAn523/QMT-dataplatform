@@ -17,9 +17,16 @@ from realtime.split_runtime.infra import encode
 
 class SplitClickHouseBackend(ClickHouseMinuteBackend):
     RESPONSE_LIMIT = 262_144
+
+    def __init__(self, *, execution_seconds=1, **options):
+        if type(execution_seconds) is not int or not 1 <= execution_seconds <= 10:
+            raise ValueError('invalid bounded ClickHouse execution limit')
+        self.execution_seconds = execution_seconds
+        super().__init__(**options)
+
     def _query(self, sql, parameters=None):
         bounded = dict(parameters or {})
-        bounded.update(max_execution_time='1', queue_max_wait_ms='1000', async_insert='0',
+        bounded.update(max_execution_time=str(self.execution_seconds), queue_max_wait_ms='1000', async_insert='0',
                        wait_end_of_query='1', query_id='split-' + uuid4().hex)
         return super()._query(sql, bounded)
 
@@ -39,9 +46,10 @@ def unpack_bar(value):
 
 
 class RealtimeStorage:
-    def __init__(self, backend: ClickHouseMinuteBackend, fence):
+    def __init__(self, backend: ClickHouseMinuteBackend, fence, *, clock=None):
         self.backend, self.fence = backend, fence
         self.writer = MinuteCommitter(backend, fence=fence)
+        self.clock = clock if clock is not None else lambda: time.time_ns()
         self.exception_diagnostics=False
 
     def provision(self):
@@ -68,7 +76,7 @@ class RealtimeStorage:
 
     def write(self, key, value):
         if key.startswith('bar:'):
-            if time.time_ns() > value['expires_ns']:
+            if self.clock() > value['expires_ns']:
                 return 'EXPIRED'
             return self.writer.write(unpack_bar(value['bar']), session_id=value['session'],
                                      written_at_utc_ns=value['written_at'])

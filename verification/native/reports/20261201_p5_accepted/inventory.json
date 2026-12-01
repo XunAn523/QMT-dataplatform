@@ -1,0 +1,34 @@
+{
+  "artifacts": [
+    {
+      "path": "inventory.csv",
+      "sha256": "8bc8a84b508bba8e175e978ff8e1401cfc114f4fafdc13cb2147efe8c4deee30"
+    }
+  ],
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "counts": {
+    "legacy_mounted": 10,
+    "retained_external_entry": 832,
+    "retained_test": 18,
+    "standalone": 19
+  },
+  "http_paths": {
+    "legacy_mounted": 48,
+    "standalone": 12
+  },
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+  "status": "PASS",
+  "websockets": {
+    "/ws/bars": "standalone",
+    "/ws/dashboard": "legacy_mounted",
+    "/ws/factor": "legacy_mounted",
+    "/ws/intraday": "legacy_mounted",
+    "/ws/l2-book": "standalone",
+    "/ws/l2/book": "standalone",
+    "/ws/poller/l1/quote": "standalone",
+    "/ws/poller/l2/order": "standalone",
+    "/ws/poller/l2/quote": "standalone",
+    "/ws/poller/l2/transaction": "standalone",
+    "/ws/quote": "standalone"
+  }
+}

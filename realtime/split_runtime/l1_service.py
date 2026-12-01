@@ -29,7 +29,8 @@ from realtime.split_runtime.l1_source_clock import raw_source_time_ns
 
 class L1BarWorker:
     """Own every Bar SQLite handle and its lifecycle on this one thread."""
-    def __init__(self, config, owner, storage, incident, *, clean_session, offer_exception):
+    def __init__(self, config, owner, storage, incident, *, clean_session, offer_exception,
+                 wall_clock=None, kernel=None):
         self.config, self.owner, self.storage, self.incident = config, owner, storage, incident
         self.clean_session = clean_session
         self.offer_exception = offer_exception
@@ -37,7 +38,9 @@ class L1BarWorker:
         self.outgoing = BoundedFIFO(max_items=2048, max_bytes=8 * 1024 * 1024)
         self.loss_results = BoundedFIFO(max_items=128, max_bytes=128 * 1024)
         self._stop, self._lock = Event(), Lock()
-        self._started_at_ns = time.time_ns()
+        self.wall_clock = wall_clock if wall_clock is not None else lambda: time.time_ns()
+        self.kernel = kernel
+        self._started_at_ns = self.wall_clock()
         self._stop_checkpoint = {}
         self._view, self._gaps, self._failed = {}, {}, False
         self._unadmitted = self._aborted = 0
@@ -49,7 +52,7 @@ class L1BarWorker:
         self._publication_counts = {}
         from realtime.maintenance.preopen_reset import PreopenReset
         self.morning=PreopenReset('l1-worker',journal=owner.root/'preopen-reset-l1-worker.json')
-        self._cache_epoch=self.morning.cutoff(time.time_ns())
+        self._cache_epoch=self.morning.cutoff(self.wall_clock())
         self._publication_epochs={}
         self._resetting=False
         self._reset_join_failed=False
@@ -166,7 +169,7 @@ class L1BarWorker:
         accepted = self.outgoing.offer((stream, payload, receipt), size=len(encode(payload)) + 128)
         if not accepted:
             self.publication_attempted(receipt)
-            self.gap('L1_BAR_OUTPUT_QUEUE_OVERFLOW', time.time_ns(),
+            self.gap('L1_BAR_OUTPUT_QUEUE_OVERFLOW', self.wall_clock(),
                 dict(symbol=payload['symbol'], label_ns=payload['label_ns']), fatal=True)
         return accepted
 
@@ -244,8 +247,8 @@ class L1BarWorker:
                     self._aborted+=discarded['items']
                     self._processed_serial=self._accepted_serial
                     self._publication_pending.clear();self._publication_counts.clear();self._publication_epochs.clear()
-                result=clear_lane_cache(self.owner,time.time_ns(),writers_joined=True)
-                self.storage.clear_preopen(time.time_ns(),io_joined=True)
+                result=clear_lane_cache(self.owner,self.wall_clock(),writers_joined=True)
+                self.storage.clear_preopen(self.wall_clock(),io_joined=True)
                 import gc
                 result.update(discarded_input=discarded,collected_cycles=gc.collect())
                 return result
@@ -257,7 +260,7 @@ class L1BarWorker:
                     self._resetting=False;self._cache_epoch=cutoff
         try:
             while not self._stop.is_set() or self.incoming.metrics()['items']:
-                now = time.time_ns()
+                now = self.wall_clock()
                 self.morning.run(now,reset_preopen)
                 operational_day=day_of(now)
                 if (state is None and housekeeping_day!=operational_day
@@ -335,9 +338,19 @@ class L1BarWorker:
                             continue
                     identity = raw.source_session_id, raw.source_generation
                     if identity != epoch:
+                        previous_epoch = state.get('epoch')
+                        new_native_epoch = (self.kernel is not None and previous_epoch is not None and
+                            (previous_epoch['session'], previous_epoch['generation']) != identity)
+                        if new_native_epoch and identity[1] <= previous_epoch['generation']:
+                            raise ValueError('L1 source epoch regressed across restart')
                         if epoch is not None:
                             engine.gap(None, 'SOURCE_EPOCH_CHANGE', now)
                         close_epoch()
+                        if new_native_epoch:
+                            from realtime.split_runtime.l1_source_clock import STATE_KEY
+                            with state.batch_updates():
+                                for key in (STATE_KEY, 'l1-source-input-sequences', 'l1_close'):
+                                    state.put(key, None)
                         tag = sha256(encode(identity)).hexdigest()[:24]
                         loss = L1LossSpool(root=self.owner.root / ('l1-exception-spool-' + tag),
                             session_id=identity[0], generation=identity[1], fence=self.owner,
@@ -368,11 +381,13 @@ class L1BarWorker:
                             empty_minute_policy=CARRY_FORWARD_POLICY,
                             baseline_zero_verified=self.config['baseline_zero_verified'],
                             cross_session_verified=self.config['cross_session_verified'], publish_raw=False,
-                            can_persist=self.can_persist,
+                            can_persist=self.can_persist,kernel=self.kernel,
                             trading_day=self.config['calendar'].bucket(event_time_ns=timestamp(day, 9, 31), period_seconds=60) is not None)
                         if deferred_gap_ns is not None:
                             engine.gap(None, 'L1_STARTUP_INPUT_GAP', deferred_gap_ns)
                             deferred_gap_ns = None
+                        if new_native_epoch:
+                            engine.gap(None, 'SOURCE_EPOCH_CHANGE', now)
                         epoch = identity
                         midday_fence_drained = False
                         state.put('epoch', dict(session=identity[0], generation=identity[1]))
@@ -386,13 +401,13 @@ class L1BarWorker:
                             and raw_source_time_ns(entry[0]) is not None
                             and day_of(raw_source_time_ns(entry[0]))==day))
                     with state.batch_updates():
-                        engine.ingest_many(tuple((entry[0], entry[1]) for entry in group), time.time_ns(), clock=time.time_ns)
+                        engine.ingest_many(tuple((entry[0], entry[1]) for entry in group), self.wall_clock(), clock=self.wall_clock)
                     with self._lock: self._processed_serial = group[-1][2]
                     ingest_max = max(ingest_max, time.monotonic_ns() - started)
                 if engine is not None:
                     started = time.monotonic_ns()
                     with state.batch_updates():
-                        engine.tick(time.time_ns(), decide=not failed and not self.incoming.metrics()['items'],
+                        engine.tick(self.wall_clock(), decide=not failed and not self.incoming.metrics()['items'],
                             close_ready=self.closing_ready(day),
                             midday_ready=self.midday_ready(day))
                     if not failed and self.midday_ready(day):
@@ -465,7 +480,7 @@ class L1BarWorker:
                     drained = self._restart_drained(midday_drained=midday_fence_drained,
                         pending_losses=loss_pending)
                     if drained and loss is not None and loss.unsynced(limit=1):drained = False
-                    checkpoints = engine.prepare_stop(time.time_ns(), drained=drained)
+                    checkpoints = engine.prepare_stop(self.wall_clock(), drained=drained)
                     with self._lock:self._stop_checkpoint = checkpoints
                 except Exception as error: errors.append(type(error).__name__)
             try:

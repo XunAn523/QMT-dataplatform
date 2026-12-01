@@ -87,7 +87,7 @@ def scalar_trace_size(value):
 
 
 class GatewayPool:
-    def __init__(self, *, max_entries=4096, max_bytes=64 * 1024 * 1024):
+    def __init__(self, *, max_entries=4096, max_bytes=64 * 1024 * 1024, bar_ring=None):
         self.lock, self.values, self.version = Lock(), {}, 0
         self.max_entries, self.max_bytes = max_entries, max_bytes
         self.lanes = {}
@@ -104,6 +104,7 @@ class GatewayPool:
         self.active = 0
         self.pending = 0
         self.recovery_active = 0
+        self.bar_ring = bar_ring
         self.used_bytes=0
         self.wire_cache_bytes=0
         self._pool_epoch=0
@@ -184,6 +185,8 @@ class GatewayPool:
             item = (BookPublication(self.version, payload, body,getattr(previous,'ordinal',0)+1,self._pool_epoch,prepared,source_day) if stream == 'l2_book'
                     else (self.version, payload, body))
             self.values[key] = item
+            if stream == 'bars' and self.bar_ring is not None:
+                self.bar_ring.append(key, item)
             self.used_bytes=used+len(body)
             self.wire_cache_bytes=cached+added_cache
             if stream=='l2_book':
@@ -406,6 +409,8 @@ class GatewayPool:
             self._signal_book_unlocked()
 
     def _clear_l1_values_unlocked(self):
+        if self.bar_ring is not None:
+            self.bar_ring.clear()
         for key,item in tuple(self.values.items()):
             if key[0] in {'bars','l1_tick'}:
                 self.used_bytes-=len(item[2])
@@ -436,6 +441,8 @@ class GatewayPool:
             else:self._clear_l1_values_unlocked()
         self.l1_source_status=dict(incoming.snapshot(),publication_closed=closed,
             closing_phase=value.get('closing_phase','OPEN'),cleaned=cleaned)
+        if cleaned and not self._l1_cleaned:
+            self._clear_l1_values_unlocked()
         self._l1_cleaned=cleaned
         if incoming.day is not None:self._l1_data_day=incoming.day
         return True
@@ -502,6 +509,16 @@ class GatewayPool:
             return [(key, value) for key, value in self.values.items()
                     if key[0] == stream and key[1] in symbols and (stream != 'bars' or key[2] in periods)]
 
+    def bar_initial(self, symbols, periods):
+        with self.lock:
+            return (self.bar_ring.sequence,
+                    [(k, v) for k, v in self.values.items()
+                     if k[0] == 'bars' and k[1] in symbols and k[2] in periods])
+
+    def bar_after(self, sequence, symbols, periods):
+        with self.lock:
+            return self.bar_ring.after(sequence, symbols, periods)
+
     def clean(self, *, reason='CACHE_RESET'):
         with self.lock:
             self._l1_maintenance_day=(self.l1_source_status or {}).get('day') or self._l1_data_day
@@ -512,6 +529,8 @@ class GatewayPool:
             self._l2_cleaned=reason=='DAILY_CLEANUP'
             self.l2_source_clock=None
             self.values.clear()
+            if self.bar_ring is not None:
+                self.bar_ring.clear()
             self.used_bytes=0
             self.wire_cache_bytes=0
             self._pool_epoch+=1
@@ -523,7 +542,8 @@ class GatewayPool:
 
 
 def create_app(*, pool, l1_symbols, l2_symbols, identity_provider, clock=time.time_ns,
-               max_connections=50, send_timeout=2.0, restore=None, lifespan=None):
+               max_connections=50, send_timeout=2.0, restore=None, lifespan=None,
+               update_subscriptions=False):
     if identity_provider is None:
         raise ValueError('explicit gateway identity provider required')
     app = FastAPI(lifespan=lifespan)
@@ -760,6 +780,8 @@ def create_app(*, pool, l1_symbols, l2_symbols, identity_provider, clock=time.ti
                     await send(dict(event_type='unavailable', symbol=symbol, reason='NOT_SUBSCRIBED'))
                 seen, unavailable, heartbeat = {}, set(), time.monotonic()
                 seen_ordinal={}
+                ordered_bars = stream == 'bars' and pool.bar_ring is not None
+                bar_cursor, initial_bars = pool.bar_initial(valid, periods) if ordered_bars else (0, [])
                 loop_resumed=time.monotonic_ns()
                 watch=pool.watch_book(valid) if stream=='l2_book' else None
                 receive = asyncio.create_task(ws.receive())
@@ -770,12 +792,59 @@ def create_app(*, pool, l1_symbols, l2_symbols, identity_provider, clock=time.ti
                             message = receive.result()
                             if message['type'] == 'websocket.disconnect':
                                 break
-                            # URL is authoritative. Ignore application data; do not add SDK subscriptions.
                             receive = asyncio.create_task(ws.receive())
+                            if update_subscriptions and message.get('text') is not None:
+                                try:
+                                    text = message['text']
+                                    if len(text.encode()) > 8192:
+                                        raise ValueError('subscription update too large')
+                                    patch = json.loads(text)
+                                    op = patch.get('op')
+                                    if op not in ('subscribe', 'unsubscribe') or patch.get('source_id', 'qmt') != 'qmt':
+                                        raise ValueError('unknown subscription operation')
+                                    requested = patch['symbols']
+                                    if (not isinstance(requested, list) or not 1 <= len(requested) <= 100
+                                            or not all(isinstance(s, str) and s in allowed for s in requested)
+                                            or len(set(requested)) != len(requested)
+                                            or (principal.allowed_symbols is not None
+                                                and not set(requested) <= principal.allowed_symbols)):
+                                        raise ValueError('subscription update outside authorized scope')
+                                    updated = valid | set(requested) if op == 'subscribe' else valid - set(requested)
+                                    if len(updated) > 100:
+                                        raise ValueError('subscription exceeds limit')
+                                except (AttributeError, KeyError, ValueError):
+                                    await send(dict(event_type='control.error', reason='INVALID_SUBSCRIPTION'))
+                                    continue
+                                removed = valid - updated
+                                added = updated - valid
+                                valid = frozenset(updated)
+                                seen = {k: v for k, v in seen.items() if k[1] not in removed}
+                                seen_ordinal = {k: v for k, v in seen_ordinal.items() if k[1] not in removed}
+                                unavailable -= removed
+                                if ordered_bars:
+                                    _, latest = pool.bar_initial(added, periods)
+                                    initial_bars.extend(latest)
+                                if watch is not None:
+                                    pool.unwatch_book(watch)
+                                    watch = pool.watch_book(valid)
+                                await send(dict(event_type='control.subscribed' if op == 'subscribe' else 'control.unsubscribed',
+                                    source_id='qmt', stream='l2-book' if stream == 'l2_book' else stream,
+                                    symbols=sorted(valid), published_at_utc_ns=clock(),
+                                    payload=dict(symbols=sorted(valid), periods=list(periods)),
+                                    contract_revision='split-realtime.v1'))
                         now = clock()
                         session=pool.l1_session_state() if stream=='bars' else None
                         closed=stream=='l2_book' and pool.book_session_closed()
                         bar_values=pool.current(stream,valid,periods) if stream=='bars' else None
+                        if ordered_bars:
+                            bar_cursor, increment, overflow = pool.bar_after(bar_cursor, valid, periods)
+                            if overflow:
+                                await send(dict(event_type='control.error', reason='BAR_CLIENT_FELL_BEHIND'))
+                                await ws.close(code=1013)
+                                return
+                            if bars_closed_at_join or session['reason'] in ('SESSION_CLEANED', 'WAITING_SOURCE_TIME'):
+                                increment, initial_bars = [], []
+                            bar_values, initial_bars = initial_bars + increment, []
                         reason=(pool.book_session_reason() or 'NO_KNOWN_DATA') if stream=='l2_book' else 'SESSION_CLOSED'
                         if session is not None and session['reason'] is not None:
                             reason=session['reason']
@@ -805,7 +874,12 @@ def create_app(*, pool, l1_symbols, l2_symbols, identity_provider, clock=time.ti
                                 seen_ordinal[key]=(sent.epoch,sent.ordinal)
                                 version=sent[0]
                             else:
-                                await send(envelope(stream, payload, clock()),key=key,version=version,initial=key not in seen)
+                                if ordered_bars:
+                                    if seen.get(key, 0) >= version:
+                                        continue
+                                    await send(envelope(stream, payload, clock()))
+                                else:
+                                    await send(envelope(stream, payload, clock()),key=key,version=version,initial=key not in seen)
                             seen[key] = version
                             unavailable.discard(key[1])
                             if stream=='l2_book':

@@ -1,0 +1,29 @@
+{
+  "artifacts": [
+    {
+      "path": "asan_t06.txt",
+      "sha256": "a0824e9f9250a1b62e11376edff98a65e26e1cbd8c30b201805feb0aeefef925"
+    },
+    {
+      "path": "asan_t06.junit.xml",
+      "sha256": "140fe3f89508613de72f19872f914310ca843898f8b920289a797c17cd263f43"
+    },
+    {
+      "path": "asan_build.txt",
+      "sha256": "3db4863e42bf69f7f7b3c9ed465e8c7e3d7bcf4f0b3ec9512135b6c5d5fb4672"
+    },
+    {
+      "path": "asan_configure.txt",
+      "sha256": "27b3312f1753817fd1cea9309a60e54777ac7ff075f686f37586734889bb40b3"
+    }
+  ],
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 4
+  },
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+  "status": "PASS"
+}

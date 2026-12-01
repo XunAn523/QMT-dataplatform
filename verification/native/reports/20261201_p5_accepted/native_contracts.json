@@ -1,0 +1,21 @@
+{
+  "artifacts": [
+    {
+      "path": "ctest.txt",
+      "sha256": "47c07b9e7ffeed93f293873d474581feaaa3ab4bf2d03031bfc0c09ffaf58a5b"
+    },
+    {
+      "path": "ctest.junit.xml",
+      "sha256": "d2b32896013eeb99b8522ecf9f796429d6c4f9503470a225e0d3196e8890b3d4"
+    }
+  ],
+  "candidate_build": "d7fe497d0c39d15e687222266f0bf6494685cf9c11323d5cfbf6d0c096eeca65",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "profile_hash": "5301355585597c2088d94c056a0d1ea2852a6b1120710e6a40931e1c2700c4e3",
+  "status": "PASS"
+}

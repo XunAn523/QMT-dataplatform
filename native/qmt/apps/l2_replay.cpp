@@ -21,7 +21,8 @@ int main(int argc,char** argv) {
     if(argc==2&&std::string(argv[1])=="--version") {
         std::cout<<json{{"schema","qmt.l2.build.v1"},{"source_hash",QMT_SOURCE_HASH},{"compiler",QMT_COMPILER},{"baseline","9c3c6548c51f20b4a4bb97e730b0687c313955b2"},{"mode","offline_only"}}.dump()<<'\n';return 0;
     }
-    const bool archive_trace=argc==2&&std::string(argv[1])=="--fit-archive-trace";
+    const bool service_trace=argc==2&&std::string(argv[1])=="--fit-service-trace";
+    const bool archive_trace=service_trace||(argc==2&&std::string(argv[1])=="--fit-archive-trace");
     if(argc!=1&&!archive_trace) { std::cerr<<"unknown argument\n";return 2; }
     std::unique_ptr<Engine> engine;std::unique_ptr<Lane> lane;json configuration;std::string line;
     try {
@@ -58,13 +59,21 @@ int main(int argc,char** argv) {
                     else throw std::invalid_argument("unknown replay operation");
                 }
             } catch(const std::exception& e) { if(op=="configure"||op=="restart") throw;error=e.what(); }
-            json state=lane?wire::state(*lane):engine?wire::state(*engine):json::object();
+            json state;
+            if(service_trace) {
+                // Service archive evidence summarizes the step, rather than serializing
+                // every outstanding order in every symbol on every ingress.
+                state=lane?json{{"scope","lane_progress.v1"},{"source_progress",lane->source_progress()},
+                                {"closed",lane->unavailable()},{"cleaned",lane->cleaned()},
+                                {"live_books",lane->books().size()}}:json::object();
+            } else state=lane?wire::state(*lane):engine?wire::state(*engine):json::object();
             json response={{"result",value},{"public",public_value},{"error",error},{"state",std::move(state)}};
             if(archive_trace) {
                 response["fitted"]=json::array();
                 for(const auto& snapshot:fitted) response["fitted"].push_back(wire::snapshot(snapshot));
             }
             std::cout<<response.dump(-1,' ',true)<<'\n';
+            if(service_trace) std::cout.flush();
             if(!std::cout)throw std::runtime_error("output failed");
         }
         return 0;

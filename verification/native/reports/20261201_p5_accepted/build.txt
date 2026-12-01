@@ -1,0 +1,38 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  qmt_sqlite.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_sqlite.lib
+  qmt-core.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-core.exe
+  qmt_l2.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_l2.lib
+  qmt-l2-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-benchmark.exe
+  basearith.c
+  qmt-queue-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-queue-benchmark.exe
+  qmt-runtime-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-runtime-tests.exe
+  qmt-standalone-gateway.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-standalone-gateway.exe
+  constants.c
+  context.c
+  qmt-l2-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-tests.exe
+  qmt-l2-replay.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-replay.exe
+  convolute.c
+  qmt-l2-numeric-probe.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-numeric-probe.exe
+  crt.c
+  difradix2.c
+  fnt.c
+  fourstep.c
+  io.c
+  mpalloc.c
+  mpdecimal.c
+  mpsignal.c
+  numbertheory.c
+  sixstep.c
+  transpose.c
+  正在生成代码...
+  qmt_mpdec.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_mpdec.lib
+  minute.cpp
+  qmt_l1.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_l1.lib
+  l1_replay.cpp
+  l1_tests.cpp
+  l1_benchmark.cpp
+  qmt-l1-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l1-tests.exe
+  qmt-l1-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l1-benchmark.exe
+  qmt-l1-replay.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l1-replay.exe
