@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "path": "legacy.txt",
+      "sha256": "442ab8a2cd609e20c53145ac058a9184d3d5a72443b1becfa59f01f5ade399eb"
+    },
+    {
+      "path": "legacy.junit.xml",
+      "sha256": "d2b0118bad5753d20bfe8c5e2a1f6578a1fbb5a792c21f53651c85a4e13356e4"
+    }
+  ],
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 413
+  },
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "schema": "qmt.evidence.v1",
+  "scope": "frozen L1/L2 baseline; does not replace native comparison",
+  "status": "PASS"
+}

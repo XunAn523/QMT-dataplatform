@@ -1,0 +1,355 @@
+{
+  "cases": [
+    {
+      "input_sha256": "9688f19d0463d73b5e4b66319ee7dbbde6ea35e1dc1efe6df15a1d70044a6d30",
+      "name": "lossless_projection",
+      "rules": [
+        "L1-01",
+        "L1-02",
+        "L1-05"
+      ],
+      "steps": 96
+    },
+    {
+      "input_sha256": "ba632e2d4222b5a70e09698e79d0dba83e6ab5ba8707c6d22b17cc19a57ddc20",
+      "name": "decimal_contexts",
+      "rules": [
+        "L1-02"
+      ],
+      "steps": 2712
+    },
+    {
+      "input_sha256": "178865df2eaf6645135f5397cc399f89110951a1205c48f1be50b40e05bbb190",
+      "name": "public_decimal_serialization",
+      "rules": [
+        "L1-01",
+        "L1-02"
+      ],
+      "steps": 48
+    },
+    {
+      "input_sha256": "e8174dbe54dd4b8056c28b7da01ea3494c40d05d285cb6f1f31d3f2f88211c98",
+      "name": "minute_boundaries",
+      "rules": [
+        "L1-02",
+        "L1-04",
+        "L1-08",
+        "L1-12"
+      ],
+      "steps": 350
+    },
+    {
+      "input_sha256": "e03c470b1b99bb9023b5337f6eab18ca6c8d2adb3f79ff31b22958462ea239a9",
+      "name": "carry_and_adjacency",
+      "rules": [
+        "L1-07"
+      ],
+      "steps": 25
+    },
+    {
+      "input_sha256": "2c26fae98cc1743cf20695e5d7a1f10f33f882899a8ab3ef1febe99195cf4a96",
+      "name": "pm_counter_boundary",
+      "rules": [
+        "L1-08"
+      ],
+      "steps": 80
+    },
+    {
+      "input_sha256": "2cf2c6082403c70dd470e140f4ccd6be4ae897ff59d9a77a6bc5352a9f640945",
+      "name": "pm_zero_bridge",
+      "rules": [
+        "L1-08"
+      ],
+      "steps": 9
+    },
+    {
+      "input_sha256": "2e9208c3ad8fd24fe733d1284228ee053c0864bfe528345a2f2607bdd908dfe6",
+      "name": "lunch_restart_proof",
+      "rules": [
+        "L1-08"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "1d3c559c27fb268f908b984d00316c5fce6f5315a61259e58efde0cf98f803d4",
+      "name": "auction_False_normal",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "d8c8de2b9c2602029df868003f4d787af7406a176065c54ce2401ba0143b7eab",
+      "name": "auction_False_gap",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "096416cbc9a210947ba6f5989946e93415b9238f8ff3d97b041f5db82698bde0",
+      "name": "auction_False_reorder",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "6e2fe8be79f52b448b6582fe77c4fe0bd5fa4f29b830cb89449a6336903ab15a",
+      "name": "auction_False_regress",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "1d3c559c27fb268f908b984d00316c5fce6f5315a61259e58efde0cf98f803d4",
+      "name": "auction_False_zero",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "1d3c559c27fb268f908b984d00316c5fce6f5315a61259e58efde0cf98f803d4",
+      "name": "auction_False_reference",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "6f2998d5976730db2262c7e41a57d1a2d4c7bd304433a7476e3bf86cca473073",
+      "name": "auction_False_duplicate",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "dcaffc2c8d2299f6407c0ca38791768a05e047b7b197c7b0d1c6f4a23d589a88",
+      "name": "auction_False_empty",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 4
+    },
+    {
+      "input_sha256": "800cec6b5c75b2f23a9d2011eae8f3aad65f8e312ebc5be4f218fa685015cb9d",
+      "name": "auction_False_unconfirmed",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "4a3a110744537861b117b3cacf10b81a1653c88853ca4ea7940f12d653924e29",
+      "name": "corrupt_auction_checkpoint_False",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 23
+    },
+    {
+      "input_sha256": "73f3d435f9483654c01f9de49f18868c2f314cc0b0cb9330f58de97dcc2282f9",
+      "name": "auction_True_normal",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "5ddc5490435c9d9da4fdd94ab8ec3bba37cb9a7c3811b802804df40f9c305ca3",
+      "name": "auction_True_gap",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "d1b35551962017b89ca0582d5357152c3f333b9f3302abc21d2863c3596558bb",
+      "name": "auction_True_reorder",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "70053bbe1cc7ed33a2868357780ec828dda50dae17fd7d6fb5c63ce8f648f8bf",
+      "name": "auction_True_regress",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "0129b5e7bd41b8c15a36c6f4d83da9001341ce8d2e6a2ecee149305a19042b9d",
+      "name": "auction_True_zero",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "72385a706abcf1dc8a66c5b2c38288a7379ee06d0e5c2f70823d2d4f8af51408",
+      "name": "auction_True_reference",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 12
+    },
+    {
+      "input_sha256": "02168785a4406f904b83d5f025f9d028b1495ea3f22feed0bd9de692195777ed",
+      "name": "auction_True_duplicate",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 10
+    },
+    {
+      "input_sha256": "2e7ba60a85d532f4e7322c7ac3b63d341e2f3ee4cfe9d7faed8b581bf56309fa",
+      "name": "auction_True_empty",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 4
+    },
+    {
+      "input_sha256": "149942cd06b8f0d1d6f74ead7b97318598c717a9d99ae81564bcfcf059befc4c",
+      "name": "auction_True_unconfirmed",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 8
+    },
+    {
+      "input_sha256": "1e1927d0f0d96d14076381c778b07d2c6f17c4b12b7d58c311613fda9eb02b01",
+      "name": "corrupt_auction_checkpoint_True",
+      "rules": [
+        "L1-05"
+      ],
+      "steps": 43
+    },
+    {
+      "input_sha256": "ed37301ba4c874e27714aafbd23d1816ebd886fe8502c7775e3c8adf9d467bf7",
+      "name": "source_clock_restore",
+      "rules": [
+        "L1-03",
+        "L1-08",
+        "L1-12"
+      ],
+      "steps": 25
+    },
+    {
+      "input_sha256": "cbd7b62d9bf6bba7c953b642d38028dee8398893e30ae5ba419e5b11ead20177",
+      "name": "rollup_history",
+      "rules": [
+        "L1-05",
+        "L1-11"
+      ],
+      "steps": 64
+    },
+    {
+      "input_sha256": "8fa92b966c812b19ceb3c08f6b48799d62fcb6d5832432b0483f4c6f1148e6b5",
+      "name": "publication_success",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "eccf9782ed74c46d9b163e3c5b3b74caa1d8381befb3c24bbfdec608d54c8af5",
+      "name": "publication_gate_error",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "2a0d6b8e38ca2ecb499ac9cb92b1bce38ae860631492d03989441c2d2679a35b",
+      "name": "publication_send_reject",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "c110b07f9e40877e919896fa0b801b68c7ff5b1578e154f34bc6306e844923cd",
+      "name": "publication_send_throw",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "b2ec8af7eb02081829405ffc49cfeebba45f98de2fef5afd267c6be84c61b7e6",
+      "name": "publication_persist_reject",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "2b9bf890298c00fa85406308ae516d3ec768c78205162a87b1379b21f9793db8",
+      "name": "publication_persist_throw",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "44f195c1df3382a2493e25bb013fa8ac0d67d9f8373fec27f127e4969504b355",
+      "name": "publication_history_error",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "e76fd02226ac3f8e674e7dc4524187bbe36d57416459af4fa6d090cb6c1704af",
+      "name": "publication_missing",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "2b1d02c2c2f006befeb3b4fe1aaa540556123b5c8de13fae2d91463d3637845d",
+      "name": "publication_partial",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    },
+    {
+      "input_sha256": "9df2ec6b437b64a6d39b3c6e575826dc75cf516ba2dd0c6f999fe4f68de15a7b",
+      "name": "publication_units",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "steps": 2
+    }
+  ],
+  "scope": "component state, exact numeric/public contract and local durable I/O ports",
+  "seed": 20261201
+}

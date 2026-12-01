@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    {
+      "path": "performance.txt",
+      "sha256": "f91b975d94d52d291307b715b478a4fc3f2c44a22197291cbfd36c39a700fe72"
+    },
+    {
+      "path": "performance.json",
+      "sha256": "5005ef37615a4921d77d588624f5a905f13fe3128971a1f102e0192dcadf0ec0"
+    }
+  ],
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "schema": "qmt.evidence.v1",
+  "scope": "same-fact minute kernel; full-market performance remains UNVERIFIED",
+  "status": "PASS"
+}

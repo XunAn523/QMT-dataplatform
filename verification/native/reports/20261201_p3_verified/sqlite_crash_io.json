@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "path": "sqlite.txt",
+      "sha256": "300a980a140dbf94310d4c86279b01c4a1b97c53ff8b41188129ff19a25c9f86"
+    },
+    {
+      "path": "sqlite_result.json",
+      "sha256": "4b0747ef2201c2409d3e60820fcf8f8be8a3affa1ad31fd5033e9a85e1abc186"
+    }
+  ],
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "case_count": 25,
+  "process_crash_points": 17,
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

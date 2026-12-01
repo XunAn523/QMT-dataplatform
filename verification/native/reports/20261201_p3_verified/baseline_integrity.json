@@ -1,0 +1,25 @@
+{
+  "artifacts": [
+    {
+      "path": "build_identity.json",
+      "sha256": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929"
+    },
+    {
+      "path": "case_plan.json",
+      "sha256": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f"
+    },
+    {
+      "path": "../../baseline_manifest.json",
+      "sha256": "92c7d338046f93cbd0d948ef58aa14e207a4e52b867eed75e32c70d088f7e330"
+    },
+    {
+      "path": "../../../../native/qmt/p3.dependencies.json",
+      "sha256": "aa7c508f8855f9e9fbb6e1b57920ecdd8f365571171bbd27b90bd20641502525"
+    }
+  ],
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS",
+  "verification": "Frozen Git blobs and every pinned upstream source verified before execution"
+}

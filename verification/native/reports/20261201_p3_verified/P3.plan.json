@@ -1,0 +1,30 @@
+{
+  "baseline": "9c3c6548c51f20b4a4bb97e730b0687c313955b2",
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "required_cases": [
+    "baseline_integrity",
+    "exact_differential",
+    "sqlite_crash_io",
+    "native_contracts",
+    "adapter_boundaries",
+    "legacy_regression",
+    "p2_regression",
+    "address_sanitizer",
+    "performance_measurement"
+  ],
+  "required_evidence": [
+    "baseline_integrity",
+    "exact_differential",
+    "sqlite_crash_io",
+    "native_contracts",
+    "adapter_boundaries",
+    "legacy_regression",
+    "p2_regression",
+    "address_sanitizer",
+    "performance_measurement"
+  ],
+  "schema": "qmt.acceptance-plan.v1",
+  "scope": "repository_development_windows_L1_components_and_local_durable_ports",
+  "stage": "P3"
+}

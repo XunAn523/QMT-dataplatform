@@ -1,6 +1,8 @@
-# P0—P2 验收资产
+# P0—P3 验收资产
 
 P2 的独立 L2 原生验证入口见 [p2/README.md](p2/README.md)，最新开发验收见 [P2.result.json](reports/20261201_p2/P2.result.json)。下文保留 P0/P1 的复现流程与冻结资产说明；`rule_matrix.csv` 的原始状态是 P0 历史记录，P2 当前覆盖和状态以新验收包为准。
+
+P3 新增 L1 原生组件及本地持久端口，入口见 [p3/README.md](p3/README.md)，开发范围以 [P3.result.json](reports/20261201_p3_verified/P3.result.json) 和 [能力状态](reports/20261201_p3_verified/summary.json) 为准。完整原生 Lane、实际 SDK/ClickHouse/网关、目标机与全市场性能仍需后续集成和压力证据。
 
 按用户授权，本轮采用仓库默认配置完成开发前置验收。生产配置、全市场事实及控制轨迹、绝对性能目标和目标机实测缺失时，P0/P1 整阶段仍为 `UNVERIFIED`，不会自动签收生产能力。
 
@@ -10,8 +12,11 @@ P2 的独立 L2 原生验证入口见 [p2/README.md](p2/README.md)，最新开�
 
 ```powershell
 .\.venv\Scripts\python.exe verification/native/tools/bootstrap.py
+.\.venv\Scripts\python.exe verification/native/p3/dependencies.py --download
 .\.venv\Scripts\python.exe verification/native/tools/run_acceptance.py --output verification/native/reports/my_run --asan
 ```
+
+当前源码统一构建包含 P3，因此在新环境运行 P0/P1/P2 验收入口前，也需要准备上述 P3 依赖。旧阶段冻结报告和参考源码保持原样。
 
 不要在同一轮验收中编辑代码。工具冻结测试计划及构建身份，并在结束前再次校验源码和二进制。退出码：`0` 表示该命令声明的开发范围通过，`1` 表示失败，`2` 表示缺前提或身份不一致。`summary.json` 分开记录 developer、overall 和 production_release，开发通过不覆盖整体未知项。
 

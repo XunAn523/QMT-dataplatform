@@ -1,0 +1,50 @@
+{
+  "artifacts": [
+    {
+      "path": "asan_adapter.txt",
+      "sha256": "fa7844fc9712ddee96f1be527cd5c435c5aeea652a1c4cbb464a52be884251c4"
+    },
+    {
+      "path": "asan_build.txt",
+      "sha256": "09cf7cc35f43a08244af76fa02c7b906b95d8a4f19d6d0c267653f8a9afd45b8"
+    },
+    {
+      "path": "asan_configure.txt",
+      "sha256": "28423d67b0c75c7c70f858ec670bf7cc88bba8692c62b510aef601614ff3dbd6"
+    },
+    {
+      "path": "asan_differential.txt",
+      "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+    },
+    {
+      "path": "asan_native.txt",
+      "sha256": "822e6260bd7dde8b2ab6118b8574bf3a41bd041fb5bbf0fc3d806411386e7aab"
+    },
+    {
+      "path": "asan_sqlite.txt",
+      "sha256": "300a980a140dbf94310d4c86279b01c4a1b97c53ff8b41188129ff19a25c9f86"
+    },
+    {
+      "path": "asan_adapter.junit.xml",
+      "sha256": "33bcdf9615b6f9844e9bb603e0f51d0bd31feaf9a556e2a631a03508159d5e10"
+    },
+    {
+      "path": "asan_native.junit.xml",
+      "sha256": "399d19e406907811e71df56edd0b52e07bc04f190080621406873a30e0057406"
+    },
+    {
+      "path": "asan_sqlite_result.json",
+      "sha256": "4b0747ef2201c2409d3e60820fcf8f8be8a3affa1ad31fd5033e9a85e1abc186"
+    },
+    {
+      "path": "asan_differential/differential.json",
+      "sha256": "25d521a299fc9cd6b73ff5eb4bef435c4996a08e82a12ef06a9e0f56eaa75d3a"
+    }
+  ],
+  "binary_sha256": "416dc772de19b819aadb29f046e558c66c2c63df7640a7251dacbca6c6b1d3fd",
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "limitation": "ASan memory checking; no TSan/multi-writer claim",
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

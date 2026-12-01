@@ -1,0 +1,17 @@
+{
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "clickhouse_network_io": "UNVERIFIED",
+  "developer": {
+    "P3_components": "PASS"
+  },
+  "full_market": "UNVERIFIED",
+  "live_sdk": "UNVERIFIED",
+  "native_service_integration": "P5_PENDING",
+  "overall": {
+    "P3": "UNVERIFIED"
+  },
+  "production_release": "NOT_APPROVED",
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "scope": "repository_development_windows_L1_components_and_local_durable_ports",
+  "target_9995wx": "UNVERIFIED"
+}

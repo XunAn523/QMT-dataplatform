@@ -1,0 +1,108 @@
+{
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "cases": [
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "baseline_integrity",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "baseline_integrity",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "exact_differential",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "exact_differential",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "sqlite_crash_io",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "sqlite_crash_io",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "native_contracts",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "adapter_boundaries",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "adapter_boundaries",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "legacy_regression",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "legacy_regression",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "p2_regression",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "p2_regression",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "address_sanitizer",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "address_sanitizer",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+      "id": "performance_measurement",
+      "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+      "report": "performance_measurement",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "adapter_boundaries": {
+      "path": "adapter_boundaries.json",
+      "sha256": "e9747c7be8c0506425bf5855c331502549e5cf349aac359a7dcb42fe71c435dd"
+    },
+    "address_sanitizer": {
+      "path": "address_sanitizer.json",
+      "sha256": "bdf94237065e591f18421296926d80102121289fb3b82dd3cf5929701827c7b9"
+    },
+    "baseline_integrity": {
+      "path": "baseline_integrity.json",
+      "sha256": "7672c3e246ef6c3c8aa4ea9504b4227193ad2e28d4637b3cb50f37c03b287f16"
+    },
+    "exact_differential": {
+      "path": "exact_differential.json",
+      "sha256": "60fbe58e5ba846864e489a7fc2b007fc517bb804f3a4fa7e33f66f08392015ee"
+    },
+    "legacy_regression": {
+      "path": "legacy_regression.json",
+      "sha256": "2aea94f7c89438e55e627522b7e26af7e3d10d7acb33f258d20be1b7554ebb94"
+    },
+    "native_contracts": {
+      "path": "native_contracts.json",
+      "sha256": "1c36d24d7667b5970ed6c927efaee993fcf9762a7914eba7905eb135f77de546"
+    },
+    "p2_regression": {
+      "path": "p2_regression.json",
+      "sha256": "a22348ffefcb61aad8596bafbe14dd3ced89f4da4a686e127e1fb08a390d2193"
+    },
+    "performance_measurement": {
+      "path": "performance_measurement.json",
+      "sha256": "4513b59ff955a6d5b69165cf6e0f71db7574490be0975ce43f57770c4a3a6541"
+    },
+    "sqlite_crash_io": {
+      "path": "sqlite_crash_io.json",
+      "sha256": "35a9a46860a5e2f35439290d3eaab169c39a8d3b3044c7f9beb2d629ce4a0f30"
+    }
+  },
+  "plan_sha256": "8737739885a3bcc986fc4c04faf51fed3383a8666ef93ffe000de1cff160cf04",
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f"
+}

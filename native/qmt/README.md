@@ -1,6 +1,6 @@
-# P1 运行时与 P2 L2 原生核心
+# P1 运行时、P2 L2 与 P3 L1 原生核心
 
-这是可独立构建的 C++20 开发基础。`qmt-core` 当前只接收离线桥记录、分配序号、分发并输出传输观测；`--version` 明确返回 `domain_engines_ready=false`。P2 已增加独立 `qmt_l2` 领域库、会话 Lane 与 `qmt-l2-replay` 离线驱动，详见 [L2 核心](l2/README.md)。L1 重写在 P3；实际 SDK、队列到领域模型的组装及网关在 P5。此开发入口尚未接管生产流量。
+这是可独立构建的 C++20 开发基础。`qmt-core` 当前只接收离线桥记录、分配序号、分发并输出传输观测；`--version` 明确返回 `domain_engines_ready=false`。P2 增加独立 `qmt_l2` 领域库、会话 Lane 与 `qmt-l2-replay`，详见 [L2 核心](l2/README.md)。P3 增加 libmpdec、L1 规则/状态组件、SQLite 持久端口和 `qmt-l1-replay`，详见 [L1 核心](l1/README.md)。实际 SDK、队列到领域模型的组装及网关在 P5。此开发入口尚未接管生产流量。
 
 ## 构建和验收
 
@@ -10,6 +10,7 @@
 
 ```powershell
 .\.venv\Scripts\python.exe verification/native/tools/bootstrap.py
+.\.venv\Scripts\python.exe verification/native/p3/dependencies.py --download
 .\.venv\Scripts\python.exe verification/native/tools/run_acceptance.py --output verification/native/reports/my_run --asan
 ```
 

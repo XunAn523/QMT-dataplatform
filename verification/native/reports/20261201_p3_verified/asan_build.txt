@@ -1,0 +1,49 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  qmt_sqlite.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt_sqlite.lib
+  qmt_l2.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt_l2.lib
+  qmt-runtime-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-runtime-tests.exe
+  qmt-queue-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-queue-benchmark.exe
+  qmt-l2-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-l2-benchmark.exe
+  qmt-l2-numeric-probe.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-l2-numeric-probe.exe
+  basearith.c
+  qmt-l2-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-l2-tests.exe
+  core.cpp
+  constants.c
+  l2_replay.cpp
+  context.c
+  convolute.c
+  crt.c
+  difradix2.c
+  fnt.c
+  fourstep.c
+  io.c
+  mpalloc.c
+  mpdecimal.c
+  mpsignal.c
+  numbertheory.c
+  sixstep.c
+  transpose.c
+  正在生成代码...
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-asan\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\runtime\local_bus.hpp(21,35):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-asan\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+  
+  qmt_mpdec.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt_mpdec.lib
+  minute.cpp
+  qmt_l1.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt_l1.lib
+  l1_tests.cpp
+  l1_replay.cpp
+  l1_benchmark.cpp
+  qmt-core.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-core.exe
+  qmt-l1-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-l1-tests.exe
+  qmt-l1-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-l1-benchmark.exe
+  qmt-l2-replay.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-l2-replay.exe
+  qmt-l1-replay.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-asan\Release\qmt-l1-replay.exe

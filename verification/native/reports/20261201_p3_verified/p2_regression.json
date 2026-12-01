@@ -1,0 +1,16 @@
+{
+  "artifacts": [
+    {
+      "path": "p2.txt",
+      "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+    },
+    {
+      "path": "p2_differential/differential.json",
+      "sha256": "475e6c5f35fabc04263fc6284ee90fde45b47de71e20503e70a744efb2a6ca35"
+    }
+  ],
+  "candidate_build": "8e78276ff509568b62a98e1b75ba3ac3479c35e26a8228f8264441513da7d929",
+  "profile_hash": "4e662f6e30ef1b52a1c237cb115f82c3f1214275235e6c58843aabf35edf360f",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

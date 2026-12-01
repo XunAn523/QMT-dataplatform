@@ -1,0 +1,13 @@
+flowchart LR
+    Input["离线事实与控制轨迹"] --> Decode["QMT 无损解析与 Decimal"]
+    Decode --> WAL["WAL durable completion"]
+    WAL --> Rules["竞价、分钟、午休和聚合组件"]
+    Input --> Clock["源时钟与游标组件"]
+    Clock -. "P5 完整 Lane 装配" .-> Rules
+    Rules --> Pending["带输入摘要的 pending 结果"]
+    Pending --> Reserve["全部到期业务键 durable reserve"]
+    Reserve --> Send["发送尝试一次"]
+    Send --> Outbox["可恢复 outbox"]
+    Outbox --> History["历史提交与内容确认"]
+    History --> ACK["key 加 digest 精确 ACK"]
+    ACK --> Confirm["匹配输入版本才确认 WAL"]

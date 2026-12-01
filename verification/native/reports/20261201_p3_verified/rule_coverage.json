@@ -1,0 +1,584 @@
+{
+  "rules": {
+    "L1-01": [
+      {
+        "case": "lossless_projection",
+        "status": "PASS"
+      },
+      {
+        "case": "public_decimal_serialization",
+        "status": "PASS"
+      }
+    ],
+    "L1-02": [
+      {
+        "case": "lossless_projection",
+        "status": "PASS"
+      },
+      {
+        "case": "decimal_contexts",
+        "status": "PASS"
+      },
+      {
+        "case": "public_decimal_serialization",
+        "status": "PASS"
+      },
+      {
+        "case": "minute_boundaries",
+        "status": "PASS"
+      }
+    ],
+    "L1-03": [
+      {
+        "case": "source_clock_restore",
+        "status": "PASS"
+      },
+      {
+        "case": "corrupted_wal_and_checkpoint_isolated",
+        "status": "PASS"
+      },
+      {
+        "case": "l1-domain-contracts",
+        "status": "PASS"
+      }
+    ],
+    "L1-04": [
+      {
+        "case": "minute_boundaries",
+        "status": "PASS"
+      }
+    ],
+    "L1-05": [
+      {
+        "case": "lossless_projection",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_normal",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_gap",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_reorder",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_regress",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_zero",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_reference",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_duplicate",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_empty",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_False_unconfirmed",
+        "status": "PASS"
+      },
+      {
+        "case": "corrupt_auction_checkpoint_False",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_normal",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_gap",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_reorder",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_regress",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_zero",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_reference",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_duplicate",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_empty",
+        "status": "PASS"
+      },
+      {
+        "case": "auction_True_unconfirmed",
+        "status": "PASS"
+      },
+      {
+        "case": "corrupt_auction_checkpoint_True",
+        "status": "PASS"
+      },
+      {
+        "case": "rollup_history",
+        "status": "PASS"
+      }
+    ],
+    "L1-06": [
+      {
+        "case": "wal_group_committed_prefix",
+        "status": "PASS"
+      },
+      {
+        "case": "two_minute_window_and_loss",
+        "status": "PASS"
+      },
+      {
+        "case": "corrupted_wal_and_checkpoint_isolated",
+        "status": "PASS"
+      }
+    ],
+    "L1-07": [
+      {
+        "case": "carry_and_adjacency",
+        "status": "PASS"
+      }
+    ],
+    "L1-08": [
+      {
+        "case": "minute_boundaries",
+        "status": "PASS"
+      },
+      {
+        "case": "pm_counter_boundary",
+        "status": "PASS"
+      },
+      {
+        "case": "pm_zero_bridge",
+        "status": "PASS"
+      },
+      {
+        "case": "lunch_restart_proof",
+        "status": "PASS"
+      },
+      {
+        "case": "source_clock_restore",
+        "status": "PASS"
+      },
+      {
+        "case": "lunch_resume_consumed_transactionally",
+        "status": "PASS"
+      }
+    ],
+    "L1-09": [
+      {
+        "case": "publication_success",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_gate_error",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_send_reject",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_send_throw",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_persist_reject",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_persist_throw",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_history_error",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_missing",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_partial",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_units",
+        "status": "PASS"
+      },
+      {
+        "case": "wal_group_committed_prefix",
+        "status": "PASS"
+      },
+      {
+        "case": "two_minute_window_and_loss",
+        "status": "PASS"
+      },
+      {
+        "case": "history_confirmation_and_stale_ack",
+        "status": "PASS"
+      },
+      {
+        "case": "io_failures_block_publication",
+        "status": "PASS"
+      },
+      {
+        "case": "corrupted_wal_and_checkpoint_isolated",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_wal_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_wal_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_stage_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_stage_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_reserve_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_reserve_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_send_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_send_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_send",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_outbox_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_outbox_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_history_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_history_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_ack_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_ack_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_cleanup_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_cleanup_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "l1-domain-contracts",
+        "status": "PASS"
+      }
+    ],
+    "L1-10": [
+      {
+        "case": "publication_success",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_gate_error",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_send_reject",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_send_throw",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_persist_reject",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_persist_throw",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_history_error",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_missing",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_partial",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_units",
+        "status": "PASS"
+      },
+      {
+        "case": "reserve_send_failure_restart_correction",
+        "status": "PASS"
+      },
+      {
+        "case": "history_confirmation_and_stale_ack",
+        "status": "PASS"
+      },
+      {
+        "case": "io_failures_block_publication",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_wal_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_wal_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_stage_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_stage_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_reserve_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_reserve_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_send_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_send_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_send",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_outbox_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_outbox_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_history_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_history_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_ack_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_ack_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_cleanup_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_cleanup_commit",
+        "status": "PASS"
+      }
+    ],
+    "L1-11": [
+      {
+        "case": "rollup_history",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_success",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_gate_error",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_send_reject",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_send_throw",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_persist_reject",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_persist_throw",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_history_error",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_missing",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_partial",
+        "status": "PASS"
+      },
+      {
+        "case": "publication_units",
+        "status": "PASS"
+      },
+      {
+        "case": "history_confirmation_and_stale_ack",
+        "status": "PASS"
+      }
+    ],
+    "L1-12": [
+      {
+        "case": "minute_boundaries",
+        "status": "PASS"
+      },
+      {
+        "case": "source_clock_restore",
+        "status": "PASS"
+      },
+      {
+        "case": "l1-domain-contracts",
+        "status": "PASS"
+      }
+    ],
+    "L1-13": [
+      {
+        "case": "cleanup_and_closed_restart",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_wal_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_wal_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_stage_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_stage_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_reserve_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_reserve_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_send_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_send_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_send",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_outbox_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_outbox_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_history_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_history_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_ack_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_ack_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_before_cleanup_commit",
+        "status": "PASS"
+      },
+      {
+        "case": "crash_after_cleanup_commit",
+        "status": "PASS"
+      }
+    ]
+  },
+  "scope": "repository_development_windows_L1_components_and_local_durable_ports",
+  "scope_limit": "component transitions and durable ports, not an assembled live native Lane"
+}
