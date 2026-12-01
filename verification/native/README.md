@@ -1,4 +1,4 @@
-# P0—P6 验收资产
+# P0—P7 验收资产
 
 P2 的独立 L2 原生验证入口见 [p2/README.md](p2/README.md)，最新开发验收见 [P2.result.json](reports/20261201_p2/P2.result.json)。下文保留 P0/P1 的复现流程与冻结资产说明；`rule_matrix.csv` 的原始状态是 P0 历史记录，P2 当前覆盖和状态以新验收包为准。
 
@@ -9,6 +9,8 @@ P4 实现单机 L2 journal、Parquet 与 ClickHouse 历史查询，使用真实�
 P5 连接原生计算、L1 历史确认、L2 归档和单机 HTTP/WS，验收使用固定回放与 SDK owner 测试对端。复现见 [P5 验收文档](../../docs/architecture/20261201_P5_DEVELOPMENT_ACCEPTANCE.md)。验收证据见 [P5.result.json](reports/20261201_p5_accepted/P5.result.json)。
 
 P6 开发范围覆盖 L2 批量往返、历史分页、合成开环压力、故障与队列复验。真实全市场和目标机持续运行单独签收。见 [P6 验收文档](../../docs/architecture/20261201_P6_DEVELOPMENT_ACCEPTANCE.md)与 [P6.result.json](reports/20261201_p6_development/P6.result.json)。
+
+P7 用隔离的真实 Kafka、etcd、PostgreSQL、Ceph 和 ClickHouse 测试集群端口。复现与故障域见 [P7 验收文档](../../docs/architecture/20261201_P7_DEVELOPMENT_ACCEPTANCE.md)。验收证据见 [P7.result.json](reports/20261201_p7_development/P7.result.json)。
 
 按用户授权，本轮采用仓库默认配置完成开发前置验收。生产配置、全市场事实及控制轨迹、绝对性能目标和目标机实测缺失时，P0/P1 整阶段仍为 `UNVERIFIED`，不会自动签收生产能力。
 

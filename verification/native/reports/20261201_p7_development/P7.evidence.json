@@ -1,0 +1,86 @@
+{
+  "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+  "cases": [
+    {
+      "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+      "id": "wire",
+      "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+      "report": "wire",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+      "id": "t13_owner",
+      "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+      "report": "t13_owner",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+      "id": "t12_kafka",
+      "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+      "report": "t12_kafka",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+      "id": "t16_synchronous_decisions",
+      "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+      "report": "t16_synchronous_decisions",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+      "id": "t16_t20_t21_shared_history",
+      "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+      "report": "t16_t20_t21_shared_history",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+      "id": "t16_primary_failover",
+      "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+      "report": "t16_primary_failover",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+      "id": "standalone_regression",
+      "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+      "report": "standalone_regression",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "standalone_regression": {
+      "path": "standalone_regression.json",
+      "sha256": "09b958684d76a4c893752c51783a87fae6df782d12b404035fd802d7383be303"
+    },
+    "t12_kafka": {
+      "path": "t12_kafka.json",
+      "sha256": "4e928bd9b73046c2fef63691b1bffd52841e44d7803a7084bb728730c367624e"
+    },
+    "t13_owner": {
+      "path": "t13_owner.json",
+      "sha256": "90cc7fe263b58d3a6b5ae0a94c7455126eca53758df46d654f47890fb0b41ced"
+    },
+    "t16_primary_failover": {
+      "path": "t16_primary_failover.json",
+      "sha256": "7ad39614161c70582516e4ac5b34b5884e88863090437959cc748301498f9eb3"
+    },
+    "t16_synchronous_decisions": {
+      "path": "t16_synchronous_decisions.json",
+      "sha256": "6c36d6a4c80f951e9302e0be72177200aa511359ce30a4598722128ac8c508cf"
+    },
+    "t16_t20_t21_shared_history": {
+      "path": "t16_t20_t21_shared_history.json",
+      "sha256": "a28ffcdc66bf58bd7cfbcb2a81784a59821bbd56a4e71d878f594741bf98c291"
+    },
+    "wire": {
+      "path": "wire.json",
+      "sha256": "20dfcab6de5253301a200fe88fc18772872d8c759b53a00aac7897ecceb14abe"
+    }
+  },
+  "plan_sha256": "8fbbc446b252da7175072eaf38ab307eeab7422f4ded14b9183120fe188ef720",
+  "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80"
+}

@@ -1,0 +1,14 @@
+{
+  "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+  "checkpoint_resume": true,
+  "duplicate_ack_retry": true,
+  "insufficient_isr_unknown_then_exact_retry": true,
+  "logical_records": 4,
+  "min_isr": 2,
+  "obsolete_offset_rejected": true,
+  "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+  "reordered_rejected": true,
+  "replication_factor": 3,
+  "separate_l1_log": true,
+  "status": "PASS"
+}

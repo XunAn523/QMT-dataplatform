@@ -1,0 +1,10 @@
+{
+  "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+  "failed": [],
+  "missing": [],
+  "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+  "required_count": 7,
+  "scope": "P7 real infrastructure and process faults in a single-host deployment lab",
+  "stage": "P7",
+  "status": "PASS"
+}

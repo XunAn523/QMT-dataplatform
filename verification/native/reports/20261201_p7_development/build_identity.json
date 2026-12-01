@@ -1,0 +1,68 @@
+{
+  "baseline": "5e5f191e604ba19271893ba6f03ba378bb6000af",
+  "images": {
+    "ceph": {
+      "digest": "sha256:af0c5903e901e329adabe219dfc8d0c3efc1f05102a753902f33ee16c26b6cee",
+      "tag": "quay.io/ceph/ceph:v19.2.3"
+    },
+    "clickhouse": {
+      "digest": "sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b",
+      "tag": "clickhouse/clickhouse-server:24.8"
+    },
+    "etcd": {
+      "digest": "sha256:a3ccd299377af4b9968d8cbaaf9722fe354297f11908f74a846075e1e5f4ee89",
+      "tag": "quay.io/coreos/etcd:v3.5.21"
+    },
+    "kafka": {
+      "digest": "sha256:c89f315cff967322c5d2021434b32271393cb193aa7ec1d43e97341924e57069",
+      "tag": "apache/kafka:3.8.0"
+    },
+    "postgres": {
+      "digest": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+      "tag": "postgres:16-alpine"
+    }
+  },
+  "lib": [
+    "2.8.0",
+    34078975
+  ],
+  "packages": {
+    "boto3": "1.38.46",
+    "clickhouse-connect": "0.15.1",
+    "confluent-kafka": "2.8.2",
+    "httpx": "0.28.1",
+    "psycopg": "3.2.9",
+    "pyarrow": "19.0.1"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "sources": {
+    "deploy/ceph/bootstrap.lab.sh": "21cb73126957c0f2b995f2b5dafbc1f6d3f43a788d20489e0d63e66fd73ef28a",
+    "deploy/clickhouse/keeper.lab.xml": "165858713b85e13aca77672d47d070d8ee755be31a39748bd7fa4ae65942b0a6",
+    "deploy/clickhouse/server.lab.xml": "169d8e6f1a55badaab39fd272e0c467156fddee7b902dae69430814780208514",
+    "deploy/cluster/compose.lab.yml": "74db4ebcb44b672573f36c3a3a39eba49f9dc8efc5461b3bd68db2fe704a13d5",
+    "deploy/cluster/pg-init.lab.sh": "8f23360a9fc9d0a531a6e93b8c845c42bce12224cbc0607c5c07e56156c6f12d",
+    "deploy/cluster/pg-replica.lab.sh": "e4fc9453563832a9df26650d2ab756f4e4c0620b65eb113d82bb27ee11840074",
+    "pyproject.toml": "0fba352ce4114d6f4f6d7d03b9dfe3238506df51e0dce93cabbddd4fbd42ca0c",
+    "realtime/cluster/__init__.py": "1480fe35601e21100cf2aa4534583f765a5902d8b5413760aeb1902beb9af302",
+    "realtime/cluster/archive.py": "c2c268481c03da13268c705bd7b379c1e12d9c0555182c73c4954d7ce1cb9825",
+    "realtime/cluster/coordination.py": "772a6215f7129a1904a939d5107fa27de1dc303ebd85fec6aa6e9214917899eb",
+    "realtime/cluster/history.py": "50055be34da0f1a7adb631dac75b04c2b1b80ba5f3cf52f72ae9336774bdbd1b",
+    "realtime/cluster/kafka.py": "29ab62062c961a89d8d9e7ce034efc3a782fb55bcc9b4eeed6edda320030bcd2",
+    "realtime/cluster/postgres.py": "dfe74788e2df70b5b0c0bee2ca925a80a35935c7a6e02909cf85b1106a5e90dc",
+    "realtime/cluster/schema.sql": "2f02f1b0db452641cec3c84f7b59538e798942459431d49839910194bf1cb47f",
+    "realtime/cluster/wire.py": "1763494b917e0953759da6537174c3910f89c91892f35ddf1d868e761562d90d",
+    "realtime/fit_archive/__init__.py": "76384462b450ea22f4d6e7e3a2741e28be6b618bb52c383929ced43b8a88e845",
+    "realtime/fit_archive/cli.py": "914cf76744cb1f0c227070989d24ff2117e0faa1a7e21ddbb4025a5de818069e",
+    "realtime/fit_archive/history.py": "4aed83bd2b01612115e969c455166a951490252e19f7d9bcd4432b104a4e93bb",
+    "realtime/fit_archive/local.py": "418aed6b18fdae62b688b137bf45b9a78d9c8f85d00c180e5e5978a5c740be11",
+    "realtime/fit_archive/records.py": "4ffb1ef5eb4871bf4cc852be2cd215a3dfee2790b0783819315e0dac11906f3c",
+    "realtime/fit_archive/schema_v1.sql": "d3b46f5dfb372a7cf0a793edae6880354c70254777fed76a111ec89e3c260bf4",
+    "realtime/fit_archive/writer.py": "55349d70fba68e4131c6041252b42cee6cc5daea42fbd2525391beeb0dc408a0",
+    "verification/native/p4/test_archive.py": "1ca5434ef95dc9f89231e9b0aa3696e269abbe36e43a60a9d802cfb448afe2c4",
+    "verification/native/p7/accept.py": "3f69119ea91375c5bbec325f803436daaf1ab0a2d71252db075ac9c43bf2bf96",
+    "verification/native/p7/cases.py": "ca8fd9918d1353c3a6bb9cfb78a96805cfac144434de4a8434891323183ade63",
+    "verification/native/p7/lab.py": "11ecb6f111559f8bce0014ab940375efd653eb54029aa354de3449e98e21dc14",
+    "verification/native/reports/20261201_p6_development/P6.result.json": "f499bf20adcd903eae3acda223ca62c14008d0719336ecf7c14294a5b233972c",
+    "verification/native/tools/verify.py": "8c48a72d684c99ee9d9fc66b4833bbf1f587f5a02b985c36d54c20170dd3e629"
+  }
+}

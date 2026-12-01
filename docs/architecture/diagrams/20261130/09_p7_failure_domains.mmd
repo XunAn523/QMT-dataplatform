@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph C["控制与日志故障域 1、2、3"]
+    K["Kafka KRaft 3 副本 / min ISR 2"]
+    E["etcd 3 成员"]
+  end
+  subgraph D["决策库独立故障域"]
+    P["PostgreSQL 主库"]
+    R["同步备库"]
+    P -->|"remote_apply"| R
+  end
+  subgraph S["Ceph 独立存储故障域"]
+    G["RGW 多入口"]
+    O["MON 多数派 / CRUSH 主机副本"]
+    G --> O
+  end
+  subgraph H["ClickHouse 查询故障域"]
+    X["历史副本 A/B"]
+    Q["独立 Keeper 多数派"]
+    X --> Q
+  end
+  SDK["SDK 来源与接入服务"] --> K
+  K --> W["P8 计算节点"]
+  W --> F["可信 Gateway / 写入端"]
+  E -->|线性一致授权| F
+  F -->|"同事务核验任期"| P
+  F -->|归档与版本读回| G
+  P -->|已提交 manifest| X
+  G -->|Parquet 版本| X

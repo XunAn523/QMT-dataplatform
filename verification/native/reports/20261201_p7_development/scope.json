@@ -1,0 +1,15 @@
+{
+  "ceph_mon": 1,
+  "ceph_osd": 1,
+  "ceph_rgw": 1,
+  "ch_replicas": 2,
+  "etcd_members": 3,
+  "host_failure_domains": 1,
+  "independent_host_and_production_ha": "UNVERIFIED",
+  "kafka_brokers": 3,
+  "keeper_members": 1,
+  "pg_commit_ms": 16000,
+  "pg_fault_commit_ms": 3000,
+  "pg_sync_standbys": 1,
+  "scope": "P7 real infrastructure and process faults in a single-host deployment lab"
+}

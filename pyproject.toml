@@ -52,6 +52,12 @@ realtime-control-plane = [
     "psycopg[binary]>=3.2,<4",
 ]
 
+realtime-cluster = [
+    "boto3==1.38.46",
+    "confluent-kafka==2.8.2",
+    "psycopg[binary]==3.2.9",
+]
+
 [tool.setuptools.packages.find]
 include = ["contracts*", "historical*", "quant*", "realtime*", "scripts*", "shared*"]
 namespaces = true
@@ -60,3 +66,4 @@ namespaces = true
 "contracts.realtime" = ["*.json", "README.md"]
 "realtime" = ["migrations/postgresql/*.sql"]
 "realtime.fit_archive" = ["*.sql"]
+"realtime.cluster" = ["*.sql"]

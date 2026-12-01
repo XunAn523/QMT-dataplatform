@@ -13,3 +13,7 @@ native/qmt/** -text
 verification/native/** -text
 realtime/fit_archive/** -text
 pyproject.toml text eol=lf
+
+# Preserve shell payload bytes when deployed as Linux container mounts.
+deploy/cluster/*.sh text eol=lf
+deploy/ceph/*.sh text eol=lf

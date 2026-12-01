@@ -1,0 +1,16 @@
+{
+  "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+  "clickhouse_replicas": 2,
+  "exact_hash": true,
+  "fixed_object_version": true,
+  "keeper": 1,
+  "manifest_conflict_rejected": true,
+  "orphan_not_committed": true,
+  "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+  "real_ceph": "ceph version 19.2.3 (c92aebb279828e9c3c1f5d24613efca272649e62) squid (stable)",
+  "rebuilt_projection_equal": true,
+  "replica_loss_not_queryable": true,
+  "replica_query_switch": true,
+  "rgw_osd_mon_unavailability_rejects_writes": true,
+  "status": "PASS"
+}

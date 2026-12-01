@@ -1,0 +1,9 @@
+{
+  "acknowledgement_loss_fail_closed": true,
+  "candidate_build": "f617951e1c3d0bda27252ff79a9efc747ab1ce7e6ae6f6cdcb7fe264cdf51f77",
+  "profile_hash": "be872ea6443c954c78020a0ac7cde6ebdcbe7bc0a70dea947f4a13dcd3f10d80",
+  "status": "PASS",
+  "sync_standby_pause_unconfirmed": true,
+  "used_keys_survive_owner_handoff": true,
+  "wal_before_reserve": true
+}

@@ -1,0 +1,11 @@
+<clickhouse>
+    <logger><level>warning</level><console>true</console></logger>
+    <listen_host>0.0.0.0</listen_host>
+    <zookeeper>
+        <node><host>keeper</host><port>9181</port></node>
+    </zookeeper>
+    <macros><replica from_env="QMT_REPLICA"/></macros>
+    <background_pool_size>16</background_pool_size>
+    <background_schedule_pool_size>12</background_schedule_pool_size>
+    <max_server_memory_usage>966367641</max_server_memory_usage>
+</clickhouse>

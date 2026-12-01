@@ -1,0 +1,163 @@
+# Isolated, single-host validation topology. Never used as production HA.
+x-kafka: &kafka
+  image: apache/kafka:3.8.0
+  cpus: 1.5
+  mem_limit: 950m
+x-kafka-env: &kafka-env
+  CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+  KAFKA_PROCESS_ROLES: broker,controller
+  KAFKA_LISTENERS: INTERNAL://:19092,HOST://:29092,CONTROLLER://:19093
+  KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+  KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+  KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  KAFKA_CONTROLLER_QUORUM_ELECTION_TIMEOUT_MS: 10000
+  KAFKA_CONTROLLER_QUORUM_FETCH_TIMEOUT_MS: 22000
+  KAFKA_CONTROLLER_QUORUM_REQUEST_TIMEOUT_MS: 15000
+  KAFKA_BROKER_SESSION_TIMEOUT_MS: 32000
+  KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:19093,2@kafka-2:19093,3@kafka-3:19093
+  KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+  KAFKA_UNCLEAN_LEADER_ELECTION_ENABLE: 'false'
+  KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  KAFKA_MIN_INSYNC_REPLICAS: 2
+  KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+  KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 1000
+  KAFKA_HEAP_OPTS: -Xms256m -Xmx384m
+x-etcd: &etcd
+  image: quay.io/coreos/etcd:v3.5.21
+  entrypoint: ["/usr/local/bin/etcd"]
+  cpus: 0.75
+  mem_limit: 192m
+x-ch: &ch
+  image: clickhouse/clickhouse-server:24.8
+  cpus: 1.5
+  mem_limit: 1536m
+  volumes:
+    - ../clickhouse/server.lab.xml:/etc/clickhouse-server/config.d/qmt-lab.xml:ro
+x-ch-env: &ch-env
+  CLICKHOUSE_USER: qmt_lab
+  CLICKHOUSE_PASSWORD: ${QMT_CH_PASSWORD:?set by P7 lab}
+  CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: '1'
+
+services:
+  kafka-1:
+    <<: *kafka
+    hostname: kafka-1
+    ports: ["127.0.0.1:${QMT_KAFKA_1:?set by P7 lab}:29092"]
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: "1"
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-1:19092,HOST://127.0.0.1:${QMT_KAFKA_1}
+  etcd-1:
+    <<: *etcd
+    ports: ["127.0.0.1:${QMT_ETCD_1:?set by P7 lab}:2379"]
+    command:
+      - --name=etcd-1
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd-1:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd-1:2380
+      - --initial-cluster=etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-token=qmt-p7-lab
+      - --data-dir=/tmp/qmt-etcd
+  kafka-2:
+    <<: *kafka
+    hostname: kafka-2
+    ports: ["127.0.0.1:${QMT_KAFKA_2:?set by P7 lab}:29092"]
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: "2"
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-2:19092,HOST://127.0.0.1:${QMT_KAFKA_2}
+  etcd-2:
+    <<: *etcd
+    ports: ["127.0.0.1:${QMT_ETCD_2:?set by P7 lab}:2379"]
+    command:
+      - --name=etcd-2
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd-2:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd-2:2380
+      - --initial-cluster=etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-token=qmt-p7-lab
+      - --data-dir=/tmp/qmt-etcd
+  kafka-3:
+    <<: *kafka
+    hostname: kafka-3
+    ports: ["127.0.0.1:${QMT_KAFKA_3:?set by P7 lab}:29092"]
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: "3"
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-3:19092,HOST://127.0.0.1:${QMT_KAFKA_3}
+  etcd-3:
+    <<: *etcd
+    ports: ["127.0.0.1:${QMT_ETCD_3:?set by P7 lab}:2379"]
+    command:
+      - --name=etcd-3
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd-3:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd-3:2380
+      - --initial-cluster=etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-token=qmt-p7-lab
+      - --data-dir=/tmp/qmt-etcd
+  pg:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${QMT_PG_PASSWORD:?set by P7 lab}
+      POSTGRES_DB: qmt
+    ports: ["127.0.0.1:${QMT_PG_PORT:?set by P7 lab}:5432"]
+    volumes:
+      - ./pg-init.lab.sh:/docker-entrypoint-initdb.d/qmt-replication.sh:ro
+    command: ["postgres", "-c", "wal_level=replica", "-c", "wal_keep_size=128MB"]
+    cpus: 1
+    mem_limit: 512m
+  pg-replica:
+    image: postgres:16-alpine
+    depends_on: [pg]
+    environment:
+      PGPASSWORD: ${QMT_PG_PASSWORD:?set by P7 lab}
+    ports: ["127.0.0.1:${QMT_PG_REPLICA_PORT:?set by P7 lab}:5432"]
+    volumes:
+      - ./pg-replica.lab.sh:/qmt-replica.sh:ro
+    entrypoint: ["sh", "/qmt-replica.sh"]
+    cpus: 1
+    mem_limit: 512m
+  keeper:
+    image: clickhouse/clickhouse-server:24.8
+    entrypoint: ["/usr/bin/clickhouse", "keeper", "--config-file=/qmt-keeper.xml"]
+    volumes:
+      - ../clickhouse/keeper.lab.xml:/qmt-keeper.xml:ro
+    cpus: 0.75
+    mem_limit: 384m
+  ch-1:
+    <<: *ch
+    ports: ["127.0.0.1:${QMT_CH_1:?set by P7 lab}:8123"]
+    depends_on: [keeper]
+    hostname: ch-1
+    environment:
+      <<: *ch-env
+      QMT_REPLICA: ch-1
+  ch-2:
+    <<: *ch
+    ports: ["127.0.0.1:${QMT_CH_2:?set by P7 lab}:8123"]
+    depends_on: [keeper]
+    hostname: ch-2
+    environment:
+      <<: *ch-env
+      QMT_REPLICA: ch-2
+  rgw:
+    image: quay.io/ceph/ceph:v19.2.3
+    ports: ["127.0.0.1:${QMT_RGW_PORT:?set by P7 lab}:7480"]
+    volumes:
+      - ../ceph/bootstrap.lab.sh:/qmt-ceph.sh:ro
+      - ceph-lab:/tmp/qmt-ceph
+    entrypoint: ["bash", "/qmt-ceph.sh"]
+    environment:
+      QMT_S3_KEY: ${QMT_S3_KEY:?set by P7 lab}
+      QMT_S3_SECRET: ${QMT_S3_SECRET:?set by P7 lab}
+    cpus: 2
+    mem_limit: 2g
+
+volumes:
+  ceph-lab:
