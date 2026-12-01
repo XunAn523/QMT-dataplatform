@@ -1,0 +1,678 @@
+{
+  "case_count": 25,
+  "cases": [
+    {
+      "details": {},
+      "name": "wal_group_committed_prefix",
+      "rules": [
+        "L1-06",
+        "L1-09"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "name": "two_minute_window_and_loss",
+      "rules": [
+        "L1-06",
+        "L1-09"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "name": "reserve_send_failure_restart_correction",
+      "rules": [
+        "L1-10"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "name": "history_confirmation_and_stale_ack",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "name": "io_failures_block_publication",
+      "rules": [
+        "L1-09",
+        "L1-10"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "name": "cleanup_and_closed_restart",
+      "rules": [
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "name": "corrupted_wal_and_checkpoint_isolated",
+      "rules": [
+        "L1-03",
+        "L1-06",
+        "L1-09"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "name": "lunch_resume_consumed_transactionally",
+      "rules": [
+        "L1-08"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 0,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 0,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 0,
+          "wal": 0,
+          "watermark": null
+        }
+      },
+      "name": "crash_before_wal_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 0,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 0,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_wal_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 0,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 0,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_before_stage_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 0,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 0,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 1,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_stage_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 0,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 0,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 1,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_before_reserve_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 0,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 1,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_reserve_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 0,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 1,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_before_send_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 1,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_send_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 1,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_send",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 1,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_before_outbox_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 1,
+          "outbox_items": [
+            {
+              "bar": {
+                "amount": {
+                  "$decimal": "10"
+                },
+                "close": {
+                  "$decimal": "10.123"
+                },
+                "committed": false,
+                "generation": 1,
+                "high": {
+                  "$decimal": "10.123"
+                },
+                "label_ns": 1796002260000000000,
+                "low": {
+                  "$decimal": "10.123"
+                },
+                "open": {
+                  "$decimal": "10.123"
+                },
+                "quality": "COMPLETE",
+                "quality_scope": "OBSERVED_L1_SNAPSHOTS_ONLY",
+                "revision": 1,
+                "source": "L1_SNAPSHOT",
+                "symbol": "000001.SZ",
+                "trading_date": "2026-11-30",
+                "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+                "volume": {
+                  "$decimal": "1"
+                }
+              },
+              "digest": "97a654b0fe4dfbd872c5e17842c3d077a824cacc90ac4f0a1d81d747b6dec129",
+              "key": "bar:000001.SZ:1796002260000000000"
+            }
+          ],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_outbox_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 1,
+          "outbox_items": [
+            {
+              "bar": {
+                "amount": {
+                  "$decimal": "10"
+                },
+                "close": {
+                  "$decimal": "10.123"
+                },
+                "committed": false,
+                "generation": 1,
+                "high": {
+                  "$decimal": "10.123"
+                },
+                "label_ns": 1796002260000000000,
+                "low": {
+                  "$decimal": "10.123"
+                },
+                "open": {
+                  "$decimal": "10.123"
+                },
+                "quality": "COMPLETE",
+                "quality_scope": "OBSERVED_L1_SNAPSHOTS_ONLY",
+                "revision": 1,
+                "source": "L1_SNAPSHOT",
+                "symbol": "000001.SZ",
+                "trading_date": "2026-11-30",
+                "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+                "volume": {
+                  "$decimal": "1"
+                }
+              },
+              "digest": "97a654b0fe4dfbd872c5e17842c3d077a824cacc90ac4f0a1d81d747b6dec129",
+              "key": "bar:000001.SZ:1796002260000000000"
+            }
+          ],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_before_history_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 1,
+          "losses": 0,
+          "outbox": 1,
+          "outbox_items": [
+            {
+              "bar": {
+                "amount": {
+                  "$decimal": "10"
+                },
+                "close": {
+                  "$decimal": "10.123"
+                },
+                "committed": false,
+                "generation": 1,
+                "high": {
+                  "$decimal": "10.123"
+                },
+                "label_ns": 1796002260000000000,
+                "low": {
+                  "$decimal": "10.123"
+                },
+                "open": {
+                  "$decimal": "10.123"
+                },
+                "quality": "COMPLETE",
+                "quality_scope": "OBSERVED_L1_SNAPSHOTS_ONLY",
+                "revision": 1,
+                "source": "L1_SNAPSHOT",
+                "symbol": "000001.SZ",
+                "trading_date": "2026-11-30",
+                "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+                "volume": {
+                  "$decimal": "1"
+                }
+              },
+              "digest": "97a654b0fe4dfbd872c5e17842c3d077a824cacc90ac4f0a1d81d747b6dec129",
+              "key": "bar:000001.SZ:1796002260000000000"
+            }
+          ],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_history_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 1,
+          "losses": 0,
+          "outbox": 1,
+          "outbox_items": [
+            {
+              "bar": {
+                "amount": {
+                  "$decimal": "10"
+                },
+                "close": {
+                  "$decimal": "10.123"
+                },
+                "committed": false,
+                "generation": 1,
+                "high": {
+                  "$decimal": "10.123"
+                },
+                "label_ns": 1796002260000000000,
+                "low": {
+                  "$decimal": "10.123"
+                },
+                "open": {
+                  "$decimal": "10.123"
+                },
+                "quality": "COMPLETE",
+                "quality_scope": "OBSERVED_L1_SNAPSHOTS_ONLY",
+                "revision": 1,
+                "source": "L1_SNAPSHOT",
+                "symbol": "000001.SZ",
+                "trading_date": "2026-11-30",
+                "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+                "volume": {
+                  "$decimal": "1"
+                }
+              },
+              "digest": "97a654b0fe4dfbd872c5e17842c3d077a824cacc90ac4f0a1d81d747b6dec129",
+              "key": "bar:000001.SZ:1796002260000000000"
+            }
+          ],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_before_ack_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 1,
+          "decisions": 1,
+          "history": 1,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_after_ack_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": null,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 1,
+          "outbox_items": [
+            {
+              "bar": {
+                "amount": {
+                  "$decimal": "10"
+                },
+                "close": {
+                  "$decimal": "10.123"
+                },
+                "committed": false,
+                "generation": 1,
+                "high": {
+                  "$decimal": "10.123"
+                },
+                "label_ns": 1796002260000000000,
+                "low": {
+                  "$decimal": "10.123"
+                },
+                "open": {
+                  "$decimal": "10.123"
+                },
+                "quality": "COMPLETE",
+                "quality_scope": "OBSERVED_L1_SNAPSHOTS_ONLY",
+                "revision": 1,
+                "source": "L1_SNAPSHOT",
+                "symbol": "000001.SZ",
+                "trading_date": "2026-11-30",
+                "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+                "volume": {
+                  "$decimal": "1"
+                }
+              },
+              "digest": "97a654b0fe4dfbd872c5e17842c3d077a824cacc90ac4f0a1d81d747b6dec129",
+              "key": "bar:000001.SZ:1796002260000000000"
+            }
+          ],
+          "pending": 0,
+          "wal": 1,
+          "watermark": 29933370
+        }
+      },
+      "name": "crash_before_cleanup_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exit_code": 86,
+        "recovered": {
+          "attempts": 1,
+          "cleaned": true,
+          "confirmed": 0,
+          "decisions": 1,
+          "history": 0,
+          "losses": 0,
+          "outbox": 0,
+          "outbox_items": [],
+          "pending": 0,
+          "wal": 0,
+          "watermark": null
+        }
+      },
+      "name": "crash_after_cleanup_commit",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-13"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "scope": "local SQLite durability and offline send-attempt port; not a network delivery guarantee",
+  "status": "PASS"
+}

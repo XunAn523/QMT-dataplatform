@@ -1,0 +1,14 @@
+{
+  "baseline": "9c3c6548c51f20b4a4bb97e730b0687c313955b2",
+  "checks": [
+    "t07_t20",
+    "native_contracts",
+    "p2_differential",
+    "p3_differential",
+    "p3_sqlite",
+    "native_address_sanitizer"
+  ],
+  "scope": "repository_development_windows_standalone_l2_archive_and_clickhouse",
+  "t07": "local journal/Parquet process interruption and I/O",
+  "t20": "isolated single-server ClickHouse"
+}

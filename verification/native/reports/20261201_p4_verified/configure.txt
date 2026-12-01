@@ -1,0 +1,10 @@
+Preset CMake variables:
+
+  CMAKE_CONFIGURATION_TYPES="Release"
+
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- Found Python3: D:\荨安\github\QMT-dataplatform\.venv\Scripts\python.exe (found version "3.12.8") found components: Interpreter
+{"verified_files": 145}
+-- Configuring done (21.3s)
+-- Generating done (0.9s)
+-- Build files have been written to: D:/荨安/github/QMT-dataplatform/build/native-windows-release

@@ -1,0 +1,23 @@
+{
+  "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+  "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+  "required_cases": [
+    "t07_t20",
+    "native_contracts",
+    "p2_differential",
+    "p3_differential",
+    "p3_sqlite",
+    "native_address_sanitizer"
+  ],
+  "required_evidence": [
+    "t07_t20",
+    "native_contracts",
+    "p2_differential",
+    "p3_differential",
+    "p3_sqlite",
+    "native_address_sanitizer"
+  ],
+  "schema": "qmt.acceptance-plan.v1",
+  "scope": "repository_development_windows_standalone_l2_archive_and_clickhouse",
+  "stage": "P4"
+}

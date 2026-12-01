@@ -77,7 +77,7 @@ public:
         }
         engine_.invalidate(targets,reason);return result;
     }
-    LaneResult ingest(const Input& in,Time now,const std::string& mapping="ok") {
+    LaneResult ingest(const Input& in,Time now,const std::string& mapping="ok",std::vector<Snapshot>* fitted=nullptr) {
         LaneResult result;++stats_["input"];
         if(!engine_.policy().scope.contains(in.symbol)||in.feed==Feed::L1) throw std::invalid_argument("not a configured L2 input");
         auto merge=[&](LaneResult extra) { result.outputs.insert(result.outputs.end(),extra.outputs.begin(),extra.outputs.end());result.incidents.insert(result.incidents.end(),extra.incidents.begin(),extra.incidents.end()); };
@@ -117,6 +117,7 @@ public:
             engine_.observe_excluded(in);++stats_["excluded"];return result;
         }
         auto value=engine_.apply(in);auto known=books_.find(in.symbol);
+        if(value&&fitted) fitted->push_back(*value);
         bool same_epoch=known!=books_.end()&&known->second.book.session==in.session&&known->second.book.generation==in.generation;
         if(!engine_.live_baseline(in)&&!same_epoch) value.reset();
         if(!value) { result.outcome="valid_no_output";return result; }

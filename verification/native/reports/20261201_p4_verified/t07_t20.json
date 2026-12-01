@@ -1,0 +1,30 @@
+{
+  "artifacts": [
+    {
+      "path": "t07_t20.txt",
+      "sha256": "03af54bc6535ab9d0d7dfa8f1189a1413fc945e6b1768bc942c4751e52ca386d"
+    },
+    {
+      "path": "p4.junit.xml",
+      "sha256": "9868eb9e035b1dfd4c98738c69446ad897822a989d587eb4c11906b7feadac9c"
+    }
+  ],
+  "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 20
+  },
+  "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+  "schema": "qmt.evidence.v1",
+  "server": {
+    "image_digests": [
+      "clickhouse/clickhouse-server@sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b"
+    ],
+    "image_id": "sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b",
+    "scope": "isolated single server",
+    "version": "24.8.14.39"
+  },
+  "status": "PASS"
+}

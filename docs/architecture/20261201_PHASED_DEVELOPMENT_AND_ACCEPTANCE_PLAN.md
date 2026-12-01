@@ -6,7 +6,7 @@
 
 本计划于 2026 年 12 月 1 日制定，承接已确认的双模式架构与开源选型。目标是用同一套 C++20 核心完成单机性能重写，并可在多机部署时扩展计算；L2 Book 拟合规则和边界、L1 回放及一次性发布决策保持一致。阶段编号 P0—P10 用于执行排期，原工作包 W01—W21、规则 L2-01—13/L1-01—13 和负载 T01—T21 继续用于追溯。
 
-行为参考固定为提交 `9c3c6548c51f20b4a4bb97e730b0687c313955b2`，不随开发分支变化。已知目标为 9995WX、280 GB 内存、200 TB 磁盘及 5,500 只以上股票全量 L1/L2；实际可用资源、SDK 速率、集群节点和网络在 P0 登记。P0/P1 已完成仓库配置的开发前置验收，见 [P0—P1 验收记录](20261201_P0_P1_DEVELOPMENT_ACCEPTANCE.md)。P2 已实现独立 C++ L2 核心，开发差分、内存与性能证据见 [P2 验收记录](20261201_P2_DEVELOPMENT_ACCEPTANCE.md)；P3 已新增独立 L1 原生组件和 SQLite 持久端口，开发范围及证据见 [P3 验收记录](20261201_P3_DEVELOPMENT_ACCEPTANCE.md)，P3 整体仍为 UNVERIFIED；P4—P10 为 NOT_STARTED。旧实现回归不替代原生差分，开发通过不替代实际 SDK、目标机与生产签收。
+行为参考固定为提交 `9c3c6548c51f20b4a4bb97e730b0687c313955b2`，不随开发分支变化。目标为 9995WX、280 GB 内存、200 TB 磁盘及 5,500 只以上股票全量 L1/L2。P0/P1 已完成仓库配置的开发前置验收。P2 已交付 C++ L2 核心，P3 已交付独立 L1 组件和 SQLite 端口，P4 已交付单机 L2 journal、Parquet 与 ClickHouse 历史查询。实际 SDK、目标机及生产签收仍需后续证据。P5—P10 为 NOT_STARTED。[P0—P1](20261201_P0_P1_DEVELOPMENT_ACCEPTANCE.md) · [P2](20261201_P2_DEVELOPMENT_ACCEPTANCE.md) · [P3](20261201_P3_DEVELOPMENT_ACCEPTANCE.md) · [P4](20261201_P4_DEVELOPMENT_ACCEPTANCE.md)
 
 已选组件为 rigtorp SPSCQueue（Boost.Lockfree 对照）、libmpdec、Asio/Beast、Arrow/Parquet、SQLite、Kafka/librdkafka、etcd、PostgreSQL、Ceph RGW 和 ClickHouse。Ceph 建设独立存储集群，L2 历史查询正式使用 ClickHouse；NautilusTrader 与 HftBacktest 仅参考指定架构和验证方法。首版不引入 Flink/Spark，保留后续接口。
 

@@ -1,0 +1,75 @@
+{
+  "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+  "cases": [
+    {
+      "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+      "id": "t07_t20",
+      "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+      "report": "t07_t20",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+      "id": "native_contracts",
+      "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+      "report": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+      "id": "p2_differential",
+      "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+      "report": "p2_differential",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+      "id": "p3_differential",
+      "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+      "report": "p3_differential",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+      "id": "p3_sqlite",
+      "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+      "report": "p3_sqlite",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+      "id": "native_address_sanitizer",
+      "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+      "report": "native_address_sanitizer",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "native_address_sanitizer": {
+      "path": "native_address_sanitizer.json",
+      "sha256": "9b5ceca3a98fe985bbd4b03aad014c5a43130b14b00a54b0f1c9e4c577f24466"
+    },
+    "native_contracts": {
+      "path": "native_contracts.json",
+      "sha256": "32de079ba35e9c6fbe60ea6c72f059c905c96bf4fb1078e52c9d0bdef547bc4d"
+    },
+    "p2_differential": {
+      "path": "p2_differential.json",
+      "sha256": "70edc0f4c6865d31f7b7f15cd129ed59d53e981629580224e241eb685cdb7a48"
+    },
+    "p3_differential": {
+      "path": "p3_differential.json",
+      "sha256": "3fd3607a8511bb32d228e439c4549a0a2584cf78885b8e4ce1c6bfb20a748457"
+    },
+    "p3_sqlite": {
+      "path": "p3_sqlite.json",
+      "sha256": "32a179161e34a28ad9acb04e1f93d71b605a984c3435bc697490051720e381f2"
+    },
+    "t07_t20": {
+      "path": "t07_t20.json",
+      "sha256": "bbc1ea2ca4cb0a82d3582fa97f94cd5ec4558cfa3fe69ba0fc19599784842d43"
+    }
+  },
+  "plan_sha256": "79fdc9f2e95cfe2327080490e9282f61e7e12b4c4239ab0c625d3c19fef4543e",
+  "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84"
+}

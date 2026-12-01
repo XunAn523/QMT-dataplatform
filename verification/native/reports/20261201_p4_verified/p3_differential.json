@@ -1,0 +1,14 @@
+{
+  "artifacts": [
+    {
+      "path": "p3_differential.txt",
+      "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+    }
+  ],
+  "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+  "case_count": 40,
+  "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS",
+  "step_count": 3659
+}

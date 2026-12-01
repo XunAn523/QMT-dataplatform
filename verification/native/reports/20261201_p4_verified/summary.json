@@ -1,0 +1,10 @@
+{
+  "cluster": "P7_P9_PENDING",
+  "developer": {
+    "P4_standalone": "PASS"
+  },
+  "full_market": "UNVERIFIED",
+  "live_sdk_gateway": "P5_PENDING",
+  "production_release": "UNVERIFIED",
+  "scope": "repository_development_windows_standalone_l2_archive_and_clickhouse"
+}

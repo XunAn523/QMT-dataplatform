@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    {
+      "path": "native_contracts.txt",
+      "sha256": "d6cd6901592741315a30b9e71c544ea7a8e26b85f477dfd896756c9dbc5a00b7"
+    },
+    {
+      "path": "native.junit.xml",
+      "sha256": "5bc0830a4337597872ce6dab840f50b57fb8b4aab13cf987a184573f2155f2f4"
+    }
+  ],
+  "candidate_build": "8765b2cc0f24b787b1ebbd8ce46dcd0228f4cb157e6250e47796e78033c4b2e8",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "profile_hash": "9dfa54a3928ed0a08c7b7c310d3a5cb50ca5213a2e1dc20eba5b6b4f877b6d84",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}
