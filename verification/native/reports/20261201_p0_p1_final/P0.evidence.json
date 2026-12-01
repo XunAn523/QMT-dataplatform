@@ -1,0 +1,42 @@
+{
+  "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+  "cases": [
+    {
+      "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+      "id": "baseline_integrity",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "baseline_integrity",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+      "id": "reference_tests",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "reference_tests",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+      "id": "hand_goldens",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "hand_goldens",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "baseline_integrity": {
+      "path": "baseline_integrity.json",
+      "sha256": "4510af8571621d583d4ca8a13b234df4855665cfeedd0c74136989db0974cc4c"
+    },
+    "hand_goldens": {
+      "path": "hand_goldens.json",
+      "sha256": "8627f0a53d81f2a7680d98b049b7430a8743a0c2c06769832136cc36ddd8e623"
+    },
+    "reference_tests": {
+      "path": "reference_tests.json",
+      "sha256": "ea4820f5d10cdaaf63d6413a0977ecbafe6f2ef7144e8dabe0fd52289f0dadff"
+    }
+  },
+  "plan_sha256": "8855682942549cca699c484f12db79063eaf0766b433e976bddfe63320f0bc82",
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "qmt.trace.v1 - a complete observable step, including zero-output steps",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "step", "input", "decision", "state", "outputs", "effects", "control"],
+  "properties": {
+    "schema": {"const": "qmt.trace.v1"},
+    "step": {"type": "integer", "minimum": 1},
+    "input": {"type": "object"},
+    "decision": {"type": "object"},
+    "state": {"type": "object"},
+    "outputs": {"type": "array"},
+    "effects": {"type": "array"},
+    "control": {"type": "array"}
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": 5,
+  "configurePresets": [
+    {
+      "name": "native-windows-release",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/../../build/native-windows-release",
+      "cacheVariables": {
+        "CMAKE_CONFIGURATION_TYPES": "Release"
+      }
+    },
+    {
+      "name": "native-linux-release",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/../../build/native-linux-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "native-windows-release",
+      "configurePreset": "native-windows-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "native-linux-release",
+      "configurePreset": "native-linux-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "native-windows-release",
+      "configurePreset": "native-windows-release",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "native-linux-release",
+      "configurePreset": "native-linux-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+  "developer": {
+    "P0": "PASS",
+    "P1": "PASS"
+  },
+  "domain_compatibility": "NOT_STARTED_P2_P3",
+  "explanation": "User approved repository-default development scope. Real SDK, target NUMA and full-market performance require separate evidence.",
+  "overall": {
+    "P0": "UNVERIFIED",
+    "P1": "UNVERIFIED"
+  },
+  "production_release": "NOT_APPROVED",
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+  "schema": "qmt.acceptance-summary.v1",
+  "target_9995wx": "UNVERIFIED"
+}

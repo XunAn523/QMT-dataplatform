@@ -1,0 +1,1 @@
+{"reference": "D:\\\u8368\u5b89\\github\\QMT-dataplatform\\build\\reference\\9c3c6548c51f20b4a4bb97e730b0687c313955b2", "rules": 26, "inventory": 879, "test_files": 39}

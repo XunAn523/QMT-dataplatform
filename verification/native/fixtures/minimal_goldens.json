@@ -1,0 +1,44 @@
+{
+  "schema": "qmt.minimal-goldens.v1",
+  "origin": "SYNTHETIC_HAND_CALCULATED",
+  "market_correctness": "UNVERIFIED",
+  "events": [
+    {
+      "kind": "quote",
+      "sequence": 1,
+      "feed_sequence": 1,
+      "time": 100,
+      "quantity": 100,
+      "expected_bid_quantity": 100
+    },
+    {
+      "kind": "order",
+      "sequence": 2,
+      "feed_sequence": 1,
+      "time": 300,
+      "quantity": 20,
+      "expected_bid_quantity": 120
+    },
+    {
+      "kind": "quote",
+      "sequence": 3,
+      "feed_sequence": 2,
+      "time": 200,
+      "quantity": 80,
+      "expected_bid_quantity": 100
+    },
+    {
+      "kind": "order",
+      "sequence": 4,
+      "feed_sequence": 2,
+      "time": 400,
+      "quantity": 5,
+      "direction": 3,
+      "expected_bid_quantity": 95
+    },
+    {
+      "kind": "l1_minute",
+      "notes": "100.35 - 100 = 0.35 lots; 1500 - 1000 = 500 CNY"
+    }
+  ]
+}

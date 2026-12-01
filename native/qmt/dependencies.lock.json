@@ -1,0 +1,38 @@
+[
+  {
+    "name": "rigtorp",
+    "version": "cd49c7cb430fbb298d981c1793c0d46348c4c9d5",
+    "url": "https://raw.githubusercontent.com/rigtorp/SPSCQueue/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/include/rigtorp/SPSCQueue.h",
+    "path": "native/qmt/third_party/rigtorp/SPSCQueue.h",
+    "sha256": "206b58bf70d62da689a8dcd0063a3f64e09548d8357d2189e34cde6c1c1b3b2d"
+  },
+  {
+    "name": "rigtorp-license",
+    "version": "MIT",
+    "url": "https://raw.githubusercontent.com/rigtorp/SPSCQueue/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/LICENSE",
+    "path": "native/qmt/third_party/rigtorp/LICENSE",
+    "sha256": "21d7e737765bc0c986ee78f16a3e25ee3cb5ad424feece274b64a10654c31912"
+  },
+  {
+    "name": "json",
+    "version": "v3.11.3",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/single_include/nlohmann/json.hpp",
+    "path": "native/qmt/third_party/nlohmann/json.hpp",
+    "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+  },
+  {
+    "name": "json-license",
+    "version": "MIT",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/LICENSE.MIT",
+    "path": "native/qmt/third_party/nlohmann/LICENSE.MIT",
+    "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+  },
+  {
+    "name": "boost",
+    "version": "1.87.0",
+    "url": "https://archives.boost.io/release/1.87.0/source/boost_1_87_0.tar.gz",
+    "sha256": "f55c340aa49763b1925ccf02b2e83f35fdcf634c9d5164a2acb87540173c741d",
+    "include": "build/p1-deps/boost_1_87_0",
+    "tree_sha256": "53b5c6b975d6a386c63478f3dad6eb5849439e57adb97a6e97bd3a3dbf7c9700"
+  }
+]

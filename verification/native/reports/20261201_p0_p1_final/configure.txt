@@ -1,0 +1,8 @@
+Preset CMake variables:
+
+  CMAKE_CONFIGURATION_TYPES="Release"
+
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- Configuring done (108.5s)
+-- Generating done (0.4s)
+-- Build files have been written to: D:/荨安/github/QMT-dataplatform/build/native-windows-release

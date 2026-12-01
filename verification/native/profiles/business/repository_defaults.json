@@ -1,0 +1,46 @@
+{
+  "schema": "qmt.reference-profile.v1",
+  "baseline_sha": "9c3c6548c51f20b4a4bb97e730b0687c313955b2",
+  "scope": "repository_development_reference",
+  "live_authorized": false,
+  "l2": {
+    "execution_mode": "PROOF_GATED_V1",
+    "units_verified": false,
+    "snapshot_profile": null,
+    "price_ticks": {},
+    "public_quality_scope": "GENERATION_ONLY",
+    "max_orders": 100000,
+    "max_recent_events": 1024,
+    "max_recent_bytes": 262144,
+    "recent_window_ns": 2000000000,
+    "max_depth": 10,
+    "max_book_levels_per_side": 4096,
+    "max_generations_per_symbol": 1,
+    "recovery": "legacy_live_only"
+  },
+  "l1": {
+    "unit_contract": "UNVERIFIED",
+    "supported_contracts": [
+      "qmt-l1-native-lots-cny.v1",
+      "qmt-l1-pvolume-lots-cny.v2"
+    ],
+    "execution": "global_owner",
+    "source_clock": "source_progress_only",
+    "publication": "durable_reserve_then_attempt_without_retry"
+  },
+  "fixture_profiles": {
+    "minimal_goldens": "SYNTHETIC_GOLDEN proof policy, native quantities and 0.01 tick; explicit test override, never live approval"
+  },
+  "evidence": {
+    "calendar": "UNVERIFIED",
+    "production_scope": "UNVERIFIED",
+    "full_market_5500": "UNVERIFIED",
+    "hardware_9995wx": "UNVERIFIED"
+  },
+  "references": [
+    "realtime/split_runtime/l2.py:L2Lane",
+    "realtime/streaming/l2_fit.py:L2Fitter",
+    "realtime/split_runtime/l2_book_policy.py:L2BookPolicy.unverified",
+    "realtime/intraday_quote_bars/qmt_l1_units.py"
+  ]
+}

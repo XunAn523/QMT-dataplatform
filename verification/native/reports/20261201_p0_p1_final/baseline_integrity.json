@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    {
+      "path": "../../baseline_manifest.json",
+      "sha256": "92c7d338046f93cbd0d948ef58aa14e207a4e52b867eed75e32c70d088f7e330"
+    },
+    {
+      "path": "../../rule_matrix.csv",
+      "sha256": "daa2b1e3e7b5721a5c01599cfb9de265689b9fc6368b0b87ce49c363fe516ec5"
+    },
+    {
+      "path": "../../legacy_inventory.csv",
+      "sha256": "2559c4fd3b7a0f0bea3d461647caebf176202506532389ca3d97006a5eccfb25"
+    },
+    {
+      "path": "../../fixtures/manifest.json",
+      "sha256": "60896637043971e0727b670840f867d8aca12a0ea0a087ec2b1fe2572adfdd62"
+    },
+    {
+      "path": "../../environment_manifest.json",
+      "sha256": "39cacf13a6dfd2700742b20d130b146a875f6c94bcad4b48a323d22386f904c5"
+    }
+  ],
+  "baseline": "9c3c6548c51f20b4a4bb97e730b0687c313955b2",
+  "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+  "profile_scope": "repository defaults; production UNVERIFIED",
+  "rule_count": 26,
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

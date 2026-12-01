@@ -1,0 +1,42 @@
+{
+  "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+  "cases": [
+    {
+      "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+      "id": "baseline_integrity",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "baseline_integrity",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+      "id": "reference_tests",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "reference_tests",
+      "status": "FAIL"
+    },
+    {
+      "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+      "id": "hand_goldens",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "hand_goldens",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "baseline_integrity": {
+      "path": "baseline_integrity.json",
+      "sha256": "1783dc0513a2a58e4b51ca6a8de56ccd45836fc650cabb86fe9c813bb9255dfa"
+    },
+    "hand_goldens": {
+      "path": "hand_goldens.json",
+      "sha256": "2517e0bd436a0f17c28216c540cd9d7d4a9ddbfe1820b8d47feaf25f2f220997"
+    },
+    "reference_tests": {
+      "path": "reference_tests.json",
+      "sha256": "3fd179744a46bbae2fdc1475d09903a6c26f59f39ecd955f2afda116d09410d3"
+    }
+  },
+  "plan_sha256": "6911b6bb7a62219ba46a46c9b5ad2a19625bbb4d57db1b301755db226106e95c",
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03"
+}

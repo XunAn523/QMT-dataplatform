@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "path": "runtime_tests.txt",
+      "sha256": "7e1b8500858b82ceda589ff047ce355022dfa67551fcd5642c0a55a11b26328e"
+    },
+    {
+      "path": "runtime.junit.xml",
+      "sha256": "e2437f4d9b6df03b5ff7f8687a5b257e28c2d97718cad56f4360184c3fe0654f"
+    }
+  ],
+  "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "exit_code": 0,
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    {
+      "path": "queue_1.json",
+      "sha256": "10ae58e6f262b9b85bd46c656d32862e2ecd256947d3a073b5140e325bc2508e"
+    },
+    {
+      "path": "queue_2.json",
+      "sha256": "ee1a0b1c259f7483ef56c546f639a807f6a690eebd20d1479cc99d2334585e9d"
+    },
+    {
+      "path": "queue_3.json",
+      "sha256": "e298d407b4f19102228b94cb51c41da4bd4babe84b35e5471b12287634b507aa"
+    }
+  ],
+  "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+  "repeats": 3,
+  "schema": "qmt.evidence.v1",
+  "scope": "developer machine smoke measurements; T19 target NUMA acceptance UNVERIFIED",
+  "status": "PASS"
+}

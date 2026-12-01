@@ -1,0 +1,34 @@
+{
+  "artifacts": [
+    {
+      "path": "asan_bridge.txt",
+      "sha256": "0d8d68a963d49d2c1a094aaf680d35f6c6ef36482f0e752ff7150bf9f5f9d77f"
+    },
+    {
+      "path": "asan_build.txt",
+      "sha256": "da4860862b039b2b7f453ad8e8414b320712b0bd3e394d78307c0bfaa2aabcd4"
+    },
+    {
+      "path": "asan_configure.txt",
+      "sha256": "ca4c202a606603f9c8408546c98bc1c0c7c914f01f14c0bf61fb89ce0a7afa47"
+    },
+    {
+      "path": "asan_runtime.txt",
+      "sha256": "f8b58342ae21f6d6ad844e49ae5dffddda9a22519e4471aa0d403abfb94757d3"
+    },
+    {
+      "path": "asan_bridge.junit.xml",
+      "sha256": "f3d21af4abfb3962eaf6cfbecc735fd651325261583b89412d8bc3096bce8758"
+    },
+    {
+      "path": "asan_runtime.junit.xml",
+      "sha256": "9922d966299a9428128610f79b4a63a2fd85ffe08129ebfc98be73d469085827"
+    }
+  ],
+  "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+  "exit_code": 0,
+  "limitation": "Address sanitizer does not verify absence of data races",
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "path": "oracle.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "oracle.trace.jsonl",
+      "sha256": "8e1d7cc1165cc588959efb5beda158dc199b05dc8229faad6fa37f0b323939c7"
+    }
+  ],
+  "candidate_build": "c3f090073eca948d6c7af165577b6db18236126150107975972b308a7480c950",
+  "exit_code": 0,
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+  "schema": "qmt.evidence.v1",
+  "scope": "independent minimal synthetic L2/L1 goldens; not a native domain comparison",
+  "status": "PASS"
+}

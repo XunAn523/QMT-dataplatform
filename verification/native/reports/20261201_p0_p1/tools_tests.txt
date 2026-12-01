@@ -1,0 +1,20 @@
+...............F.........................                                [100%]
+================================== FAILURES ===================================
+____________ test_duplicate_keys_and_excessive_depth_are_rejected _____________
+
+config = (WindowsPath('C:/Users/94915/AppData/Local/Temp/pytest-of-94915/pytest-4889/test_duplicate_keys_and_excess0/runtime.js...andalone', 'profile_hash': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'source_epoch': 1, ...})
+
+    def test_duplicate_keys_and_excessive_depth_are_rejected(config):
+     body=json.dumps(record(1)).replace('"sequence": 1','"sequence": 0, "sequence": 1').encode()
+>    assert run(config[0],b'QMT1'+struct.pack('<I',len(body))+body).returncode==1
+E    assert 0 == 1
+E     +  where 0 = CompletedProcess(args=['D:\\Ý¡°²\\github\\QMT-dataplatform\\build\\native-windows-release\\Release\\qmt-core.exe', '--co...-record.v1","sequence":1,"source_epoch":1,"symbol_id":7},"schema":"qmt.runtime-observation.v1","shard":1}', stderr=b'').returncode
+E     +    where CompletedProcess(args=['D:\\Ý¡°²\\github\\QMT-dataplatform\\build\\native-windows-release\\Release\\qmt-core.exe', '--co...-record.v1","sequence":1,"source_epoch":1,"symbol_id":7},"schema":"qmt.runtime-observation.v1","shard":1}', stderr=b'') = run(WindowsPath('C:/Users/94915/AppData/Local/Temp/pytest-of-94915/pytest-4889/test_duplicate_keys_and_excess0/runtime.json'), ((b'QMT1' + b"'\x01\x00\x00") + b'{"schema": "qmt.bridge-record.v1", "profile_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...d": 7, "kind": "fact", "prefix": 0, "payload": {"price": "10.0000000000000000001", "pvolume": "35", "nullable": null}}'))
+E     +      where b"'\x01\x00\x00" = <built-in function pack>('<I', 295)
+E     +        where <built-in function pack> = struct.pack
+E     +        and   295 = len(b'{"schema": "qmt.bridge-record.v1", "profile_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...d": 7, "kind": "fact", "prefix": 0, "payload": {"price": "10.0000000000000000001", "pvolume": "35", "nullable": null}}')
+
+verification\native\tests\test_native_bridge.py:41: AssertionError
+=========================== short test summary info ===========================
+FAILED verification/native/tests/test_native_bridge.py::test_duplicate_keys_and_excessive_depth_are_rejected
+1 failed, 40 passed in 1.43s

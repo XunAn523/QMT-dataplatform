@@ -1,0 +1,65 @@
+......................F................................................. [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 52%]
+........................................................................ [ 69%]
+........................................................................ [ 87%]
+.....................................................                    [100%]
+================================== FAILURES ===================================
+_ test_real_worker_fence_drains_preaccepted_fifo_without_a_control_queue_slot _
+
+tmp_path = WindowsPath('C:/Users/94915/AppData/Local/Temp/pytest-of-94915/pytest-4888/test_real_worker_fence_drains_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000250042805F0>
+
+    def test_real_worker_fence_drains_preaccepted_fifo_without_a_control_queue_slot(tmp_path,monkeypatch):
+        from threading import Event
+        import time
+        from realtime.split_runtime import l1_service
+        from tests.test_l2_session_admission import calendar
+        clock=[END-500_000_000]
+        monkeypatch.setattr(l1_service.time,'time_ns',lambda:clock[0])
+        entered,release=Event(),Event()
+        original=l1_service.SessionState
+        def blocked(*args,**kwargs):
+            entered.set();assert release.wait(3)
+            return original(*args,**kwargs)
+        monkeypatch.setattr(l1_service,'SessionState',blocked)
+        class Backend:
+            def read_versions(self,*a,**k):return []
+        class Storage:
+            backend=Backend()
+            def write(self,*a):return 'CONFIRMED'
+        owner=ProcessOwner(tmp_path/'realtime-split','l1')
+        config=dict(l1_symbols=('600000.SH',),calendar=calendar(),unit_contract='UNVERIFIED',
+            auction_confirmed=False,baseline_zero_verified=False,cross_session_verified=False)
+        worker=l1_service.L1BarWorker(config,owner,Storage(),lambda *a:None,
+            clean_session=lambda **k:False,offer_exception=lambda *a:True)
+        try:
+            raw=event(END,offset_ms=-1000,seq=1,price=11,volume=1,amount=11)
+            closing=event(END,offset_ms=0,seq=2,price=12,volume=2,amount=23)
+            assert worker.offer(raw,END-500_000_000)
+            assert entered.wait(1)
+            assert worker.offer(closing,DEADLINE-1)
+            clock[0]=DEADLINE+10_000_000
+            assert worker.seal_admission() is None
+            progress=event(END,offset_ms=3000,seq=3,price=12,volume=2,amount=23)
+            assert worker.offer(progress,clock[0])
+            assert worker.seal_admission()==3
+            assert not worker.closing_ready(DAY)
+            release.set()
+            until=time.monotonic()+3
+            outgoing=None
+            while outgoing is None and time.monotonic()<until:
+                outgoing=worker.outgoing.take(timeout=.05)
+>           assert outgoing is not None and outgoing[1]['close']==12
+E           assert (None is not None)
+
+realtime\tests\runtime\test_l1_closing_finalization.py:153: AssertionError
+============================== warnings summary ===============================
+..\..\..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Ý¡°²\github\QMT-dataplatform\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED realtime/tests/runtime/test_l1_closing_finalization.py::test_real_worker_fence_drains_preaccepted_fifo_without_a_control_queue_slot
+1 failed, 412 passed, 1 warning in 248.14s (0:04:08)

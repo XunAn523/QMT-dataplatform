@@ -1,0 +1,77 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  queue_benchmark.cpp
+  runtime_tests.cpp
+  core.cpp
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-runtime-tests.vcxproj]
+  (编译源文件“../../native/qmt/tests/runtime_tests.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\runtime\local_bus.hpp(21,35):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-runtime-tests.vcxproj]
+  (编译源文件“../../native/qmt/tests/runtime_tests.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\runtime\local_bus.hpp(21,35):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<int,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-runtime-tests.vcxproj]
+  (编译源文件“../../native/qmt/tests/runtime_tests.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\runtime_tests.cpp(63,16):
+          查看对正在编译的函数 模板 实例化“void channel_test<qmt::RigtorpQueue>(void)”的引用
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\runtime_tests.cpp(9,22):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<int,qmt::RigtorpQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<int,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-runtime-tests.vcxproj]
+  (编译源文件“../../native/qmt/tests/runtime_tests.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<int,qmt::BoostQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-runtime-tests.vcxproj]
+  (编译源文件“../../native/qmt/tests/runtime_tests.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\runtime_tests.cpp(63,50):
+          查看对正在编译的函数 模板 实例化“void channel_test<qmt::BoostQueue>(void)”的引用
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\runtime_tests.cpp(9,22):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<int,qmt::BoostQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<int,qmt::BoostQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-runtime-tests.vcxproj]
+  (编译源文件“../../native/qmt/tests/runtime_tests.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<Item,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-queue-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/tests/queue_benchmark.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\queue_benchmark.cpp(71,39):
+          查看对正在编译的函数 模板 实例化“nlohmann::json_abi_v3_11_3::json run<qmt::RigtorpQueue>(const char *)”的引用
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\queue_benchmark.cpp(37,47):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<Item,qmt::RigtorpQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<Item,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-queue-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/tests/queue_benchmark.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<Item,qmt::BoostQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-queue-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/tests/queue_benchmark.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\queue_benchmark.cpp(71,83):
+          查看对正在编译的函数 模板 实例化“nlohmann::json_abi_v3_11_3::json run<qmt::BoostQueue>(const char *)”的引用
+          D:\荨安\github\QMT-dataplatform\native\qmt\tests\queue_benchmark.cpp(37,47):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<Item,qmt::BoostQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<Item,qmt::BoostQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-queue-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/tests/queue_benchmark.cpp”)
+  
+  qmt-queue-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-queue-benchmark.exe
+  qmt-core.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-core.exe
+  qmt-runtime-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-runtime-tests.exe

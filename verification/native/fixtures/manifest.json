@@ -1,0 +1,17 @@
+{
+  "schema": "qmt.fixture-manifest.v1",
+  "fixtures": [
+    {
+      "path": "minimal_goldens.json",
+      "sha256": "f96ed67152f855ba047fc79bb4ce50976bc20cd2f4235566cfa3cfd345cdddd1",
+      "origin": "SYNTHETIC_HAND_CALCULATED",
+      "covers": [
+        "L2 quote/order/cancel/late quote",
+        "L1 Decimal volume/amount"
+      ],
+      "full_market": false,
+      "controls_complete": false
+    }
+  ],
+  "full_market_status": "UNVERIFIED"
+}

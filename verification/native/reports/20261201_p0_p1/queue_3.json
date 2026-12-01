@@ -1,0 +1,32 @@
+{
+  "boost": {
+    "affinity": "OS_DEFAULT",
+    "capacity": 1024,
+    "count": 100000,
+    "full_retries": 17607,
+    "ordered": true,
+    "p50_ns": 153200,
+    "p999_ns": 411700,
+    "p99_ns": 406400,
+    "process_cpu_seconds": 0.023,
+    "queue": "boost",
+    "scope": "developer_queue_microbenchmark",
+    "seconds": 0.0211147
+  },
+  "cross_numa": "UNVERIFIED",
+  "rigtorp": {
+    "affinity": "OS_DEFAULT",
+    "capacity": 1024,
+    "count": 100000,
+    "full_retries": 136,
+    "ordered": true,
+    "p50_ns": 800,
+    "p999_ns": 151400,
+    "p99_ns": 140800,
+    "process_cpu_seconds": 0.02,
+    "queue": "rigtorp",
+    "scope": "developer_queue_microbenchmark",
+    "seconds": 0.0184313
+  },
+  "target_9995wx": "UNVERIFIED"
+}

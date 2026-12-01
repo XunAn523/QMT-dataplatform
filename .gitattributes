@@ -8,3 +8,6 @@ contracts/realtime/legacy/*.json -text
 contracts/realtime/legacy/fixtures/*.json -text
 contracts/realtime/legacy/SHA256SUMS -text
 docs/benchmarks/*.json text eol=lf
+# Preserve the exact bytes covered by P0/P1 source, dependency and evidence hashes.
+native/qmt/** -text
+verification/native/** -text

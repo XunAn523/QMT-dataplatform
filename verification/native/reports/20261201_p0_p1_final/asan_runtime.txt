@@ -1,0 +1,8 @@
+Internal ctest changing into directory: D:/荨安/github/QMT-dataplatform/build/native-windows-asan
+Test project D:/荨安/github/QMT-dataplatform/build/native-windows-asan
+    Start 1: runtime-contracts
+1/1 Test #1: runtime-contracts ................   Passed    0.19 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.19 sec

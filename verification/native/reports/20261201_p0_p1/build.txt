@@ -1,0 +1,22 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/CMakeLists.txt
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/CMakeLists.txt
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/CMakeLists.txt
+  qmt-runtime-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-runtime-tests.exe
+  qmt-queue-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-queue-benchmark.exe
+  core.cpp
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\runtime\local_bus.hpp(21,35):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+  
+  qmt-core.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-core.exe
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/CMakeLists.txt

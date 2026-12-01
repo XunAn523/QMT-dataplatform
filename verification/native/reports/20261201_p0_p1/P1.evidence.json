@@ -1,0 +1,42 @@
+{
+  "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+  "cases": [
+    {
+      "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+      "id": "runtime_contracts",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "runtime_contracts",
+      "status": "PASS"
+    },
+    {
+      "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+      "id": "tools_and_bridge",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "tools_and_bridge",
+      "status": "FAIL"
+    },
+    {
+      "candidate_build": "1ee8c2345baa4d03c8a91fe666ae370a7992fa1e8b38c28dfe57f0a682cd8a8b",
+      "id": "queue_comparison",
+      "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03",
+      "report": "queue_comparison",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "queue_comparison": {
+      "path": "queue_comparison.json",
+      "sha256": "50dde95941e777cc95db1b383af1229b940bd4d99f33d3e046b9488f27aefb92"
+    },
+    "runtime_contracts": {
+      "path": "runtime_contracts.json",
+      "sha256": "6573b88b25bbb64d5bf80706bd32b11e15a834fc02d76688a150b0f32e3c5676"
+    },
+    "tools_and_bridge": {
+      "path": "tools_and_bridge.json",
+      "sha256": "1a9c452c6a3f54cbe08ead53c06ad07e7e46a44af928a3a18869119198977f16"
+    }
+  },
+  "plan_sha256": "276e6df9ea3f256f6b83a64e2214ca345c61a4df7ec597085022b363bb4094ef",
+  "profile_hash": "401e6c31601e4a1399ce1ad959ba757ef7b4aabd3dd37540bba3537673aacc03"
+}

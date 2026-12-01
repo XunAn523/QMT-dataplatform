@@ -1,0 +1,19 @@
+{
+  "schema": "qmt.performance-targets.v1",
+  "status": "UNVERIFIED",
+  "frozen": false,
+  "scope": "production_full_market",
+  "standalone": {
+    "l2_p99_ns": null,
+    "l1_decision_p99_ns": null,
+    "query_p99_ns": null,
+    "memory_bytes": null,
+    "peak_events_per_second": null
+  },
+  "cluster": {
+    "rpo": null,
+    "rto": null,
+    "topology": null
+  },
+  "reason": "User authorized repository-development acceptance; actual full-market feed and 9995WX/cluster targets not yet supplied."
+}

@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "production-profile",
+      "owner": "project_owner",
+      "status": "UNVERIFIED",
+      "blocks": [
+        "P6",
+        "P9"
+      ],
+      "required": "real enabled configuration and subscription manifest"
+    },
+    {
+      "id": "full-market-input",
+      "owner": "data_owner",
+      "status": "UNVERIFIED",
+      "blocks": [
+        "P6",
+        "P9"
+      ],
+      "required": "5500+ symbols L1/L2 full day plus controls"
+    },
+    {
+      "id": "performance-targets",
+      "owner": "project_owner",
+      "status": "UNVERIFIED",
+      "blocks": [
+        "P6",
+        "P9"
+      ],
+      "required": "frozen absolute targets and query workloads"
+    },
+    {
+      "id": "target-hardware",
+      "owner": "platform_owner",
+      "status": "UNVERIFIED",
+      "blocks": [
+        "P6"
+      ],
+      "required": "9995WX NUMA, disk and callback measurements"
+    },
+    {
+      "id": "linux-platform",
+      "owner": "platform_owner",
+      "status": "UNVERIFIED",
+      "blocks": [
+        "P7"
+      ],
+      "required": "Linux build and sanitizer execution"
+    },
+    {
+      "id": "sdk-adapter",
+      "owner": "data_owner",
+      "status": "UNVERIFIED",
+      "blocks": [
+        "P5",
+        "P10"
+      ],
+      "required": "real SDK callback integration and provider restrictions"
+    }
+  ]
+}

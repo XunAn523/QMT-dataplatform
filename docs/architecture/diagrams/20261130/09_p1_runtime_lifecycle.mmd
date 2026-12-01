@@ -1,0 +1,15 @@
+flowchart TD
+  A["离线 SDK 样本 / 受控回调"] --> B["freeze_payload\n保留 float64 位模式和 Decimal 文本"]
+  B --> C["Python 有界入口\ntry-lock 接纳 / 明确拒绝"]
+  C --> D["QMT1 长度帧\nProfile / epoch / sequence 校验"]
+  D --> E["单源序列器\ningress ordinal / 固定股票分片"]
+  E --> P["预分配载荷池\n代数句柄 / 引用计数"]
+  P --> Q["每分片一个 SPSC FIFO\n事实与控制共序 / 2 个控制保留槽"]
+  Q --> W["唯一消费者\n传输观测 / 释放载荷"]
+  W --> O["离线观测输出\n不是 L2/L1 业务结果"]
+  P -->|"池满"| F["停止接纳\n尝试入队 Gap / 拒绝计数"]
+  Q -->|"队列满"| F
+  F --> S["关闭全部通道"]
+  D -->|"输入 EOF / 错误"| S
+  S --> R["排空已接纳记录\n等待消费者退出"]
+  R --> Z["检查引用归零\n成功或明确非零退出"]

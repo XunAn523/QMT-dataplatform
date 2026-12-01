@@ -776,7 +776,7 @@ flowchart TD
 
 本计划于 2026 年 12 月 1 日制定，承接已确认的双模式架构与开源选型。目标是用同一套 C++20 核心完成单机性能重写，并可在多机部署时扩展计算；L2 Book 拟合规则和边界、L1 回放及一次性发布决策保持一致。阶段编号 P0—P10 用于执行排期，原工作包 W01—W21、规则 L2-01—13/L1-01—13 和负载 T01—T21 继续用于追溯。
 
-行为参考固定为提交 `9c3c6548c51f20b4a4bb97e730b0687c313955b2`，不随开发分支变化。已知目标为 9995WX、280 GB 内存、200 TB 磁盘及 5,500 只以上股票全量 L1/L2；实际可用资源、SDK 速率、集群节点和网络在 P0 登记。当前阶段状态均为 NOT_STARTED；既有 209 项和 12 项旧实现回归结果仅作基线证据。
+行为参考固定为提交 `9c3c6548c51f20b4a4bb97e730b0687c313955b2`，不随开发分支变化。已知目标为 9995WX、280 GB 内存、200 TB 磁盘及 5,500 只以上股票全量 L1/L2；实际可用资源、SDK 速率、集群节点和网络在 P0 登记。P0/P1 已按用户授权进入仓库配置的开发实现与验收，具体状态、证据和未知项见 [P0—P1 验收记录](20261201_P0_P1_DEVELOPMENT_ACCEPTANCE.md)；P2—P10 仍为 NOT_STARTED。旧实现回归结果不代表新业务引擎通过。
 
 已选组件为 rigtorp SPSCQueue（Boost.Lockfree 对照）、libmpdec、Asio/Beast、Arrow/Parquet、SQLite、Kafka/librdkafka、etcd、PostgreSQL、Ceph RGW 和 ClickHouse。Ceph 建设独立存储集群，L2 历史查询正式使用 ClickHouse；NautilusTrader 与 HftBacktest 仅参考指定架构和验证方法。首版不引入 Flink/Spark，保留后续接口。
 
@@ -831,7 +831,7 @@ flowchart TD
 
 **开发任务。** 冻结旧源码、环境、依赖、配置和参考运行方式；从实际路由、消费者和任务入口建立完整功能清单。逐项展开 26 类 L2/L1 规则的正常、边界、异常和恢复用例。建立 ReferenceProfile，明确单位、working/proof、质量投影、订单/历史逻辑容量、交易日历、源订阅范围及实时初始化规则。采集全量事实与控制轨迹，记录回调顺序、原始标量、源进度、Gap、WAL/决策 ACK、历史返回和发送结果。
 
-**交付物。** 在 `verification/native/` 下规划 `profiles/business/`、`fixtures/manifest.json`、`legacy_inventory.csv`、`rule_matrix.csv`、`environment_manifest.json`、`performance_targets.json` 和 `adr/`。目录及文件属于待开发产物；每份样本记录来源、时间、股票/feed 覆盖、哈希和可重算等级。记录依赖版本/许可、编译器、Windows/Linux 平台以及 SDK 原生入口是否可用。
+**交付物。** P0 资产位于 `verification/native/` 下的 `profiles/business/`、`fixtures/manifest.json`、`legacy_inventory.csv`、`rule_matrix.csv`、`environment_manifest.json`、`profiles/performance_targets.json` 和 `adr/`。已落地的开发资产及待补证据见 P0—P1 验收记录；每份样本记录来源、时间、股票/feed 覆盖、哈希和可重算等级。记录依赖版本/许可、编译器、Windows/Linux 平台以及 SDK 原生入口是否可用。
 
 **验收步骤。** 在隔离环境复跑旧基线；独立手算最小金样，并核对其与参考程序的差异。核查全市场样本包含开盘、午休、尾盘及所有声明 feed；只有十档输出的文件不能作为完整重算输入。登记单机与集群各自的绝对延迟、峰值、内存、RPO/RTO、保留期、历史新鲜度、查询并发及扫描范围。
 
