@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "path": "queue_1.json",
+      "sha256": "8666192b52445915a630352d570c270aab2e2097265e998765c68d744aeff10e"
+    },
+    {
+      "path": "queue_2.json",
+      "sha256": "566641a0d64171da974f8a67da0e46cc929cb7ff8f0702b6d48e8db435368575"
+    },
+    {
+      "path": "queue_3.json",
+      "sha256": "335f4170b7ddb51eecd26bc73a40b0e6a8d55e59608ab1090c9efa2a662c2e76"
+    }
+  ],
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "scope": "pinned same-host queue order and throughput",
+  "status": "PASS"
+}

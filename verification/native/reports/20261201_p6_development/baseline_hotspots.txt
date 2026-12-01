@@ -1,0 +1,44 @@
+         80996 function calls (78859 primitive calls) in 0.201 seconds
+
+   Ordered by: cumulative time
+   List reduced from 203 to 36 due to restriction <36>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.132    0.132 benchmark.py:31(rpc)
+        1    0.000    0.000    0.132    0.132 benchmark.py:32(run)
+        1    0.000    0.000    0.132    0.132 native.py:69(close)
+      196    0.000    0.000    0.121    0.001 threading.py:1155(_wait_for_tstate_lock)
+        2    0.000    0.000    0.121    0.061 threading.py:1117(join)
+   1758/8    0.003    0.000    0.121    0.015 {method 'acquire' of '_thread.lock' objects}
+        2    0.000    0.000    0.121    0.060 threading.py:1018(_bootstrap)
+        2    0.000    0.000    0.121    0.060 threading.py:1058(_bootstrap_inner)
+        2    0.002    0.001    0.121    0.060 threading.py:1001(run)
+     3713    0.002    0.000    0.101    0.000 records.py:25(canonical)
+     3714    0.003    0.000    0.098    0.000 __init__.py:183(dumps)
+     3714    0.003    0.000    0.095    0.000 encoder.py:183(encode)
+     3714    0.091    0.000    0.091    0.000 encoder.py:205(iterencode)
+      193    0.002    0.000    0.073    0.000 native.py:57(call)
+        1    0.001    0.001    0.069    0.069 benchmark.py:69(projections)
+       13    0.001    0.000    0.065    0.005 history.py:26(table_rows)
+     3146    0.003    0.000    0.063    0.000 history.py:30(add)
+       12    0.000    0.000    0.060    0.005 benchmark.py:75(<lambda>)
+      193    0.044    0.000    0.044    0.000 {method 'readline' of '_io.BufferedReader' objects}
+      192    0.000    0.000    0.040    0.000 workload.py:53(normalize)
+        1    0.003    0.003    0.011    0.011 subprocess.py:417(check_output)
+        1    0.000    0.000    0.009    0.009 subprocess.py:506(run)
+      194    0.000    0.000    0.007    0.000 __init__.py:299(loads)
+      194    0.000    0.000    0.006    0.000 decoder.py:333(decode)
+        2    0.000    0.000    0.006    0.003 subprocess.py:807(__init__)
+        1    0.000    0.000    0.005    0.005 subprocess.py:1165(communicate)
+        2    0.000    0.000    0.005    0.003 subprocess.py:1436(_execute_child)
+        1    0.000    0.000    0.005    0.005 subprocess.py:1603(_communicate)
+        2    0.005    0.002    0.005    0.002 {built-in method _winapi.CreateProcess}
+      194    0.005    0.000    0.005    0.000 decoder.py:344(raw_decode)
+     3328    0.001    0.000    0.005    0.000 records.py:30(sha)
+        1    0.000    0.000    0.005    0.005 subprocess.py:1598(_readerthread)
+        1    0.005    0.005    0.005    0.005 {method 'read' of '_io.BufferedReader' objects}
+      193    0.001    0.000    0.004    0.000 _base.py:428(result)
+      194    0.001    0.000    0.004    0.000 queue.py:154(get)
+     3521    0.003    0.000    0.003    0.000 {built-in method _hashlib.openssl_sha256}
+
+

@@ -1,0 +1,5 @@
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+{"verified_files": 145}
+-- Configuring done (2.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/94915/Documents/ChatGPT/data_platform/p6-native-release

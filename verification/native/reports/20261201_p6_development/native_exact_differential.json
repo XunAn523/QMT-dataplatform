@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    {
+      "path": "p2.txt",
+      "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+    },
+    {
+      "path": "p3.txt",
+      "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+    },
+    {
+      "path": "ctest.txt",
+      "sha256": "1083d48360a29cff63f8b757622d22e033d4a5d3357bcf01f51b2f7a35334a52"
+    },
+    {
+      "path": "ctest.xml",
+      "sha256": "c51b0ab3b1df645b76e03e1e5c3c56de018a08ddb255ead8d35bc0798bf2ff5b"
+    }
+  ],
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "p2": {
+    "cases": 209,
+    "steps": 7572
+  },
+  "p3": {
+    "cases": 40,
+    "steps": 3659
+  },
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "status": "PASS"
+}

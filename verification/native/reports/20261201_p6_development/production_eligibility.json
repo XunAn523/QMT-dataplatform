@@ -1,0 +1,12 @@
+{
+  "absolute_targets_frozen": false,
+  "missing": [
+    "actual_9995wx_280gb_200tb",
+    "approved_production_profile_and_limits",
+    "full_day_5500_plus_all_feeds_and_controls",
+    "72_hour_target_host_soak",
+    "target_host_sdk_bridge_and_16_32_48_64_state_thread_and_numa_evidence"
+  ],
+  "production": "UNVERIFIED",
+  "target_profile": "UNVERIFIED"
+}

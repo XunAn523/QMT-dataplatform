@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "synthetic_profiling",
+    "t04_t06_open_loop",
+    "t06_public_consumer",
+    "t07_t20_storage",
+    "native_exact_differential",
+    "queue_t19",
+    "address_sanitizer"
+  ],
+  "developer_arrival_rates": [
+    800,
+    1600
+  ],
+  "gate": "scope-local correctness, repeatability and measurements",
+  "production_eligibility_sha256": "7b501eccf925381404ef4514e2438d50ed4000962eacb0f8e4294b5b8c170294",
+  "replay_drain_budget_seconds": 40,
+  "scope": "P6 repository development Windows synthetic load and fault verification"
+}

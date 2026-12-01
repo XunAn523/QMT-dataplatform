@@ -39,7 +39,7 @@ class NativeProcess:
 
     def _run(self):
         while (item := self.queue.get()) is not None:
-            body, result = item
+            body, result, expected_rows = item
             try:
                 self.child.stdin.write(body + b"\n")
                 self.child.stdin.flush()
@@ -47,19 +47,34 @@ class NativeProcess:
                 if not frame.endswith(b"\n") or len(frame) > MAX_FRAME:
                     raise NativeFailure("native process returned an invalid frame")
                 response = json.loads(frame)
-                if not isinstance(response, dict) or not {"result", "error", "state"} <= response.keys():
+                rows = response.get("batch") if expected_rows is not None and isinstance(response, dict) else [response]
+                if (not isinstance(rows, list) or len(rows) != (expected_rows or 1)
+                        or not all(isinstance(row, dict) and {"result", "error", "state"} <= row.keys()
+                                   for row in rows)):
                     raise NativeFailure("unexpected native result schema")
-                result.set_result(response)
+                result.set_result(response if expected_rows is None else rows)
             except (OSError, ValueError, NativeFailure):
                 result.set_exception(NativeFailure("native engine exchange failed"))
                 return
 
     def call(self, request):
+        return self._exchange(request)
+
+    def call_many(self, requests):
+        """One reply per ordered fact. An interrupted exchange is never retried."""
+        if not 1 <= len(requests) <= 16:
+            raise ValueError("native batch size must be 1 to 16")
+        if len(requests) == 1:
+            return [self.call(requests[0])]
+        return self._exchange({"op": "batch", "requests": requests}, expected_rows=len(requests))
+
+    def _exchange(self, request, expected_rows=None):
         body = canonical(request)
-        if self.child.poll() is not None or not self.thread.is_alive() or len(body) >= MAX_FRAME:
+        limit = 4 * 1024 * 1024 if expected_rows else MAX_FRAME
+        if self.child.poll() is not None or not self.thread.is_alive() or len(body) >= limit:
             raise NativeFailure("native engine unavailable or request exceeds frame limit")
         result = Future()
-        self.queue.put_nowait((body, result))
+        self.queue.put_nowait((body, result, expected_rows))
         try:
             return result.result(timeout=10)
         except TimeoutError as exc:

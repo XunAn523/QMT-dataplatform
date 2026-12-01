@@ -61,13 +61,24 @@ def load(path):
     if len(data) > 256 * 1024:
         raise ValueError("profile too large")
     cfg = json.loads(data, object_pairs_hook=pairs)
+    if not isinstance(cfg, dict):
+        raise ValueError("standalone profile must be an object")
+    tuning = cfg.pop("tuning", {})
+    if not isinstance(tuning, dict) or set(tuning) - {"l2_batch_rows", "replay_drain_seconds"}:
+        raise ValueError("invalid tuning profile")
+    tuning = {"l2_batch_rows": 16, "replay_drain_seconds": 12, **tuning}
+    bounded(tuning["l2_batch_rows"], 1, 16)
+    bounded(tuning["replay_drain_seconds"], 5, 120)
     exact(cfg, "schema root native_bin port max_connections queue_capacity l1_symbols l2_symbols "
           "unit_contract auction_policy auction_confirmed baseline_zero_verified cross_session_verified "
           "clickhouse l2_policy source")
     if cfg["schema"] != "qmt.standalone.v1":
         raise ValueError("unsupported standalone profile")
+    cfg["tuning"] = tuning
     cfg["l1_symbols"] = symbols(cfg["l1_symbols"], 4096)
     cfg["l2_symbols"] = symbols(cfg["l2_symbols"], 10000)
+    if any(s.endswith(".BJ") for s in cfg["l2_symbols"]):
+        raise ValueError("L2 policy currently supports only SH and SZ")
     for key, limits in {"port": (0, 65535), "max_connections": (1, 50),
                         "queue_capacity": (1, 4096)}.items():
         bounded(cfg[key], *limits)

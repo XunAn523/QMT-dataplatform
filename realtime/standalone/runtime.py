@@ -33,6 +33,7 @@ from realtime.streaming.contracts import FeedKind, RawGap
 from .config import exact, native_binary, pairs
 from .native import L1Kernel, NativeFailure, NativeProcess, l2_input, policy_wire, tagged, untagged
 from .bar_ring import BarRing
+from .telemetry import Histogram
 
 MAX_FACT = 1024 * 1024
 
@@ -49,11 +50,13 @@ class Standalone:
             max_bytes=64 * 1024 * 1024, bar_ring=BarRing(),
         )
         self.lock, self.stats = Lock(), Counter()
+        self.source_lock = Lock()
         self.incidents = deque(maxlen=64)
         self.source_ready, self.l2_ready, self.drain_complete = False, False, False
         self.failure, self.archive_error = None, None
         self.archive_writer = None
         self.archive_scope = None
+        self.replay_lateness, self.l2_rpc_time, self.l2_effect_time = Histogram(), Histogram(), Histogram()
         self.l2_queue = BoundedFIFO(max_items=config["queue_capacity"], max_bytes=16 * 1024 * 1024)
         self.archive = LocalArchive(config["root"] / "l2-archive")
         settings = config["clickhouse"]
@@ -66,7 +69,8 @@ class Standalone:
             "DATA_PLATFORM_L2_BOOK_POLICY_SHA256": chosen["sha256"],
         }
         self.policy = policy_wire(load_policy(config["l2_symbols"], env=policy_env,
-                                             allowed_root=chosen["path"].parent if chosen else None))
+                                             allowed_root=chosen["path"].parent if chosen else None,
+                                             scope_limit=max(100, len(config["l2_symbols"]))))
         self.profile = digest(self.policy)
 
     def clock(self):
@@ -95,6 +99,8 @@ class Standalone:
                     failure=self.failure, archive_error=self.archive_error,
                     l1=self.l1.view(), l2_queue=self.l2_queue.metrics(),
                     archive=self.archive_writer.health() if self.archive_writer else {},
+                    timings=dict(replay_lateness=self.replay_lateness.snapshot(), l2_rpc=self.l2_rpc_time.snapshot(),
+                                 l2_queue_to_effect=self.l2_effect_time.snapshot()),
                     counters=counters, incidents=incidents)
 
     def _thread(self, stage, callback):
@@ -102,7 +108,10 @@ class Standalone:
             try:
                 callback()
             except Exception as exc:
-                self.failure = stage + ":" + type(exc).__name__
+                with self.source_lock:
+                    self.source_ready = False
+                    self.pool.clean(reason="RUNTIME_FAILED", invalidate_sources=True)
+                    self.failure = stage + ":" + type(exc).__name__
                 self.note(stage + "_FAILED", "", {"error_type": type(exc).__name__})
                 self.stop.set()
         thread = Thread(target=run, name="qmt-p5-" + stage, daemon=True)
@@ -175,7 +184,9 @@ class Standalone:
         finally:
             self.stack.close()
 
-    def _day_barrier(self, seconds=12, *, durable=True):
+    def _day_barrier(self, seconds=None, *, durable=True):
+        if seconds is None:
+            seconds = self.cfg.get("tuning", {}).get("replay_drain_seconds", 12) if self.replay else 12
         starting = time.monotonic_ns()
         until = time.monotonic() + seconds
         while time.monotonic() < until and not self.stop.is_set():
@@ -195,7 +206,9 @@ class Standalone:
     def _source_loop(self):
         try:
             if self.replay:
-                self.source_ready = True
+                with self.source_lock:
+                    self.source_ready = not bool(self.failure)
+                schedule, start_ns, last_offset = None, None, -1
                 with self.source["path"].open("rb") as source:
                     while not self.stop.is_set() and (line := source.readline(MAX_FACT + 1)):
                         if len(line) > MAX_FACT:
@@ -211,11 +224,27 @@ class Standalone:
                             exact(value, "kind")
                             self._day_barrier()
                         else:
-                            exact(value, "kind fact now_ns")
+                            scheduled = "arrival_offset_ns" in value
+                            if schedule is not None and schedule != scheduled:
+                                raise ValueError("cannot mix scheduled and unscheduled replay facts")
+                            schedule = scheduled
+                            exact(value, "kind fact now_ns" + (" arrival_offset_ns" if scheduled else ""))
                             if (kind != "fact" or type(value["now_ns"]) is not int
                                     or value["now_ns"] < self.replay_clock
                                     or day_of(value["now_ns"]) != self.source["day"]):
                                 raise ValueError("invalid replay clock")
+                            if scheduled:
+                                offset = value["arrival_offset_ns"]
+                                if (type(offset) is not int or not 0 <= offset <= 7 * 86400 * 10**9
+                                        or offset < last_offset or start_ns is None and offset != 0):
+                                    raise ValueError("invalid replay arrival offset")
+                                if start_ns is None:
+                                    start_ns = time.perf_counter_ns()
+                                last_offset = offset
+                                deadline = start_ns + offset
+                                if self.stop.wait(max(0, deadline - time.perf_counter_ns()) / 1e9):
+                                    break
+                                self.replay_lateness.observe(max(0, time.perf_counter_ns() - deadline))
                             self.replay_clock = value["now_ns"]
                             self._admit(decode_fact(value["fact"]))
                 self._day_barrier()
@@ -240,9 +269,9 @@ class Standalone:
                 ready = controls.manifest_verified and fence.transport_available(now_ns=mono)
                 if self.source_ready and not ready:
                     self.l1.gap("SOURCE_HEARTBEAT_LOST", self.clock(), fatal=True)
-                    self.pool.clean(reason="SOURCE_HEARTBEAT_LOST")
                     raise RuntimeError("SDK owner transport lost; reopen with a verified source")
-                self.source_ready = ready
+                with self.source_lock:
+                    self.source_ready = ready and not self.failure
                 for message in raw.poll(max_messages=32, timeout_ms=20):
                     fact = _decode_raw_live_message(message)
                     if (not ready or not fence.allows_epoch(session_id=fact.source_session_id,
@@ -276,8 +305,7 @@ class Standalone:
                 self._raw(self.raw_l1, raw)
         else:
             size = 1024 if isinstance(raw, RawGap) else len(raw.raw_payload) + len(encode(raw.metadata)) + 1024
-            if not self.l2_queue.offer((raw, now), size=size):
-                self.pool.clean(reason="L2_INPUT_QUEUE_OVERFLOW")
+            if not self.l2_queue.offer((raw, now, time.perf_counter_ns()), size=size):
                 raise RuntimeError("L2 input lost at capacity")
             self._increase("l2_accepted")
 
@@ -288,12 +316,30 @@ class Standalone:
             self._increase("raw_projection_rejected")
             return
         if result is not None:
-            self.pool.publish(raw.feed_kind.value, result)
+            with self.source_lock:
+                if self.source_ready:
+                    self.pool.publish(raw.feed_kind.value, result)
 
     def _l2_loop(self):
         current_day, seq = None, 0
         writer = None
         timeline = None
+        prior_epoch = None
+        max_rows = self.cfg.get("tuning", {}).get("l2_batch_rows", 16)
+
+        def input_day(raw, now):
+            if self.replay:
+                return self.source["day"]
+            source_time = None if isinstance(raw, RawGap) else raw_source_time_ns(raw)
+            return day_of(source_time or now)
+
+        def request_for(raw, now):
+            if isinstance(raw, RawGap):
+                return dict(op="gap", symbol=raw.symbol, reason=raw.reason, now=now,
+                            original=tagged(encode_fact(raw)))
+            value, mapping = l2_input(raw)
+            return dict(op="ingest", input=value, mapping=mapping, now=now)
+
         try:
             while not self.stop.is_set() or self.l2_queue.metrics()["items"]:
                 item = self.l2_queue.take(timeout=.05)
@@ -301,9 +347,8 @@ class Standalone:
                     if self.replay and self.ingress_done.is_set():
                         break
                     continue
-                raw, now = item
-                source_time = None if isinstance(raw, RawGap) else raw_source_time_ns(raw)
-                day = self.source["day"] if self.replay else day_of(source_time or now)
+                raw, now, _ = item
+                day = input_day(raw, now)
                 if current_day is None or day > current_day:
                     if writer:
                         writer.close()
@@ -320,42 +365,59 @@ class Standalone:
                                    policy=self.policy, limits={"max_depth": 10, "max_symbols": len(self.l2_scope)},
                                    day=day, day_start_ns=timestamp(day, 0), book_epoch=run,
                                    quality_scope="GENERATION_ONLY_V1", accept_all=False)
-                    self._l2_step(writer, meta, 1, request)
+                    reply = self.l2_native.call(request)
+                    if reply["result"] is not True:
+                        raise NativeFailure("native L2 configuration failed")
+                    self._archive_step(writer, meta, 1, request, reply)
                     seq = 1
-                if isinstance(raw, RawGap):
-                    request = dict(op="gap", symbol=raw.symbol, reason=raw.reason, now=now,
-                                   original=tagged(encode_fact(raw)))
-                else:
-                    value, mapping = l2_input(raw)
-                    request = dict(op="ingest", input=value, mapping=mapping, now=now)
-                seq += 1
-                reply = self._l2_step(writer, meta, seq, request)
-                if reply["error"]:
-                    self._increase("l2_input_rejected")
-                progress = reply["state"].get("source_progress")
-                if progress:
-                    timeline.observe(progress)
-                self.pool.status("l2", True, plan_verified=self.source_ready, source_available=self.source_ready,
-                                 source_timeline=timeline.snapshot())
-                result = reply["result"]
-                if isinstance(result, dict):
-                    for book in result["outputs"]:
-                        self.pool.publish("l2_book", untagged(book))
-                if not isinstance(raw, RawGap):
-                    self._raw(self.raw_l2, raw)
-                self.l2_ready = True
-                self._increase("l2_processed")
+                    prior_epoch = None
+                epoch = raw.source_session_id, raw.source_generation
+                entries = [item]
+                if max_rows > 1 and not isinstance(raw, RawGap) and epoch == prior_epoch:
+                    request_bytes = len(raw.raw_payload) + len(encode(raw.metadata)) + 1024
+                    entries.extend(self.l2_queue.take_ready(
+                        max_items=max_rows-1, max_bytes=max(0, MAX_FACT-request_bytes),
+                        predicate=lambda entry: (
+                            not isinstance(entry[0], RawGap)
+                            and (entry[0].source_session_id, entry[0].source_generation) == epoch
+                            and input_day(entry[0], entry[1]) == day
+                        ),
+                    ))
+                requests = [request_for(raw_fact, stamp) for raw_fact, stamp, _ in entries]
+                started = time.perf_counter_ns()
+                replies = self.l2_native.call_many(requests)
+                self.l2_rpc_time.observe(time.perf_counter_ns() - started)
+                self._increase("l2_native_calls")
+                for (fact, _, admitted), request, reply in zip(entries, requests, replies, strict=True):
+                    seq += 1
+                    self._archive_step(writer, meta, seq, request, reply)
+                    if reply["error"]:
+                        self._increase("l2_input_rejected")
+                    elif not isinstance(fact, RawGap):
+                        prior_epoch = epoch
+                    progress = reply["state"].get("source_progress")
+                    if progress:
+                        timeline.observe(progress)
+                    result = reply["result"]
+                    books = [] if not isinstance(result, dict) else [untagged(book) for book in result["outputs"]]
+                    with self.source_lock:
+                        if self.source_ready:
+                            self.pool.status("l2", True, plan_verified=True, source_available=True,
+                                             source_timeline=timeline.snapshot())
+                            for book in books:
+                                self.pool.publish("l2_book", book)
+                    if not isinstance(fact, RawGap):
+                        self._raw(self.raw_l2, fact)
+                    self.l2_effect_time.observe(time.perf_counter_ns() - admitted)
+                    self.l2_ready = True
+                    self._increase("l2_processed")
         finally:
             if writer:
                 writer.close(timeout=8)
 
-    def _l2_step(self, writer, meta, seq, request):
-        reply = self.l2_native.call(request)
-        if seq == 1 and reply["result"] is not True:
-            raise NativeFailure("native L2 configuration failed")
+    def _archive_step(self, writer, meta, seq, request, reply):
         if not writer.offer(fit(meta, seq, request, reply)):
             self._increase("archive_overflow")
-        return reply
 
     def _public_loop(self):
         while not self.publication_stop.is_set() or self.l1.outgoing.metrics()["items"]:
@@ -363,20 +425,23 @@ class Standalone:
             if item is not None:
                 kind, payload, receipt = item
                 try:
-                    self.pool.publish(kind, payload)
-                    self._increase("bar_publication_attempt")
+                    with self.source_lock:
+                        if self.source_ready:
+                            self.pool.publish(kind, payload)
+                            self._increase("bar_publication_attempt")
                 finally:
                     self.l1.publication_attempted(receipt)
             for key, _, result in self.exception_io.results():
                 if not self.l1.loss_results.offer((key, result), size=len(key) + 64):
                     raise RuntimeError("L1 exception receipts exceeded bounds")
             view = self.l1.view()
-            healthy = self.source_ready and not self.failure
-            self.pool.status("l1", healthy and view.get("ready", False)
-                             and view.get("persistence_healthy", True), plan_verified=healthy,
-                             source_available=healthy, source_timeline=view.get("source_timeline"))
-            self.pool.status("l2", healthy and self.l2_ready,
-                             plan_verified=healthy, source_available=healthy)
+            with self.source_lock:
+                healthy = self.source_ready and not self.failure
+                self.pool.status("l1", healthy and view.get("ready", False)
+                                 and view.get("persistence_healthy", True), plan_verified=healthy,
+                                 source_available=healthy, source_timeline=view.get("source_timeline") if healthy else None)
+                self.pool.status("l2", healthy and self.l2_ready,
+                                 plan_verified=healthy, source_available=healthy)
 
     def _archive_loop(self):
         target = None

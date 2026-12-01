@@ -26,10 +26,7 @@ int main(int argc,char** argv) {
     if(argc!=1&&!archive_trace) { std::cerr<<"unknown argument\n";return 2; }
     std::unique_ptr<Engine> engine;std::unique_ptr<Lane> lane;json configuration;std::string line;
     try {
-        while(read_frame(std::cin,line)) {
-            const auto request=json::parse(line,[](int depth,json::parse_event_t,json&){
-                if(depth>64)throw std::invalid_argument("offline JSON depth exceeded");return true;
-            });
+        auto step=[&](const json& request) {
             auto op=request.at("op").get<std::string>();json value=nullptr,public_value=nullptr,error=nullptr;
             std::vector<Snapshot> fitted;
             try {
@@ -72,7 +69,37 @@ int main(int argc,char** argv) {
                 response["fitted"]=json::array();
                 for(const auto& snapshot:fitted) response["fitted"].push_back(wire::snapshot(snapshot));
             }
-            std::cout<<response.dump(-1,' ',true)<<'\n';
+            return response;
+        };
+        while(read_frame(std::cin,line)) {
+            const auto request=json::parse(line,[](int depth,json::parse_event_t,json&){
+                if(depth>64)throw std::invalid_argument("offline JSON depth exceeded");return true;
+            });
+            std::string output;
+            if(service_trace && request.is_object() && request.value("op","")=="batch") {
+                const auto& items=request.at("requests");
+                if(!lane||!items.is_array()||items.empty()||items.size()>16||line.size()>4*1024*1024)
+                    throw std::invalid_argument("invalid service batch");
+                const auto& first=items[0].at("input");
+                for(const auto& item:items) {
+                    if(item.at("op")!="ingest"||
+                       item.at("input").at("source_session_id")!=first.at("source_session_id")||
+                       item.at("input").at("source_generation")!=first.at("source_generation"))
+                        throw std::invalid_argument("service batch crosses a control or source epoch");
+                }
+                output="{\"batch\":[";
+                for(const auto& item:items) {
+                    auto body=step(item).dump(-1,' ',true);
+                    if(output.size()+body.size()+4>=16*1024*1024)
+                        throw std::runtime_error("service batch response exceeds its bound");
+                    if(output.back()!='[') output+=',';
+                    output+=body;
+                }
+                output+="]}";
+            } else {
+                output=step(request).dump(-1,' ',true);
+            }
+            std::cout<<output<<'\n';
             if(service_trace) std::cout.flush();
             if(!std::cout)throw std::runtime_error("output failed");
         }

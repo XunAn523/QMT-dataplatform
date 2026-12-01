@@ -1,0 +1,10 @@
+{
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "failed": [],
+  "missing": [],
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "required_count": 7,
+  "scope": "P6 repository development Windows synthetic load and fault verification",
+  "stage": "P6",
+  "status": "PASS"
+}

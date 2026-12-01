@@ -519,8 +519,12 @@ class GatewayPool:
         with self.lock:
             return self.bar_ring.after(sequence, symbols, periods)
 
-    def clean(self, *, reason='CACHE_RESET'):
+    def clean(self, *, reason='CACHE_RESET', invalidate_sources=False):
         with self.lock:
+            if invalidate_sources:
+                self.lanes.clear()
+                self.plans.clear()
+                self.sources.clear()
             self._l1_maintenance_day=(self.l1_source_status or {}).get('day') or self._l1_data_day
             self._l1_cleaned=reason=='DAILY_CLEANUP'
             self.l1_source_status=None

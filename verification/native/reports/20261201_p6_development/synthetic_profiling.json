@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "path": "benchmark.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline_profile.json",
+      "sha256": "5ce6cf67170950a54239baff476ca1da1dfdcddf838e319e402e14d665adda5c"
+    },
+    {
+      "path": "baseline_hotspots.txt",
+      "sha256": "1ae3eedbd6fbc53c68e830a94beb0572a3805081c784843897a04c5e7c85d4b7"
+    },
+    {
+      "path": "profile/profile.json",
+      "sha256": "03c7132f321b413fc3df7f41a257bd71beb81541a6ee58aa53b8e6adc54175a1"
+    },
+    {
+      "path": "profile/hotspots.txt",
+      "sha256": "b08a2fe8fce9a2da65c901af18ccf92692be063c92b061866faa18083f5fd822"
+    }
+  ],
+  "baseline_equal": true,
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "status": "PASS"
+}

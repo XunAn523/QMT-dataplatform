@@ -1,0 +1,21 @@
+{
+  "artifacts": [
+    {
+      "path": "consumers.txt",
+      "sha256": "858fca8fe29ce0b8a478b1b6b345b703676708668448bc4cf8640e02f9db6dce"
+    },
+    {
+      "path": "consumers.xml",
+      "sha256": "437fc9119195bb0b3b1c2d9f0b810dd6672b2ee7efdfa35785a6c4a702ee1320"
+    }
+  ],
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 44
+  },
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "status": "PASS"
+}

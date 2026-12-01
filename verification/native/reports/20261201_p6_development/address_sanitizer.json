@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "path": "asan_batch.txt",
+      "sha256": "5af005f97cdb93a9cbdbfd74b6228259b7a62d04a5c71181db974fa3e834845a"
+    },
+    {
+      "path": "asan_batch.xml",
+      "sha256": "51256f8eafc094e4cc50f358a1dd2a99e9c3c3d1b3aecf4e6b6a70f4cef48b61"
+    },
+    {
+      "path": "asan_pressure.txt",
+      "sha256": "32e10f561981547c773a4e664cb9229911f923633903b3151981f20eec08e464"
+    },
+    {
+      "path": "asan_pressure.xml",
+      "sha256": "3023b8cc020ffb44ea07207c3ad806674ff2ca9e0feee00650c00ca174b03214"
+    },
+    {
+      "path": "asan_owner.txt",
+      "sha256": "6790dc5a99b2d1be40d077f0f65d4ab96cda9bf9fbd2c0da78037ddd8cf01ba4"
+    },
+    {
+      "path": "asan_owner.xml",
+      "sha256": "65afd2061a8178b0066c2e1dfc99c65b5a195608c587a64164f7e22e32fc50fd"
+    },
+    {
+      "path": "asan_build.txt",
+      "sha256": "67bc266fc8f926b0bb96ad5d6b4262ca3a114fb9b45d4572e3d2a59d3136f4a3"
+    },
+    {
+      "path": "asan_configure.txt",
+      "sha256": "4e6aa950c65ec40eb9711259cf7462e2b8b115e0f9b2e230bcefe3a2a9532b20"
+    }
+  ],
+  "batch_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 6
+  },
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "full_chain_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "owner_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "status": "PASS"
+}

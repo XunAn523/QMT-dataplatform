@@ -80,20 +80,23 @@ class L2BookPolicy:
         return tuple(out)
 
     @classmethod
-    def unverified(cls,symbols):
+    def unverified(cls,symbols,*,scope_limit=100):
         return cls.from_document(dict(schema='l2-book-policy.v1',symbols=list(symbols),quantity_scale=1,
             quantity_units=dict.fromkeys(FEEDS),units_verified=False,semantics_verified=False,
-            snapshot_profile=None,price_ticks={},approval_ref='',evidence_origin='UNVERIFIED',evidence_sha256={}),symbols)
+            snapshot_profile=None,price_ticks={},approval_ref='',evidence_origin='UNVERIFIED',evidence_sha256={}),
+            symbols,scope_limit=scope_limit)
 
     @classmethod
-    def from_document(cls,d,symbols,*,allow_synthetic=False):
+    def from_document(cls,d,symbols,*,allow_synthetic=False,scope_limit=100):
+        if type(scope_limit) is not int or not 1<=scope_limit<=10000:
+            raise ValueError('bounded L2 policy symbol capacity required')
         fields={'schema','symbols','quantity_scale','quantity_units','units_verified','semantics_verified',
                 'snapshot_profile','price_ticks','approval_ref','evidence_origin','evidence_sha256'}
         if not isinstance(d,dict):raise ValueError('exact L2 policy schema required')
         v2=d.get('schema')=='l2-book-policy.v2'
         if v2:fields=(fields-{'quantity_scale','units_verified'})|{'quantity_scales','book_quantity_unit','units_approved','snapshot_verified'}
         if set(d)!=fields or d['schema'] not in ('l2-book-policy.v1','l2-book-policy.v2'):raise ValueError('exact L2 policy schema required')
-        if (not isinstance(d['symbols'],list) or not 1<=len(d['symbols'])<=100 or len(set(d['symbols']))!=len(d['symbols'])
+        if (not isinstance(d['symbols'],list) or not 1<=len(d['symbols'])<=scope_limit or len(set(d['symbols']))!=len(d['symbols'])
                 or set(d['symbols'])!=set(symbols) or any(not isinstance(s,str) or not re.fullmatch(r'\d{6}\.(SH|SZ)',s) for s in d['symbols'])):
             raise ValueError('exact approved L2 symbols required')
         if not v2 and (type(d['quantity_scale']) is not int or d['quantity_scale']!=1):raise ValueError('quantity conversion forbidden')
@@ -138,14 +141,16 @@ class L2BookPolicy:
             snapshot_verified=d['snapshot_verified'] if v2 else d['snapshot_profile'] is not None)
 
 
-def load_policy(symbols,*,env=None,allowed_root=Path('/etc/data-platform/realtime')):
+def load_policy(symbols,*,env=None,allowed_root=Path('/etc/data-platform/realtime'),scope_limit=100):
+    if type(scope_limit) is not int or not 1<=scope_limit<=10000:
+        raise ValueError('bounded L2 policy symbol capacity required')
     env=os.environ if env is None else env
     name=env.get('DATA_PLATFORM_L2_BOOK_POLICY');expected=env.get('DATA_PLATFORM_L2_BOOK_POLICY_SHA256')
     if not name:
         if expected:raise ValueError('policy hash requires explicit file')
         if env.get('DATA_PLATFORM_L2_INCREMENT_CONTRACT') or env.get('DATA_PLATFORM_L2_INCREMENT_CONTRACT_SHA256'):
             raise ValueError('working increments require a pinned quantity policy')
-        return L2BookPolicy.unverified(symbols)
+        return L2BookPolicy.unverified(symbols,scope_limit=scope_limit)
     path=Path(name)
     if (not path.is_absolute() or path.parent!=allowed_root or path.is_symlink()
             or any(p.is_symlink() for p in path.parents) or not re.fullmatch('[0-9a-f]{64}',expected or '')):
@@ -154,8 +159,9 @@ def load_policy(symbols,*,env=None,allowed_root=Path('/etc/data-platform/realtim
     with os.fdopen(fd,'rb') as stream:
         info=os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or os.name=='posix' and info.st_mode&0o022:raise ValueError('unsafe L2 policy ownership')
-        body=stream.read(65537)
-    if len(body)>65536 or sha256(body).hexdigest()!=expected:raise ValueError('L2 policy hash or size mismatch')
-    policy=L2BookPolicy.from_document(json.loads(body),symbols)
+        body_limit=max(65536,scope_limit*128)
+        body=stream.read(body_limit+1)
+    if len(body)>body_limit or sha256(body).hexdigest()!=expected:raise ValueError('L2 policy hash or size mismatch')
+    policy=L2BookPolicy.from_document(json.loads(body),symbols,scope_limit=scope_limit)
     from realtime.split_runtime.l2_increment_contract import load_execution
     return load_execution(policy,env=env,allowed_root=allowed_root)

@@ -1,0 +1,69 @@
+{
+  "engine": {
+    "baseline": "9c3c6548c51f20b4a4bb97e730b0687c313955b2",
+    "compiler": "MSVC 19.44.35228.0",
+    "mode": "offline_only",
+    "schema": "qmt.l2.build.v1",
+    "source_hash": "95f6ab5771c17b3f98f3a25ee1dcb84d86f7e60bd6a9825a098586a4f860c48b"
+  },
+  "measurements": [
+    {
+      "batch": 1,
+      "median_eps": 2558.9806726987085,
+      "runs": [
+        {
+          "batch": 1,
+          "calls": 2304,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 2021.134363415924,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 318600,
+          "p999_ns": 828000,
+          "p99_ns": 526300,
+          "seconds": 1.1399539,
+          "shards": 1
+        },
+        {
+          "batch": 1,
+          "calls": 2304,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 2558.9806726987085,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 324800,
+          "p999_ns": 796900,
+          "p99_ns": 527400,
+          "seconds": 0.9003585,
+          "shards": 1
+        },
+        {
+          "batch": 1,
+          "calls": 2304,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 2701.4075810829713,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 306800,
+          "p999_ns": 810200,
+          "p99_ns": 499000,
+          "seconds": 0.8528887,
+          "shards": 1
+        }
+      ],
+      "shards": 1
+    }
+  ],
+  "projection": {
+    "algorithm": "all_tables",
+    "book_rows": 120,
+    "checksum": "cec0562afb40c481735c5c46db05a05fd444ac9b4faf3e0001602b3b2cd87f41",
+    "iterations": 100,
+    "p50_ns": 4118100,
+    "p999_ns": 5883400,
+    "p99_ns": 5509600
+  },
+  "scope": "synthetic native RPC and archive projection CPU only",
+  "status": "PASS",
+  "trace_sha256": "94de3197a898e7f6ba3fbda79f4e4abc06fe3a1e6491baf84a2f9dabecc74245"
+}

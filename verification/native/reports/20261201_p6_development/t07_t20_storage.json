@@ -1,0 +1,29 @@
+{
+  "artifacts": [
+    {
+      "path": "p4_storage.txt",
+      "sha256": "1f6bebf06e923c1e5ea280f8a7ca2bcbd81ca2b14f031301ce1e87fdd361e234"
+    },
+    {
+      "path": "p4_storage.xml",
+      "sha256": "95ab850bfcb01357f634dc5fc67fbb83b7b974e402c490a3b03a88da4cdea7de"
+    },
+    {
+      "path": "p3_faults.json",
+      "sha256": "4b0747ef2201c2409d3e60820fcf8f8be8a3affa1ad31fd5033e9a85e1abc186"
+    },
+    {
+      "path": "p3_faults.txt",
+      "sha256": "300a980a140dbf94310d4c86279b01c4a1b97c53ff8b41188129ff19a25c9f86"
+    }
+  ],
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 20
+  },
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "status": "PASS"
+}

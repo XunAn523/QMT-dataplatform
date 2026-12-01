@@ -23,32 +23,43 @@ def qualified(generation, table):
     return generation + "." + table
 
 
-def table_rows(batch, records):
+def table_rows(batch, records, *, selected=TABLES):
     meta = records[0]["stream"]
-    tables = {table: [] for table in TABLES}
+    partition = date.fromisoformat(meta["day"])
+    tables = {table: [] for table in selected}
 
     def add(table, seq, ordinal, payload):
         body = canonical(payload)
-        tables[table].append((batch["id"], date.fromisoformat(meta["day"]), seq, ordinal,
+        tables[table].append((batch["id"], partition, seq, ordinal,
                               sha(body), body.decode("ascii")))
 
-    add("fit_runs", batch["first"], 0, meta)
+    if "fit_runs" in tables:
+        add("fit_runs", batch["first"], 0, meta)
     for row in records:
         seq, body = row["seq"], row["body"]
-        add("fit_records", seq, 0, row)
-        if row["kind"] == "gap":
-            add("input_controls", seq, 0, body)
-        else:
-            add("input_controls", seq, 0, {"origin_id": body["origin_id"], "request": body["request"]})
+        if "fit_records" in tables:
+            add("fit_records", seq, 0, row)
+        if "input_controls" in tables:
+            control = body if row["kind"] == "gap" else {"origin_id": body["origin_id"], "request": body["request"]}
+            add("input_controls", seq, 0, control)
+        if "book_outputs" in tables and row["kind"] != "gap":
             for ordinal, output in enumerate(body["outputs"]):
                 add("book_outputs", seq, ordinal, {
                     "record_id": row["record_id"], "output_ordinal": ordinal, **output,
                 })
-    add("archive_batches", batch["first"], 0, {
-        "batch": batch["id"], "last": batch["last"], "sha256": batch["digest"],
-        "counts": {table: len(rows) for table, rows in tables.items() if table != "archive_batches"},
-    })
+    if "archive_batches" in tables:
+        assert set(tables) == set(TABLES)
+        add("archive_batches", batch["first"], 0, {
+            "batch": batch["id"], "last": batch["last"], "sha256": batch["digest"],
+            "counts": {table: len(rows) for table, rows in tables.items() if table != "archive_batches"},
+        })
     return tables
+
+
+def table_page_rows(batch, records, table):
+    if table not in ("book_outputs", "fit_records", "input_controls"):
+        raise ValueError("unsupported history page table")
+    return table_rows(batch, records, selected=(table,))[table]
 
 
 class BatchConflict(IntegrityError):
@@ -287,7 +298,7 @@ class History:
                 for batch in batches:
                     if batch["status"] != "QUERYABLE" or batch["published"] > snap["publication"]:
                         raise ArchiveError("snapshot range no longer verified")
-                    expected = table_rows(batch, self.local.read_parquet(batch))[table]
+                    expected = table_page_rows(batch, self.local.read_parquet(batch), table)
                     observed = self.target.read(generation, table, batch["id"])
                     if set(observed) != set(expected):
                         raise IntegrityError("snapshot has missing or conflicting ClickHouse rows")

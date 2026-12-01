@@ -1,0 +1,255 @@
+{
+  "engine": {
+    "baseline": "9c3c6548c51f20b4a4bb97e730b0687c313955b2",
+    "compiler": "MSVC 19.44.35228.0",
+    "mode": "offline_only",
+    "schema": "qmt.l2.build.v1",
+    "source_hash": "817ee8c07ff8c86d767702d0d4e5d2754fffca5acac5142c3de798cc984d3bfa"
+  },
+  "l2_synthetic_growth": {
+    "four": {
+      "batch": 16,
+      "book_checksum": "0ef820adfd26a20be4715ab1ea74f3d6e26e515a373fa7c0043d237c3fbb095e",
+      "calls": 416,
+      "checksum": "e09601517617a3361de5240313dd5980855b30adc87bc325ca5f9745948c3864",
+      "events": 6600,
+      "events_per_second": 9365.998530389685,
+      "latency_scope": "complete request call, including batch results when batched",
+      "p50_ns": 5062700,
+      "p999_ns": 46186400,
+      "p99_ns": 15799200,
+      "seconds": 0.7046766,
+      "shards": 4
+    },
+    "single": {
+      "batch": 16,
+      "book_checksum": "0ef820adfd26a20be4715ab1ea74f3d6e26e515a373fa7c0043d237c3fbb095e",
+      "calls": 413,
+      "checksum": "e957474320bf06a7fe03ebdfed8963215e9208af95611efc2117ad2e4ae6c587",
+      "events": 6600,
+      "events_per_second": 3653.5635668855393,
+      "latency_scope": "complete request call, including batch results when batched",
+      "p50_ns": 3296600,
+      "p999_ns": 39401500,
+      "p99_ns": 4674200,
+      "seconds": 1.8064555,
+      "shards": 1
+    },
+    "symbols": 6600
+  },
+  "measurements": [
+    {
+      "batch": 1,
+      "median_eps": 2567.157520406618,
+      "ordered_full_trace_equal_to_scalar": true,
+      "runs": [
+        {
+          "batch": 1,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 2304,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 2247.2438344417233,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 338300,
+          "p999_ns": 986400,
+          "p99_ns": 591600,
+          "seconds": 1.0252559,
+          "shards": 1
+        },
+        {
+          "batch": 1,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 2304,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 2567.157520406618,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 306500,
+          "p999_ns": 710200,
+          "p99_ns": 459400,
+          "seconds": 0.8974907,
+          "shards": 1
+        },
+        {
+          "batch": 1,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 2304,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 2629.5252314587087,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 296400,
+          "p999_ns": 635600,
+          "p99_ns": 467000,
+          "seconds": 0.8762038,
+          "shards": 1
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "batch": 16,
+      "median_eps": 3604.1177044773654,
+      "ordered_full_trace_equal_to_scalar": true,
+      "runs": [
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 3626.5874190156587,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 3363200,
+          "p999_ns": 25022200,
+          "p99_ns": 4728800,
+          "seconds": 0.635308,
+          "shards": 1
+        },
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 2996.3107923369353,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 3268400,
+          "p999_ns": 4294300,
+          "p99_ns": 4250600,
+          "seconds": 0.7689456,
+          "shards": 1
+        },
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "7ba38a8d06223ea52ae4b7dabb31bd230ae6c3152aaf3ad8fb73e3c1ed52bcb9",
+          "events": 2304,
+          "events_per_second": 3604.1177044773654,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 3476800,
+          "p999_ns": 4290100,
+          "p99_ns": 4283700,
+          "seconds": 0.6392688,
+          "shards": 1
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "batch": 16,
+      "median_eps": 6780.35533299667,
+      "ordered_full_trace_equal_to_scalar": false,
+      "runs": [
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "4ebc3cc6fd3edc5ab47efbf7063412638031067229e13a52243cec4de46ae391",
+          "events": 2304,
+          "events_per_second": 6941.49022708073,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 3305100,
+          "p999_ns": 20801000,
+          "p99_ns": 20423700,
+          "seconds": 0.3319172,
+          "shards": 2
+        },
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "4ebc3cc6fd3edc5ab47efbf7063412638031067229e13a52243cec4de46ae391",
+          "events": 2304,
+          "events_per_second": 6780.35533299667,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 3598900,
+          "p999_ns": 5149100,
+          "p99_ns": 4989300,
+          "seconds": 0.3398052,
+          "shards": 2
+        },
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "4ebc3cc6fd3edc5ab47efbf7063412638031067229e13a52243cec4de46ae391",
+          "events": 2304,
+          "events_per_second": 6191.496205693113,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 3644800,
+          "p999_ns": 33491700,
+          "p99_ns": 32135600,
+          "seconds": 0.3721233,
+          "shards": 2
+        }
+      ],
+      "shards": 2
+    },
+    {
+      "batch": 16,
+      "median_eps": 8141.193165355266,
+      "ordered_full_trace_equal_to_scalar": false,
+      "runs": [
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "fa792ce5f5b3cad5c1ae46e385e9f3e6ca3b335a34e2e5f791e607bb9216cd3c",
+          "events": 2304,
+          "events_per_second": 9664.259270600098,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 5042400,
+          "p999_ns": 8276800,
+          "p99_ns": 7284300,
+          "seconds": 0.2384042,
+          "shards": 4
+        },
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "fa792ce5f5b3cad5c1ae46e385e9f3e6ca3b335a34e2e5f791e607bb9216cd3c",
+          "events": 2304,
+          "events_per_second": 7444.712347817995,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 4925100,
+          "p999_ns": 30624000,
+          "p99_ns": 30544200,
+          "seconds": 0.3094814,
+          "shards": 4
+        },
+        {
+          "batch": 16,
+          "book_checksum": "85bef563778d82af61255ffcfa723e22733ca572ff9799f31a9f3094acf3d6c6",
+          "calls": 144,
+          "checksum": "fa792ce5f5b3cad5c1ae46e385e9f3e6ca3b335a34e2e5f791e607bb9216cd3c",
+          "events": 2304,
+          "events_per_second": 8141.193165355266,
+          "latency_scope": "complete request call, including batch results when batched",
+          "p50_ns": 5373500,
+          "p999_ns": 31673300,
+          "p99_ns": 30002000,
+          "seconds": 0.2830052,
+          "shards": 4
+        }
+      ],
+      "shards": 4
+    }
+  ],
+  "projection": {
+    "algorithm": "selected_table",
+    "book_rows": 120,
+    "checksum": "cec0562afb40c481735c5c46db05a05fd444ac9b4faf3e0001602b3b2cd87f41",
+    "iterations": 100,
+    "p50_ns": 1334600,
+    "p999_ns": 1893600,
+    "p99_ns": 1867300
+  },
+  "scope": "synthetic native RPC and archive projection CPU only",
+  "shard_scope": "Independent native processes; generation-start incidents are partition-local. Full control equivalence is not asserted for multiple shards.",
+  "status": "PASS",
+  "trace_sha256": "94de3197a898e7f6ba3fbda79f4e4abc06fe3a1e6491baf84a2f9dabecc74245"
+}

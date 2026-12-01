@@ -1,0 +1,43 @@
+{
+  "artifacts": [
+    {
+      "path": "pressure.txt",
+      "sha256": "86d60b79d5dd44d4091549a7fbd222212a70c73b4cdb7303edd8d171e9c09a10"
+    },
+    {
+      "path": "pressure.xml",
+      "sha256": "263658d3f420e5929c182867cb41a18a6ee3fe6818b05465821e7b382b4704f1"
+    },
+    {
+      "path": "trials/1x.json",
+      "sha256": "fb606bd448b0b68938a090ced7cf3b4af91f297f65ad0020c414357deba56d76"
+    },
+    {
+      "path": "trials/2x.json",
+      "sha256": "d5ff8e811d97422133380fe239cb79eae19d352446a15c9619f92c3b850ab8b3"
+    },
+    {
+      "path": "trials/2x_scalar.json",
+      "sha256": "09cd7e078655dfd8d5c906b7e74ffe2d937715a1639243de3701d48eddf27b0c"
+    },
+    {
+      "path": "trials/short_soak.jsonl",
+      "sha256": "edfa5b300be82b0925d99da99ea2b341c1ceb67b6d2519c5fe4069369dd53ebd"
+    },
+    {
+      "path": "trials/short_soak_summary.json",
+      "sha256": "0fc1e5307e305f942bb96911789734bf34ada3c3e53701d7c60a5bf8e197fc82"
+    }
+  ],
+  "candidate_build": "a3000336baf7b49347ce4dc031090087b15d081bab3bb85a8ce3328844d6062c",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 9
+  },
+  "equal_decisions_and_outputs": true,
+  "profile_hash": "5d879108a765aa6d6f8bdb2f1bb47e085d50055ec18a4adca0e4f0fb665eee94",
+  "status": "PASS",
+  "trials": 3
+}
