@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    {
+      "path": "adapter.txt",
+      "sha256": "372a587f338ec67cb7caee7549de0b52d23a95b2da3e773463e16fe9b1a6d074"
+    },
+    {
+      "path": "adapter.junit.xml",
+      "sha256": "e323c8c9a9f9a2e2c60523e6cc17f15a529ed1298857788b676e2e37a2235f80"
+    }
+  ],
+  "candidate_build": "82930d3e2689df8fee7971cc7f43acb6bb51d1655d91bc17a46b80c75619be17",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 65
+  },
+  "profile_hash": "073c7111ed932615a60e8d3cbe3c4a0f92081488d27d97d7806181c67ec196c8",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

@@ -6,7 +6,7 @@
 
 本计划于 2026 年 12 月 1 日制定，承接已确认的双模式架构与开源选型。目标是用同一套 C++20 核心完成单机性能重写，并可在多机部署时扩展计算；L2 Book 拟合规则和边界、L1 回放及一次性发布决策保持一致。阶段编号 P0—P10 用于执行排期，原工作包 W01—W21、规则 L2-01—13/L1-01—13 和负载 T01—T21 继续用于追溯。
 
-行为参考固定为提交 `9c3c6548c51f20b4a4bb97e730b0687c313955b2`，不随开发分支变化。已知目标为 9995WX、280 GB 内存、200 TB 磁盘及 5,500 只以上股票全量 L1/L2；实际可用资源、SDK 速率、集群节点和网络在 P0 登记。P0/P1 已按用户授权进入仓库配置的开发实现与验收，具体状态、证据和未知项见 [P0—P1 验收记录](20261201_P0_P1_DEVELOPMENT_ACCEPTANCE.md)；P2—P10 仍为 NOT_STARTED。旧实现回归结果不代表新业务引擎通过。
+行为参考固定为提交 `9c3c6548c51f20b4a4bb97e730b0687c313955b2`，不随开发分支变化。已知目标为 9995WX、280 GB 内存、200 TB 磁盘及 5,500 只以上股票全量 L1/L2；实际可用资源、SDK 速率、集群节点和网络在 P0 登记。P0/P1 已完成仓库配置的开发前置验收，见 [P0—P1 验收记录](20261201_P0_P1_DEVELOPMENT_ACCEPTANCE.md)。P2 已实现独立 C++ L2 核心，开发差分、内存与性能证据见 [P2 验收记录](20261201_P2_DEVELOPMENT_ACCEPTANCE.md)；P3—P10 仍为 NOT_STARTED。旧实现回归不替代原生差分，开发通过不替代实际 SDK、目标机与生产签收。
 
 已选组件为 rigtorp SPSCQueue（Boost.Lockfree 对照）、libmpdec、Asio/Beast、Arrow/Parquet、SQLite、Kafka/librdkafka、etcd、PostgreSQL、Ceph RGW 和 ClickHouse。Ceph 建设独立存储集群，L2 历史查询正式使用 ClickHouse；NautilusTrader 与 HftBacktest 仅参考指定架构和验证方法。首版不引入 Flink/Spark，保留后续接口。
 
@@ -350,4 +350,4 @@ qmt-verify release --deployment-mode standalone --evidence reports/standalone/re
 
 先启动 P0：冻结实际生产 ReferenceProfile 与 inventory，导出真实样本，登记目标机/新增节点、SDK 能力和磁盘/网络测量，形成逐规则金样和绝对目标。随后 P1 建立工具和工程；P2/P3 分线实现，P4/P5 汇合形成完整单机，再进入 P6。P7 可按分项前置同步推进，集群业务和故障验收按 P8/P9 独立完成。
 
-本次交付范围为分阶段计划、验收规则、证据模板与流程图。代码实现、实际环境部署、性能测量和阶段签收尚待执行，不能把本计划中列出的目标或示例文件登记为已有测试结果。
+本文件定义阶段计划、验收规则、证据模板与流程图；已完成代码及实测结果以对应阶段验收记录为准，不能把仍待实现的目标或示例登记为已有测试结果。

@@ -1,0 +1,10 @@
+{
+  "candidate_build": "82930d3e2689df8fee7971cc7f43acb6bb51d1655d91bc17a46b80c75619be17",
+  "failed": [],
+  "missing": [],
+  "profile_hash": "073c7111ed932615a60e8d3cbe3c4a0f92081488d27d97d7806181c67ec196c8",
+  "required_count": 8,
+  "scope": "repository_development_windows_normalized_L2",
+  "stage": "P2",
+  "status": "PASS"
+}

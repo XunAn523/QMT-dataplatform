@@ -1,0 +1,1405 @@
+{
+  "artifacts": [
+    {
+      "path": "differential.txt",
+      "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+    },
+    {
+      "path": "differential/differential.json",
+      "sha256": "9ba72f1958317e630176f572f991c535b46a46b52d07e487e9299baacff89d85"
+    },
+    {
+      "path": "differential/inputs/byte_budget_1.jsonl.gz",
+      "sha256": "fd98694a2426903a5378a45b63d516153576465f0239afb44446895b2f4f33e2"
+    },
+    {
+      "path": "differential/inputs/byte_budget_279.jsonl.gz",
+      "sha256": "6c7cd07a7c0c86b9599aa3c5c719984fb2d8bab24c22a0416479a2d18a461682"
+    },
+    {
+      "path": "differential/inputs/byte_budget_280.jsonl.gz",
+      "sha256": "f93c4d07ae5f59508b74fbd91e2be4530d359f70edb553334a32edda6a2de333"
+    },
+    {
+      "path": "differential/inputs/byte_budget_281.jsonl.gz",
+      "sha256": "5ba23dd5bac400e926956922e5a0af9c0e788f7ab881e0450654290945057076"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_depth_64.jsonl.gz",
+      "sha256": "0eb83f5106260312676b8c32a0d3d44bd7e8adcb12508304de0a58c713d696c3"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_equal_cut_v1_proof.jsonl.gz",
+      "sha256": "dd3bb134ba5bf4431b1e8560ba3590df9701ff40b16b173253a035d406b6f031"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_gap_reference_invalidation.jsonl.gz",
+      "sha256": "2a5138c33a3934af7cd6e461538505575d77b6ab1e49b6cf8f3d624c6ab3ce3b"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_history_floor_299.jsonl.gz",
+      "sha256": "ac6edf3686c9285a37d4848a4fc26a3c4e280a2ec177e3260e604b7442d9aa22"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_identity_conflict.jsonl.gz",
+      "sha256": "abf8921522c6baef37485e84dcfc8f2bdae0841903f536634d21349d5cb281fa"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_live_only_restart.jsonl.gz",
+      "sha256": "394e8afe9bf0591dce20f10abf1aefd672e00d3b241f80224589270c637a9c67"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_order_capacity.jsonl.gz",
+      "sha256": "5f7a4c0bb778dc150f3a44e736920d20a2c99c2196d5dc2fc589c39336408887"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "d337aff4c0bb927c38fc5ebdc236595b14159f168c014206b1db0218c89d67f6"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "8f3de32b8b69e81f8cdef64979b8dc101bbdfe311c9da0f425f64f72379aa9d9"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_quote_reconciliation.jsonl.gz",
+      "sha256": "0fc56c8c94226176c8b7e82e3b19e241a63014c047ed5e7d498aeee71bbdf52f"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_reference_failures.jsonl.gz",
+      "sha256": "9c8a210ef24ae2153a3eb5c5b59dfc48c4d1734c3ed71d7913887320ec0e9c4f"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_references_and_atomic_underflow.jsonl.gz",
+      "sha256": "c75dd4a448e6189918fbcb835e46e4b49817483a9a014e0fcf9cc051b9b1f4aa"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "5e123a6e47040ea31f98178962b880171c8041145727e73ff978a2f2ad5168df"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_source_time_boundaries.jsonl.gz",
+      "sha256": "2e7aa8c8e0c08f98faf7f45dffc41dabfc793e115ff0dbda39384d300195df57"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "f472c54009a0f7ecd3fea6eff2a68ca067fd257b18976e152eaba24c7b0837df"
+    },
+    {
+      "path": "differential/inputs/cross_unverified_zero_market_order.jsonl.gz",
+      "sha256": "628d2ec2f1c8faf4b7a0cba362093d0ab64386d51c3019b4fda18100698bf344"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_depth_64.jsonl.gz",
+      "sha256": "c2a896d12f930261ccfb454fb2d7418ce43e820f917f0351b9f0c4273d648958"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_equal_cut_v1_proof.jsonl.gz",
+      "sha256": "4fc4a1c06104e4e85b66553180144dc04305e6788a56b3c1578b4ca69052abfb"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_gap_reference_invalidation.jsonl.gz",
+      "sha256": "b1ecda9636a32f58ad95c515ae5751c008ad1c00555c2fdd6168ce48d63b80ae"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_history_floor_299.jsonl.gz",
+      "sha256": "3fe4525fd3d51a78018aa4aced634308a1986083cbe970081239f3faa8399155"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_identity_conflict.jsonl.gz",
+      "sha256": "3042788b2f82cbb6aa1065396aeea05f0126503fa53c7d809f63e40e2098c4a0"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_live_only_restart.jsonl.gz",
+      "sha256": "2df51b69f98ed9a1c350d7a509b10439dc66b60d19f4358fd5e148b8ac3915f0"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_order_capacity.jsonl.gz",
+      "sha256": "afe5ec128f1eb46be408bdc05a424f27ac6128f8bb05df66c6673d61014f8262"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "7b0a290c3ae41eb282744a8ebfc1a19ce20969c4709904f8d77aadcd94b34c85"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "43506434e6aa15502ff659ac71111227a9c94431e2ad6b005ae4957ae4ea44d3"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_quote_reconciliation.jsonl.gz",
+      "sha256": "10110b8198d7013fb9fc31f3c3115249820344aec21b64afa5cfda010164b7ea"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_reference_failures.jsonl.gz",
+      "sha256": "66f6ba36a379fc2f4e3f1f477fe80f17c1fd2a4f949e99978170ff669f8de3b4"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_references_and_atomic_underflow.jsonl.gz",
+      "sha256": "8e946e8f99b230f71bd4a3e11d47d37bf83f0a03a78a37631efe254db6a9b29e"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "7e284efb18fc57e3710c5711d1924fe353ec08cba5a8d164f76bf478c96d8596"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_source_time_boundaries.jsonl.gz",
+      "sha256": "9b901aece059364ac21e1b28a5a3a54f27483af10bfe1246a59d9e712dda3360"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "78d174663c4dff6eca6d5da1b325d5963be77a90ba9f8eb70efabb38c827368b"
+    },
+    {
+      "path": "differential/inputs/cross_v1_mismatch_zero_market_order.jsonl.gz",
+      "sha256": "8676255f69cd73a2510f3859110e3d1cbaf143daad6d013583ccebfe031738ae"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_depth_64.jsonl.gz",
+      "sha256": "8116d7b3289fcb3d6991481591fa35f7c13d213a87bc254375ad8d79eec9215c"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_equal_cut_v1_proof.jsonl.gz",
+      "sha256": "9645c04f8a58fe82857e8eab2e0a1a2d6cf65cd00d434d4921161ba3cddaab82"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_gap_reference_invalidation.jsonl.gz",
+      "sha256": "4db27d2e8e2ce28aa061530bf250be104c320c5500a27ea0fe982b741fb289b7"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_history_floor_299.jsonl.gz",
+      "sha256": "6f0f7e1d354989f3a08ccf6e9b3f572c8d5dce3784c05ec47a8ee05cac94064b"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_identity_conflict.jsonl.gz",
+      "sha256": "ce50dad60b673e6347bcd58b34fa3d48e2a05883298df5c99e4a0eb62ab2e073"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_live_only_restart.jsonl.gz",
+      "sha256": "051de220486941aa54fca5f9f75a7afad03f36021cfa4a7dad8385e167177fd6"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_order_capacity.jsonl.gz",
+      "sha256": "7382b53c1b37b8c96177ee53aa1bb0df25d6a2867b56bcc8b6d939540ab9dc78"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "29a5ea8ffe70cd9bf8add48b93e05fe1aa81451bf8a5cbf69e6e1618cd84a07f"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "32dc46965a6beaf00be5f45ca22d131756f2f354a049bf4ee86971895f1073b1"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_quote_reconciliation.jsonl.gz",
+      "sha256": "2b962b3103951590634436a0194549f3926abf8b2ae62006acd5f1640fa8ca35"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_reference_failures.jsonl.gz",
+      "sha256": "55cce83ca54ab921febac1fa9f1a43ded0e07c4844e93a3a75a3da2468ed0b20"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_references_and_atomic_underflow.jsonl.gz",
+      "sha256": "7338b7f10d0d0d9c821932b771a74532161d8e48485fa8259536bd5b937f73ff"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "1caf31f0ec360c5128927ca8c3b0bbea013c25d425b335f2b8ece557c2efe990"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_source_time_boundaries.jsonl.gz",
+      "sha256": "44bcbb936de362d5519fe1601159aeb6253f5ad8e3cfd569df90fc274bcb4a2b"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "0d6b84cb1b26693a3326188238abe5ee9eadf3589753b0e62c0de59c018738bb"
+    },
+    {
+      "path": "differential/inputs/cross_v1_proof_zero_market_order.jsonl.gz",
+      "sha256": "bc3fa5ab2e55ce908f4bea89aca38e1099d17ae2bb628edf0529d111cc092680"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_depth_64.jsonl.gz",
+      "sha256": "4f241ad0c75bc4abaa93d14b78a4bfc3c5ab7c33a66e3d341c7b052acb1f3b9d"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_equal_cut_v1_proof.jsonl.gz",
+      "sha256": "d2839159fd2ece7c6eb31d52f5360b6715964f6ccef46343dba7adcfbc7c20dd"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_gap_reference_invalidation.jsonl.gz",
+      "sha256": "322d71e99eb53b68b9ec769bdf6212815c87a491187cd03326aa9c5017e62554"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_history_floor_299.jsonl.gz",
+      "sha256": "df9fbc670d3e4f70516e9191275e53ceecebfc4bf8f6a7932df5af18d53abf08"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_identity_conflict.jsonl.gz",
+      "sha256": "8fb0288f1caca504280039287a8b042bdd7157191b52777165c54cd0265d1730"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_live_only_restart.jsonl.gz",
+      "sha256": "1454b304cf1cee10b3b3c49291c0ba85ec8965c5c6e9580555954f3e13706083"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_order_capacity.jsonl.gz",
+      "sha256": "9cbe3b96fc0295c02dcd15405412521f3f0d46808eeaa10b5a37fa942f8bae01"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "5d3b498192550bd44622cbdbc24fddfd4f4094cdfda9d323c306d769b4d56953"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "af6e03e3a68e2ab8fc0f7e8b7b0d505da8cc4a9244525f1ff0d037b1ed190bca"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_quote_reconciliation.jsonl.gz",
+      "sha256": "c67353f672154665acc4ffe3fb09c53e540688c202b749b201cefa61069d6d39"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_reference_failures.jsonl.gz",
+      "sha256": "4ee38ee96e7f3cc85d40e42e19e18beac6bb26f39e5f9176b8236c29f2fcda0c"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_references_and_atomic_underflow.jsonl.gz",
+      "sha256": "7fcb023cc85f31a2e8f216ce7d070509467389d04293359dd89fc948f81c4689"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "fc039c0c35df861f8ae2ec88179672c60bfe67c44b5697107d5e24ad3de5c9df"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_source_time_boundaries.jsonl.gz",
+      "sha256": "3958fa3cb39571ba2677b7f888dbb6d9f3a9ebd6d1df605e6b4b35ace1a0fac2"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "c55ff7f02b2b1991aaae65ccee08a27fbeb8f428c88ff2dfa135dffc1345b01f"
+    },
+    {
+      "path": "differential/inputs/cross_v2_proof_zero_market_order.jsonl.gz",
+      "sha256": "b584d8aff2ced3f1268f6f5ace9dd1d5ffc0f69fff86f10385701dfb622e8eab"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_depth_64.jsonl.gz",
+      "sha256": "2da45907be57bc1d2a89d7b9c59a1ba63e78876000a4d62eda4203c46e586d70"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_equal_cut_v1_proof.jsonl.gz",
+      "sha256": "f31381e3b379651c6da0535d4137694018199171e922f7a2d2158299fc5831ee"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_gap_reference_invalidation.jsonl.gz",
+      "sha256": "1da18481785ca6f535aec5def5d1255b2a926f41b230486a45fe64bd49328182"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_history_floor_299.jsonl.gz",
+      "sha256": "6f39cef421400c5f9b8bdffc1bd6703fb8ad6bb7976cb3d8f02527b42544c58a"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_identity_conflict.jsonl.gz",
+      "sha256": "29d57721ca2fd045264e7e1c89ce28e9a7344e040a32af7305ac059966b89e89"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_live_only_restart.jsonl.gz",
+      "sha256": "c52430a20c51c624fe91e5f764bccc0564313be9a16f2356ed92fb175c12cf5d"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_order_capacity.jsonl.gz",
+      "sha256": "1e1cfa25a38342f380fc838dd54725e3b30a0938c7c487e4f0c39242e2d34823"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "85474a8941865a2a43b3d0e973f1a7cb1096f7e6e07667bf9af5d1274193b02f"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "406da63955c0ee44fb15018ede2dd15c92d80c2f5e1db5c7048b5e220980eab6"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_quote_reconciliation.jsonl.gz",
+      "sha256": "eafc75aefc3302d50e179ba43394e6156f4c9564366ae3333b1d3cda29c01444"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_reference_failures.jsonl.gz",
+      "sha256": "d8b7c008ca61c2083ec178ed3d2ab2da5dc42a661d0f4cb4d17f0f2e7523b037"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_references_and_atomic_underflow.jsonl.gz",
+      "sha256": "b0c3a41d0390611f26c91ac5be67271408cf8ffc4cbc685c9ac264d286abf543"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "26bbb89afbdd2975c31be71e002f5359417dfff44cd9dbb158000ace06dbcc12"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_source_time_boundaries.jsonl.gz",
+      "sha256": "a72c83ab7c441e5e6a21a9d5442b3e2409d54d65f7f39fc5f3f61387ad53609f"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "a585a576e8d78da2fa6ab42dbfcd9a6c6ab8fd0a7d2526b749a80421c54301ec"
+    },
+    {
+      "path": "differential/inputs/cross_v2_units_zero_market_order.jsonl.gz",
+      "sha256": "b27a4485fecdefa46b7bb3e4ac8728582763c7d2dfca0a33750c3407a700cf57"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_depth_64.jsonl.gz",
+      "sha256": "45787ba99f50d98f667a5a3d9cbbe67f81fb89db93947d5db4f0f9de734a312a"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_equal_cut_v1_proof.jsonl.gz",
+      "sha256": "b382e0e3ffb6f52c9f96bc6743a134c8d3559f442fb97f00d61f84d9a5c00b3d"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_gap_reference_invalidation.jsonl.gz",
+      "sha256": "59fd18eddfe77800ac1ca8bdb47982a73e9d889fb1c050d4b8178828e0467487"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_depth_64.jsonl.gz",
+      "sha256": "63db0e5cbb014191cbbb3900026e3aa0a5aa3e507f21b7aa1e22841b6fa0fa99"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_equal_cut_v1_proof.jsonl.gz",
+      "sha256": "574aed169c88b0de17e0b64a9b04f751696e6a8ab08d71178002741851938de1"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_gap_reference_invalidation.jsonl.gz",
+      "sha256": "7a021114bd3a4558cdce826349707d535f01e7d12aecd2095dfa5321d12d9978"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_history_floor_299.jsonl.gz",
+      "sha256": "ba431d547d820eedbc0832db24d00e712faf819c26b478d3fb0508a1b678b353"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_identity_conflict.jsonl.gz",
+      "sha256": "d704f23de29fd648377664638cdb8689279ff4ec9d68010ccfc4327a6f3d8938"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_live_only_restart.jsonl.gz",
+      "sha256": "7a17035fef72576e4fc695cba91e11e15dc1eb4024fc29fee265b6c32786b27c"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_order_capacity.jsonl.gz",
+      "sha256": "d1c2562ab848027fa3789f0c88f3190d4ee0e0432a182122abc237cfd1c0bb04"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "230075ec4b2d30e7785d01b1f29a4046e626e5fae43a6a2cc97733ec198be715"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "42a13a5df68b6677be32618d60e2bccbb5f7a0b4791178ea242d0b2f34f0a20a"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_quote_reconciliation.jsonl.gz",
+      "sha256": "05468bee487bf15cbc41b0b651f4f0e16631d038b07cf89350c9ef58909fb13e"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_reference_failures.jsonl.gz",
+      "sha256": "48fdd81ab929535df751971e37ca3b320e4008f4d3734a6664233a268c2552f0"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_references_and_atomic_underflow.jsonl.gz",
+      "sha256": "499cf739a23716d71f998ff2e234fb28196d64cca58ef05dc30297fdc3db03ba"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "65b97da59a6eaf0e36394e1451c61a78dfe388f6415f6f74f3c5b1da8a2a2ef9"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_source_time_boundaries.jsonl.gz",
+      "sha256": "4eecf62362ff7d3d51b7c944eb6b16ed93a68fce03ed4c2997fe40d4771f054c"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "09a5f17272e3c1066f49e402ed91777b1b0d42d26f7218826e78439d2c091994"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_grid_zero_market_order.jsonl.gz",
+      "sha256": "e39ccc06357f100f784af68d404fa2f5094351ef10a99c6dc6538c950977bc54"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_history_floor_299.jsonl.gz",
+      "sha256": "0721669aae2fdf56112db00a24cede1825af69ea5dcbf900f12df915b4e3ebc2"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_identity_conflict.jsonl.gz",
+      "sha256": "685e4d8e5404366589d3d7f335acc6c5730f43be41e459214a046f98d7132ec8"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_live_only_restart.jsonl.gz",
+      "sha256": "da8266920843f3599a2166f49fe534af6ce959df12de28f75f7f241c7021c883"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_order_capacity.jsonl.gz",
+      "sha256": "c49acb9d0b58b54e402e3569f8bb3545573a9edf6bd82988692e2f68610e74a1"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "e3169c362866ab29cdcc7d9453f8894c490e6577206e376c5705894d2274fd1a"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "4a8ca274dbb5051834b9383c5e2e912c0154239efc2791900d573a2a32da8c55"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_quote_reconciliation.jsonl.gz",
+      "sha256": "ba4f74e83792cecc53f051df826a334dff095fc78990243e9876c43b787c9f5c"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_reference_failures.jsonl.gz",
+      "sha256": "35157774a5b9168af624528d83b14081164c4800c6a36352c961ec9bc1910c09"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_references_and_atomic_underflow.jsonl.gz",
+      "sha256": "bf030a4c9127028e663b5e863754428676f9bafd590a5f938c2a0eb7f7147cef"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "f66eff005a3dd8502557ad9b50f56d636cc8acabf256da499e1eec913d0622b5"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_source_time_boundaries.jsonl.gz",
+      "sha256": "2752a54625d45579bf198c8b622a8ec8783dc123dd6fa1a2607e6de5dd6ad0d8"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "58a805231e456c61aeced949c33192f99c10bf3eba5b7562027c6cb64e95ae0e"
+    },
+    {
+      "path": "differential/inputs/cross_v2_working_zero_market_order.jsonl.gz",
+      "sha256": "047431da528f58f4ca6960c91fc06cc0c0b994f8097e7e53bc6d834913ee5c87"
+    },
+    {
+      "path": "differential/inputs/delta_quantity_0.5.jsonl.gz",
+      "sha256": "2d246b5ba9c7ce69c7721e35049d32c5586e28875959b6b829ff4bb15a740f79"
+    },
+    {
+      "path": "differential/inputs/delta_quantity_9007199254740991.jsonl.gz",
+      "sha256": "1fea726b5dcb150a112b0c201390efa4ec987172919b1a27b31b9a64cb218554"
+    },
+    {
+      "path": "differential/inputs/delta_quantity_9007199254740992.jsonl.gz",
+      "sha256": "b8ca6d9ba53a0333f28520d6ac5fe8d104eae6ba2f6a55a8c6991b4e98e8c7b7"
+    },
+    {
+      "path": "differential/inputs/depth_10.jsonl.gz",
+      "sha256": "1c9dbe77c5a090fc3666458b631bf5ab7091c1a55f49c5c53e2599ab49c6250c"
+    },
+    {
+      "path": "differential/inputs/depth_4096.jsonl.gz",
+      "sha256": "d670d9a705c121f7ec919a19cc5c9acb8770a040ca938aa3e12e871da562000b"
+    },
+    {
+      "path": "differential/inputs/depth_4097.jsonl.gz",
+      "sha256": "d65438e1c8c39130841f2d744af9f08b10b7230112b6638fd753e753f216c880"
+    },
+    {
+      "path": "differential/inputs/depth_64.jsonl.gz",
+      "sha256": "8116d7b3289fcb3d6991481591fa35f7c13d213a87bc254375ad8d79eec9215c"
+    },
+    {
+      "path": "differential/inputs/duplicate_quote_price.jsonl.gz",
+      "sha256": "649d33eccff1fe6e490d00fda56d9d3dc4ccb3028a42e93eed524da712b4b29c"
+    },
+    {
+      "path": "differential/inputs/equal_cut_v1_proof.jsonl.gz",
+      "sha256": "9645c04f8a58fe82857e8eab2e0a1a2d6cf65cd00d434d4921161ba3cddaab82"
+    },
+    {
+      "path": "differential/inputs/equal_cut_v2_proof.jsonl.gz",
+      "sha256": "d2839159fd2ece7c6eb31d52f5360b6715964f6ccef46343dba7adcfbc7c20dd"
+    },
+    {
+      "path": "differential/inputs/equal_cut_v2_working.jsonl.gz",
+      "sha256": "b382e0e3ffb6f52c9f96bc6743a134c8d3559f442fb97f00d61f84d9a5c00b3d"
+    },
+    {
+      "path": "differential/inputs/feed_gap_and_time_regression.jsonl.gz",
+      "sha256": "7b99fbe0dc5eb6fb8b4730cc526fe62b8330bc18a800c668079b0108825106de"
+    },
+    {
+      "path": "differential/inputs/fixed_history_00.jsonl.gz",
+      "sha256": "e3ac0ed91f55a831f0a8be712a97801aa3d0e99f4fef6bb91e2026d706d6d4a3"
+    },
+    {
+      "path": "differential/inputs/fixed_history_01.jsonl.gz",
+      "sha256": "ea355f7d3836c6b72146b374b97909002975c9776c3dd6fce9bbf27a62a1a04f"
+    },
+    {
+      "path": "differential/inputs/fixed_history_02.jsonl.gz",
+      "sha256": "a27602c3034963c0c471b0d4a408d009b7b7c42d86ae0282bbec747765bc4f75"
+    },
+    {
+      "path": "differential/inputs/fixed_history_03.jsonl.gz",
+      "sha256": "f0dde2aa7299eb751a2751d54c93cec86b2a95a8542e0fa92f9045b8decd1594"
+    },
+    {
+      "path": "differential/inputs/fixed_history_04.jsonl.gz",
+      "sha256": "3f98d3229619ab218890170ed5b55582cf65a90161cbdf2b86caaaf6930a755e"
+    },
+    {
+      "path": "differential/inputs/fixed_history_05.jsonl.gz",
+      "sha256": "6123c101cb79090bd9ae5b8a0a86ad0d8b35847d7afac742f1c9fb64d0547f68"
+    },
+    {
+      "path": "differential/inputs/fixed_history_06.jsonl.gz",
+      "sha256": "70693d3e582716a300653ef81ebbb11813e23153ef8c199b22977801de411bc0"
+    },
+    {
+      "path": "differential/inputs/fixed_history_07.jsonl.gz",
+      "sha256": "125b7c92b177c39538ebb46797bb93ae54b6c10dedeb1a5302cff7769c1de45f"
+    },
+    {
+      "path": "differential/inputs/fixed_history_08.jsonl.gz",
+      "sha256": "f6e24878944211a3b90f0d497182d503875985b72f0803b5a09ab3b1d3200d87"
+    },
+    {
+      "path": "differential/inputs/fixed_history_09.jsonl.gz",
+      "sha256": "2e8f2ebda26f56f7e2b9dc3a04095e5c9b4f04009e30722e5492d015a25bafa0"
+    },
+    {
+      "path": "differential/inputs/fixed_history_10.jsonl.gz",
+      "sha256": "a3b2da0289897bc9ae238f35c80c741521ed4a7589984bca77860b3ced522a27"
+    },
+    {
+      "path": "differential/inputs/fixed_history_11.jsonl.gz",
+      "sha256": "37cb0408250e20d191b89b0cb7a6eb948bf27a3321e3a813a4d5f7e173080864"
+    },
+    {
+      "path": "differential/inputs/fixed_history_12.jsonl.gz",
+      "sha256": "27fad3e056665a02bd5748ffd31408e3d63864c5620be4096dff69211539596b"
+    },
+    {
+      "path": "differential/inputs/fixed_history_13.jsonl.gz",
+      "sha256": "acc04811fe93771611dd2d8950dea6c513e2776b834e49decfc7f6cc22ee0185"
+    },
+    {
+      "path": "differential/inputs/fixed_history_14.jsonl.gz",
+      "sha256": "7a0000f6be11ec59c865b93b48f361f238d517c6c2cec7965a093779880a3bbd"
+    },
+    {
+      "path": "differential/inputs/fixed_history_15.jsonl.gz",
+      "sha256": "0cc43b0ea9efb091c14157f77caade544d5fd2f96a8dadd9d599dee9317d6a7e"
+    },
+    {
+      "path": "differential/inputs/float_reference_reconciliation.jsonl.gz",
+      "sha256": "31bd795a553bd9dd559d8780fb3c88d24ad55c5b7c88dca1208ad5d108298323"
+    },
+    {
+      "path": "differential/inputs/gap_reference_invalidation.jsonl.gz",
+      "sha256": "4db27d2e8e2ce28aa061530bf250be104c320c5500a27ea0fe982b741fb289b7"
+    },
+    {
+      "path": "differential/inputs/generation_eviction.jsonl.gz",
+      "sha256": "efd071d9e667dee45c46952678643095e8b76e0cd29879f5b43ae22df55d724b"
+    },
+    {
+      "path": "differential/inputs/history_floor_299.jsonl.gz",
+      "sha256": "6f0f7e1d354989f3a08ccf6e9b3f572c8d5dce3784c05ec47a8ee05cac94064b"
+    },
+    {
+      "path": "differential/inputs/history_floor_300.jsonl.gz",
+      "sha256": "b4dce1bd2a6b6b2dcaaa750a07e2760dbc5cdad000a5a8b2453f830feeee0780"
+    },
+    {
+      "path": "differential/inputs/history_floor_301.jsonl.gz",
+      "sha256": "0972ca52b14ad3d0e262c8e37cc19479a93cc187fa99312736016a667837817e"
+    },
+    {
+      "path": "differential/inputs/id_9f21b878.jsonl.gz",
+      "sha256": "993a658c99f4748e3d323d07150980ac4bd86af42f1adad571ff9a29e51d6901"
+    },
+    {
+      "path": "differential/inputs/id_adf348cc.jsonl.gz",
+      "sha256": "4b737724d611c68c3f3c2518d4177a6d6a3036e38c59624c5e65539acfd5aaa1"
+    },
+    {
+      "path": "differential/inputs/id_e62c52f8.jsonl.gz",
+      "sha256": "3c3f207c28967234dfe4ee7b0fe0a6dbbd09f59267869f57aeee831d631d9d22"
+    },
+    {
+      "path": "differential/inputs/identity_conflict.jsonl.gz",
+      "sha256": "ce50dad60b673e6347bcd58b34fa3d48e2a05883298df5c99e4a0eb62ab2e073"
+    },
+    {
+      "path": "differential/inputs/lane_identity_and_epoch.jsonl.gz",
+      "sha256": "c994914850f74e05d289b2745cc622a49e133eb2301be916fcbaeb6da72ee46c"
+    },
+    {
+      "path": "differential/inputs/live_only_restart.jsonl.gz",
+      "sha256": "051de220486941aa54fca5f9f75a7afad03f36021cfa4a7dad8385e167177fd6"
+    },
+    {
+      "path": "differential/inputs/multi_symbol_hotspot.jsonl.gz",
+      "sha256": "65f762336039383cac68bec590781fbd32c090e03192069a122a3ec60a0ec3f5"
+    },
+    {
+      "path": "differential/inputs/no_proof_quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "2497007f485bd16c4ad6d511c0be92bb64fbe305ceac0f2debd87123b03f94ef"
+    },
+    {
+      "path": "differential/inputs/no_proof_quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "8c704e19c01f9a7c761ecf535506733bb0f9136f95bc6e50d5857eeaabb8f5d4"
+    },
+    {
+      "path": "differential/inputs/order_capacity.jsonl.gz",
+      "sha256": "7382b53c1b37b8c96177ee53aa1bb0df25d6a2867b56bcc8b6d939540ab9dc78"
+    },
+    {
+      "path": "differential/inputs/price_10.005.jsonl.gz",
+      "sha256": "9b373eafaa0f15981f7574c9b5963447a631d51e2701a6b9d6dda2494ecee04d"
+    },
+    {
+      "path": "differential/inputs/price_10000000000000.0.jsonl.gz",
+      "sha256": "29ffc421b2b2f581ffa01c2c8f8610bf6d4b5594e6e9d9622bee79852bbb9a15"
+    },
+    {
+      "path": "differential/inputs/price_1e+100.jsonl.gz",
+      "sha256": "2fc5802c730f83f8896e808e41ac7d7d5208cb583e2ef86a4763bef53afca13f"
+    },
+    {
+      "path": "differential/inputs/price_inf.jsonl.gz",
+      "sha256": "91791ef1de6f443efae94386b58da3711ca097054478041bda46ab548041c914"
+    },
+    {
+      "path": "differential/inputs/price_nan.jsonl.gz",
+      "sha256": "090a390ae9c16a4347098bc8d4d33fc367ffb7cc527c7202ca86b3ff0a885756"
+    },
+    {
+      "path": "differential/inputs/price_True.jsonl.gz",
+      "sha256": "0977d1247efed7b408f456b7dfa49465120598b030ce3273c03ede2cc632b8f5"
+    },
+    {
+      "path": "differential/inputs/price_ulp_0.jsonl.gz",
+      "sha256": "a80842160e012d10f2f53c6237d2fddd55e53f85c57165a7163d875b825bfc4e"
+    },
+    {
+      "path": "differential/inputs/price_ulp_1.jsonl.gz",
+      "sha256": "4fc4328fa0c13b37b9da3604b646a3275a39d421137304f0b8bac61a2e263a7f"
+    },
+    {
+      "path": "differential/inputs/price_ulp_4.jsonl.gz",
+      "sha256": "2ecdbcfeacd0efb87e24d978fb3c2f7d89bab91fbdbc6f7540483dde40390209"
+    },
+    {
+      "path": "differential/inputs/price_ulp_5.jsonl.gz",
+      "sha256": "f290510efba1e96fe117e9d2929594ba328f88e512621981923a59754c0c8dbe"
+    },
+    {
+      "path": "differential/inputs/profile_unverified.jsonl.gz",
+      "sha256": "3427a423b63b27462b0f0a2eda7145c16776edb3f12442f4af93e9ca01e3373d"
+    },
+    {
+      "path": "differential/inputs/profile_v1_mismatch.jsonl.gz",
+      "sha256": "823d3a3aeff21e766b65db176d6fcaedd1b96c107cb42ed05f8796bd0efacdb4"
+    },
+    {
+      "path": "differential/inputs/profile_v1_proof.jsonl.gz",
+      "sha256": "1f59a96311e95ce62f6d6d5f39efd35e0ac63731ab715d61b25baa1e28005b57"
+    },
+    {
+      "path": "differential/inputs/profile_v2_proof.jsonl.gz",
+      "sha256": "081767627917aeacc605eefebc6338ddda39ad9cf5b0b5cba0b10f9d23ac6d7a"
+    },
+    {
+      "path": "differential/inputs/profile_v2_units.jsonl.gz",
+      "sha256": "19d4509173cdc3e8c9cc9b688045d4cbb0445f85d05c144cd50a7100d64f1330"
+    },
+    {
+      "path": "differential/inputs/profile_v2_working.jsonl.gz",
+      "sha256": "cb73923b9867571ffa89376e9575d5093c47ab7a87fee3090f3fd4c12115b7c1"
+    },
+    {
+      "path": "differential/inputs/profile_v2_working_grid.jsonl.gz",
+      "sha256": "86bcf7a564f44ba116700954d9fa27452f8321df72972b80d4b23aecc93813d5"
+    },
+    {
+      "path": "differential/inputs/quality_EVIDENCE_V1.jsonl.gz",
+      "sha256": "29a5ea8ffe70cd9bf8add48b93e05fe1aa81451bf8a5cbf69e6e1618cd84a07f"
+    },
+    {
+      "path": "differential/inputs/quality_GENERATION_ONLY_V1.jsonl.gz",
+      "sha256": "32dc46965a6beaf00be5f45ca22d131756f2f354a049bf4ee86971895f1073b1"
+    },
+    {
+      "path": "differential/inputs/quantity_0.001.jsonl.gz",
+      "sha256": "b723b971dc515c36d80f709078262b1509262d2c45009c6f361d2308f0f6d954"
+    },
+    {
+      "path": "differential/inputs/quantity_0.29.jsonl.gz",
+      "sha256": "5b90d147dc7501dfb188559c950fb1dc30eda3b5780b3e0dd780a5633d9f8cef"
+    },
+    {
+      "path": "differential/inputs/quantity_9007199254740992.jsonl.gz",
+      "sha256": "ce798d147502d251323b1082780e8428c43d1d140a5388720d16dbf530c28a19"
+    },
+    {
+      "path": "differential/inputs/quantity_inf.jsonl.gz",
+      "sha256": "be92309ab28b61281f3623ff38b571f1e7309efd8581bfefad802148c182c714"
+    },
+    {
+      "path": "differential/inputs/quantity_nan.jsonl.gz",
+      "sha256": "ff369e61ed11077cfbc2072fb183e1e44db9396a75baf152eb790ded29e9f743"
+    },
+    {
+      "path": "differential/inputs/quantity_True.jsonl.gz",
+      "sha256": "91b2bb2326f93b8c98213010b841cf7287ee884b0d0dac2e8ae8404f916ac3eb"
+    },
+    {
+      "path": "differential/inputs/quote_reconciliation.jsonl.gz",
+      "sha256": "2b962b3103951590634436a0194549f3926abf8b2ae62006acd5f1640fa8ca35"
+    },
+    {
+      "path": "differential/inputs/raw_gap_all_symbols.jsonl.gz",
+      "sha256": "c88b5a2386edc3c96e0858a9e1e28df28c3eb65e3c07bff62b91bcc1cb4763a6"
+    },
+    {
+      "path": "differential/inputs/raw_gap_live_transport_gap.jsonl.gz",
+      "sha256": "598c6806ba0e4045184d0e8ba133fc10a008d38396d8d2756c43c70599d86d82"
+    },
+    {
+      "path": "differential/inputs/raw_gap_shared_source_loss.jsonl.gz",
+      "sha256": "c2665473c44d3ac91e9f03f406d73cbc50e8b7a5e6efdbf60de65502d11a4d6c"
+    },
+    {
+      "path": "differential/inputs/raw_normalizer_boundary.jsonl.gz",
+      "sha256": "dad641c54b2c3a27245f11eca1898b183e741cebc9ce81f92eef320d0a8cf331"
+    },
+    {
+      "path": "differential/inputs/reference_failures.jsonl.gz",
+      "sha256": "55cce83ca54ab921febac1fa9f1a43ded0e07c4844e93a3a75a3da2468ed0b20"
+    },
+    {
+      "path": "differential/inputs/references_and_atomic_underflow.jsonl.gz",
+      "sha256": "7338b7f10d0d0d9c821932b771a74532161d8e48485fa8259536bd5b937f73ff"
+    },
+    {
+      "path": "differential/inputs/same_time_replay_v1_proof.jsonl.gz",
+      "sha256": "1caf31f0ec360c5128927ca8c3b0bbea013c25d425b335f2b8ece557c2efe990"
+    },
+    {
+      "path": "differential/inputs/same_time_replay_v2_proof.jsonl.gz",
+      "sha256": "fc039c0c35df861f8ae2ec88179672c60bfe67c44b5697107d5e24ad3de5c9df"
+    },
+    {
+      "path": "differential/inputs/same_time_replay_v2_working.jsonl.gz",
+      "sha256": "f66eff005a3dd8502557ad9b50f56d636cc8acabf256da499e1eec913d0622b5"
+    },
+    {
+      "path": "differential/inputs/seed_public_sequence.jsonl.gz",
+      "sha256": "5e4033c16f836d1c701feba7005d000f66133e3b0b8c615dbe104c273b1a6422"
+    },
+    {
+      "path": "differential/inputs/session_conflict.jsonl.gz",
+      "sha256": "a85b958603b5c47cc058d75c66b36c5bab83fd6cebe2083471bebf3861fa4434"
+    },
+    {
+      "path": "differential/inputs/source_duplicate.jsonl.gz",
+      "sha256": "7ad05fb87b5801a6449c7270d21204496070a53d2c63c3fcf72cd79b9fac8961"
+    },
+    {
+      "path": "differential/inputs/source_time_boundaries.jsonl.gz",
+      "sha256": "44bcbb936de362d5519fe1601159aeb6253f5ad8e3cfd569df90fc274bcb4a2b"
+    },
+    {
+      "path": "differential/inputs/uint64_identity_and_feed_sum.jsonl.gz",
+      "sha256": "0d6b84cb1b26693a3326188238abe5ee9eadf3589753b0e62c0de59c018738bb"
+    },
+    {
+      "path": "differential/inputs/unicode_session_floor.jsonl.gz",
+      "sha256": "9516560f7ca664951c2ae03a8225f19b16fc0a7291cc394d6b906cb2600749c2"
+    },
+    {
+      "path": "differential/inputs/warmup_v1_proof.jsonl.gz",
+      "sha256": "a8f66a6116c1c2e3707ded67a5a84c41686718aa74e05c457394870bfd98cde2"
+    },
+    {
+      "path": "differential/inputs/warmup_v2_proof.jsonl.gz",
+      "sha256": "a7f8049c3733525a339ebb031b7bb112a9a2b8d00002bae11322b4e169461cae"
+    },
+    {
+      "path": "differential/inputs/warmup_v2_working.jsonl.gz",
+      "sha256": "0ba270e14ac38dabea0278c16b2d67a7afdb954a0a6c4d6a69eed0735c9a2aa5"
+    },
+    {
+      "path": "differential/inputs/window_100.jsonl.gz",
+      "sha256": "edaddb005b0a215034ffdeeb31635f12dc8064cc6f819e824b46513a508de8e3"
+    },
+    {
+      "path": "differential/inputs/window_101.jsonl.gz",
+      "sha256": "1f83c7d0562839d4c1a8f1a35a638858b42772db4d5415dd1a4bea99861b9f43"
+    },
+    {
+      "path": "differential/inputs/wrong_day_and_host_skew.jsonl.gz",
+      "sha256": "f3ed381461b79ab31fa72a02ce7ecd0f9e83671690228afb8ef5dcf81362e625"
+    },
+    {
+      "path": "differential/inputs/zero_market_order.jsonl.gz",
+      "sha256": "047431da528f58f4ca6960c91fc06cc0c0b994f8097e7e53bc6d834913ee5c87"
+    },
+    {
+      "path": "differential/inputs/zero_quote_quantity.jsonl.gz",
+      "sha256": "ac721e49122b707f0ec16876e9f937a56a18f2d87f1541780a36848ebd749a52"
+    }
+  ],
+  "candidate_build": "82930d3e2689df8fee7971cc7f43acb6bb51d1655d91bc17a46b80c75619be17",
+  "cases": 209,
+  "coverage": {
+    "L2-01": [
+      "identity_conflict",
+      "session_conflict",
+      "source_duplicate",
+      "feed_gap_and_time_regression",
+      "generation_eviction",
+      "unicode_session_floor",
+      "uint64_identity_and_feed_sum",
+      "raw_gap_live_transport_gap",
+      "raw_gap_shared_source_loss",
+      "raw_gap_all_symbols",
+      "lane_identity_and_epoch",
+      "raw_normalizer_boundary",
+      "multi_symbol_hotspot",
+      "cross_unverified_identity_conflict",
+      "cross_unverified_uint64_identity_and_feed_sum",
+      "cross_v1_proof_identity_conflict",
+      "cross_v1_proof_uint64_identity_and_feed_sum",
+      "cross_v1_mismatch_identity_conflict",
+      "cross_v1_mismatch_uint64_identity_and_feed_sum",
+      "cross_v2_units_identity_conflict",
+      "cross_v2_units_uint64_identity_and_feed_sum",
+      "cross_v2_proof_identity_conflict",
+      "cross_v2_proof_uint64_identity_and_feed_sum",
+      "cross_v2_working_identity_conflict",
+      "cross_v2_working_uint64_identity_and_feed_sum",
+      "cross_v2_working_grid_identity_conflict",
+      "cross_v2_working_grid_uint64_identity_and_feed_sum"
+    ],
+    "L2-02": [
+      "source_time_boundaries",
+      "wrong_day_and_host_skew",
+      "cross_unverified_source_time_boundaries",
+      "cross_v1_proof_source_time_boundaries",
+      "cross_v1_mismatch_source_time_boundaries",
+      "cross_v2_units_source_time_boundaries",
+      "cross_v2_proof_source_time_boundaries",
+      "cross_v2_working_source_time_boundaries",
+      "cross_v2_working_grid_source_time_boundaries"
+    ],
+    "L2-03": [
+      "profile_unverified",
+      "profile_v1_proof",
+      "profile_v1_mismatch",
+      "profile_v2_units",
+      "profile_v2_proof",
+      "profile_v2_working",
+      "profile_v2_working_grid",
+      "uint64_identity_and_feed_sum",
+      "float_reference_reconciliation",
+      "zero_quote_quantity",
+      "quantity_0.29",
+      "quantity_0.001",
+      "quantity_True",
+      "quantity_inf",
+      "quantity_nan",
+      "quantity_9007199254740992",
+      "delta_quantity_0.5",
+      "delta_quantity_9007199254740991",
+      "delta_quantity_9007199254740992",
+      "id_e62c52f8",
+      "id_adf348cc",
+      "id_9f21b878",
+      "raw_normalizer_boundary",
+      "cross_unverified_uint64_identity_and_feed_sum",
+      "cross_v1_proof_uint64_identity_and_feed_sum",
+      "cross_v1_mismatch_uint64_identity_and_feed_sum",
+      "cross_v2_units_uint64_identity_and_feed_sum",
+      "cross_v2_proof_uint64_identity_and_feed_sum",
+      "cross_v2_working_uint64_identity_and_feed_sum",
+      "cross_v2_working_grid_uint64_identity_and_feed_sum",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-04": [
+      "profile_unverified",
+      "profile_v1_proof",
+      "profile_v1_mismatch",
+      "profile_v2_units",
+      "profile_v2_proof",
+      "profile_v2_working",
+      "profile_v2_working_grid",
+      "price_ulp_0",
+      "price_ulp_1",
+      "price_ulp_4",
+      "price_ulp_5",
+      "price_10.005",
+      "price_10000000000000.0",
+      "price_1e+100",
+      "price_True",
+      "price_nan",
+      "price_inf",
+      "duplicate_quote_price",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-05": [
+      "profile_unverified",
+      "profile_v1_proof",
+      "profile_v1_mismatch",
+      "profile_v2_units",
+      "profile_v2_proof",
+      "profile_v2_working",
+      "profile_v2_working_grid",
+      "warmup_v1_proof",
+      "equal_cut_v1_proof",
+      "warmup_v2_proof",
+      "equal_cut_v2_proof",
+      "warmup_v2_working",
+      "equal_cut_v2_working",
+      "cross_unverified_equal_cut_v1_proof",
+      "cross_v1_proof_equal_cut_v1_proof",
+      "cross_v1_mismatch_equal_cut_v1_proof",
+      "cross_v2_units_equal_cut_v1_proof",
+      "cross_v2_proof_equal_cut_v1_proof",
+      "cross_v2_working_equal_cut_v1_proof",
+      "cross_v2_working_grid_equal_cut_v1_proof",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-06": [
+      "profile_unverified",
+      "profile_v1_proof",
+      "profile_v1_mismatch",
+      "profile_v2_units",
+      "profile_v2_proof",
+      "profile_v2_working",
+      "profile_v2_working_grid",
+      "equal_cut_v1_proof",
+      "same_time_replay_v1_proof",
+      "equal_cut_v2_proof",
+      "same_time_replay_v2_proof",
+      "equal_cut_v2_working",
+      "same_time_replay_v2_working",
+      "history_floor_299",
+      "history_floor_300",
+      "history_floor_301",
+      "quote_reconciliation",
+      "float_reference_reconciliation",
+      "cross_unverified_equal_cut_v1_proof",
+      "cross_unverified_same_time_replay_v1_proof",
+      "cross_unverified_history_floor_299",
+      "cross_unverified_quote_reconciliation",
+      "cross_v1_proof_equal_cut_v1_proof",
+      "cross_v1_proof_same_time_replay_v1_proof",
+      "cross_v1_proof_history_floor_299",
+      "cross_v1_proof_quote_reconciliation",
+      "cross_v1_mismatch_equal_cut_v1_proof",
+      "cross_v1_mismatch_same_time_replay_v1_proof",
+      "cross_v1_mismatch_history_floor_299",
+      "cross_v1_mismatch_quote_reconciliation",
+      "cross_v2_units_equal_cut_v1_proof",
+      "cross_v2_units_same_time_replay_v1_proof",
+      "cross_v2_units_history_floor_299",
+      "cross_v2_units_quote_reconciliation",
+      "cross_v2_proof_equal_cut_v1_proof",
+      "cross_v2_proof_same_time_replay_v1_proof",
+      "cross_v2_proof_history_floor_299",
+      "cross_v2_proof_quote_reconciliation",
+      "cross_v2_working_equal_cut_v1_proof",
+      "cross_v2_working_same_time_replay_v1_proof",
+      "cross_v2_working_history_floor_299",
+      "cross_v2_working_quote_reconciliation",
+      "cross_v2_working_grid_equal_cut_v1_proof",
+      "cross_v2_working_grid_same_time_replay_v1_proof",
+      "cross_v2_working_grid_history_floor_299",
+      "cross_v2_working_grid_quote_reconciliation",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-07": [
+      "same_time_replay_v1_proof",
+      "same_time_replay_v2_proof",
+      "same_time_replay_v2_working",
+      "feed_gap_and_time_regression",
+      "history_floor_299",
+      "history_floor_300",
+      "history_floor_301",
+      "byte_budget_1",
+      "byte_budget_279",
+      "byte_budget_280",
+      "byte_budget_281",
+      "window_100",
+      "window_101",
+      "id_e62c52f8",
+      "id_adf348cc",
+      "id_9f21b878",
+      "cross_unverified_same_time_replay_v1_proof",
+      "cross_unverified_history_floor_299",
+      "cross_v1_proof_same_time_replay_v1_proof",
+      "cross_v1_proof_history_floor_299",
+      "cross_v1_mismatch_same_time_replay_v1_proof",
+      "cross_v1_mismatch_history_floor_299",
+      "cross_v2_units_same_time_replay_v1_proof",
+      "cross_v2_units_history_floor_299",
+      "cross_v2_proof_same_time_replay_v1_proof",
+      "cross_v2_proof_history_floor_299",
+      "cross_v2_working_same_time_replay_v1_proof",
+      "cross_v2_working_history_floor_299",
+      "cross_v2_working_grid_same_time_replay_v1_proof",
+      "cross_v2_working_grid_history_floor_299",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-08": [
+      "references_and_atomic_underflow",
+      "reference_failures",
+      "order_capacity",
+      "zero_market_order",
+      "zero_quote_quantity",
+      "delta_quantity_0.5",
+      "delta_quantity_9007199254740991",
+      "delta_quantity_9007199254740992",
+      "id_e62c52f8",
+      "id_adf348cc",
+      "id_9f21b878",
+      "depth_10",
+      "depth_64",
+      "depth_4096",
+      "depth_4097",
+      "multi_symbol_hotspot",
+      "cross_unverified_references_and_atomic_underflow",
+      "cross_unverified_reference_failures",
+      "cross_unverified_order_capacity",
+      "cross_unverified_zero_market_order",
+      "cross_unverified_depth_64",
+      "cross_v1_proof_references_and_atomic_underflow",
+      "cross_v1_proof_reference_failures",
+      "cross_v1_proof_order_capacity",
+      "cross_v1_proof_zero_market_order",
+      "cross_v1_proof_depth_64",
+      "cross_v1_mismatch_references_and_atomic_underflow",
+      "cross_v1_mismatch_reference_failures",
+      "cross_v1_mismatch_order_capacity",
+      "cross_v1_mismatch_zero_market_order",
+      "cross_v1_mismatch_depth_64",
+      "cross_v2_units_references_and_atomic_underflow",
+      "cross_v2_units_reference_failures",
+      "cross_v2_units_order_capacity",
+      "cross_v2_units_zero_market_order",
+      "cross_v2_units_depth_64",
+      "cross_v2_proof_references_and_atomic_underflow",
+      "cross_v2_proof_reference_failures",
+      "cross_v2_proof_order_capacity",
+      "cross_v2_proof_zero_market_order",
+      "cross_v2_proof_depth_64",
+      "cross_v2_working_references_and_atomic_underflow",
+      "cross_v2_working_reference_failures",
+      "cross_v2_working_order_capacity",
+      "cross_v2_working_zero_market_order",
+      "cross_v2_working_depth_64",
+      "cross_v2_working_grid_references_and_atomic_underflow",
+      "cross_v2_working_grid_reference_failures",
+      "cross_v2_working_grid_order_capacity",
+      "cross_v2_working_grid_zero_market_order",
+      "cross_v2_working_grid_depth_64",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-09": [
+      "references_and_atomic_underflow",
+      "reference_failures",
+      "quote_reconciliation",
+      "float_reference_reconciliation",
+      "cross_unverified_references_and_atomic_underflow",
+      "cross_unverified_reference_failures",
+      "cross_unverified_quote_reconciliation",
+      "cross_v1_proof_references_and_atomic_underflow",
+      "cross_v1_proof_reference_failures",
+      "cross_v1_proof_quote_reconciliation",
+      "cross_v1_mismatch_references_and_atomic_underflow",
+      "cross_v1_mismatch_reference_failures",
+      "cross_v1_mismatch_quote_reconciliation",
+      "cross_v2_units_references_and_atomic_underflow",
+      "cross_v2_units_reference_failures",
+      "cross_v2_units_quote_reconciliation",
+      "cross_v2_proof_references_and_atomic_underflow",
+      "cross_v2_proof_reference_failures",
+      "cross_v2_proof_quote_reconciliation",
+      "cross_v2_working_references_and_atomic_underflow",
+      "cross_v2_working_reference_failures",
+      "cross_v2_working_quote_reconciliation",
+      "cross_v2_working_grid_references_and_atomic_underflow",
+      "cross_v2_working_grid_reference_failures",
+      "cross_v2_working_grid_quote_reconciliation",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-10": [
+      "references_and_atomic_underflow",
+      "reference_failures",
+      "gap_reference_invalidation",
+      "raw_gap_live_transport_gap",
+      "raw_gap_shared_source_loss",
+      "raw_gap_all_symbols",
+      "cross_unverified_references_and_atomic_underflow",
+      "cross_unverified_reference_failures",
+      "cross_unverified_gap_reference_invalidation",
+      "cross_v1_proof_references_and_atomic_underflow",
+      "cross_v1_proof_reference_failures",
+      "cross_v1_proof_gap_reference_invalidation",
+      "cross_v1_mismatch_references_and_atomic_underflow",
+      "cross_v1_mismatch_reference_failures",
+      "cross_v1_mismatch_gap_reference_invalidation",
+      "cross_v2_units_references_and_atomic_underflow",
+      "cross_v2_units_reference_failures",
+      "cross_v2_units_gap_reference_invalidation",
+      "cross_v2_proof_references_and_atomic_underflow",
+      "cross_v2_proof_reference_failures",
+      "cross_v2_proof_gap_reference_invalidation",
+      "cross_v2_working_references_and_atomic_underflow",
+      "cross_v2_working_reference_failures",
+      "cross_v2_working_gap_reference_invalidation",
+      "cross_v2_working_grid_references_and_atomic_underflow",
+      "cross_v2_working_grid_reference_failures",
+      "cross_v2_working_grid_gap_reference_invalidation",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-11": [
+      "quality_EVIDENCE_V1",
+      "no_proof_quality_EVIDENCE_V1",
+      "quality_GENERATION_ONLY_V1",
+      "no_proof_quality_GENERATION_ONLY_V1",
+      "cross_unverified_quality_EVIDENCE_V1",
+      "cross_unverified_quality_GENERATION_ONLY_V1",
+      "cross_v1_proof_quality_EVIDENCE_V1",
+      "cross_v1_proof_quality_GENERATION_ONLY_V1",
+      "cross_v1_mismatch_quality_EVIDENCE_V1",
+      "cross_v1_mismatch_quality_GENERATION_ONLY_V1",
+      "cross_v2_units_quality_EVIDENCE_V1",
+      "cross_v2_units_quality_GENERATION_ONLY_V1",
+      "cross_v2_proof_quality_EVIDENCE_V1",
+      "cross_v2_proof_quality_GENERATION_ONLY_V1",
+      "cross_v2_working_quality_EVIDENCE_V1",
+      "cross_v2_working_quality_GENERATION_ONLY_V1",
+      "cross_v2_working_grid_quality_EVIDENCE_V1",
+      "cross_v2_working_grid_quality_GENERATION_ONLY_V1",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-12": [
+      "warmup_v1_proof",
+      "warmup_v2_proof",
+      "warmup_v2_working",
+      "seed_public_sequence",
+      "unicode_session_floor",
+      "uint64_identity_and_feed_sum",
+      "gap_reference_invalidation",
+      "raw_gap_live_transport_gap",
+      "raw_gap_shared_source_loss",
+      "quality_EVIDENCE_V1",
+      "quality_GENERATION_ONLY_V1",
+      "duplicate_quote_price",
+      "depth_10",
+      "depth_64",
+      "depth_4096",
+      "depth_4097",
+      "lane_identity_and_epoch",
+      "multi_symbol_hotspot",
+      "cross_unverified_uint64_identity_and_feed_sum",
+      "cross_unverified_gap_reference_invalidation",
+      "cross_unverified_quality_EVIDENCE_V1",
+      "cross_unverified_quality_GENERATION_ONLY_V1",
+      "cross_unverified_depth_64",
+      "cross_v1_proof_uint64_identity_and_feed_sum",
+      "cross_v1_proof_gap_reference_invalidation",
+      "cross_v1_proof_quality_EVIDENCE_V1",
+      "cross_v1_proof_quality_GENERATION_ONLY_V1",
+      "cross_v1_proof_depth_64",
+      "cross_v1_mismatch_uint64_identity_and_feed_sum",
+      "cross_v1_mismatch_gap_reference_invalidation",
+      "cross_v1_mismatch_quality_EVIDENCE_V1",
+      "cross_v1_mismatch_quality_GENERATION_ONLY_V1",
+      "cross_v1_mismatch_depth_64",
+      "cross_v2_units_uint64_identity_and_feed_sum",
+      "cross_v2_units_gap_reference_invalidation",
+      "cross_v2_units_quality_EVIDENCE_V1",
+      "cross_v2_units_quality_GENERATION_ONLY_V1",
+      "cross_v2_units_depth_64",
+      "cross_v2_proof_uint64_identity_and_feed_sum",
+      "cross_v2_proof_gap_reference_invalidation",
+      "cross_v2_proof_quality_EVIDENCE_V1",
+      "cross_v2_proof_quality_GENERATION_ONLY_V1",
+      "cross_v2_proof_depth_64",
+      "cross_v2_working_uint64_identity_and_feed_sum",
+      "cross_v2_working_gap_reference_invalidation",
+      "cross_v2_working_quality_EVIDENCE_V1",
+      "cross_v2_working_quality_GENERATION_ONLY_V1",
+      "cross_v2_working_depth_64",
+      "cross_v2_working_grid_uint64_identity_and_feed_sum",
+      "cross_v2_working_grid_gap_reference_invalidation",
+      "cross_v2_working_grid_quality_EVIDENCE_V1",
+      "cross_v2_working_grid_quality_GENERATION_ONLY_V1",
+      "cross_v2_working_grid_depth_64",
+      "fixed_history_00",
+      "fixed_history_01",
+      "fixed_history_02",
+      "fixed_history_03",
+      "fixed_history_04",
+      "fixed_history_05",
+      "fixed_history_06",
+      "fixed_history_07",
+      "fixed_history_08",
+      "fixed_history_09",
+      "fixed_history_10",
+      "fixed_history_11",
+      "fixed_history_12",
+      "fixed_history_13",
+      "fixed_history_14",
+      "fixed_history_15"
+    ],
+    "L2-13": [
+      "generation_eviction",
+      "live_only_restart",
+      "cross_unverified_live_only_restart",
+      "cross_v1_proof_live_only_restart",
+      "cross_v1_mismatch_live_only_restart",
+      "cross_v2_units_live_only_restart",
+      "cross_v2_proof_live_only_restart",
+      "cross_v2_working_live_only_restart",
+      "cross_v2_working_grid_live_only_restart"
+    ]
+  },
+  "profile_hash": "073c7111ed932615a60e8d3cbe3c4a0f92081488d27d97d7806181c67ec196c8",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS",
+  "steps": 7572
+}

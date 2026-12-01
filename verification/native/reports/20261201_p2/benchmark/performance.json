@@ -1,0 +1,102 @@
+{
+  "binary_sha256": "6130d4f1b8000700c87d7162cf072745e1639826bef5a55f0ea4f3c9adc27099",
+  "boundary": "predecoded typed inputs; apply plus snapshot; no public projection or SDK/JSON/queue/storage/network costs",
+  "hardware": {
+    "cores": 20,
+    "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+    "memory_bytes": 33663094784,
+    "threads": 20
+  },
+  "pairs": 10000,
+  "production_sla": "UNVERIFIED",
+  "repeats": 3,
+  "status": "PASS",
+  "target_9995wx": "UNVERIFIED",
+  "universe_profile": "synthetic capacity expansion beyond legacy approval loader limit=100; not a production-approved scope",
+  "workloads": [
+    {
+      "cpp_events_per_second": 347634.2931036281,
+      "cpp_seconds": [
+        0.0571233,
+        0.0575346,
+        0.0633043
+      ],
+      "events": 20001,
+      "first_difference": null,
+      "input_sha256": "aac7e83be66cdbd599d9c657164de00f9f54df4f5a462951258a058df77ecc2f",
+      "name": "hot_symbol",
+      "python_events_per_second": 28418.56868230336,
+      "python_seconds": [
+        0.6874327000696212,
+        0.703800399787724,
+        0.7191852999385446
+      ],
+      "speedup": 12.232646091008263,
+      "status": "PASS",
+      "symbols": 1
+    },
+    {
+      "cpp_events_per_second": 377219.35340291425,
+      "cpp_seconds": [
+        0.0497903,
+        0.0530222,
+        0.0571316
+      ],
+      "events": 20001,
+      "first_difference": null,
+      "input_sha256": "220ceb6b84bc05d1ef5da664e40417e77959c14e4f10dd7c46def1662f4ee5da",
+      "name": "deep_4096",
+      "python_events_per_second": 24481.073101323927,
+      "python_seconds": [
+        0.8182667000219226,
+        0.8169984999112785,
+        0.7711511000525206
+      ],
+      "speedup": 15.408611862791028,
+      "status": "PASS",
+      "symbols": 1
+    },
+    {
+      "cpp_events_per_second": 151961.44740284234,
+      "cpp_seconds": [
+        0.156595,
+        0.1678123,
+        0.1800745
+      ],
+      "events": 25501,
+      "first_difference": null,
+      "input_sha256": "60765c1a5656c9ec0439a0c5719792cffcdc9985a82e28ffab49c590dab01c5c",
+      "name": "universe_5501",
+      "python_events_per_second": 19430.231933523148,
+      "python_seconds": [
+        1.1622794999275357,
+        1.3124393001198769,
+        1.5505589998792857
+      ],
+      "speedup": 7.820876658742398,
+      "status": "PASS",
+      "symbols": 5501
+    },
+    {
+      "cpp_events_per_second": 369858.97747264063,
+      "cpp_seconds": [
+        0.0764109,
+        0.0824511,
+        0.0811147
+      ],
+      "events": 30001,
+      "first_difference": null,
+      "input_sha256": "a3e594c862a9a4ffa1877276dac4e70d9999b0c76bcd16cebbe552a96b7ca9e8",
+      "name": "late_quote",
+      "python_events_per_second": 22134.908656576117,
+      "python_seconds": [
+        1.3932975002098829,
+        1.3553704000078142,
+        1.2014083000831306
+      ],
+      "speedup": 16.709306697895872,
+      "status": "PASS",
+      "symbols": 1
+    }
+  ]
+}

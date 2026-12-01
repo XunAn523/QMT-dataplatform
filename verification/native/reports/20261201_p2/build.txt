@@ -1,0 +1,11 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  qmt-queue-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-queue-benchmark.exe
+  qmt_l2.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_l2.lib
+  qmt-core.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-core.exe
+  qmt-runtime-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-runtime-tests.exe
+  qmt-l2-replay.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-replay.exe
+  qmt-l2-numeric-probe.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-numeric-probe.exe
+  qmt-l2-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-tests.exe
+  qmt-l2-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-benchmark.exe

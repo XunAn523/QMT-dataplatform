@@ -1,0 +1,16 @@
+{
+  "artifacts": [
+    {
+      "path": "numeric.txt",
+      "sha256": "492a09b69be4e9d7047b23d163fa3cf6d5113f6ba340fa42ff0289b7a1d29ef1"
+    },
+    {
+      "path": "numeric_result.json",
+      "sha256": "f795c0524fcd6671ca15a8d18c2c3088d399fb0a07b06c2ea7b5ce31802119d4"
+    }
+  ],
+  "candidate_build": "82930d3e2689df8fee7971cc7f43acb6bb51d1655d91bc17a46b80c75619be17",
+  "profile_hash": "073c7111ed932615a60e8d3cbe3c4a0f92081488d27d97d7806181c67ec196c8",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}

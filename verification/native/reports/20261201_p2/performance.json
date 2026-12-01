@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    {
+      "path": "benchmark.txt",
+      "sha256": "53eba0996c2e648a3beacd83f8710a93ce6ac86f7838b0a538eee3f05a3a373d"
+    },
+    {
+      "path": "benchmark/performance.json",
+      "sha256": "2102656906ce1be85361cd9acffe9f555e93ab093355ad3319f60aabb37f414d"
+    }
+  ],
+  "candidate_build": "82930d3e2689df8fee7971cc7f43acb6bb51d1655d91bc17a46b80c75619be17",
+  "profile_hash": "073c7111ed932615a60e8d3cbe3c4a0f92081488d27d97d7806181c67ec196c8",
+  "schema": "qmt.evidence.v1",
+  "scope": "developer-machine synthetic same-fact microbenchmark; performance SLA remains UNVERIFIED",
+  "status": "PASS"
+}

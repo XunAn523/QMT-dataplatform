@@ -185,6 +185,7 @@ QMT SDK 接入及历史采集、交付与导入流程遵循各模块的平台要
 ## 文档导航
 
 - [P0—P1 原生重写开发与验收](docs/architecture/20261201_P0_P1_DEVELOPMENT_ACCEPTANCE.md)
+- [P2 L2 原生核心开发与验收](docs/architecture/20261201_P2_DEVELOPMENT_ACCEPTANCE.md)
 - [新原生运行时构建说明](native/qmt/README.md)
 
 - [C++ / Python 架构与构建](docs/architecture/CPP_PYTHON.md)

@@ -1,0 +1,18 @@
+{
+  "candidate_build": "82930d3e2689df8fee7971cc7f43acb6bb51d1655d91bc17a46b80c75619be17",
+  "developer": {
+    "P2": "PASS"
+  },
+  "explanation": "Normalized L2 core and session lane accepted against frozen profiles; actual production profile/data, SDK and target machine need separate evidence.",
+  "full_market": "UNVERIFIED",
+  "live_sdk": "UNVERIFIED",
+  "native_L1": "NOT_STARTED_P3",
+  "native_gateway": "NOT_STARTED_P5",
+  "overall": {
+    "P2": "UNVERIFIED"
+  },
+  "production_release": "NOT_APPROVED",
+  "profile_hash": "073c7111ed932615a60e8d3cbe3c4a0f92081488d27d97d7806181c67ec196c8",
+  "scope": "repository_development_windows_normalized_L2",
+  "target_9995wx": "UNVERIFIED"
+}

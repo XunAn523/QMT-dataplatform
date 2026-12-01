@@ -1,0 +1,4 @@
+{"name": "hot_symbol", "status": "PASS", "events": 20001, "speedup": 12.232646091008263}
+{"name": "deep_4096", "status": "PASS", "events": 20001, "speedup": 15.408611862791028}
+{"name": "universe_5501", "status": "PASS", "events": 25501, "speedup": 7.820876658742398}
+{"name": "late_quote", "status": "PASS", "events": 30001, "speedup": 16.709306697895872}

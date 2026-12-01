@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    {
+      "path": "native.txt",
+      "sha256": "b733381fd28598a4c0f04bea43585706a36bd7359e79c417b64dc7680d0e10fd"
+    },
+    {
+      "path": "native.junit.xml",
+      "sha256": "89ff46cb5217425b1e92788ee377ad46bb135519e5d20a52a0fa6fa498bf17a6"
+    }
+  ],
+  "candidate_build": "82930d3e2689df8fee7971cc7f43acb6bb51d1655d91bc17a46b80c75619be17",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2
+  },
+  "profile_hash": "073c7111ed932615a60e8d3cbe3c4a0f92081488d27d97d7806181c67ec196c8",
+  "schema": "qmt.evidence.v1",
+  "status": "PASS"
+}
