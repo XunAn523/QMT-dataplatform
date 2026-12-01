@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant I as 接入与L1有序流
+  participant C as L1进度协调者
+  participant A as 可选计算分片A
+  participant B as 可选计算分片B
+  participant D as 持久WAL与决策服务
+  I->>D: 提交相关L1事实WAL前缀
+  D-->>I: 持久确认前缀
+  I->>C: 已确认事实与候选源进度P
+  C->>A: 相关事实及Barrier(P)
+  C->>B: 相关事实及Barrier(P)
+  A-->>C: processed_prefix覆盖P
+  Note over B,C: B积压时不得把空闲当作无更新
+  B-->>C: processed_prefix覆盖P
+  C->>D: 核验fence并预留一次性键
+  D-->>C: 持久决定结果
+  C->>C: 按原规则授权一次发布

@@ -1,0 +1,27 @@
+flowchart TD
+  SDK["SDK 接入节点"] --> K["Kafka 复制事件日志"]
+  K -->|"L2 分片 A"| W1["计算节点 A"]
+  K -->|"L2 分片 B"| W2["计算节点 B"]
+  K -->|"有序 L1 流"| L1["活动 L1 所有者"]
+  C["etcd 所有权与 epoch"] -.-> W1
+  C -.-> W2
+  C -.-> L1
+  W1 --> P["发布资格与路由"]
+  W2 --> P
+  L1 --> P
+  L1 --> DB["PostgreSQL 决策与 manifest"]
+  W1 --> AR["journal 与 Parquet 归档"]
+  W2 --> AR
+  subgraph STORAGE["独立存储故障域"]
+    CEPH["Ceph RGW 与 RADOS"]
+  end
+  AR --> CEPH
+  CEPH -->|"完成后登记"| DB
+  DB -->|"已提交归档批次"| CI["ClickHouse 导入与校验"]
+  CEPH -->|"不可变文件"| CI
+  CI --> CH["ClickHouse L2 历史表"]
+  CK["ClickHouse Keeper"] -.-> CH
+  CH --> H["历史查询与离线任务"]
+  DB --> P
+  P --> G["客户端网关"]
+  H --> G

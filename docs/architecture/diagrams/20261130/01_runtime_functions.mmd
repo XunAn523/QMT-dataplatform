@@ -1,0 +1,18 @@
+flowchart TD
+  SDK["唯一活动 SDK 源"] --> IN["冻结接纳与原始身份"]
+  IN --> BUS["IEventTransport"]
+  BUS --> LOCAL["standalone rigtorp 有界通道"]
+  BUS --> LOG["cluster Kafka 与 librdkafka"]
+  LOCAL --> CORE["相同 C++20 L2 与 L1 核心"]
+  LOG --> CORE
+  CO["本地协调或 etcd"] -.-> CORE
+  CORE --> E["效果 归档意图 发布决定"]
+  E --> ST["journal 与 Parquet"]
+  ST --> FS["本地文件或独立 Ceph RGW"]
+  FS --> M["SQLite 或 PostgreSQL manifest"]
+  M --> CH["ClickHouse 导入校验与查询"]
+  E --> D["L1 WAL 与持久决策"]
+  D --> PUB["资格校验与发布入口"]
+  E --> PUB
+  PUB --> GW["HTTP 与 WebSocket"]
+  CH --> GW

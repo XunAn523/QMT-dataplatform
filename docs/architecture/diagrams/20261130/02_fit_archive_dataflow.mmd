@@ -1,0 +1,19 @@
+flowchart TD
+  E["已接纳事实与控制"] --> S["所属逻辑分片执行一步"]
+  S --> R["稳定逻辑身份与完整记录包"]
+  R --> J["有界队列与节点 journal"]
+  R --> P["经 fencing 的公开投影"]
+  J --> LD["同步成功 local_durable"]
+  LD --> A["Parquet 生成与内容校验"]
+  A --> LOCAL["standalone 本地持久文件"]
+  A --> CEPH["cluster Ceph RGW 完整对象"]
+  CEPH --> RD["所声明故障范围 remote_durable"]
+  LOCAL --> M["事务提交 manifest archived"]
+  RD --> M
+  M --> I["稳定批次导入 ClickHouse"]
+  I --> V["记录身份 内容与服务副本校验"]
+  V --> Q["queryable 水位与固定快照查询"]
+  J -->|"失败或未知尾部"| G["archive coverage 与缺口"]
+  I -->|"积压或失败"| L["query coverage 与可见延迟"]
+  G --> Q
+  L --> Q
