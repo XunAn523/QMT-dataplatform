@@ -1,0 +1,62 @@
+[
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "status": "PASS"
+  }
+]

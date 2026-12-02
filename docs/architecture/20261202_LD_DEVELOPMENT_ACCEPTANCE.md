@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | LD0 | PASS | 冻结 Book ABI、无损编码参考、百量样本目标；20 项测试通过，其中 14 项验证正常/错误证据判定。[最终结果](../../verification/native/reports/20261202_ld0_final/LD0.result.json) |
 | LD1 | 功能 PASS，样本完成 | 同进程 SPSC、完整视图与逐事件观测；12 轮、81,000 条计时样本。[结果](../../verification/native/reports/20261202_ld1/LD1.result.json)。P99 建议目标未达到，详见下文。 |
-| LD2 | NOT_STARTED | Windows 独立进程共享内存与故障合同 |
+| LD2 | 功能 PASS，样本完成 | Windows 独立进程共享内存、7 项进程故障用例和 12 轮样本。[结果](../../verification/native/reports/20261202_ld2/LD2.result.json)。P99 建议目标未达到。 |
 | LD3 | NOT_STARTED | 来源门控、归档、网关与单机入口集成 |
 | LD4 | NOT_STARTED | 百量样本、有限突发和多消费者功能；大容量长稳后置 |
 | LD5 | NOT_STARTED | 关闭、回退与完整交付汇总 |
@@ -24,3 +24,15 @@ LD0 实际执行 `verification/native/local_delivery/accept.py --stage LD0 --out
 采用物理核心对应的逻辑核 0、1、6，普通线程优先级。在当前桌面环境观测到长尾；尚未完成调度归因，不能把长尾全部归因于操作系统。归档和实际单机服务接入属于 LD3，本阶段样本不包含这两项。本阶段 PASS 仅代表用户修订后的组件功能和样本采集范围。
 
 复现：`verification/native/local_delivery/accept.py --stage LD1 --output <新目录>`。[逐轮统计](../../verification/native/reports/20261202_ld1/latency.json) · [原始数据与证据索引](../../verification/native/reports/20261202_ld1/evidence.json)
+
+## LD2 独立进程共享内存开发验收
+
+新增 Windows x64 命名映射、Interlocked 游标屏障、进程独占端点与可借用载荷区。只发布完整描述符；消费者持有租约时载荷不可复用。名称被旧进程持有时拒绝重新初始化，重建必须使用新流名称。
+
+4 项 CTest、20 项证据校验测试、Python/C++ 编码比对以及 7 项实际进程测试通过。进程测试覆盖不同虚拟地址、5,000 条变长载荷和回绕、慢消费者、重复端点、发布前后崩溃、消费者死亡、损坏帧和旧映射防复用。崩溃测试仅终止测试创建的子进程。
+
+100 只股票、一个独立 C++ 消费者，两种策略、100/350 输入每秒，各 3 轮；每轮预热 3 秒并测量 30 秒。81,000 条正式计时样本，正常运行丢失、重排、队列满均为 0。Python 从 CSV 重算全部分位数，和原生报告一致。逐轮 P50 为 2.0—4.4 µs，P99 为 1,772.6—6,872.4 µs，全部样本最大值 26,685.1 µs。**P99 ≤20 µs、P99.9 ≤200 µs 的建议目标均未达到**；验收仅覆盖组件功能和当前电脑样本。
+
+本次沿用 LD1 的核心布局和普通优先级，不把两个不同桌面运行时段的差异解释为后端性能优势。完整归档与真实服务入口尚属 LD3。
+
+复现：`verification/native/local_delivery/accept.py --stage LD2 --output <新目录>`。[逐轮统计](../../verification/native/reports/20261202_ld2/latency.json) · [原始数据校验](../../verification/native/reports/20261202_ld2/raw_validation.json) · [证据索引](../../verification/native/reports/20261202_ld2/evidence.json)

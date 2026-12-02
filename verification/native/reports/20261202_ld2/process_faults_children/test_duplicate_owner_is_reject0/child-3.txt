@@ -1,0 +1,3 @@
+{"reason":"shared consumer already claimed","received":0,"status":"FAIL"}
+
+shared consumer already claimed

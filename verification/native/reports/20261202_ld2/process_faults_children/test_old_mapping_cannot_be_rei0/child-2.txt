@@ -1,0 +1,3 @@
+{"reason":"shared mapping creation failed or name already exists","received":0,"status":"FAIL"}
+
+shared mapping creation failed or name already exists

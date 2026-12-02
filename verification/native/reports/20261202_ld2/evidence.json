@@ -1,0 +1,341 @@
+{
+  "candidate_hash": "08d6746fde53851971b3f4b058982eaeabccabee87de9c96a8475de54184ab81",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "native.txt",
+          "sha256": "c703fc56ae7c393e1d23639057b40d919d0b07d808058ed88cb403d3592c6d53"
+        },
+        {
+          "path": "native.xml",
+          "sha256": "4020c128f2873ca9162ec74241b1c7c8f0581bb8fc08447e66c0b4710f3db33b"
+        }
+      ],
+      "executed": 4,
+      "id": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "cpp_golden.bin",
+          "sha256": "042f4e6ba3c6df21d8efe3deb30cca25203951f27eb898fe60f1da87884a06c4"
+        },
+        {
+          "path": "golden.bin",
+          "sha256": "042f4e6ba3c6df21d8efe3deb30cca25203951f27eb898fe60f1da87884a06c4"
+        },
+        {
+          "path": "codec.txt",
+          "sha256": "e002bd260d2c81ae1a004ece2823404e12f27f01e1d7ca9ca9f3c0958856c8ce"
+        }
+      ],
+      "executed": 1,
+      "id": "abi_cross_language",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "process_faults.txt",
+          "sha256": "d6864e671621ee6d4019116df489830c2414a803c473cd6ead9f217824e3960a"
+        },
+        {
+          "path": "process_faults.xml",
+          "sha256": "e3dcf18544cabc821d27c1ee49e280059314894feb01303c06e552dbf9164f1e"
+        }
+      ],
+      "executed": 7,
+      "id": "process_faults",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "verifier.txt",
+          "sha256": "dd2ec446101204d38604e25448d3f1ea3aecde1f3defe26cdcd45fbda3beb8cb"
+        },
+        {
+          "path": "verifier.xml",
+          "sha256": "821c406b0fc33d4349d2c7cb7402089440f003da6af1ef94b82a4e522192d287"
+        }
+      ],
+      "executed": 20,
+      "id": "verifier",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "latency.json",
+          "sha256": "399e1177c2add56665e9739e2c77e2a67e355b2db929e02544937126406110d2"
+        },
+        {
+          "path": "raw_validation.json",
+          "sha256": "27bf8027f34ed190cadc37aa6136924dba7a323f3463849fa15a99b466a0a402"
+        },
+        {
+          "path": "repository_defaults-100-1.json",
+          "sha256": "1938c722ecbc12495037a2645a30630f9b14eaa2d3ac0584723c53d39801b599"
+        },
+        {
+          "path": "repository_defaults-100-1.csv",
+          "sha256": "35a005e66cf138e790efc9b3dd742e1001892ad418cb64cf9c6907c6f867faed"
+        },
+        {
+          "path": "repository_defaults-100-1.csv.consumer.json",
+          "sha256": "fa72dfa5712acbe05cedf3e887eeec79e0aead442942f84abcc1f8b4cca2ae97"
+        },
+        {
+          "path": "repository_defaults-100-2.json",
+          "sha256": "9ce13231589cd5f1a35521449cf50a5e379a93a25f562920017c01b05952b0b0"
+        },
+        {
+          "path": "repository_defaults-100-2.csv",
+          "sha256": "994d1e8c2531caf851e57a47f58eb4031944de05770ac927fcedf36da6239958"
+        },
+        {
+          "path": "repository_defaults-100-2.csv.consumer.json",
+          "sha256": "93e5fd67a30d2ec8f2696cc90571641e2a8404de1049abc22a11364330a2e0f9"
+        },
+        {
+          "path": "repository_defaults-100-3.json",
+          "sha256": "00a5bc9a282622d077595785684474775cd60f094158bf369faa100a5482eb8c"
+        },
+        {
+          "path": "repository_defaults-100-3.csv",
+          "sha256": "d8c0c65ddd18d8bc44ff944ae521b226529c6e2051bd705b10ba89f8ef67ae72"
+        },
+        {
+          "path": "repository_defaults-100-3.csv.consumer.json",
+          "sha256": "e2ad5d124ac59a546a68c866eeb2bd8a5816ca56e336bbb042327b7f58ea3e91"
+        },
+        {
+          "path": "repository_defaults-350-1.json",
+          "sha256": "9c1c2db26c152daeeffb72662cc4c4b9cbedfd115e563476d473272df4384a80"
+        },
+        {
+          "path": "repository_defaults-350-1.csv",
+          "sha256": "cc30e855c7053745c8081dc88a442f98a5b13558ec99d7e9a5b72246d6dc88c8"
+        },
+        {
+          "path": "repository_defaults-350-1.csv.consumer.json",
+          "sha256": "04a4c83f642873efd2c0e8aaaf70ce55a3174904a0a4afdba35f9c4447355749"
+        },
+        {
+          "path": "repository_defaults-350-2.json",
+          "sha256": "26d2d7e964f097b7bf122cc907be0718e1a00e95fce2aa5523deb21590c11f79"
+        },
+        {
+          "path": "repository_defaults-350-2.csv",
+          "sha256": "ef5f4eaeeb21b33e859098ce797fe38024c7d6978aae2a5313dc3eb98e0486d3"
+        },
+        {
+          "path": "repository_defaults-350-2.csv.consumer.json",
+          "sha256": "3428644206fc25627c12bc8a019349656a96f370d0c8317d517d29c956a3acea"
+        },
+        {
+          "path": "repository_defaults-350-3.json",
+          "sha256": "ae21393e3a450cf3f46837db7197963e32b972f612e505c9a890c7c3c8a47038"
+        },
+        {
+          "path": "repository_defaults-350-3.csv",
+          "sha256": "a62dcd1a83621fcbf942db0cf612b64599baab302c3a91a8a67ab84beeb3f2d1"
+        },
+        {
+          "path": "repository_defaults-350-3.csv.consumer.json",
+          "sha256": "eed5029da75cdc4a2d90d3c4c32edb152543aa61c38acf8b18c5d60639887ede"
+        },
+        {
+          "path": "synthetic_verified-100-1.json",
+          "sha256": "fbdd74b567875fc662470a409b434c3a48f53319bfa446a83572aa66206dd488"
+        },
+        {
+          "path": "synthetic_verified-100-1.csv",
+          "sha256": "d35ce220f2437f8427fa927a8c7ddb250a425de502e4eb62353232ea90087759"
+        },
+        {
+          "path": "synthetic_verified-100-1.csv.consumer.json",
+          "sha256": "93a90a828cdee34515e642d66cf94633d8d27e4c9cadcb95880a164d5975a775"
+        },
+        {
+          "path": "synthetic_verified-100-2.json",
+          "sha256": "49c12b64173716a283ae18ea93f23456f3d0b2d4a45d92c688f0cc53fe562d8e"
+        },
+        {
+          "path": "synthetic_verified-100-2.csv",
+          "sha256": "cb1722d6ee8e8b30342807b137247832a405e4e6c241f5c2b01c84899ca61ce2"
+        },
+        {
+          "path": "synthetic_verified-100-2.csv.consumer.json",
+          "sha256": "d910f6efd17c265efa69297eeb3cbfd5e31b6f877a365d0f360b9f0fd9d8dc01"
+        },
+        {
+          "path": "synthetic_verified-100-3.json",
+          "sha256": "53e7025d38980f7f53ce3f3cabd9a36b86e9fe028e66bb1e62ebd3040d1f09d8"
+        },
+        {
+          "path": "synthetic_verified-100-3.csv",
+          "sha256": "6232cefc65e16f79e20a35f1ff3e98473bbe024813589935f40fb1f731ee19f1"
+        },
+        {
+          "path": "synthetic_verified-100-3.csv.consumer.json",
+          "sha256": "edcfbbe012e6f9a7e47861275ea09b8c87509329f6d38db4bb6824c1c328fbb2"
+        },
+        {
+          "path": "synthetic_verified-350-1.json",
+          "sha256": "3f42d334ebfed0b25f82f9a84810dec7847b330c972c250dd9ca4dc1c84bc518"
+        },
+        {
+          "path": "synthetic_verified-350-1.csv",
+          "sha256": "b448adcceaa9e5d4358c6ed4fbebb8b9bc96fc9ac92f662bc003c6c1fe5b576d"
+        },
+        {
+          "path": "synthetic_verified-350-1.csv.consumer.json",
+          "sha256": "7b37ca8c99466cc9041c291d0ab9f3045a79b6d1e3cf796ae5c0b91816948df5"
+        },
+        {
+          "path": "synthetic_verified-350-2.json",
+          "sha256": "46f028b91f152b93ab44d5f217a5b2c4f9da2bf834d00c746956ec30bf99c334"
+        },
+        {
+          "path": "synthetic_verified-350-2.csv",
+          "sha256": "4a1ffd5fcc853041440c1ea74911afc25f9a91a309950d58acb326808c0b37ce"
+        },
+        {
+          "path": "synthetic_verified-350-2.csv.consumer.json",
+          "sha256": "ef38ca8816b9a2d709bb4185ae1d39bfc714a517bdde159baf967f91fd97de3f"
+        },
+        {
+          "path": "synthetic_verified-350-3.json",
+          "sha256": "dd0f51aabac4600f122b70e60a45fa5934cf50b91bb9102897f64aad739de34c"
+        },
+        {
+          "path": "synthetic_verified-350-3.csv",
+          "sha256": "3cb6a67eba550714e6f1ebb85ea4aca0a5ae653607fdcfb98ba540719c2ada56"
+        },
+        {
+          "path": "synthetic_verified-350-3.csv.consumer.json",
+          "sha256": "939af710713f56411f3ac80ae109cb65c36e4f798bc8ae04f360e14c12de3dd0"
+        }
+      ],
+      "executed": 12,
+      "id": "latency_samples",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "042f4e6ba3c6df21d8efe3deb30cca25203951f27eb898fe60f1da87884a06c4",
+  "latency": [
+    {
+      "expected": 3000,
+      "maximum": 11832.8,
+      "p50": 4.1,
+      "p99": 5441.5,
+      "p999": 10048.7,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 26685.1,
+      "p50": 4.2,
+      "p99": 6872.4,
+      "p999": 14589.6,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 25598.7,
+      "p50": 4.4,
+      "p99": 5918.7,
+      "p999": 12211.1,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 10500,
+      "maximum": 17768.4,
+      "p50": 2.4,
+      "p99": 5646.6,
+      "p999": 10720.8,
+      "sample_loss": 0,
+      "samples": 10500
+    },
+    {
+      "expected": 10500,
+      "maximum": 16653.7,
+      "p50": 2.3,
+      "p99": 6450.8,
+      "p999": 12255.3,
+      "sample_loss": 0,
+      "samples": 10500
+    },
+    {
+      "expected": 10500,
+      "maximum": 14244.8,
+      "p50": 2.1,
+      "p99": 1772.6,
+      "p999": 9129.8,
+      "sample_loss": 0,
+      "samples": 10500
+    },
+    {
+      "expected": 3000,
+      "maximum": 11930.4,
+      "p50": 3.3,
+      "p99": 2450.4,
+      "p999": 11205.2,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 12163.7,
+      "p50": 3.5,
+      "p99": 3390.9,
+      "p999": 9926.5,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 19037.9,
+      "p50": 3.2,
+      "p99": 3135.9,
+      "p999": 10475.5,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 10500,
+      "maximum": 11867.4,
+      "p50": 2.0,
+      "p99": 2155.1,
+      "p999": 8290.6,
+      "sample_loss": 0,
+      "samples": 10500
+    },
+    {
+      "expected": 10500,
+      "maximum": 23097.2,
+      "p50": 2.0,
+      "p99": 3602.4,
+      "p999": 11821.7,
+      "sample_loss": 0,
+      "samples": 10500
+    },
+    {
+      "expected": 10500,
+      "maximum": 11601.5,
+      "p50": 2.0,
+      "p99": 2012.8,
+      "p999": 8860.7,
+      "sample_loss": 0,
+      "samples": 10500
+    }
+  ],
+  "plan_hash": "5950ab299cac188fd10e45776cfc29c8154ae1be6a37f8a3c967b55430896fa1",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

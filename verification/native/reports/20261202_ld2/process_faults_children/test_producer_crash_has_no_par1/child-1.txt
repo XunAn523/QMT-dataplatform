@@ -1,0 +1,3 @@
+{"reason":"peer exited before drain","received":1,"status":"FAIL"}
+
+peer exited before drain

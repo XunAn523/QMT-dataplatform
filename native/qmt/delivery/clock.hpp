@@ -7,6 +7,9 @@
 #endif
 #include <windows.h>
 #include <intrin.h>
+#ifdef small
+#undef small
+#endif
 #else
 #include <thread>
 #endif

@@ -1,0 +1,68 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  qmt_l2.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_l2.lib
+  qmt-book-shm-probe.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-book-shm-probe.exe
+  book_delivery_benchmark.cpp
+  core.cpp
+  qmt-book-shared-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-book-shared-benchmark.exe
+  qmt-book-delivery-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-book-delivery-tests.exe
+  basearith.c
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+      D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(25,1):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\荨安\github\QMT-dataplatform\native\qmt\runtime\local_bus.hpp(21,35):
+          查看对正在编译的 类 模板 实例化“qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”的引用
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\runtime\bounded_channel.hpp(26,1): warning C4324: “qmt::Channel<qmt::Envelope,qmt::RigtorpQueue>”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-core.vcxproj]
+  (编译源文件“../../native/qmt/apps/core.cpp”)
+  
+  constants.c
+  context.c
+  convolute.c
+  crt.c
+  difradix2.c
+  fnt.c
+  fourstep.c
+  io.c
+  mpalloc.c
+  mpdecimal.c
+  mpsignal.c
+  numbertheory.c
+  sixstep.c
+  transpose.c
+  正在生成代码...
+D:\荨安\github\QMT-dataplatform\native\qmt\delivery\inproc_spsc.hpp(17,44): warning C4324: “qmt::delivery::InprocSpsc”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-book-delivery-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/apps/book_delivery_benchmark.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\delivery\inproc_spsc.hpp(17,72): warning C4324: “qmt::delivery::InprocSpsc”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-book-delivery-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/apps/book_delivery_benchmark.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\delivery\inproc_spsc.hpp(18,31): warning C4324: “qmt::delivery::InprocSpsc”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-book-delivery-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/apps/book_delivery_benchmark.cpp”)
+  
+D:\荨安\github\QMT-dataplatform\native\qmt\delivery\inproc_spsc.hpp(18,56): warning C4324: “qmt::delivery::InprocSpsc”: 由于对齐说明符，结构被填充 [D:\荨安\github\QMT-dataplatform\build\native-windows-release\qmt-book-delivery-benchmark.vcxproj]
+  (编译源文件“../../native/qmt/apps/book_delivery_benchmark.cpp”)
+  
+  qmt_mpdec.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_mpdec.lib
+  qmt_sqlite.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_sqlite.lib
+  qmt-l2-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-benchmark.exe
+  qmt-l2-numeric-probe.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-numeric-probe.exe
+  l2_replay.cpp
+  qmt-core.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-core.exe
+  qmt-l2-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-tests.exe
+  qmt-queue-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-queue-benchmark.exe
+  qmt-runtime-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-runtime-tests.exe
+  qmt-standalone-gateway.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-standalone-gateway.exe
+  minute.cpp
+  qmt_l1.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt_l1.lib
+  qmt-book-delivery-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-book-delivery-benchmark.exe
+  l1_tests.cpp
+  l1_benchmark.cpp
+  qmt-l2-replay.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l2-replay.exe
+  l1_replay.cpp
+  qmt-l1-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l1-tests.exe
+  qmt-l1-benchmark.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l1-benchmark.exe
+  qmt-l1-replay.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-windows-release\Release\qmt-l1-replay.exe
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/CMakeLists.txt

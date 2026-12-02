@@ -1,0 +1,14 @@
+{
+  "candidate_hash": "08d6746fde53851971b3f4b058982eaeabccabee87de9c96a8475de54184ab81",
+  "input_hash": "042f4e6ba3c6df21d8efe3deb30cca25203951f27eb898fe60f1da87884a06c4",
+  "required_cases": [
+    "native_contracts",
+    "process_faults",
+    "abi_cross_language",
+    "latency_samples",
+    "verifier"
+  ],
+  "scope": "hundred_symbol_windows_shared_component",
+  "stage": "LD2",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

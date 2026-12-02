@@ -1,0 +1,15 @@
+{
+  "advisory_p999_200us": false,
+  "advisory_p99_20us": false,
+  "candidate_hash": "08d6746fde53851971b3f4b058982eaeabccabee87de9c96a8475de54184ab81",
+  "contracts": "PASS",
+  "full_market": "UNVERIFIED",
+  "integrated_archive": "NOT_STARTED",
+  "latency": "SAMPLES_COLLECTED",
+  "real_sdk": "UNVERIFIED",
+  "required": 5,
+  "scope": "hundred_symbol_windows_shared_component",
+  "stage": "LD2",
+  "status": "PASS",
+  "two_hour_soak": "DEFERRED_BY_USER"
+}

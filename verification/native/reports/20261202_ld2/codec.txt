@@ -1,0 +1,1 @@
+{"assertions":45,"ring_records":50000,"scope":"book_codec_inproc_and_lane_observation","status":"PASS"}

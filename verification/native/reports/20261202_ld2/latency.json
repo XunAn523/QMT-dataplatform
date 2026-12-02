@@ -1,0 +1,698 @@
+[
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 1800041660416,
+      "pid": 26088,
+      "received": 3300
+    },
+    "delivery_us": {
+      "maximum": 11832.8,
+      "p50": 4.1,
+      "p99": 5441.5,
+      "p999": 10048.7,
+      "samples": 3000
+    },
+    "formed_to_view_us": {
+      "maximum": 11839.2,
+      "p50": 9.4,
+      "p99": 5446.8,
+      "p999": 10054.5,
+      "samples": 3000
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 20876.0,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 3300,
+    "producer_address": 2415725314048,
+    "producer_pid": 47124,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2108956409856,
+      "pid": 51204,
+      "received": 3300
+    },
+    "delivery_us": {
+      "maximum": 26685.1,
+      "p50": 4.2,
+      "p99": 6872.4,
+      "p999": 14589.6,
+      "samples": 3000
+    },
+    "formed_to_view_us": {
+      "maximum": 26690.7,
+      "p50": 9.4,
+      "p99": 6876.7,
+      "p999": 14594.3,
+      "samples": 3000
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 11335.3,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 3300,
+    "producer_address": 2109871423488,
+    "producer_pid": 75844,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2107267612672,
+      "pid": 82252,
+      "received": 3300
+    },
+    "delivery_us": {
+      "maximum": 25598.7,
+      "p50": 4.4,
+      "p99": 5918.7,
+      "p999": 12211.1,
+      "samples": 3000
+    },
+    "formed_to_view_us": {
+      "maximum": 25603.7,
+      "p50": 9.6,
+      "p99": 5923.8,
+      "p999": 12216.2,
+      "samples": 3000
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 11294.6,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 3300,
+    "producer_address": 1505745305600,
+    "producer_pid": 18968,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 1799436697600,
+      "pid": 19112,
+      "received": 11550
+    },
+    "delivery_us": {
+      "maximum": 17768.4,
+      "p50": 2.4,
+      "p99": 5646.6,
+      "p999": 10720.8,
+      "samples": 10500
+    },
+    "formed_to_view_us": {
+      "maximum": 17774.6,
+      "p50": 6.6,
+      "p99": 5650.7,
+      "p999": 10725.3,
+      "samples": 10500
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 18803.2,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 11550,
+    "producer_address": 2346256760832,
+    "producer_pid": 52236,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2575927738368,
+      "pid": 81412,
+      "received": 11550
+    },
+    "delivery_us": {
+      "maximum": 16653.7,
+      "p50": 2.3,
+      "p99": 6450.8,
+      "p999": 12255.3,
+      "samples": 10500
+    },
+    "formed_to_view_us": {
+      "maximum": 19930.2,
+      "p50": 6.1,
+      "p99": 6599.5,
+      "p999": 12507.0,
+      "samples": 10500
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 16170.3,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 11550,
+    "producer_address": 2000711450624,
+    "producer_pid": 74584,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 1802367729664,
+      "pid": 58100,
+      "received": 11550
+    },
+    "delivery_us": {
+      "maximum": 14244.8,
+      "p50": 2.1,
+      "p99": 1772.6,
+      "p999": 9129.8,
+      "samples": 10500
+    },
+    "formed_to_view_us": {
+      "maximum": 14249.3,
+      "p50": 6.1,
+      "p99": 1866.8,
+      "p999": 9133.5,
+      "samples": 10500
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 19895.8,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 11550,
+    "producer_address": 2585509953536,
+    "producer_pid": 20716,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2546614403072,
+      "pid": 45724,
+      "received": 3300
+    },
+    "delivery_us": {
+      "maximum": 11930.4,
+      "p50": 3.3,
+      "p99": 2450.4,
+      "p999": 11205.2,
+      "samples": 3000
+    },
+    "formed_to_view_us": {
+      "maximum": 11934.4,
+      "p50": 6.6,
+      "p99": 2759.2,
+      "p999": 11206.8,
+      "samples": 3000
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 16999.2,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 3300,
+    "producer_address": 2025278865408,
+    "producer_pid": 12008,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2245669421056,
+      "pid": 85532,
+      "received": 3300
+    },
+    "delivery_us": {
+      "maximum": 12163.7,
+      "p50": 3.5,
+      "p99": 3390.9,
+      "p999": 9926.5,
+      "samples": 3000
+    },
+    "formed_to_view_us": {
+      "maximum": 12167.2,
+      "p50": 6.9,
+      "p99": 3394.6,
+      "p999": 9930.7,
+      "samples": 3000
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 12994.1,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 3300,
+    "producer_address": 3112363753472,
+    "producer_pid": 76412,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2088588148736,
+      "pid": 41160,
+      "received": 3300
+    },
+    "delivery_us": {
+      "maximum": 19037.9,
+      "p50": 3.2,
+      "p99": 3135.9,
+      "p999": 10475.5,
+      "samples": 3000
+    },
+    "formed_to_view_us": {
+      "maximum": 19041.6,
+      "p50": 6.5,
+      "p99": 3141.7,
+      "p999": 10478.6,
+      "samples": 3000
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 11765.8,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 3300,
+    "producer_address": 1987215425536,
+    "producer_pid": 29944,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2302838636544,
+      "pid": 34228,
+      "received": 11550
+    },
+    "delivery_us": {
+      "maximum": 11867.4,
+      "p50": 2.0,
+      "p99": 2155.1,
+      "p999": 8290.6,
+      "samples": 10500
+    },
+    "formed_to_view_us": {
+      "maximum": 11935.6,
+      "p50": 4.5,
+      "p99": 2177.5,
+      "p999": 8293.4,
+      "samples": 10500
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 13778.7,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 11550,
+    "producer_address": 1995615764480,
+    "producer_pid": 56448,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 1892147462144,
+      "pid": 52824,
+      "received": 11550
+    },
+    "delivery_us": {
+      "maximum": 23097.2,
+      "p50": 2.0,
+      "p99": 3602.4,
+      "p999": 11821.7,
+      "samples": 10500
+    },
+    "formed_to_view_us": {
+      "maximum": 23100.9,
+      "p50": 4.6,
+      "p99": 3605.1,
+      "p999": 11825.9,
+      "samples": 10500
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 27146.5,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 11550,
+    "producer_address": 1852652453888,
+    "producer_pid": 77352,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  },
+  {
+    "archive": "NOT_IN_THIS_COMPONENT_TEST",
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "address": 2426660519936,
+      "pid": 26316,
+      "received": 11550
+    },
+    "delivery_us": {
+      "maximum": 11601.5,
+      "p50": 2.0,
+      "p99": 2012.8,
+      "p999": 8860.7,
+      "samples": 10500
+    },
+    "formed_to_view_us": {
+      "maximum": 11605.0,
+      "p50": 4.6,
+      "p99": 2018.2,
+      "p999": 8863.9,
+      "samples": 10500
+    },
+    "input_rejected": 0,
+    "max_offer_lateness_us": 22305.7,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "placement": [
+      {
+        "cpu": 0,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 1,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 6,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "processed": 11550,
+    "producer_address": 2153966272512,
+    "producer_pid": 83232,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "scope": "hundred_symbol_native_mock_sample",
+    "seconds": 30,
+    "source_hash": "8ac08f051d2be350617b2137eaa6290b1a5d47f7db5c45f742615f050c886faf",
+    "status": "PASS",
+    "symbols": 100,
+    "warmup_seconds": 3
+  }
+]
