@@ -1,0 +1,15 @@
+{
+  "qmt-book-delivery-benchmark.exe": "827a0890fec9bd4ee421e4be6d8a8233ff2a5e2fb6aee9e8054dbd02a83af520",
+  "qmt-book-delivery-tests.exe": "b6770c42448780257a6427feab8016ceafaba10ce7d7d01a113484e463e3008b",
+  "qmt-core.exe": "ae5dad1a5e46befd223a04f7144740c9d23b4b2185cd8714f5affd933939d3fc",
+  "qmt-l1-benchmark.exe": "3426e531af2501ded0d22525d0deeee12fdcfd733260397bf87c0b24534122a0",
+  "qmt-l1-replay.exe": "42ca42862255e1d119d630b39b547ec39effc50f5b961c090bd44b72fe7fd3b6",
+  "qmt-l1-tests.exe": "08d7f3fec56f64cbadc757343a8400cce03b2ab58127b60d0ce146a093340ca9",
+  "qmt-l2-benchmark.exe": "2cb00633397fee0cf92b51858de54af6003175f028699a498947f9503bdb19ab",
+  "qmt-l2-numeric-probe.exe": "15373b19f7d258280ca62f5906615d835bee7cebfde5700c75cc6e83b0a85563",
+  "qmt-l2-replay.exe": "eae9924d14a1fec38b0a0342b15c111eb75b837e4cda27b806fa28eeeaf67620",
+  "qmt-l2-tests.exe": "5ee10e2ecc8d13f4474df7054a97c450104eef7a99c645eaf92de684a231d7c7",
+  "qmt-queue-benchmark.exe": "9bc626f01043cae559ab0a02d7bea628df3461c76fb13e3aaa7e34d326676199",
+  "qmt-runtime-tests.exe": "cb901c60a616c506ecca338d8f26acecbf79a0a98c610ecf4f74f6898016f46c",
+  "qmt-standalone-gateway.exe": "32e2252d9cdfabcf7cb8a2d943e2ea245f5a8b2d31bba901f14d441a1c708e7e"
+}

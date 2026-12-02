@@ -12,11 +12,11 @@ class SourceClock {
         : session(std::move(s)), day(std::move(d)), generation(g) {
         if (session.empty() || generation <= 0)
             throw std::invalid_argument("explicit L1 source identity required");
-        if (symbols.empty() || symbols.size() > 4096)
-            throw std::invalid_argument("bounded explicit L1 symbol set required");
+        if (symbols.empty())
+            throw std::invalid_argument("explicit L1 symbol set required");
         for (auto &symbol : symbols)
             if (symbol.empty() || text_length(symbol) > 32 || !times.emplace(symbol, std::nullopt).second)
-                throw std::invalid_argument("bounded explicit L1 symbol set required");
+                throw std::invalid_argument("explicit L1 symbol set required");
         symbol_order = symbols;
         if (!day.empty())
             parse_day(day);

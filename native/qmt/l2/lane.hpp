@@ -9,6 +9,13 @@ struct PublicBook {
     std::set<std::string> reasons, diagnostics;
     bool share_units{};
     std::string policy_hash;
+    // Transport-only observation; excluded from all business/wire projections.
+    std::uint64_t formed_ticks{};
+};
+struct PublicOutputObserver {
+    virtual ~PublicOutputObserver()=default;
+    virtual std::uint64_t now() noexcept=0;
+    virtual void candidate(const PublicBook&) noexcept=0;
 };
 inline PublicBook project(const Snapshot& source,bool units_verified,bool generation_only) {
     if(source.generation<=0||source.book_sequence<=0||source.trigger_time<=0||source.trigger_received<=0||source.symbol.empty()||source.session.empty())
@@ -44,6 +51,8 @@ struct LaneResult {
     std::vector<PublicBook> outputs;
     std::vector<Incident> incidents;
 };
+struct PlannedGap { std::optional<std::string> symbol; std::string reason; Time now; bool publish; };
+struct AdmissionPlan { std::vector<PlannedGap> gaps; bool fit{}, excluded{}; };
 class Lane {
     Engine engine_;
     Time day_start_,max_source_{};
@@ -53,7 +62,12 @@ class Lane {
     std::map<std::pair<std::string,Feed>,std::pair<Sequence,std::string>> seen_;
     std::map<std::string,PublicBook> books_;
     std::map<std::string,std::int64_t> stats_;
+    PublicOutputObserver* observer_{};
+    void observe(PublicBook& output) noexcept {
+        if(observer_){output.formed_ticks=observer_->now();observer_->candidate(output);}
+    }
 public:
+    void set_observer(PublicOutputObserver* observer) noexcept {observer_=observer;}
     Lane(Policy policy,Limits limits,Time day_start,std::string epoch,bool generation_only=true,bool accept_all=false)
         :engine_(std::move(policy),limits),day_start_(day_start),epoch_label_(std::move(epoch)),generation_only_(generation_only),accept_all_(accept_all) {
         if(day_start<0||day_start>INT64_MAX-86400LL*1000000000)throw std::invalid_argument("trading day outside int64 envelope");
@@ -68,33 +82,37 @@ public:
     Engine& engine() { return engine_; }
     const Engine& engine() const { return engine_; }
     void clear() { books_.clear();seen_.clear();engine_.reset();cleaned_=true; }
-    LaneResult gap(const std::optional<std::string>& symbol,const std::string& reason,Time now) {
+    LaneResult gap(const std::optional<std::string>& symbol,const std::string& reason,Time now, std::optional<bool> publish={}) {
         LaneResult result;result.outcome="gap";
         const auto targets=symbol?std::vector<std::string>{*symbol}:engine_.policy().symbols;
         for(const auto& target:targets) {
-            if(auto previous=books_.find(target);previous!=books_.end()) { diagnose(previous->second,reason);if(!unavailable()) result.outputs.push_back(previous->second); }
+            if(auto previous=books_.find(target);previous!=books_.end()) { diagnose(previous->second,reason);if(publish.value_or(!unavailable())) {observe(previous->second);result.outputs.push_back(previous->second);} }
             result.incidents.push_back({reason,target,now});
         }
         engine_.invalidate(targets,reason);return result;
     }
-    LaneResult ingest(const Input& in,Time now,const std::string& mapping="ok",std::vector<Snapshot>* fitted=nullptr) {
+    LaneResult ingest(const Input& in,Time now,const std::string& mapping="ok",std::vector<Snapshot>* fitted=nullptr, AdmissionPlan* plan=nullptr) {
         LaneResult result;++stats_["input"];
         if(!engine_.policy().scope.contains(in.symbol)||in.feed==Feed::L1) throw std::invalid_argument("not a configured L2 input");
         auto merge=[&](LaneResult extra) { result.outputs.insert(result.outputs.end(),extra.outputs.begin(),extra.outputs.end());result.incidents.insert(result.incidents.end(),extra.incidents.begin(),extra.incidents.end()); };
+        auto on_gap=[&](const std::optional<std::string>& symbol,const std::string& reason) {
+            if(plan) plan->gaps.push_back({symbol,reason,now,!unavailable()});
+            else merge(gap(symbol,reason,now));
+        };
         const auto epoch=std::pair{in.session,in.generation};
         if(epoch_!=epoch) {
             if(epoch_&&in.generation<=epoch_->second) throw std::invalid_argument("L2 epoch regression");
-            merge(gap({},"SOURCE_RESTART",now));seen_.clear();epoch_=epoch;
+            on_gap({},"SOURCE_RESTART");seen_.clear();epoch_=epoch;
         }
         const auto key=std::pair{in.symbol,in.feed};const auto identity=std::pair{in.feed_sequence,in.payload_hash};
         auto previous=seen_.find(key);
         if(previous!=seen_.end()&&identity.first<=previous->second.first) {
             if(identity==previous->second) { ++stats_["duplicate"];result.outcome="duplicate";return result; }
-            merge(gap(in.symbol,"L2_IDENTITY_CONFLICT_OR_REORDER",now));result.outcome="identity_rejected";return result;
+            on_gap(in.symbol,"L2_IDENTITY_CONFLICT_OR_REORDER");result.outcome="identity_rejected";return result;
         }
-        if(previous!=seen_.end()&&identity.first!=previous->second.first+1) merge(gap(in.symbol,"L2_FEED_SEQUENCE_GAP",now));
+        if(previous!=seen_.end()&&identity.first!=previous->second.first+1) on_gap(in.symbol,"L2_FEED_SEQUENCE_GAP");
         seen_[key]=identity;
-        if(mapping=="failed") { ++stats_["normalization_rejected"];merge(gap(in.symbol,"callback_decode_failure",now));result.outcome="normalization_rejected";return result; }
+        if(mapping=="failed") { ++stats_["normalization_rejected"];on_gap(in.symbol,"callback_decode_failure");result.outcome="normalization_rejected";return result; }
         if(!in.event&&!in.legacy_update_time) { result.outcome="mapping_missing";result.incidents.push_back({"NO_L2_MAPPING",in.symbol,now});return result; }
         const auto time=in.event?in.event->time:*in.legacy_update_time;
         const bool same_day=time>=day_start_ && time-day_start_<86400LL*1000000000;
@@ -113,18 +131,23 @@ public:
         if(decision!="AM_ACCEPTED"&&decision!="PM_ACCEPTED"&&decision!="LEGACY_ACCEPTED") {
             bool planned=decision=="PLANNED_NONTRADING"||decision=="SESSION_CLOSED";
             result.outcome=planned?"planned_excluded":"valid_rejected";
-            if(!unavailable()&&!planned) { ++stats_["valid_input_rejected"];merge(gap(in.symbol,"L2_SOURCE_TIME_OR_LATE_INPUT_REJECTED",now)); }
-            engine_.observe_excluded(in);++stats_["excluded"];return result;
+            if(!unavailable()&&!planned) { ++stats_["valid_input_rejected"];on_gap(in.symbol,"L2_SOURCE_TIME_OR_LATE_INPUT_REJECTED"); }
+            if(plan) plan->excluded=true;else engine_.observe_excluded(in);++stats_["excluded"];return result;
         }
+        if(plan) { plan->fit=true;return result; }
+        finish_fit(in,result,fitted);
+        return result;
+    }
+    void finish_fit(const Input& in,LaneResult& result,std::vector<Snapshot>* fitted) {
         auto value=engine_.apply(in);auto known=books_.find(in.symbol);
         if(value&&fitted) fitted->push_back(*value);
         bool same_epoch=known!=books_.end()&&known->second.book.session==in.session&&known->second.book.generation==in.generation;
         if(!engine_.live_baseline(in)&&!same_epoch) value.reset();
-        if(!value) { result.outcome="valid_no_output";return result; }
+        if(!value) { result.outcome="valid_no_output";return; }
         ++stats_["fitted"];
         auto public_book=project(*value,engine_.policy().quantity_compatible,generation_only_);public_book.epoch=epoch_label_;
         public_book.share_units=engine_.policy().v2;public_book.policy_hash=engine_.policy().sha256;
-        books_[in.symbol]=public_book;result.outputs.push_back(std::move(public_book));++stats_["emitted"];result.outcome="fitted";return result;
+        observe(public_book);books_[in.symbol]=public_book;result.outputs.push_back(std::move(public_book));++stats_["emitted"];result.outcome="fitted";
     }
 };
 } // namespace qmt::l2

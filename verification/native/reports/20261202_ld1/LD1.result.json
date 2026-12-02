@@ -1,0 +1,13 @@
+{
+  "candidate_hash": "b29f2c573391b5c4d8839e1de8bb41398affcbd08caaf3904c304cdbc14371a1",
+  "contracts": "PASS",
+  "full_market": "UNVERIFIED",
+  "integrated_archive": "NOT_STARTED",
+  "latency": "SAMPLES_COLLECTED",
+  "real_sdk": "UNVERIFIED",
+  "required": 6,
+  "scope": "hundred_symbol_inproc_component",
+  "stage": "LD1",
+  "status": "PASS",
+  "two_hour_soak": "DEFERRED_BY_USER"
+}

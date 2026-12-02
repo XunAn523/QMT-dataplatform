@@ -57,6 +57,8 @@ public:
     bool floating() const { return std::holds_alternative<double>(value_); }
     bool boolean() const { return std::holds_alternative<bool>(value_); }
     bool small() const { return std::holds_alternative<std::int64_t>(value_); }
+    std::int64_t small_value() const { return std::get<std::int64_t>(value_); }
+    const Big& wide_value() const { return *std::get<Wide>(value_); }
     Big integer() const {
         if (small()) return std::get<std::int64_t>(value_);
         if (boolean()) return std::get<bool>(value_) ? 1 : 0;

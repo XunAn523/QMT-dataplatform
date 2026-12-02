@@ -45,6 +45,30 @@ int main(int argc,char** argv) {
                         auto in=wire::input(request.at("input"));auto output=core->apply(in);
                         if(output) { value=wire::snapshot(*output);if(archive_trace) fitted.push_back(*output);public_value=wire::public_book(project(*output,core->policy().quantity_compatible,configuration.value("quality_scope","")=="GENERATION_ONLY_V1")); }
                     } else if(op=="ingest") { if(!lane)throw std::invalid_argument("lane required");value=wire::result(lane->ingest(wire::input(request.at("input")),wire::time(request.at("now")),request.value("mapping","ok"),archive_trace?&fitted:nullptr)); }
+                    else if(op=="cluster_plan" && service_trace && lane) {
+                        const auto kind=request.at("kind").get<std::string>();
+                        LaneResult planned;
+                        AdmissionPlan plan;
+                        if(kind=="ingest") planned=lane->ingest(wire::input(request.at("input")),wire::time(request.at("now")),request.value("mapping","ok"),nullptr,&plan);
+                        else if(kind=="gap") {
+                            planned.outcome="gap";
+                            plan.gaps.push_back({wire::optional<std::string>(request,"symbol"),request.at("reason"),wire::time(request.at("now")),!lane->unavailable()});
+                        } else if(kind=="clear") lane->clear();
+                        else throw std::invalid_argument("unknown planning operation");
+                        auto gaps=json::array();
+                        for(const auto& gap:plan.gaps) gaps.push_back({{"symbol",wire::optional(gap.symbol)},{"reason",gap.reason},{"now",gap.now},{"publish",gap.publish}});
+                        value={{"decision",kind=="clear"?json(nullptr):wire::result(planned)},{"gaps",gaps},{"fit",plan.fit},{"excluded",plan.excluded}};
+                    } else if(op=="cluster_execute" && service_trace && lane) {
+                        const auto kind=request.at("kind").get<std::string>();
+                        if(kind=="fit") {
+                            auto input=wire::input(request.at("input"));LaneResult applied;
+                            if(!core->policy().scope.contains(input.symbol)||input.feed==Feed::L1) throw std::invalid_argument("invalid routed input");
+                            lane->finish_fit(input,applied,&fitted);value=wire::result(applied);
+                        } else if(kind=="excluded") core->observe_excluded(wire::input(request.at("input")));
+                        else if(kind=="gap") value=wire::result(lane->gap(wire::optional<std::string>(request,"symbol"),request.at("reason"),wire::time(request.at("now")),request.at("publish").get<bool>()));
+                        else if(kind=="clear") lane->clear();
+                        else throw std::invalid_argument("unknown routed operation");
+                    }
                     else if(op=="invalidate")core->invalidate(request.at("symbols").get<std::vector<std::string>>(),request.at("reason"));
                     else if(op=="excluded")core->observe_excluded(wire::input(request.at("input")));
                     else if(op=="seed")value=core->seed_sequence(request.at("symbol"),request.at("session"),request.at("generation").get<Sequence>(),request.at("sequence").get<Sequence>());

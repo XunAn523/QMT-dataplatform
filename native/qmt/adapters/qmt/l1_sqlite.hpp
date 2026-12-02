@@ -102,7 +102,7 @@ class SqliteStore {
             throw std::invalid_argument("invalid store identity");
         for (auto &s : identity_.at("symbols"))
             symbols_.insert(s.get<std::string>());
-        if (symbols_.empty() || symbols_.size() > 4096)
+        if (symbols_.empty())
             throw std::invalid_argument("invalid symbol scope");
         auto rc = sqlite3_open_v2(
             path.c_str(), &db_, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX, nullptr);

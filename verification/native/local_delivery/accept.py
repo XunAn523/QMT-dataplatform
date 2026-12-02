@@ -62,10 +62,12 @@ def ld0(output):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", choices=["LD0"], required=True)
+    parser.add_argument("--stage", choices=["LD0", "LD1"], required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    return ld0(args.output.resolve())
+    if args.stage=="LD0":return ld0(args.output.resolve())
+    from verification.native.local_delivery.ld1 import accept
+    return accept(args.output.resolve())
 
 
 if __name__ == "__main__":
