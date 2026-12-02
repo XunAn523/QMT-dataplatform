@@ -1,0 +1,22 @@
+{
+  "100": {
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "path": "inputs-100.jsonl.gz",
+    "records": 3300,
+    "sha256": "1a4c7e114a611845f32b7153b7d07434a2ae383e57c935e7ba41c7a48f5a2411"
+  },
+  "350": {
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "path": "inputs-350.jsonl.gz",
+    "records": 11550,
+    "sha256": "cf10f72a28565a6f39c38183d8bff76755a1c7de442e6c6656183ca5506ea8ed"
+  },
+  "repository_defaults": {
+    "path": "repository_defaults.configuration.json",
+    "sha256": "5b39830f51a425efa2624202fcda85caad901f0251a8b1bacd08e677646f20ef"
+  },
+  "synthetic_verified": {
+    "path": "synthetic_verified.configuration.json",
+    "sha256": "bc70c9995c653cb9064f304a2a74930ebe4f52856b2dc2c3659eb0676307cfea"
+  }
+}

@@ -21,6 +21,7 @@ class AsyncJournal:
         self.missing = None
         self.gap_count = 0
         self.backpressure_count = 0
+        self.peak_items = self.peak_bytes = self.peak_pending_span = 0
         self.error = None
         self.closing = self.stopping = False
         self.changed = Condition()
@@ -66,12 +67,17 @@ class AsyncJournal:
             self.bytes += size
             self.generated = row["end"]
             self.changed.notify_all()
+            self.peak_items = max(self.peak_items, len(self.queue))
+            self.peak_bytes = max(self.peak_bytes, self.bytes)
+            self.peak_pending_span = max(self.peak_pending_span, self.generated - self.durable)
             return True
 
     def health(self, *, required=False):
         with self.changed:
             return dict(generated=self.generated, local_durable=self.durable, dropped=self.gap_count,
-                        **({"backpressure_count": self.backpressure_count} if required else {}),
+                        **({"backpressure_count": self.backpressure_count,
+                            "peak_queued_records": self.peak_items, "peak_queued_bytes": self.peak_bytes,
+                            "peak_pending_sequence_span": self.peak_pending_span} if required else {}),
                         archive_health="DEGRADED" if self.gap_count or self.error else "OK", error=self.error)
 
     def _take(self):

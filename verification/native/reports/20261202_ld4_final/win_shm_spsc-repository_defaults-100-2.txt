@@ -1,0 +1,1 @@
+{"status": "PASS", "backend": "win_shm_spsc", "profile": "repository_defaults", "rate": 100, "delivery_us": {"samples": 3000, "p50": 8.2, "p99": 8728.2, "p999": 22828.2, "maximum": 25125.5}, "elapsed_seconds": 42.50725149991922}

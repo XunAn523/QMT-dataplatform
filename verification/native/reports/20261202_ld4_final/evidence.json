@@ -1,0 +1,168 @@
+{
+  "candidate_hash": "00e24ed9f0fc125f6d056ee364cec8d9759daa67f662bcb642cb2d24fdf6b754",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "native.txt",
+          "sha256": "ee825868696b1ca2d39b8d60c4d61f67592e68594d2029574ed952ef5cc39289"
+        },
+        {
+          "path": "native.xml",
+          "sha256": "b00eda598c90366cc478e8dfc5439722bb02ebe30f359132fe941ee6023f101c"
+        },
+        {
+          "path": "publisher.txt",
+          "sha256": "5e0400195f5560cee9ccd7d8a93789d2a26422c91c86243b1f771a86f63be53a"
+        }
+      ],
+      "executed": 5,
+      "id": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "service_and_source_faults.txt",
+          "sha256": "4380f7013bd18bec7a6d57031729ce9c5b425a66161e2e0815395559dd99e5d0"
+        },
+        {
+          "path": "service_and_source_faults.xml",
+          "sha256": "3988f4b7ce68c06ee0c5326a3c323ad890b93bf3f1268bdbb2bbac1cb1def08a"
+        }
+      ],
+      "executed": 39,
+      "id": "service_and_source_faults",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "shared_faults.txt",
+          "sha256": "43d01fb9fa29379b00c53ac5ec309672c684fdbdcd78455f09d49c9bdb2730f1"
+        },
+        {
+          "path": "shared_faults.xml",
+          "sha256": "398c1cb3d70c6d9343cec9c570f590ffbc28072af9a946d6adaea40bfa4d2d2d"
+        }
+      ],
+      "executed": 7,
+      "id": "shared_faults",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "verifier.txt",
+          "sha256": "bfff28858f10087496c483599f28d2f6204ba10fea360c644d05cda4b7ac399c"
+        },
+        {
+          "path": "verifier.xml",
+          "sha256": "4e517d4637e3a82dd1ac3e30f6d60800583e3466d29316e76b28cb26ade84c78"
+        }
+      ],
+      "executed": 20,
+      "id": "verifier",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "integrated.txt",
+          "sha256": "09097d754ed1d8f4a834aac87e0ca396e0e9e16353967e6244ee85751825c9bd"
+        },
+        {
+          "path": "integrated.xml",
+          "sha256": "8af87fd2389659b4230879248abb734e3dd0f577dd0174390dded0bd12ccf7a7"
+        },
+        {
+          "path": "inproc_spsc-integration.json",
+          "sha256": "41e5676f9d4743f827e390d2a28d1de5935d4c5deda9cacabfb42b71edc771be"
+        },
+        {
+          "path": "inproc_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        },
+        {
+          "path": "win_shm_spsc-integration.json",
+          "sha256": "4392279f3db4b207de4cd9ce157c9de21e3067fd900bfa2d9658b697826dfe82"
+        },
+        {
+          "path": "win_shm_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        }
+      ],
+      "executed": 3,
+      "id": "integrated",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "d2597e03f8339791486574d936d59b8dff129be7680be3cccf87891ac83a4c86",
+  "latency": [
+    {
+      "expected": 3000,
+      "maximum": 24405.0,
+      "p50": 4.7,
+      "p99": 9096.8,
+      "p999": 23729.2,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 16173.8,
+      "p50": 7.6,
+      "p99": 7314.1,
+      "p999": 10913.6,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 24765.1,
+      "p50": 4.6,
+      "p99": 7383.5,
+      "p999": 10778.4,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 25125.5,
+      "p50": 8.2,
+      "p99": 8728.2,
+      "p999": 22828.2,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 15642.4,
+      "p50": 4.7,
+      "p99": 7809.5,
+      "p999": 12711.2,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 3000,
+      "maximum": 24752.7,
+      "p50": 8.1,
+      "p99": 8256.0,
+      "p999": 13729.1,
+      "sample_loss": 0,
+      "samples": 3000
+    },
+    {
+      "expected": 10500,
+      "maximum": 13287.6,
+      "p50": 1.2,
+      "p99": 8798.0,
+      "p999": 12136.0,
+      "sample_loss": 0,
+      "samples": 10500
+    }
+  ],
+  "plan_hash": "ee7fc05f217b0e55a6a77681b7e7c034ea7b92e25534a9c5e47fffc9b7f3d10e",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

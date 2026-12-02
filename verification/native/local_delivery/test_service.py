@@ -22,7 +22,7 @@ BIN = ROOT/"build/native-windows-release/Release"
 
 
 @contextmanager
-def service(tmp_path, backend="inproc_spsc", ready=True, capacity=16):
+def service(tmp_path, backend="inproc_spsc", ready=True, capacity=16, copy=False):
     channel = "qmt.ld3."+uuid4().hex
     gate = SourceGate(BIN/"qmt-source-gate.dll", channel+".gate")
     received = []
@@ -37,7 +37,7 @@ def service(tmp_path, backend="inproc_spsc", ready=True, capacity=16):
         assert gate.build == process.version["source_hash"]
         if backend == "win_shm_spsc":
             consumer = subprocess.Popen([BIN/"qmt-book-local-consumer.exe","--channel",channel,
-                "--gate",gate.name,"--output",log], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                "--gate",gate.name,"--output",log,"--copy",str(copy).lower()], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         yield process, gate, received
         if process.child.poll() is None and gate.state() == 1:
             assert process.call({"op":"end"})["error"] is None
@@ -80,8 +80,8 @@ def test_original_lane_boundaries(tmp_path,path):
         old.close()
 
 
-@pytest.mark.parametrize("backend",["inproc_spsc","win_shm_spsc"])
-def test_hundred_stock_batch_outputs_match_and_precede_reply(tmp_path,backend):
+@pytest.mark.parametrize("backend,copy",[("inproc_spsc",False),("win_shm_spsc",False),("win_shm_spsc",True)])
+def test_hundred_stock_batch_outputs_match_and_precede_reply(tmp_path,backend,copy):
     stocks = universe(100)
     rows = []
     for raw in mixed(stocks,0):
@@ -90,7 +90,7 @@ def test_hundred_stock_batch_outputs_match_and_precede_reply(tmp_path,backend):
     old = NativeProcess(BIN/"qmt-l2-replay.exe","--fit-service-trace")
     expected = []
     try:
-        with service(tmp_path,backend,capacity=32) as (new,gate,delivered):
+        with service(tmp_path,backend,capacity=32,copy=copy) as (new,gate,delivered):
             config = configuration(stocks)
             assert old.call(config)["result"] is True
             assert new.call(config)["result"] is True

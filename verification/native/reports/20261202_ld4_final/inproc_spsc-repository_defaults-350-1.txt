@@ -1,0 +1,1 @@
+{"status": "PASS", "backend": "inproc_spsc", "profile": "repository_defaults", "rate": 350, "delivery_us": {"samples": 10500, "p50": 1.2, "p99": 8798.0, "p999": 12136.0, "maximum": 13287.6}, "elapsed_seconds": 65.54399610008113}

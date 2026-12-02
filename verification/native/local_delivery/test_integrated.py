@@ -11,11 +11,47 @@ from websockets.sync.client import connect
 
 from realtime.fit_archive.local import LocalArchive
 from realtime.fit_archive.records import canonical
+from realtime.fit_archive.records import gap, stream
+from realtime.fit_archive.history import ClickHouse, History
+from realtime.fit_archive.writer import AsyncJournal
+from realtime.standalone.archive_worker import ArchiveWorker
 from realtime.runtime.fact_codec import encode_fact
 from realtime.standalone.native import untagged
 from verification.native.local_delivery.fixtures import mixed, universe
 from verification.native.local_delivery.test_service import BIN
 from verification.native.p5.test_standalone import AUTH, available, launch, profile, response
+
+
+def test_archive_process_failure_restart_and_drain(tmp_path):
+    settings=dict(host="127.0.0.1",port=int(os.environ["QMT_FIT_CH_PORT"]),
+        username=os.environ["QMT_FIT_CH_USER"],password=os.environ["QMT_FIT_CH_PASSWORD"],timeout=8)
+    local=LocalArchive(tmp_path/"isolated-archive")
+    target=ClickHouse(**settings)
+    history=History(local,target);generation=history.initialize()
+    worker=None
+    try:
+        worker=ArchiveWorker(local.root,settings)
+        assert worker.child.pid != os.getpid()
+        assert worker.last["pid"] == worker.child.pid
+        # Kill only this test-owned importer. Its failure must not look like a drain.
+        worker.child.kill();worker.child.wait(timeout=5)
+        with pytest.raises(RuntimeError):worker.check()
+        with pytest.raises(RuntimeError):worker.close()
+        meta=stream("restart-test","0","2026-11-30","profile","engine")
+        journal=AsyncJournal(local,meta,capacity=16)
+        for n in range(1,101):journal.offer_required(gap(meta,n,n,"EXPLICIT_TEST_GAP"))
+        journal.close()
+        worker=ArchiveWorker(local.root,settings)
+        worker.close()
+        assert worker.last["status"]=="drained"
+        with local.connection() as db:
+            assert db.execute("SELECT count(*) FROM batches b JOIN imports i ON b.id=i.batch "
+                "WHERE i.status='QUERYABLE' AND i.generation=?",(generation,)).fetchone()[0]==len(local.batches())
+        assert sum(len(local.read_parquet(batch)) for batch in local.batches())==100
+    finally:
+        if worker and not worker.closed:worker.abort()
+        target.client.command("DROP DATABASE "+generation+" SYNC")
+        target.close()
 
 
 @pytest.mark.parametrize("backend",["inproc_spsc","win_shm_spsc"])
@@ -27,10 +63,10 @@ def test_full_standalone_archive_and_compatibility(launch,tmp_path,backend):
                    arrival_offset_ns=i*10_000_000) for i,item in enumerate(raw)]
     frames.append(dict(kind="barrier"))
     config=profile(tmp_path,port=os.environ["QMT_FIT_CH_PORT"],input_frames=frames)
-    config.update(l2_symbols=list(stocks),queue_capacity=1024)
+    config.update(l2_symbols=list(stocks),queue_capacity=4096)
     config["tuning"]=dict(l2_batch_rows=16,replay_drain_seconds=45)
     config["local_delivery"]=dict(enabled=True,backend=backend,channel="qmt.it."+uuid4().hex,
-                                  capacity=1024,archive_required=True)
+                                  capacity=1024,archive_required=True,timing_profile="pinned_above_normal",archive_group_seconds=1.0)
     cfg,base,ws=launch(config)
     consumer=None
     try:

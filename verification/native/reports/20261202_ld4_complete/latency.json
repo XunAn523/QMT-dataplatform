@@ -1,0 +1,2726 @@
+[
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1503,
+        "peak_queued_bytes": 8925216,
+        "peak_queued_records": 1024
+      },
+      "importer_pid": 26076,
+      "importer_status": {
+        "generation": "qmt_l2_fit_9380f08160e9498a98a87bc9d82435d6",
+        "imported_batches": 22,
+        "pid": 26076,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "86f76a77ca63422ae692b08cae35694a0667a45e790b934674d50f146490c1c1",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 48433.7,
+      "p50": 1.2,
+      "p99": 9262.0,
+      "p999": 32513.1,
+      "samples": 10500
+    },
+    "elapsed_seconds": 57.63189229997806,
+    "formed_to_view_us": {
+      "maximum": 48439.2,
+      "p50": 5.0,
+      "p99": 9266.6,
+      "p999": 32515.5,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 373562,
+      "peak_items": 97,
+      "rejected_total": 0,
+      "wait_max_ns": 250000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 97,
+    "max_offer_lateness_us": 134236.372,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0045556,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0676571,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-repository_defaults-350-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1915,
+        "peak_queued_bytes": 9166770,
+        "peak_queued_records": 1026
+      },
+      "importer_pid": 64024,
+      "importer_status": {
+        "generation": "qmt_l2_fit_39eac832e28b4d4aa9cd0b45911d627c",
+        "imported_batches": 23,
+        "pid": 64024,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "86f76a77ca63422ae692b08cae35694a0667a45e790b934674d50f146490c1c1",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 11550,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 2266466418688,
+      "pid": 83600,
+      "records": 11553,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 18868.3,
+      "p50": 2.0,
+      "p99": 9204.6,
+      "p999": 18713.1,
+      "samples": 10500
+    },
+    "elapsed_seconds": 56.118366200011224,
+    "formed_to_view_us": {
+      "maximum": 18873.3,
+      "p50": 5.8,
+      "p99": 9212.0,
+      "p999": 18716.4,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 287920,
+      "peak_items": 76,
+      "rejected_total": 0,
+      "wait_max_ns": 219000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 76,
+    "max_offer_lateness_us": 127560.6,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0626955,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9992876,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-repository_defaults-350-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1657,
+        "peak_queued_bytes": 9061069,
+        "peak_queued_records": 1025
+      },
+      "importer_pid": 67112,
+      "importer_status": {
+        "generation": "qmt_l2_fit_e510760028bd4ff6a502f5f43d3a2a0d",
+        "imported_batches": 19,
+        "pid": 67112,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "86f76a77ca63422ae692b08cae35694a0667a45e790b934674d50f146490c1c1",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 21532.4,
+      "p50": 1.2,
+      "p99": 8612.6,
+      "p999": 21216.3,
+      "samples": 10500
+    },
+    "elapsed_seconds": 60.161917800083756,
+    "formed_to_view_us": {
+      "maximum": 21537.6,
+      "p50": 4.9,
+      "p99": 8616.1,
+      "p999": 21219.7,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 243252,
+      "peak_items": 89,
+      "rejected_total": 0,
+      "wait_max_ns": 234000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 89,
+    "max_offer_lateness_us": 108238.5,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0015533,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0074685,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-repository_defaults-350-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1572,
+        "peak_queued_bytes": 9072400,
+        "peak_queued_records": 1028
+      },
+      "importer_pid": 63532,
+      "importer_status": {
+        "generation": "qmt_l2_fit_def9932482e0427d8a1fded0a9cef56e",
+        "imported_batches": 19,
+        "pid": 63532,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "86f76a77ca63422ae692b08cae35694a0667a45e790b934674d50f146490c1c1",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 11550,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 1908895776768,
+      "pid": 33452,
+      "records": 11553,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 21791.2,
+      "p50": 1.9,
+      "p99": 8144.1,
+      "p999": 11888.9,
+      "samples": 10500
+    },
+    "elapsed_seconds": 62.26122469990514,
+    "formed_to_view_us": {
+      "maximum": 21797.2,
+      "p50": 5.6,
+      "p99": 8148.2,
+      "p999": 11892.1,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 211314,
+      "peak_items": 89,
+      "rejected_total": 0,
+      "wait_max_ns": 266000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 89,
+    "max_offer_lateness_us": 138949.643,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0030276,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0013374,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-repository_defaults-350-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1562,
+        "peak_queued_bytes": 9135740,
+        "peak_queued_records": 1027
+      },
+      "importer_pid": 82080,
+      "importer_status": {
+        "generation": "qmt_l2_fit_7749885eb0d046c180cc4e7bd7db2f79",
+        "imported_batches": 19,
+        "pid": 82080,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "86f76a77ca63422ae692b08cae35694a0667a45e790b934674d50f146490c1c1",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 22904.0,
+      "p50": 1.2,
+      "p99": 9173.5,
+      "p999": 22088.6,
+      "samples": 10500
+    },
+    "elapsed_seconds": 62.22452719998546,
+    "formed_to_view_us": {
+      "maximum": 22909.3,
+      "p50": 4.9,
+      "p99": 9177.4,
+      "p999": 22092.3,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 305206,
+      "peak_items": 69,
+      "rejected_total": 0,
+      "wait_max_ns": 203000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 69,
+    "max_offer_lateness_us": 104834.615,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0011504,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0091001,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-repository_defaults-350-3"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1578,
+        "peak_queued_bytes": 8973650,
+        "peak_queued_records": 1022
+      },
+      "importer_pid": 27724,
+      "importer_status": {
+        "generation": "qmt_l2_fit_1030616c37ff42cb8d157daa3e07f3b9",
+        "imported_batches": 20,
+        "pid": 27724,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "86f76a77ca63422ae692b08cae35694a0667a45e790b934674d50f146490c1c1",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 11550,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 1929759227904,
+      "pid": 18112,
+      "records": 11553,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 23179.4,
+      "p50": 1.9,
+      "p99": 9115.0,
+      "p999": 21713.6,
+      "samples": 10500
+    },
+    "elapsed_seconds": 59.69193549989723,
+    "formed_to_view_us": {
+      "maximum": 23186.7,
+      "p50": 5.7,
+      "p99": 9117.6,
+      "p999": 21716.9,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 260460,
+      "peak_items": 68,
+      "rejected_total": 0,
+      "wait_max_ns": 188000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 68,
+    "max_offer_lateness_us": 110811.015,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0030424,
+    "profile": "repository_defaults",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0007103,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-repository_defaults-350-3"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 401,
+        "peak_queued_bytes": 2319439,
+        "peak_queued_records": 259
+      },
+      "importer_pid": 23508,
+      "importer_status": {
+        "generation": "qmt_l2_fit_830a5ae4674d45b0900551a4f0a95498",
+        "imported_batches": 26,
+        "pid": 23508,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "e7875ca99fe5bda28fa4ab7169d886d382038e625969323a5c93ad36e9e34ed2",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 24263.4,
+      "p50": 4.5,
+      "p99": 8586.1,
+      "p999": 23894.5,
+      "samples": 3000
+    },
+    "elapsed_seconds": 42.27348880004138,
+    "formed_to_view_us": {
+      "maximum": 24268.7,
+      "p50": 10.1,
+      "p99": 8591.8,
+      "p999": 23898.8,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 26520,
+      "peak_items": 6,
+      "rejected_total": 0,
+      "wait_max_ns": 47000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 6,
+    "max_offer_lateness_us": 57128.8,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0156682,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9939923,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-repository_defaults-100-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 712,
+        "peak_queued_bytes": 4603598,
+        "peak_queued_records": 513
+      },
+      "importer_pid": 47876,
+      "importer_status": {
+        "generation": "qmt_l2_fit_e3bd933cb6984c1a83d5770ead061abd",
+        "imported_batches": 20,
+        "pid": 47876,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "e7875ca99fe5bda28fa4ab7169d886d382038e625969323a5c93ad36e9e34ed2",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 3300,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 1556332347392,
+      "pid": 81612,
+      "records": 3303,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 24262.4,
+      "p50": 7.8,
+      "p99": 7251.6,
+      "p999": 12827.1,
+      "samples": 3000
+    },
+    "elapsed_seconds": 43.82093140017241,
+    "formed_to_view_us": {
+      "maximum": 24270.3,
+      "p50": 13.3,
+      "p99": 7255.7,
+      "p999": 12832.9,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 30926,
+      "peak_items": 7,
+      "rejected_total": 0,
+      "wait_max_ns": 62000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 7,
+    "max_offer_lateness_us": 60037.4,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0013919,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0030045,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-repository_defaults-100-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 674,
+        "peak_queued_bytes": 4475849,
+        "peak_queued_records": 522
+      },
+      "importer_pid": 27504,
+      "importer_status": {
+        "generation": "qmt_l2_fit_50b6045f7ec6455b930e0f85bd43a9f3",
+        "imported_batches": 23,
+        "pid": 27504,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "e7875ca99fe5bda28fa4ab7169d886d382038e625969323a5c93ad36e9e34ed2",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 24161.5,
+      "p50": 4.6,
+      "p99": 8549.2,
+      "p999": 14338.9,
+      "samples": 3000
+    },
+    "elapsed_seconds": 49.61921329982579,
+    "formed_to_view_us": {
+      "maximum": 24168.6,
+      "p50": 10.0,
+      "p99": 8554.8,
+      "p999": 14343.7,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 35344,
+      "peak_items": 8,
+      "rejected_total": 0,
+      "wait_max_ns": 63000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 8,
+    "max_offer_lateness_us": 68868.3,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0024616,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9911118,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-repository_defaults-100-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 470,
+        "peak_queued_bytes": 4016840,
+        "peak_queued_records": 457
+      },
+      "importer_pid": 84392,
+      "importer_status": {
+        "generation": "qmt_l2_fit_645d682d22d44f9aaf00c5b236138f4a",
+        "imported_batches": 22,
+        "pid": 84392,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "e7875ca99fe5bda28fa4ab7169d886d382038e625969323a5c93ad36e9e34ed2",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 3300,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 1533939482624,
+      "pid": 25360,
+      "records": 3303,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 28240.5,
+      "p50": 6.9,
+      "p99": 8500.3,
+      "p999": 23847.1,
+      "samples": 3000
+    },
+    "elapsed_seconds": 42.375237700063735,
+    "formed_to_view_us": {
+      "maximum": 28248.4,
+      "p50": 12.6,
+      "p99": 8504.6,
+      "p999": 23852.9,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 22100,
+      "peak_items": 5,
+      "rejected_total": 0,
+      "wait_max_ns": 47000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 5,
+    "max_offer_lateness_us": 47310.2,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0010586,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9988955,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-repository_defaults-100-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 328,
+        "peak_queued_bytes": 2129540,
+        "peak_queued_records": 235
+      },
+      "importer_pid": 49248,
+      "importer_status": {
+        "generation": "qmt_l2_fit_b33a4bf2786f4c4090ca1dfcefd76da9",
+        "imported_batches": 26,
+        "pid": 49248,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "e7875ca99fe5bda28fa4ab7169d886d382038e625969323a5c93ad36e9e34ed2",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 23952.6,
+      "p50": 4.6,
+      "p99": 8494.8,
+      "p999": 16101.7,
+      "samples": 3000
+    },
+    "elapsed_seconds": 39.95015209983103,
+    "formed_to_view_us": {
+      "maximum": 23958.7,
+      "p50": 10.4,
+      "p99": 8498.3,
+      "p999": 16106.5,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 30940,
+      "peak_items": 7,
+      "rejected_total": 0,
+      "wait_max_ns": 47000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 7,
+    "max_offer_lateness_us": 67597.0,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0010221,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0013353,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-repository_defaults-100-3"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 366,
+        "peak_queued_bytes": 2301702,
+        "peak_queued_records": 262
+      },
+      "importer_pid": 48428,
+      "importer_status": {
+        "generation": "qmt_l2_fit_7c9dce19588f43babbe952d625ab1185",
+        "imported_batches": 23,
+        "pid": 48428,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "e7875ca99fe5bda28fa4ab7169d886d382038e625969323a5c93ad36e9e34ed2",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 3300,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 2675343425536,
+      "pid": 46004,
+      "records": 3303,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 17001.6,
+      "p50": 7.4,
+      "p99": 7544.4,
+      "p999": 16592.6,
+      "samples": 3000
+    },
+    "elapsed_seconds": 48.16750709991902,
+    "formed_to_view_us": {
+      "maximum": 17008.3,
+      "p50": 13.0,
+      "p99": 7550.2,
+      "p999": 16596.3,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 26512,
+      "peak_items": 6,
+      "rejected_total": 0,
+      "wait_max_ns": 47000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 6,
+    "max_offer_lateness_us": 48801.1,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0015097,
+    "profile": "repository_defaults",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9931212,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-repository_defaults-100-3"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 2177,
+        "peak_queued_bytes": 13415330,
+        "peak_queued_records": 1737
+      },
+      "importer_pid": 50116,
+      "importer_status": {
+        "generation": "qmt_l2_fit_1ec7033ece054c3f9a1a733cc67632cd",
+        "imported_batches": 20,
+        "pid": 50116,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "a6b45e928c5140bdcf3ac36aef2e9dfccbac814617b353b48ebcbde747997865",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 22945.4,
+      "p50": 1.1,
+      "p99": 8117.0,
+      "p999": 20177.6,
+      "samples": 10500
+    },
+    "elapsed_seconds": 66.1248506999109,
+    "formed_to_view_us": {
+      "maximum": 22948.9,
+      "p50": 3.7,
+      "p99": 8119.3,
+      "p999": 20179.8,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 260984,
+      "peak_items": 61,
+      "rejected_total": 0,
+      "wait_max_ns": 172000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 61,
+    "max_offer_lateness_us": 114679.158,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0053386,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0037446,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-synthetic_verified-350-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 3329,
+        "peak_queued_bytes": 17876550,
+        "peak_queued_records": 2305
+      },
+      "importer_pid": 50212,
+      "importer_status": {
+        "generation": "qmt_l2_fit_87fb4e6963fb4710a511762100c793c9",
+        "imported_batches": 19,
+        "pid": 50212,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "a6b45e928c5140bdcf3ac36aef2e9dfccbac814617b353b48ebcbde747997865",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 11550,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 1801225699328,
+      "pid": 45284,
+      "records": 11553,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 23478.6,
+      "p50": 1.9,
+      "p99": 7328.3,
+      "p999": 12014.2,
+      "samples": 10500
+    },
+    "elapsed_seconds": 61.86669809999876,
+    "formed_to_view_us": {
+      "maximum": 23480.3,
+      "p50": 4.4,
+      "p99": 7330.4,
+      "p999": 12016.7,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 179862,
+      "peak_items": 86,
+      "rejected_total": 0,
+      "wait_max_ns": 218000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 86,
+    "max_offer_lateness_us": 114586.515,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0025954,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.999006,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-synthetic_verified-350-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1442,
+        "peak_queued_bytes": 7064614,
+        "peak_queued_records": 914
+      },
+      "importer_pid": 29700,
+      "importer_status": {
+        "generation": "qmt_l2_fit_6424987283744b7084b6f6e2d74a6fc3",
+        "imported_batches": 21,
+        "pid": 29700,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "a6b45e928c5140bdcf3ac36aef2e9dfccbac814617b353b48ebcbde747997865",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 27332.2,
+      "p50": 1.2,
+      "p99": 8652.4,
+      "p999": 12618.8,
+      "samples": 10500
+    },
+    "elapsed_seconds": 60.61536559998058,
+    "formed_to_view_us": {
+      "maximum": 27336.2,
+      "p50": 3.9,
+      "p99": 8655.1,
+      "p999": 12623.7,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 188820,
+      "peak_items": 57,
+      "rejected_total": 0,
+      "wait_max_ns": 172000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 57,
+    "max_offer_lateness_us": 103071.715,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0009757,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0110679,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-synthetic_verified-350-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 2235,
+        "peak_queued_bytes": 11424947,
+        "peak_queued_records": 1472
+      },
+      "importer_pid": 61164,
+      "importer_status": {
+        "generation": "qmt_l2_fit_0e5ac77c911b40c9a7c6a161ffeca92d",
+        "imported_batches": 18,
+        "pid": 61164,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "a6b45e928c5140bdcf3ac36aef2e9dfccbac814617b353b48ebcbde747997865",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 11550,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 3234964963328,
+      "pid": 19176,
+      "records": 11553,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 247200.4,
+      "p50": 2.1,
+      "p99": 14432.1,
+      "p999": 227234.4,
+      "samples": 10500
+    },
+    "elapsed_seconds": 71.20886120013893,
+    "formed_to_view_us": {
+      "maximum": 247205.4,
+      "p50": 4.6,
+      "p99": 14434.2,
+      "p999": 227236.8,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 229884,
+      "peak_items": 75,
+      "rejected_total": 0,
+      "wait_max_ns": 204000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 75,
+    "max_offer_lateness_us": 106022.272,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0020087,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0077347,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-synthetic_verified-350-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 1628,
+        "peak_queued_bytes": 8124184,
+        "peak_queued_records": 1029
+      },
+      "importer_pid": 18216,
+      "importer_status": {
+        "generation": "qmt_l2_fit_a20283e392cc48f398066fc2fbef4991",
+        "imported_batches": 17,
+        "pid": 18216,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "a6b45e928c5140bdcf3ac36aef2e9dfccbac814617b353b48ebcbde747997865",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 23265.1,
+      "p50": 1.1,
+      "p99": 7899.2,
+      "p999": 12598.5,
+      "samples": 10500
+    },
+    "elapsed_seconds": 68.82733590016142,
+    "formed_to_view_us": {
+      "maximum": 23268.5,
+      "p50": 3.7,
+      "p99": 7903.8,
+      "p999": 12600.2,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 234288,
+      "peak_items": 57,
+      "rejected_total": 0,
+      "wait_max_ns": 156000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 57,
+    "max_offer_lateness_us": 97627.815,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.0047189,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9992998,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-synthetic_verified-350-3"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 11552,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 11552,
+        "local_durable": 11552,
+        "peak_pending_sequence_span": 2365,
+        "peak_queued_bytes": 12934923,
+        "peak_queued_records": 1657
+      },
+      "importer_pid": 11608,
+      "importer_status": {
+        "generation": "qmt_l2_fit_70893adabadc4d1b883fe419d02f1b5b",
+        "imported_batches": 17,
+        "pid": 11608,
+        "status": "drained"
+      },
+      "journal_rows": 11552,
+      "parquet_rows": 11552,
+      "public_sha256": "a6b45e928c5140bdcf3ac36aef2e9dfccbac814617b353b48ebcbde747997865",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 11550,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 2204560719872,
+      "pid": 73216,
+      "records": 11553,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 23188.2,
+      "p50": 2.0,
+      "p99": 9866.8,
+      "p999": 17497.8,
+      "samples": 10500
+    },
+    "elapsed_seconds": 68.31371610006317,
+    "formed_to_view_us": {
+      "maximum": 23193.0,
+      "p50": 4.4,
+      "p99": 9869.4,
+      "p999": 17502.3,
+      "samples": 10500
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 282490,
+      "peak_items": 77,
+      "rejected_total": 0,
+      "wait_max_ns": 203000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "a4c169b8f5edbdaad33fbe58ef3d53240cf6213117908e588fd75509b416178e",
+    "max_ingress_queue": 77,
+    "max_offer_lateness_us": 114663.043,
+    "offered": 11550,
+    "output_full_retries": 0,
+    "processed": 11550,
+    "processing_drain_seconds": 0.002862,
+    "profile": "synthetic_verified",
+    "published": 11550,
+    "rate": 350,
+    "received": 11550,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0012743,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-synthetic_verified-350-3"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 1557,
+        "peak_queued_bytes": 11196065,
+        "peak_queued_records": 1455
+      },
+      "importer_pid": 33920,
+      "importer_status": {
+        "generation": "qmt_l2_fit_de1e3d3982ec4b068713f71e8ed071ab",
+        "imported_batches": 16,
+        "pid": 33920,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "98c9ebc7bd96a569f26d527cf0857acbb19f193eeecced76d9eb2875fc5e43f4",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 26384.5,
+      "p50": 4.4,
+      "p99": 8590.1,
+      "p999": 11917.4,
+      "samples": 3000
+    },
+    "elapsed_seconds": 47.042087299982086,
+    "formed_to_view_us": {
+      "maximum": 26388.7,
+      "p50": 8.3,
+      "p99": 8595.3,
+      "p999": 11921.6,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 57486,
+      "peak_items": 13,
+      "rejected_total": 0,
+      "wait_max_ns": 110000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 13,
+    "max_offer_lateness_us": 109758.8,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0066566,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9939981,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-synthetic_verified-100-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 811,
+        "peak_queued_bytes": 5002045,
+        "peak_queued_records": 652
+      },
+      "importer_pid": 16796,
+      "importer_status": {
+        "generation": "qmt_l2_fit_b1c3fe8d4008428caf2859f4c4551ec3",
+        "imported_batches": 18,
+        "pid": 16796,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "98c9ebc7bd96a569f26d527cf0857acbb19f193eeecced76d9eb2875fc5e43f4",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 3300,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 2293083865088,
+      "pid": 64616,
+      "records": 3303,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 22129.3,
+      "p50": 7.0,
+      "p99": 6618.9,
+      "p999": 12128.8,
+      "samples": 3000
+    },
+    "elapsed_seconds": 52.062001399928704,
+    "formed_to_view_us": {
+      "maximum": 22133.4,
+      "p50": 10.8,
+      "p99": 6622.5,
+      "p999": 12131.0,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 30940,
+      "peak_items": 7,
+      "rejected_total": 0,
+      "wait_max_ns": 62000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 7,
+    "max_offer_lateness_us": 58789.8,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0010469,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9991338,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-synthetic_verified-100-1"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 663,
+        "peak_queued_bytes": 4168050,
+        "peak_queued_records": 530
+      },
+      "importer_pid": 58792,
+      "importer_status": {
+        "generation": "qmt_l2_fit_58993a381a9f474aa56f1d3adffed4dc",
+        "imported_batches": 21,
+        "pid": 58792,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "98c9ebc7bd96a569f26d527cf0857acbb19f193eeecced76d9eb2875fc5e43f4",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 24392.9,
+      "p50": 4.2,
+      "p99": 6538.8,
+      "p999": 18953.1,
+      "samples": 3000
+    },
+    "elapsed_seconds": 38.68360039987601,
+    "formed_to_view_us": {
+      "maximum": 24396.8,
+      "p50": 8.1,
+      "p99": 6542.5,
+      "p999": 18958.6,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 30926,
+      "peak_items": 7,
+      "rejected_total": 0,
+      "wait_max_ns": 47000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 7,
+    "max_offer_lateness_us": 60709.4,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0014172,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9947329,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-synthetic_verified-100-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 647,
+        "peak_queued_bytes": 3964436,
+        "peak_queued_records": 528
+      },
+      "importer_pid": 48556,
+      "importer_status": {
+        "generation": "qmt_l2_fit_66cdade109574614974888c493d3487a",
+        "imported_batches": 20,
+        "pid": 48556,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "98c9ebc7bd96a569f26d527cf0857acbb19f193eeecced76d9eb2875fc5e43f4",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 3300,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 1651506282496,
+      "pid": 79224,
+      "records": 3303,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 23549.4,
+      "p50": 6.1,
+      "p99": 8037.2,
+      "p999": 22220.3,
+      "samples": 3000
+    },
+    "elapsed_seconds": 45.61036970000714,
+    "formed_to_view_us": {
+      "maximum": 23554.1,
+      "p50": 10.0,
+      "p99": 8040.3,
+      "p999": 22224.1,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 26532,
+      "peak_items": 6,
+      "rejected_total": 0,
+      "wait_max_ns": 47000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 6,
+    "max_offer_lateness_us": 56178.8,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0009759,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9966774,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-synthetic_verified-100-2"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 507,
+        "peak_queued_bytes": 2581784,
+        "peak_queued_records": 337
+      },
+      "importer_pid": 42140,
+      "importer_status": {
+        "generation": "qmt_l2_fit_22722f652a154aed8cf67efe9242804c",
+        "imported_batches": 22,
+        "pid": 42140,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "98c9ebc7bd96a569f26d527cf0857acbb19f193eeecced76d9eb2875fc5e43f4",
+      "required": true
+    },
+    "backend": "inproc_spsc",
+    "clock_frequency": 10000000,
+    "consumer": null,
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 33102.7,
+      "p50": 4.3,
+      "p99": 8440.9,
+      "p999": 19225.3,
+      "samples": 3000
+    },
+    "elapsed_seconds": 47.25464350008406,
+    "formed_to_view_us": {
+      "maximum": 33107.4,
+      "p50": 8.2,
+      "p99": 8444.7,
+      "p999": 19227.5,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 22090,
+      "peak_items": 5,
+      "rejected_total": 0,
+      "wait_max_ns": 47000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 5,
+    "max_offer_lateness_us": 43185.4,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0010032,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 32.9965382,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\inproc_spsc-synthetic_verified-100-3"
+  },
+  {
+    "archive": {
+      "byte_budget": 33554432,
+      "capacity": 4096,
+      "clickhouse_rows": 3302,
+      "group_seconds": 1.0,
+      "health": {
+        "archive_health": "OK",
+        "backpressure_count": 0,
+        "dropped": 0,
+        "error": null,
+        "generated": 3302,
+        "local_durable": 3302,
+        "peak_pending_sequence_span": 531,
+        "peak_queued_bytes": 3094559,
+        "peak_queued_records": 401
+      },
+      "importer_pid": 45836,
+      "importer_status": {
+        "generation": "qmt_l2_fit_0cef746415224406b4a58eeb966470a5",
+        "imported_batches": 20,
+        "pid": 45836,
+        "status": "drained"
+      },
+      "journal_rows": 3302,
+      "parquet_rows": 3302,
+      "public_sha256": "98c9ebc7bd96a569f26d527cf0857acbb19f193eeecced76d9eb2875fc5e43f4",
+      "required": true
+    },
+    "backend": "win_shm_spsc",
+    "clock_frequency": 10000000,
+    "consumer": {
+      "books": 3300,
+      "clock_frequency": 10000000,
+      "copy": false,
+      "cpu_roles": [
+        {
+          "cpu": 19,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 18,
+          "efficiency": 1,
+          "group": 0
+        },
+        {
+          "cpu": 9,
+          "efficiency": 1,
+          "group": 0
+        }
+      ],
+      "mapping_address": 2663979941888,
+      "pid": 84764,
+      "records": 3303,
+      "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+      "status": "PASS",
+      "timing_profile": "pinned_above_normal"
+    },
+    "consumers": 1,
+    "cpu_roles": [
+      {
+        "cpu": 19,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 18,
+        "efficiency": 1,
+        "group": 0
+      },
+      {
+        "cpu": 9,
+        "efficiency": 1,
+        "group": 0
+      }
+    ],
+    "delivery_us": {
+      "maximum": 23737.3,
+      "p50": 6.5,
+      "p99": 7005.3,
+      "p999": 19939.3,
+      "samples": 3000
+    },
+    "elapsed_seconds": 45.538329700008035,
+    "formed_to_view_us": {
+      "maximum": 23741.5,
+      "p50": 10.5,
+      "p99": 7009.6,
+      "p999": 19943.1,
+      "samples": 3000
+    },
+    "ingress_byte_budget": 16777216,
+    "ingress_capacity": 4096,
+    "ingress_metrics": {
+      "bytes": 0,
+      "discarded_total": 0,
+      "items": 0,
+      "oldest_age_ns": 0,
+      "peak_bytes": 17680,
+      "peak_items": 5,
+      "rejected_total": 0,
+      "wait_max_ns": 16000000
+    },
+    "input_rejected": 0,
+    "input_sha256": "2344b72fc878ce008a8e62af4c05364aac1b5a338711991399a50bc6d5aedaef",
+    "max_ingress_queue": 5,
+    "max_offer_lateness_us": 48406.8,
+    "offered": 3300,
+    "output_full_retries": 0,
+    "processed": 3300,
+    "processing_drain_seconds": 0.0009408,
+    "profile": "synthetic_verified",
+    "published": 3300,
+    "rate": 100,
+    "received": 3300,
+    "rejected": 0,
+    "scope": "100_stock_actual_native_service_with_required_archive",
+    "seconds": 30,
+    "source_hash": "a8596900ac2abc7f951557c4ad19ce3af85b49859bfb1eb046e71d93c71702d5",
+    "source_offer_seconds": 33.0004068,
+    "status": "PASS",
+    "symbols": 100,
+    "timing_profile": "pinned_above_normal",
+    "warmup_seconds": 3,
+    "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef\\win_shm_spsc-synthetic_verified-100-3"
+  }
+]

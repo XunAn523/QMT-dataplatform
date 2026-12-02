@@ -68,7 +68,13 @@ def load(path):
     if not isinstance(local, dict) or type(local.get("enabled")) is not bool:
         raise ValueError("invalid local delivery switch")
     if local["enabled"]:
-        exact(local, "enabled backend channel capacity archive_required")
+        local.setdefault("timing_profile", "normal")
+        local.setdefault("archive_group_seconds", .02)
+        exact(local, "enabled backend channel capacity archive_required timing_profile archive_group_seconds")
+        if local["timing_profile"] not in {"normal", "pinned_above_normal"}:
+            raise ValueError("invalid local timing profile")
+        if type(local["archive_group_seconds"]) not in (int, float) or not .001 <= local["archive_group_seconds"] <= 1:
+            raise ValueError("invalid archive grouping interval")
         if os.name != "nt" or local["backend"] not in {"inproc_spsc", "win_shm_spsc"}:
             raise ValueError("local delivery requires a verified Windows backend")
         if not isinstance(local["channel"], str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,120}", local["channel"]):

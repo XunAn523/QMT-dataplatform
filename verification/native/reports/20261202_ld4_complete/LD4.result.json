@@ -1,0 +1,17 @@
+{
+  "advisory_latency_targets": {
+    "inproc_spsc": false,
+    "win_shm_spsc": false
+  },
+  "archive": "RECONCILED_EVERY_RUN",
+  "candidate_hash": "430381d1867125c06f9bcab51d718c75ccc3bcf8052a6b567eb1de77da26708e",
+  "full_market": "UNVERIFIED",
+  "real_sdk": "UNVERIFIED",
+  "required": 7,
+  "samples": 162000,
+  "scope": "hundred_stock_single_consumer_mock_samples_and_bounded_faults",
+  "scratch": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD4-28df79c7dcef",
+  "stage": "LD4",
+  "status": "PASS",
+  "two_hour_soak": "DEFERRED_BY_USER"
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\荨安\github\QMT-dataplatform\verification\native\local_delivery\service_samples.py", line 265, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\荨安\github\QMT-dataplatform\verification\native\local_delivery\service_samples.py", line 261, in main
+    result=trial(args.work.resolve(),args.output.resolve(),args.backend,args.rate,args.seconds,args.warmup,args.profile,args.timing)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\荨安\github\QMT-dataplatform\verification\native\local_delivery\service_samples.py", line 175, in trial
+    if producer.is_alive() or errors or counts["processed"]!=total:raise RuntimeError(str(errors or counts))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ["source:RuntimeError('mock ingress overflow')"]

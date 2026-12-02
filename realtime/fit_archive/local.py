@@ -13,7 +13,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .records import (MAX_BYTES, MAX_ROWS, ArchiveError, IntegrityError, batch_identity,
-                      canonical, decode, encode, sha, validate_group)
+                      canonical, decode, encode, sha)
 
 PARQUET_SCHEMA = pa.schema([
     ("seq", pa.int64()), ("end", pa.int64()), ("record_id", pa.string()),
@@ -237,6 +237,7 @@ class LocalArchive:
                 out.flush()
                 self.fault("journal_before_sync")
                 os.fsync(out.fileno())
+                self.fault("journal_after_sync")
             durable_move(temp, target)
             self.fault("journal_after_publish")
         gaps = [[r["seq"], r["end"], r["body"]["reason"]] for r in rows if r["kind"] == "gap"]
@@ -329,7 +330,8 @@ class LocalArchive:
                 raise ArchiveError("cannot seal an incomplete stream")
 
     def _validated(self, batch, rows):
-        if (sha(encode(rows)) != batch["digest"] or len(rows) != batch["rows"]
+        frame = encode(rows)
+        if (sha(frame) != batch["digest"] or len(frame) != batch["frame_bytes"] or len(rows) != batch["rows"]
                 or rows[0]["seq"] != batch["first"] or rows[-1]["end"] != batch["last"]):
             raise IntegrityError("manifest and payload differ")
         return rows
@@ -377,19 +379,31 @@ class LocalArchive:
 
     def _archive_pack(self, batch_ids):
         try:
-            with self.connection(write=True) as db:
+            # File conversion and full validation must not hold the journal's
+            # SQLite writer lock. Serialize archive/history maintenance separately.
+            with self.history_writer():
                 pending = []
-                for batch_id in batch_ids:
-                    batch = db.execute("SELECT * FROM batches WHERE id=?", (batch_id,)).fetchone()
+                with self.connection() as db:
+                    batches = [db.execute("SELECT * FROM batches WHERE id=?", (key,)).fetchone() for key in batch_ids]
+                for batch in batches:
                     if not batch or batch["expired"]:
                         raise ArchiveError("no active journal receipt")
                     if batch["parquet_sha"]:
                         self.read_parquet(batch)
-                        db.execute("UPDATE batches SET error=NULL WHERE id=?", (batch_id,))
                     else:
                         pending.append(batch)
-                if pending:
-                    self._publish_pack(db, pending)
+                prepared = self._prepare_pack(pending) if pending else None
+                with self.connection(write=True) as db:
+                    # Retention uses history_writer too. Revalidate immutable
+                    # identities before publishing the catalog receipt anyway.
+                    for batch in batches:
+                        current = db.execute("SELECT * FROM batches WHERE id=?", (batch["id"],)).fetchone()
+                        if (not current or current["expired"] or any(current[k] != batch[k] for k in
+                                ("digest", "first", "last", "rows", "frame_bytes", "parquet_sha", "parquet_path", "parquet_group"))):
+                            raise ArchiveError("archive receipt changed during conversion")
+                    if prepared:
+                        self._register_pack(db, pending, *prepared)
+                    db.executemany("UPDATE batches SET error=NULL WHERE id=?", [(b["id"],) for b in batches])
         except (IntegrityError, OSError) as exc:
             with self.connection(write=True) as db:
                 db.executemany("UPDATE batches SET error=? WHERE id=?", [(str(exc), key) for key in batch_ids])
@@ -400,11 +414,14 @@ class LocalArchive:
         return row["day"], sha(row["shard"].encode("ascii"))[0]
 
     def _publish_pack(self, db, batches):
-        rows = [self.read_local(batch) for batch in batches]
-        day, bucket = self._partition(rows[0][0]["stream"])
-        if any(self._partition(group[0]["stream"]) != (day, bucket) for group in rows):
-            raise IntegrityError("Parquet pack crosses archive partitions")
-        total = sum(len(validate_group(group)) for group in rows)
+        self._register_pack(db, batches, *self._prepare_pack(batches))
+
+    def _prepare_pack(self, batches):
+        # Decoded Python objects can be many times larger than their JSON. Keep
+        # one journal group live, never an entire 64 MiB pack of object graphs.
+        first = self.read_local(batches[0])
+        day, bucket = self._partition(first[0]["stream"])
+        total = sum(batch["frame_bytes"] for batch in batches)
         if len(batches) > MAX_PACK_GROUPS or total > MAX_PACK_BYTES:
             raise ArchiveError("Parquet pack limit exceeded")
         key = sha(canonical([b["id"] for b in batches]))
@@ -416,8 +433,13 @@ class LocalArchive:
             temp = physical.with_suffix(".partial")
             with temp.open("wb") as handle:
                 with pq.ParquetWriter(handle, PARQUET_SCHEMA, compression="zstd") as writer:
-                    for group in rows:
+                    for index, batch in enumerate(batches):
+                        group = first if index == 0 else self.read_local(batch)
+                        first = None
+                        if self._partition(group[0]["stream"]) != (day, bucket):
+                            raise IntegrityError("Parquet pack crosses archive partitions")
                         writer.write_table(pa.Table.from_pylist(self._arrow_rows(group), schema=PARQUET_SCHEMA))
+                        del group
                 handle.flush()
                 os.fsync(handle.fileno())
             self.fault("parquet_before_publish")
@@ -428,8 +450,17 @@ class LocalArchive:
                 raise IntegrityError("Parquet pack group count mismatch")
         checksum = file_sha(target)
         relative = target.relative_to(self.root).as_posix()
+        first = None
         for index, batch in enumerate(batches):
-            self._read_parquet_group(batch, target, index)
+            group = self._read_parquet_group(batch, target, index)
+            if self._partition(group[0]["stream"]) != (day, bucket):
+                raise IntegrityError("Parquet pack crosses archive partitions")
+            del group
+        return checksum, relative
+
+    @staticmethod
+    def _register_pack(db, batches, checksum, relative):
+        for index, batch in enumerate(batches):
             db.execute("UPDATE batches SET parquet_sha=?,parquet_path=?,parquet_group=?,error=NULL WHERE id=?",
                        (checksum, relative, index, batch["id"]))
 
@@ -466,6 +497,10 @@ class LocalArchive:
         return archived
 
     def compact(self):
+        with self.history_writer():
+            return self._compact()
+
+    def _compact(self):
         switched = 0
         for items in self._pack_plan(archived=True):
             if len({r["parquet_path"] for r in items}) < 2:

@@ -1,0 +1,6 @@
+{
+  "candidate_hash": "c144797f41b22bd59099855ea3115500cb5fc7b03e48c1e688b69782068c8cdf",
+  "error": "command failed: inproc_spsc-synthetic_verified-350-2.txt",
+  "stage": "LD4",
+  "status": "FAIL"
+}

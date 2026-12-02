@@ -3,7 +3,7 @@ import csv
 import math
 
 
-def inspect(path, report, symbols, rate, seconds, warmup):
+def inspect(path, report, symbols, rate, seconds, warmup, *, sequence_offset=0):
     total = rate * (seconds + warmup)
     if report["status"] != "PASS" or report["symbols"] != symbols or report["rate"] != rate:
         raise ValueError("unexpected sample identity")
@@ -19,9 +19,9 @@ def inspect(path, report, symbols, rate, seconds, warmup):
     with path.open(newline="") as stream:
         for count, row in enumerate(csv.DictReader(stream), 1):
             seq, formed, ready, received = (int(row[k]) for k in ("sequence", "formed_ticks", "ready_ticks", "received_ticks"))
-            if seq != count or not 0 < formed <= ready <= received:
+            if seq != count + sequence_offset or not 0 < formed <= ready <= received:
                 raise ValueError("sample order or timestamp")
-            if seq > rate * warmup:
+            if count > rate * warmup:
                 values["delivery_us"].append((received - ready) * 1e6 / frequency)
                 values["formed_to_view_us"].append((received - formed) * 1e6 / frequency)
     if count != total:

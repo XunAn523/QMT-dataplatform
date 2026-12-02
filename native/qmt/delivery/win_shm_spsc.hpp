@@ -135,6 +135,16 @@ public:
         BookView view(std::span<const std::byte>(memory_+arena_at_+begin,static_cast<std::size_t>(size)));
         leased_=true;return Lease(this,view,read+1,end);
     }
+    bool try_copy(std::span<std::byte> destination,std::size_t& size){
+        own();if(producer_||leased_)throw std::logic_error("shared copy owner or nested lease");
+        auto read=load(read_count);
+        if(read!=load(write_count)){
+            auto desc=header+(read%count_)*descriptor_bytes;
+            if(get<std::uint64_t>(bytes(),desc+16)>destination.size())throw std::length_error("shared consumer copy capacity");
+        }
+        auto lease=try_acquire();if(!lease)return false;auto data=lease->view().bytes();
+        std::memcpy(destination.data(),data.data(),data.size());size=data.size();return true;
+    }
     void close(){own();if(!producer_)throw std::logic_error("shared close owner");if(!aborted())store(status,2);}
     bool drained()const{return load(status)==2&&load(read_count)==load(write_count);}
 };

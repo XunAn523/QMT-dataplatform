@@ -1,0 +1,1 @@
+{"assertions":222,"book_updates":200,"consumers":2,"scope":"bounded functional fanout; not multi-consumer performance acceptance","status":"PASS","stocks":100}

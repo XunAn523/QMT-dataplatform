@@ -1,0 +1,19 @@
+{
+  "archive_group_seconds": 0.25,
+  "candidate_hash": "1bb960d69e034612e12d14789a73ff7262e01da37525d96cc82ce0ff6f6d9438",
+  "full_market": false,
+  "input_hash": "d2597e03f8339791486574d936d59b8dff129be7680be3cccf87891ac83a4c86",
+  "required_cases": [
+    "native_contracts",
+    "service_and_source_faults",
+    "shared_faults",
+    "verifier",
+    "integrated",
+    "latency_and_archive"
+  ],
+  "scope": "hundred_stock_single_consumer_mock_samples_and_bounded_faults",
+  "stage": "LD4",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45",
+  "timing_profile": "pinned_above_normal",
+  "two_hour_soak": false
+}

@@ -1,0 +1,6 @@
+{
+  "candidate_hash": "00e24ed9f0fc125f6d056ee364cec8d9759daa67f662bcb642cb2d24fdf6b754",
+  "error": "command failed: win_shm_spsc-repository_defaults-350-1.txt",
+  "stage": "LD4",
+  "status": "FAIL"
+}

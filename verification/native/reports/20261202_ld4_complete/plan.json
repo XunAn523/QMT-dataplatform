@@ -1,0 +1,27 @@
+{
+  "archive_group_seconds": 1.0,
+  "budget_reason": "bounded absorption of observed multi-second durable I/O pauses; native delivery capacity remains 1024",
+  "candidate_hash": "430381d1867125c06f9bcab51d718c75ccc3bcf8052a6b567eb1de77da26708e",
+  "execution_order": "rates_descending",
+  "full_market": false,
+  "ingress_byte_budget": 16777216,
+  "ingress_capacity": 4096,
+  "input_hash": "d2597e03f8339791486574d936d59b8dff129be7680be3cccf87891ac83a4c86",
+  "journal_byte_budget": 33554432,
+  "journal_capacity": 4096,
+  "max_input_drain_seconds": 5,
+  "required_cases": [
+    "native_contracts",
+    "service_and_source_faults",
+    "shared_faults",
+    "verifier",
+    "integrated",
+    "archive_regression",
+    "latency_and_archive"
+  ],
+  "scope": "hundred_stock_single_consumer_mock_samples_and_bounded_faults",
+  "stage": "LD4",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45",
+  "timing_profile": "pinned_above_normal",
+  "two_hour_soak": false
+}

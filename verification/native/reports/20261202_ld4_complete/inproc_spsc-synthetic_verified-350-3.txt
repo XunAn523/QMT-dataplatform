@@ -1,0 +1,1 @@
+{"status": "PASS", "backend": "inproc_spsc", "profile": "synthetic_verified", "rate": 350, "delivery_us": {"samples": 10500, "p50": 1.1, "p99": 7899.2, "p999": 12598.5, "maximum": 23265.1}, "elapsed_seconds": 68.82733590016142}

@@ -1,0 +1,6 @@
+{
+  "candidate_hash": "1bb960d69e034612e12d14789a73ff7262e01da37525d96cc82ce0ff6f6d9438",
+  "error": "command failed: inproc_spsc-repository_defaults-350-2.txt",
+  "stage": "LD4",
+  "status": "FAIL"
+}

@@ -22,6 +22,7 @@ def test_cluster_rejects_local_delivery_before_opening_infrastructure(tmp_path):
 @pytest.mark.parametrize("change",[
     {"archive_required":False}, {"capacity":0}, {"backend":"linux_shm"},
     {"channel":"../other"}, {"capacity":100000}, {"enabled":1}, {"extra":True},
+    {"timing_profile":"realtime"}, {"archive_group_seconds":True}, {"archive_group_seconds":0},
 ])
 def test_local_config_rejects_unsupported_profiles(tmp_path,change):
     cfg=profile(tmp_path,port=8123,input_frames=[])

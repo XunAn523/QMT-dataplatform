@@ -1,0 +1,146 @@
+[
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "inproc_spsc-repository_defaults-350-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "win_shm_spsc-repository_defaults-350-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "inproc_spsc-repository_defaults-350-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "win_shm_spsc-repository_defaults-350-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "inproc_spsc-repository_defaults-350-3",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "win_shm_spsc-repository_defaults-350-3",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "inproc_spsc-repository_defaults-100-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "win_shm_spsc-repository_defaults-100-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "inproc_spsc-repository_defaults-100-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "win_shm_spsc-repository_defaults-100-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "inproc_spsc-repository_defaults-100-3",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "win_shm_spsc-repository_defaults-100-3",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "inproc_spsc-synthetic_verified-350-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "win_shm_spsc-synthetic_verified-350-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "inproc_spsc-synthetic_verified-350-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "win_shm_spsc-synthetic_verified-350-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "inproc_spsc-synthetic_verified-350-3",
+    "status": "PASS"
+  },
+  {
+    "measured": 10500,
+    "raw_records": 11550,
+    "run": "win_shm_spsc-synthetic_verified-350-3",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "inproc_spsc-synthetic_verified-100-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "win_shm_spsc-synthetic_verified-100-1",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "inproc_spsc-synthetic_verified-100-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "win_shm_spsc-synthetic_verified-100-2",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "inproc_spsc-synthetic_verified-100-3",
+    "status": "PASS"
+  },
+  {
+    "measured": 3000,
+    "raw_records": 3300,
+    "run": "win_shm_spsc-synthetic_verified-100-3",
+    "status": "PASS"
+  }
+]

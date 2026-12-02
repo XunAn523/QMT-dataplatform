@@ -1,0 +1,16 @@
+Internal ctest changing into directory: D:/荨安/github/QMT-dataplatform/build/native-windows-release
+Test project D:/荨安/github/QMT-dataplatform/build/native-windows-release
+    Start 1: l1-domain-contracts
+1/5 Test #1: l1-domain-contracts ..............   Passed    0.03 sec
+    Start 2: runtime-contracts
+2/5 Test #2: runtime-contracts ................   Passed    0.08 sec
+    Start 3: l2-domain-contracts
+3/5 Test #3: l2-domain-contracts ..............   Passed    0.07 sec
+    Start 4: book-delivery-contracts
+4/5 Test #4: book-delivery-contracts ..........   Passed    0.08 sec
+    Start 5: book-publisher-contracts
+5/5 Test #5: book-publisher-contracts .........   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.39 sec

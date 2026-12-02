@@ -35,6 +35,7 @@ from .native import L1Kernel, NativeFailure, NativeProcess, l2_input, policy_wir
 from .bar_ring import BarRing
 from .telemetry import Histogram
 from .local_delivery import SourceGate
+from .archive_worker import ArchiveWorker
 
 MAX_FACT = 1024 * 1024
 
@@ -161,7 +162,8 @@ class Standalone:
             if name == "l2" and self.source_gate:
                 binary, callback = "qmt-l2-local-service", self._local_delivery
                 args = ("--backend", self.local_options["backend"], "--channel", self.local_options["channel"],
-                        "--gate", self.source_gate.name, "--capacity", str(self.local_options["capacity"]))
+                        "--gate", self.source_gate.name, "--capacity", str(self.local_options["capacity"]),
+                        "--timing", self.local_options.get("timing_profile", "normal"))
             process = NativeProcess(native_binary(self.cfg, binary), *args, on_delivery=callback)
             setattr(self, name + "_native", process)
             self.stack.callback(process.close)
@@ -201,7 +203,7 @@ class Standalone:
             finally:
                 self.publication_stop.set()
                 self.archive_stop.set()
-                self.import_thread.join(15)
+                self.import_thread.join(125 if self.source_gate else 15)
                 self.output_thread.join(8)
             if any(thread.is_alive() for thread in
                    (self.input_thread, self.l2_thread, self.import_thread, self.output_thread)):
@@ -386,7 +388,8 @@ class Standalone:
                     run = uuid4().hex
                     engine = self.l2_native.version["source_hash"]
                     meta = stream(run, "0", day, self.profile, engine)
-                    writer = AsyncJournal(self.archive, meta, capacity=self.cfg["queue_capacity"])
+                    writer = AsyncJournal(self.archive, meta, capacity=self.cfg["queue_capacity"],
+                                          group_seconds=self.local_options.get("archive_group_seconds", .02))
                     self.archive_writer, self.archive_scope = writer, meta
                     current_day, seq, timeline = day, 0, L2SourceClock(day)
                     trading = self.cfg["calendar"].bucket(event_time_ns=timestamp(day, 9, 31), period_seconds=60)
@@ -513,6 +516,20 @@ class Standalone:
                                  plan_verified=healthy, source_available=healthy)
 
     def _archive_loop(self):
+        if self.source_gate:
+            endpoint = urlsplit(self.cfg["clickhouse"]["url"])
+            worker = ArchiveWorker(self.archive.root, dict(
+                host=endpoint.hostname, port=endpoint.port, secure=endpoint.scheme == "https",
+                username=self.credentials[0], password=self.credentials[1], timeout=8))
+            try:
+                while not self.archive_stop.wait(.1):
+                    worker.check()
+                worker.close()
+            except BaseException as exc:
+                self.archive_error = type(exc).__name__
+                worker.abort()
+                raise
+            return
         target = None
         try:
             while not self.archive_stop.is_set():
