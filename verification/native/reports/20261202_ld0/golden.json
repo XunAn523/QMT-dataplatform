@@ -1,0 +1,30 @@
+{
+  "asks": [
+    {
+      "price": 11,
+      "quantity": 123
+    }
+  ],
+  "bids": [
+    {
+      "price": 10.25,
+      "quantity": 1237940039285380274899124231
+    }
+  ],
+  "book_epoch": "mock-epoch",
+  "book_sequence": 36893488147419103235,
+  "diagnostic_reasons": [
+    "UNIT_UNVERIFIED",
+    "来源切换"
+  ],
+  "quality": "COMPLETE",
+  "quality_reasons": [],
+  "quality_scope": "GENERATION_ONLY_V1",
+  "sdk_received_time_ns": null,
+  "source_generation": 18446744073709551615,
+  "source_session_id": "mock-session",
+  "source_time_ns": null,
+  "symbol": "600000.SH",
+  "trigger_sdk_received_time_ns": 101,
+  "trigger_source_time_ns": 100
+}

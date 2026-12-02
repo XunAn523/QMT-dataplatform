@@ -1,0 +1,11 @@
+{
+  "actual_test_count": 20,
+  "candidate_hash": "c0914605ddbfa4832a08122490f8f73609d0040982a973812a4c0a4a20d9186b",
+  "code_delivery": "NOT_STARTED",
+  "latency": "UNVERIFIED",
+  "required": 2,
+  "scope": "local_delivery_contract_and_hundred_symbol_plan",
+  "stage": "LD0",
+  "status": "PASS",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

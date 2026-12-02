@@ -1,0 +1,9 @@
+{
+  "verification/native/local_delivery/README.md": "3360263e0df4297a0d26ab01a1cfcbb23f20478b4bc9e7e4803c64438d726610",
+  "verification/native/local_delivery/accept.py": "3d5d097562d7bdf7a47206a08f39a3b4a309e2ebfdb232f6ccf020d0ad71ddc8",
+  "verification/native/local_delivery/contract.json": "26e677b970b74f5575e934951ecff82bd714a55386b5b9543d2e6242f91bb226",
+  "verification/native/local_delivery/reference.py": "4ccc47a28b8c2ac92cf47951fd8b11a1f29caff3fc3bb385e958f0814c34929f",
+  "verification/native/local_delivery/targets.json": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45",
+  "verification/native/local_delivery/test_ld0.py": "3f3a47c772813abe6f541e50285d8507ec619dbc4c488b33bda6b3fcc9af6a41",
+  "verification/native/local_delivery/verify.py": "8c648f44e36b717cb3ff8dc1dd63d58e86864e11f82a3368565fd4bf144a7b20"
+}

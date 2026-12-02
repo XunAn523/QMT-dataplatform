@@ -1,0 +1,38 @@
+{
+  "candidate_hash": "b86825ff4fa39986d6c2b7f9f4f38201724e07b01a5181f833b3e9616f4e1a6f",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "abi_and_targets.txt",
+          "sha256": "5721aafbe7c54f5187592a2ce0dd3335eada684798843be316821f1c321f8eeb"
+        },
+        {
+          "path": "abi_and_targets.xml",
+          "sha256": "663a0942c72c473d9fa6a8d1016a7cffd3ec6e98435fd86a76a71e4a7f297d6f"
+        }
+      ],
+      "executed": 6,
+      "id": "abi_and_targets",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "verifier_negative_controls.txt",
+          "sha256": "ba55d94bfe7e24f342bc3c1d3d883fa34c65f1c70d94d936be53e6dd698a8b5e"
+        },
+        {
+          "path": "verifier_negative_controls.xml",
+          "sha256": "a56f1e3af3e83dee5806b5c5785b3fba87dabb18379edef0b6b375dfcfd7b8a9"
+        }
+      ],
+      "executed": 14,
+      "id": "verifier_negative_controls",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "042f4e6ba3c6df21d8efe3deb30cca25203951f27eb898fe60f1da87884a06c4",
+  "plan_hash": "72a539679dca53f8e47125639c9adf62eda45005e5901344c4de07495e95741a",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

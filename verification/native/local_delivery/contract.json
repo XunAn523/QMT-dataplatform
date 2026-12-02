@@ -1,0 +1,20 @@
+{
+  "schema": "qmt.book-frame.layout.v1",
+  "magic_hex": "51424b31",
+  "byte_order": "little",
+  "version": 1,
+  "fixed_bytes": 896,
+  "max_frame_bytes": 16777216,
+  "max_depth": 10,
+  "numeric_bytes": 16,
+  "numeric_tags": {"int64": 0, "float64_bits": 1, "positive_bigint": 2, "negative_bigint": 3},
+  "frame_types": {"book": 1, "stream_start": 2, "source_unavailable": 3, "epoch_changed": 4, "clear": 5, "end": 6, "baseline_image": 7},
+  "flags": {"generation_only": 1, "share_units": 2, "source_time_present": 4, "receipt_time_present": 8},
+  "offsets": {"magic": 0, "version": 4, "kind": 6, "total_bytes": 8, "flags": 12, "delivery_seq": 16, "input_ordinal": 24, "output_ordinal": 32, "formed_ticks": 40, "ready_ticks": 48, "clock_frequency": 56, "stream_id_low": 64, "stream_id_high": 72, "shard_id": 80, "channel_id": 84, "source_generation": 88, "book_sequence": 104, "source_time": 120, "trigger_source_time": 128, "receipt_time": 136, "trigger_receipt_time": 144, "bid_count": 152, "ask_count": 156, "symbol": 160, "source_session": 168, "book_epoch": 176, "quality": 184, "policy_hash": 192, "quality_reasons": 200, "diagnostic_reasons": 208, "levels": 224},
+  "sequence_encoding": "unsigned magnitude uint128, two little endian uint64 limbs; positive business identity",
+  "slice_encoding": "uint32 absolute offset and uint32 byte length; confined to the immutable frame extension",
+  "reasons_encoding": "uint32 count followed by uint32 byte length and UTF-8 bytes per reason, sorted unique",
+  "bigint_encoding": "numeric tag, uint32 magnitude length, uint64 absolute offset; unsigned little endian bytes",
+  "ownership": "exclusive producer until release publication; immutable consumer lease until release reclamation",
+  "publication": "successful domain call and ready source; candidate observation never commits partial failed steps"
+}

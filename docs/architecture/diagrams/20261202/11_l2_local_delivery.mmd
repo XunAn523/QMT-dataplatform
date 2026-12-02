@@ -1,0 +1,13 @@
+flowchart LR
+    A["Mock 或 SDK 适配输入"] --> B["原生顺序处理与来源门控"]
+    B --> C["原有 Lane 拟合与发布规则"]
+    C --> D["T0 完整 PublicBook 可发布"]
+    D --> E["BookFrame 无损物化"]
+    E --> F["同进程 SPSC"]
+    E --> G["Windows 共享内存 SPSC"]
+    F --> H["T1 消费者取得完整只读 Book"]
+    G --> H
+    C --> I["完整拟合轨迹与控制的有界归档通道"]
+    I --> J["Journal Parquet ClickHouse"]
+    E --> K["兼容网关消费者"]
+    K --> L["既有 HTTP 与 WebSocket"]

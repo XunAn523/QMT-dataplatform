@@ -1,0 +1,11 @@
+{
+  "candidate_hash": "b86825ff4fa39986d6c2b7f9f4f38201724e07b01a5181f833b3e9616f4e1a6f",
+  "input_hash": "042f4e6ba3c6df21d8efe3deb30cca25203951f27eb898fe60f1da87884a06c4",
+  "required_cases": [
+    "abi_and_targets",
+    "verifier_negative_controls"
+  ],
+  "scope": "local_delivery_contract_and_hundred_symbol_plan",
+  "stage": "LD0",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

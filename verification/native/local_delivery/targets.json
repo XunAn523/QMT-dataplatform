@@ -1,0 +1,23 @@
+{
+  "schema": "qmt.local-delivery.targets.v1",
+  "scope": "hundred_symbol_local_mock_samples",
+  "authority": "2026-12-02 user requested hundred-scale concurrency samples instead of full-market high-load and two-hour soak",
+  "symbols": 100,
+  "consumers": 1,
+  "input_rates_per_second": [100, 350],
+  "warmup_seconds": 3,
+  "measurement_seconds": 30,
+  "repeats": 3,
+  "required_backends": ["inproc_spsc", "win_shm_spsc"],
+  "required_profiles": ["repository_defaults", "synthetic_verified"],
+  "archive_required": true,
+  "capacity": 1024,
+  "slot_bytes": 4096,
+  "control_reserve": 8,
+  "sample_budget_bytes": 67108864,
+  "development_disk_reserve_bytes": 268435456,
+  "aspirational_latency_us": {"inproc_spsc": {"p99": 10, "p999": 100}, "win_shm_spsc": {"p99": 20, "p999": 200}},
+  "latency_policy": "report observed samples and target comparison separately from functional acceptance",
+  "required_zero": ["missing", "duplicates", "reordered", "torn", "sample_loss", "archive_loss"],
+  "deferred": ["full_market_performance", "5000_events_per_second", "two_hour_soak", "real_sdk", "9995wx", "linux_shm", "cluster_local_delivery"]
+}
