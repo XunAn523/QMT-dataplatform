@@ -42,7 +42,9 @@ def test_missing_required_consumer_revokes_without_reapplying():
             process.call(request)
         assert process.child.wait(timeout=5)!=0
     finally:
-        process.close();gate.close()
+        try:
+            with pytest.raises(NativeFailure):process.close()
+        finally:gate.close()
 
 
 def test_source_host_death_invalidates_queued_book(tmp_path):

@@ -1,6 +1,6 @@
 # L2 Book 本机微秒级交付验收方案
 
-日期：2026-12-02。状态：**验收设计，尚未执行新通道测试**。
+日期：2026-12-02。状态：**LD0—LD5 百量开发验收已执行；结果与候选身份见阶段记录**。
 
 本轮执行范围修订（2026-12-02 用户指令）：仅采集百量并发样本。当前冻结为 100 只股票、一个 C++ 消费者、100/350 条每秒、预热 3 秒、每档 30 秒、各 3 轮。保留同进程与独立进程、业务规则、故障和归档对账。下文 5,600/6,000 只性能、5,000 条每秒、两小时长稳和 100,000 条分位数样本门槛为后续范围，本轮不执行。样本量随报告公开，P99/P99.9 是本次观测分位数；原建议延时目标单列比较，不把样本采集通过冒充完整性能签收。参见 [targets.json](../../verification/native/local_delivery/targets.json)。
 
@@ -158,7 +158,7 @@ normal_run_explicitly_failed_undelivered_frames = 0
 
 ### 7.1 当前已有回归命令
 
-以下为已有入口，先按 [native 构建说明](../../native/qmt/README.md)准备依赖并构建当前 Release。输出目录每轮新建，本次文档编写没有运行这些业务测试。
+以下为已有入口，先按 [native 构建说明](../../native/qmt/README.md)准备依赖并构建当前 Release。输出目录每轮新建，实际运行与结果见阶段记录，本节保留回归命令。
 
 ```powershell
 .\.venv\Scripts\python.exe verification/native/p2/check.py --exe build/native-windows-release/Release/qmt-l2-replay.exe --output build/local-delivery-p2-RUN_ID --seeds 16 --steps 400
@@ -166,19 +166,20 @@ normal_run_explicitly_failed_undelivered_frames = 0
 ctest --test-dir build/native-windows-release -C Release --output-on-failure
 ```
 
-P4/P5/P6/P8 与 Mock 集成复用各阶段入口和配置，不复用旧结果。新应用、测试脚本和配置命令在 LD0/LD1 实现后补齐。
+P4/P5/P6/P8 与 Mock 集成复用各阶段入口和配置，不复用旧结果。新应用、配置和 C++ 接入命令已在运行说明补齐。
 
-### 7.2 拟建验收入口
+### 7.2 已实现的验收入口
 
-下列路径、参数与输出是开发合同，**尚不存在可运行实现**。`RUN_ID`、`PLAN_PATH` 为占位符，执行时替换。不能执行示例并将“文件不存在”当成业务测试失败。
+从仓库根目录运行，输出目录必须是新目录：
 
 ```powershell
-# 待 verification/native/local_delivery/accept.py 实现并提供 --help 后使用
-.\.venv\Scripts\python.exe verification/native/local_delivery/accept.py --backend inproc_spsc --native build/native-windows-release/Release --plan PLAN_PATH --output build/local-delivery-inproc-RUN_ID
-.\.venv\Scripts\python.exe verification/native/local_delivery/accept.py --backend win_shm_spsc --native build/native-windows-release/Release --plan PLAN_PATH --output build/local-delivery-shm-RUN_ID
+.\.venv\Scripts\python.exe verification/native/local_delivery/accept.py --stage LD4 --output build/local-delivery-ld4-RUN_ID
+.\.venv\Scripts\python.exe verification/native/local_delivery/accept.py --stage LD5 --output build/local-delivery-ld5-RUN_ID
 ```
 
-同一入口按 plan 选择合同、性能、故障和集成范围。共享内存测试由测试器启动真正独立的可执行文件；线程伪装、进程内回显、空消费者不能替代 D07。
+--stage 支持 LD0—LD5，各阶段必选用例和参数写入输出 plan.json。LD4 为 100 股票、1 业务消费者、两策略、100/350 条每秒总输入、两后端各 3 轮；本机配置采用接入/Journal 4096 槽和 16/32 MiB 序列化字节预算、Book 1024 槽、Journal 1 秒分组。所有输入必须处理和完整归档，供数结束后处理积压不得超过 5 秒；增长缓冲不能替代该门槛。记录实际供数时间、积压排空时间、峰值待持久化跨度，RPO=0 不在承诺内。
+
+LD5 重新验收最终候选、复核 LD0—LD4 的已提交证据，并另取 4 组短样本，不能用新构建摘要重新标注旧样本。独立进程测试启动实际可执行文件，线程回显不能替代进程隔离。复制模式有完整性测试，当前正式延时分布为借用视图模式。完整应用的 L1/HTTP/WS 为功能回归，持续延时样本包含内部兼容转换与完整归档，但不代表同时满载所有服务。
 
 ## 8 证据包与机器可读判定
 
@@ -232,8 +233,10 @@ P4/P5/P6/P8 与 Mock 集成复用各阶段入口和配置，不复用旧结果�
 | 代码优化方案、字段/生命周期合同、文件级清单 | 已编写 |
 | 本机 Mock 验收计划、初始目标、用例及证据模板 | 已编写 |
 | 功能、生命周期与验收流程 `.mmd` 图源 | 已编写 |
-| LD0—LD5 代码与新测试入口 | NOT_STARTED |
-| 同进程和独立进程微秒级实测 | UNVERIFIED |
+| LD0—LD5 代码与新测试入口 | 百量开发范围 PASS，见阶段记录 |
+| 同进程和独立进程延时实测 | 已采集，微秒级 P99/P99.9 目标未通过 |
 | 真实 QMT SDK、9995WX、Linux 和多物理节点 | UNVERIFIED |
 
-完成开发后新增带运行编号的验收记录，填写实测值和失败证据。本文件继续作为规范，不覆盖原始失败记录或把建议阈值改写为实测结果。
+已新增带运行编号的验收记录，保留实测值和失败证据。本文件继续作为规范，不覆盖原始失败记录或把建议阈值改写为实测结果。
+
+实际结果：[阶段验收记录](20261202_LD_DEVELOPMENT_ACCEPTANCE.md)；运行与回退：[运行说明](20261202_L2_BOOK_LOCAL_DELIVERY_RUNBOOK.md)。本轮 PASS 依照开头用户修订的百量样本范围，不覆盖原计划的全市场/长稳/多 Lane 性能要求。

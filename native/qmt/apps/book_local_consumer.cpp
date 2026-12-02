@@ -42,12 +42,14 @@ int main(int argc,char** argv){
     std::uint64_t expected=1,books=0;bool ended=false;
     for(;;){
         if(gate.state()==2||!gate.owner_alive())throw std::runtime_error("source revoked or owner exited");
+        if(WaitForSingleObject(peer,0)!=WAIT_TIMEOUT)throw std::runtime_error("producer exited");
         std::optional<WinShmSpsc::Lease> lease;std::optional<BookView> acquired;
         if(copy){std::size_t size=0;if(queue->try_copy(copied,size))acquired.emplace(std::span<const std::byte>(copied).first(size));}
         else {auto candidate=queue->try_acquire();if(candidate){lease.emplace(std::move(*candidate));acquired.emplace(lease->view());}}
         if(!acquired){if(queue->drained())break;if(WaitForSingleObject(peer,0)==WAIT_OBJECT_0)throw std::runtime_error("producer exited");pause();continue;}
         auto received=ticks();const auto& view=*acquired;
-        if(gate.state()==2)throw std::runtime_error("source revoked during acquisition");
+        if(gate.state()==2||!gate.owner_alive())throw std::runtime_error("source revoked during acquisition");
+        if(view.kind()!=Kind::End&&WaitForSingleObject(peer,0)!=WAIT_TIMEOUT)throw std::runtime_error("producer exited during acquisition");
         if(view.sequence()!=expected++)throw std::runtime_error("delivery sequence gap");
         if(view.kind()==Kind::Book&&samples_only){
             if(gate.state()!=1||books==samples.size())throw std::runtime_error("consumer source or sample bound");

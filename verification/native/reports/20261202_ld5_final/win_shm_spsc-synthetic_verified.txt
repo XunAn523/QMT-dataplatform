@@ -1,0 +1,1 @@
+{"status": "PASS", "backend": "win_shm_spsc", "profile": "synthetic_verified", "rate": 350, "delivery_us": {"samples": 1050, "p50": 2.3, "p99": 6486.2, "p999": 8531.7, "maximum": 8559.8}, "elapsed_seconds": 12.703151199966669}

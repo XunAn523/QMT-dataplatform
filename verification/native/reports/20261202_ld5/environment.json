@@ -1,0 +1,27 @@
+{
+  "cpu": [
+    {
+      "Name": "Intel(R) Core(TM) Ultra 7 265K",
+      "NumberOfCores": 20,
+      "NumberOfLogicalProcessors": 20
+    }
+  ],
+  "disks": [
+    {
+      "Free": 33719418880,
+      "Name": "C",
+      "Used": 535000903680
+    },
+    {
+      "Free": 22118453248,
+      "Name": "D",
+      "Used": 407377223680
+    }
+  ],
+  "os": {
+    "BuildNumber": "26200",
+    "Caption": "Microsoft Windows 11 专业版",
+    "Version": "10.0.26200"
+  },
+  "ram_bytes": 33663094784
+}

@@ -1,5 +1,6 @@
 #include "adapters/qmt/l2_json.hpp"
 #include "delivery/book_encoder.hpp"
+#include "delivery/book_access.hpp"
 #include "delivery/inproc_spsc.hpp"
 #include "delivery/clock.hpp"
 #include <fstream>
@@ -42,6 +43,19 @@ int main(int argc,char** argv) {
  try {
     std::vector<std::byte> buffer(65536);auto original=golden();auto encoded=Encoder(buffer).encode(original);BookView view(encoded);
     require(l2::wire::public_book(original,true)==l2::wire::public_book(decode(view),true),"full public roundtrip");
+    BookAccess access(view);
+    require(access.symbol()=="600000.SH"&&access.source_session()=="mock-session"&&access.book_epoch()=="mock-epoch","borrowed identity");
+    require(access.book_sequence().high==2&&access.book_sequence().low==3&&access.source_generation().low==UINT64_MAX,"wide sequence access");
+    require(!access.source_time_ns()&&!access.source_received_at_ns()&&access.trigger_source_time_ns()==100&&access.trigger_received_at_ns()==101,"nullable timestamps");
+    auto bid=access.level(0,0);auto ask=access.level(1,0);
+    require(bid.price.float_bits()==std::bit_cast<std::uint64_t>(10.25)&&bid.price.floating()==10.25&&ask.price.integer()==11,"typed number access");
+    auto magnitude=bid.quantity.magnitude();
+    require(bid.quantity.type()==NumberView::Type::PositiveWide&&magnitude.size()==12&&magnitude[0]==std::byte{7}&&magnitude[11]==std::byte{4},"borrowed wide magnitude");
+    require(access.quality()=="COMPLETE"&&access.generation_only()&&!access.share_units()&&access.policy_hash().empty(),"quality access");
+    unsigned reason_count=0;access.reasons(true,[&](auto text){require(!text.empty(),"diagnostic access");++reason_count;});
+    require(reason_count==2,"diagnostic count");
+    rejects([&]{access.level(2,0);});rejects([&]{access.level(0,1);});
+    rejects([&]{bid.quantity.integer();});rejects([&]{ask.quantity.float_bits();});rejects([&]{ask.price.magnitude();});
     if(argc==3&&std::string(argv[1])=="--golden") {std::ofstream output(argv[2],std::ios::binary);output.write(reinterpret_cast<const char*>(encoded.data()),encoded.size());if(!output)throw std::runtime_error("golden write");}
     for(auto field:{0,4,6,8,12,152,160,200,224}) {
         auto copy=std::vector<std::byte>(encoded.begin(),encoded.end());put(copy,field,UINT32_MAX);rejects([&]{BookView bad(copy);});

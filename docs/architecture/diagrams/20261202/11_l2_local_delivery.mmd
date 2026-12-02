@@ -1,13 +1,23 @@
 flowchart LR
-    A["Mock 或 SDK 适配输入"] --> B["原生顺序处理与来源门控"]
-    B --> C["原有 Lane 拟合与发布规则"]
-    C --> D["T0 完整 PublicBook 可发布"]
-    D --> E["BookFrame 无损物化"]
-    E --> F["同进程 SPSC"]
-    E --> G["Windows 共享内存 SPSC"]
-    F --> H["T1 消费者取得完整只读 Book"]
-    G --> H
-    C --> I["完整拟合轨迹与控制的有界归档通道"]
-    I --> J["Journal Parquet ClickHouse"]
-    E --> K["兼容网关消费者"]
-    K --> L["既有 HTTP 与 WebSocket"]
+    A["Mock 原始行情 / SDK 适配边界"] --> B["Python 来源门控与有界接入"]
+    B --> C["C++ 原 Lane 顺序拟合"]
+    C --> D["T_formed 候选形成"]
+    D --> E["本次调用成功：T_ready"]
+    E --> F["完整 BookFrame 无损编码"]
+    F --> G["业务通道：同进程 SPSC 或 Windows SHM"]
+    G --> H["一个 C++ 消费者：完整租约视图 T1"]
+    H --> I["直接读取 BookAccess；释放租约"]
+    F --> J["内部网关 SPSC"]
+    C --> K["有界 typed reply 队列：输入/拟合/决定"]
+    J --> L["C++ 后台 JSON 转换"]
+    K --> L
+    L --> M["Python 兼容池 HTTP / WebSocket"]
+    L --> N["必需 AsyncJournal 有界入队"]
+    N --> O["Journal fsync + SQLite durable 水位"]
+    O --> P["独立归档进程：Parquet 构建和校验"]
+    P --> Q["短事务注册 Parquet manifest"]
+    Q --> R["ClickHouse 校验后发布 queryable 水位"]
+    S["SourceGate：ready / 永久 revoke + 宿主存活"] -.-> B
+    S -.-> F
+    S -.-> H
+    O -. "持久化晚于内存接收，不承诺 RPO=0" .-> H

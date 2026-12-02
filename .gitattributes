@@ -11,6 +11,8 @@ docs/benchmarks/*.json text eol=lf
 # Preserve the exact bytes covered by P0/P1 source, dependency and evidence hashes.
 native/qmt/** -text
 verification/native/** -text
+docs/architecture/20261202_L2_BOOK_LOCAL_DELIVERY_RUNBOOK.md -text
+docs/architecture/diagrams/20261202/*.mmd -text
 realtime/fit_archive/** -text
 realtime/standalone/** -text
 realtime/cluster/** -text

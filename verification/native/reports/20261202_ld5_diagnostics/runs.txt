@@ -1,0 +1,9 @@
+ROLLBACK 1
+.                                                                        [100%]
+1 passed in 6.19s
+ROLLBACK 2
+.                                                                        [100%]
+1 passed in 9.12s
+ROLLBACK 3
+.                                                                        [100%]
+1 passed in 7.21s

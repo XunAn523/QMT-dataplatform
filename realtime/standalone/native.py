@@ -32,6 +32,9 @@ class NativeRejected(ValueError):
 class NativeProcess:
     def __init__(self, executable, *args, on_delivery=None):
         self.on_delivery = on_delivery
+        self.close_error = None
+        self.closed = False
+        self.last_delivery_kind = None
         self.version = json.loads(subprocess.check_output([str(executable), "--version"], timeout=10))
         self.child = subprocess.Popen([str(executable), *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.queue = Queue(maxsize=1)
@@ -50,7 +53,7 @@ class NativeProcess:
                         raise NativeFailure("native process returned an invalid frame")
                     response = json.loads(frame)
                     if self.on_delivery is not None and set(response) == {"delivery"}:
-                        self.on_delivery(response["delivery"])
+                        self._deliver(response["delivery"])
                         continue
                     break
                 rows = response.get("batch") if expected_rows is not None and isinstance(response, dict) else [response]
@@ -59,18 +62,28 @@ class NativeProcess:
                                    for row in rows)):
                     raise NativeFailure("unexpected native result schema")
                 result.set_result(response if expected_rows is None else rows)
-            except Exception:
+            except Exception as exc:
+                self.close_error = type(exc).__name__
                 result.set_exception(NativeFailure("native engine exchange failed"))
                 return
         if self.on_delivery is not None:
-            self.child.stdin.close()
-            while frame := self.child.stdout.readline(MAX_FRAME + 1):
-                if not frame.endswith(b"\n") or len(frame) > MAX_FRAME:
-                    return
-                value = json.loads(frame)
-                if set(value) != {"delivery"}:
-                    return
-                self.on_delivery(value["delivery"])
+            try:
+                self.child.stdin.close()
+                while frame := self.child.stdout.readline(MAX_FRAME + 1):
+                    if not frame.endswith(b"\n") or len(frame) > MAX_FRAME:
+                        raise NativeFailure("invalid native drain frame")
+                    value = json.loads(frame)
+                    if not isinstance(value, dict) or set(value) != {"delivery"}:
+                        raise NativeFailure("unexpected native drain response")
+                    self._deliver(value["delivery"])
+            except Exception as exc:
+                self.close_error = type(exc).__name__
+
+    def _deliver(self, value):
+        if not isinstance(value, dict) or type(value.get("kind")) is not int or not 1 <= value["kind"] <= 7:
+            raise NativeFailure("invalid local delivery control")
+        self.on_delivery(value)
+        self.last_delivery_kind = value["kind"]
 
     def call(self, request):
         return self._exchange(request)
@@ -97,6 +110,9 @@ class NativeProcess:
             raise NativeFailure("native engine deadline exceeded") from exc
 
     def close(self):
+        if self.closed:
+            return
+        self.closed = True
         if self.thread.is_alive():
             try:
                 self.queue.put_nowait(None)
@@ -106,13 +122,19 @@ class NativeProcess:
         if self.thread.is_alive():
             self.child.kill()
             self.thread.join(2)
-        self.child.stdin.close()
+        try:
+            self.child.stdin.close()
+        except OSError as exc:
+            self.close_error = type(exc).__name__
         try:
             self.child.wait(timeout=3)
         except subprocess.TimeoutExpired:
             self.child.kill()
             self.child.wait(timeout=3)
         self.child.stdout.close()
+        if self.on_delivery is not None and (self.close_error or self.child.returncode or self.thread.is_alive()
+                or self.last_delivery_kind not in (None, 6)):
+            raise NativeFailure("local delivery close failed; stream tail is unconfirmed")
 
 
 def tagged(value):

@@ -1,5 +1,7 @@
 # P1 运行时、P2 L2 与 P3 L1 原生核心
 
+新增本机 Book 交付入口 `qmt-l2-local-service` 和独立共享内存消费者 `qmt-book-local-consumer`。消费者通过 `delivery/book_access.hpp` 直接读取完整视图；同进程 SPSC 用于嵌入，Windows 共享内存 SPSC 用于独立 C++ 程序。L2/L1 领域语义保持严格差分验证。配置、生命周期及百量 Mock 验收边界见 [运行说明](../../docs/architecture/20261202_L2_BOOK_LOCAL_DELIVERY_RUNBOOK.md)，不把本节下方早期 `qmt-core` 开发入口等同于新服务。
+
 这是可独立构建的 C++20 开发基础。`qmt-core` 当前只接收离线桥记录、分配序号、分发并输出传输观测；`--version` 明确返回 `domain_engines_ready=false`。P2 增加独立 `qmt_l2` 领域库、会话 Lane 与 `qmt-l2-replay`，详见 [L2 核心](l2/README.md)。P3 增加 libmpdec、L1 规则/状态组件、SQLite 持久端口和 `qmt-l1-replay`，详见 [L1 核心](l1/README.md)。实际 SDK、队列到领域模型的组装及网关在 P5。此开发入口尚未接管生产流量。
 
 ## 构建和验收

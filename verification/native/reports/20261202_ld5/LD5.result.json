@@ -1,0 +1,6 @@
+{
+  "candidate_hash": "8648244e8aac040734530bbe672f30a574c59dcd93027d224955a93cfa3ac03c",
+  "error": "command failed: rollback.txt",
+  "stage": "LD5",
+  "status": "FAIL"
+}

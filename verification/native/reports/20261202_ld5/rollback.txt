@@ -1,0 +1,25 @@
+F....                                                                    [100%]
+================================== FAILURES ===================================
+_________ test_disabled_local_delivery_rolls_back_to_original_service _________
+verification\native\local_delivery\test_rollback.py:18: in test_disabled_local_delivery_rolls_back_to_original_service
+    assert state["failure"] is None
+E   AssertionError: assert 'source:RuntimeError' is None
+---------------------------- Captured stdout call -----------------------------
+{"mode": "replay", "url": "http://127.0.0.1:55318"}
+---------------------------- Captured stderr call -----------------------------
+INFO:     Started server process [8052]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+-------------------------- Captured stderr teardown ---------------------------
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8052]
+---------------------------- Captured log teardown ----------------------------
+INFO     uvicorn.error:server.py:282 Shutting down
+INFO     uvicorn.error:on.py:67 Waiting for application shutdown.
+INFO     uvicorn.error:on.py:76 Application shutdown complete.
+INFO     uvicorn.error:server.py:113 Finished server process [8052]
+=========================== short test summary info ===========================
+FAILED verification/native/local_delivery/test_rollback.py::test_disabled_local_delivery_rolls_back_to_original_service
+1 failed, 4 passed in 40.46s

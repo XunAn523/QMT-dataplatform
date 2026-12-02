@@ -1,0 +1,20 @@
+{
+  "archive": "RECONCILED",
+  "candidate_hash": "c6e5927c67cbca8b2715b8f73d45bb5468be31e29f1e53217ffaa3c3305eb7eb",
+  "cluster_local_delivery": "UNVERIFIED",
+  "full_market": "UNVERIFIED",
+  "linux": "UNVERIFIED",
+  "performance": "SAMPLES_ONLY_NOT_MICROSECOND_TAIL_SLO",
+  "prior_stages": "LD0_LD4_REVALIDATED",
+  "real_sdk": "UNVERIFIED",
+  "required": 11,
+  "rollback": "PASS",
+  "samples": 4200,
+  "scope": "hundred_stock_mock_lifecycle_rollback_and_final_candidate_smoke",
+  "scratch": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD5-41d36018e91f",
+  "shutdown": "PASS",
+  "stage": "LD5",
+  "status": "PASS",
+  "target_9995wx": "UNVERIFIED",
+  "two_hour_soak": "DEFERRED_BY_USER"
+}

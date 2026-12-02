@@ -9,7 +9,7 @@
 | LD2 | 功能 PASS，样本完成 | Windows 独立进程共享内存、7 项进程故障用例和 12 轮样本。[结果](../../verification/native/reports/20261202_ld2/LD2.result.json)。P99 建议目标未达到。 |
 | LD3 | 功能 PASS | 新原生入口、跨进程来源门控、后台兼容转换与必需归档；两后端各 100 股票完整对账。[结果](../../verification/native/reports/20261202_ld3_final/LD3.result.json) |
 | LD4 | 功能 PASS，完整样本完成 | 实际原生入口、两后端 24 轮、162,000 条正式样本及逐轮三层归档对账。[结果](../../verification/native/reports/20261202_ld4_complete/LD4.result.json) |
-| LD5 | NOT_STARTED | 关闭、回退与完整交付汇总 |
+| LD5 | 开发范围 PASS | 关闭/故障/回退、最终候选短样本、全部阶段证据复核。[结果](../../verification/native/reports/20261202_ld5_final/LD5.result.json) |
 
 LD0 实际执行 `verification/native/local_delivery/accept.py --stage LD0 --output verification/native/reports/20261202_ld0`。参考二进制明确包含大于 uint64 的业务序号、float64 和超过 int64 的数量、中文诊断及 null 时间；schema 将数值类型和实际字节布局固定。判定器覆盖空计划、漏例、重复例、未执行、失败/跳过、构建/目标变更、证据篡改、负延时、非有限值和丢样本。此结果不包含新 C++ 通道性能。
 
@@ -75,3 +75,29 @@ Windows venv 后台工作进程采用 CPython multiprocessing 同款启动方式
 **两个后端的微秒级 P99/P99.9 建议目标未达到。** 本阶段 PASS 是用户修订后的功能、完整性与样本采集结论。正式持续样本包含真实原生入口、内部兼容转换、必需 Journal、Parquet 和 ClickHouse；L1 与外部 WS 的并发持续压力不在这组样本中，HTTP/WS/L1 另有功能回归。两小时长稳、全市场和目标机后置。
 
 复现：verification/native/local_delivery/accept.py --stage LD4 --output <新目录>。[逐轮统计](../../verification/native/reports/20261202_ld4_complete/latency.json) · [原始数据复算](../../verification/native/reports/20261202_ld4_complete/raw_validation.json) · [证据](../../verification/native/reports/20261202_ld4_complete/evidence.json)。
+
+
+## LD5 生命周期、接入与最终交付
+
+首次正式运行在新增回退用例出现 source:RuntimeError，[失败报告](../../verification/native/reports/20261202_ld5/LD5.result.json) 保留。原报告没有完整状态，不能将原因断定为磁盘或 CPU。随后为真实排空屏障增加耗时、原始异常和状态证据，保持原 12 秒期限，独立复测、三轮定向复测和最终正式复验通过；[定向诊断](../../verification/native/reports/20261202_ld5_diagnostics/summary.json) 不替代正式门槛。第一次失败的根因尚未确认，后续未复现，不能据此宣称长稳已验证。
+
+提供只读 BookAccess：直接读取完整订单簿视图（最多十档）、质量/诊断、可空时间、128 位身份、float64 位模式和宽整数，不要求消费者解析 JSON 或更新本地 book。借用字段受租约约束；完整复制仍由独立缓冲持有。
+
+正常 EOF 关闭必须排空完整 Book 与 End；异常退出、格式错误、回调失败和无 End 的已开始流均返回明确失败。独立消费者在获取前和取得帧后检查生产者存活，拒绝已死亡生产者残留的排队 Book。关闭方法幂等，但第一次异常关闭不会被当成成功。失效通知实际由 SourceGate/存活检查保障，不保证异常时还有可消费的 Unavailable FIFO 帧。
+
+验收重新执行 CTest、服务等价与故障、归档并发、共享内存故障、证据校验、L2 209 组/7,572 步和 L1 40 组/3,659 步严格差分。完整入口与归档、20 项归档回归及旧入口回退通过；显式 enabled=false 后只保留原发布路径，交付序号为 0，不出现新通道的重复发布。
+
+聚合器重新校验 LD0—LD4 的计划、候选身份、必选用例和每项证据 SHA256，并确认已提交结果的 Git 字节一致。最终候选另外执行两策略 × 两后端共 4 轮短样本：100 股票、350 条每秒总输入、预热 3 秒、测量 3 秒，4,200 条正式样本及每轮 2,102 条归档完整对账。LD4 的 24 轮数据保留 LD4 候选身份；不将其改称最终二进制的数据。
+
+运行、C++ 接入、持久化边界与回退步骤见 [运行说明](20261202_L2_BOOK_LOCAL_DELIVERY_RUNBOOK.md)。[最终证据](../../verification/native/reports/20261202_ld5_final/evidence.json) · [最终短样本](../../verification/native/reports/20261202_ld5_final/latency.json) · [阶段提交链](../../verification/native/reports/20261202_ld5_final/prior_stages.json)。
+
+本轮交付结论为当前 Windows 电脑的百量 Mock 开发范围通过。真实 SDK、9995WX、Linux 共享内存、全市场/多 Lane 全负荷、动态订阅、集群本机交付和两小时长稳未验收。微秒级尾延时目标没有因完成代码交付而自动达成。
+
+最终候选四轮短样本如下，单位为微秒；每轮仅 3 秒正式窗口，不替代 LD4 的重复持续采样。
+
+| 后端 | 策略 | P50 | P99 | P99.9 | 最大值 |
+| --- | --- | --- | --- | --- | --- |
+| inproc_spsc | repository_defaults | 1.2 | 10,690.1 | 13,608.0 | 13,633.0 |
+| win_shm_spsc | repository_defaults | 2.6 | 7,509.5 | 8,889.8 | 8,919.7 |
+| inproc_spsc | synthetic_verified | 1.2 | 9,437.2 | 9,915.8 | 9,948.1 |
+| win_shm_spsc | synthetic_verified | 2.3 | 6,486.2 | 8,531.7 | 8,559.8 |

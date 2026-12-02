@@ -1,0 +1,55 @@
+{
+  "scope": "diagnostic_only_not_formal_acceptance",
+  "status": "THREE_REPEATS_PASSED",
+  "original_deadline_seconds": 12,
+  "root_cause": "UNRESOLVED_FIRST_FAILURE_NOT_REPRODUCED",
+  "initial_failure": "../20261202_ld5/LD5.result.json",
+  "artifacts": [
+    {
+      "path": "rollback-1.json",
+      "sha256": "71b79501def6b211c046cbc063b7f1c09645ffa4ed31ea77a0c561b00f5df33e"
+    },
+    {
+      "path": "rollback-2.json",
+      "sha256": "7d97e5e54692f07f8f62f29654001d9a06b2905e1a228c67d7149bd72844bba4"
+    },
+    {
+      "path": "rollback-3.json",
+      "sha256": "f733c424a2025597bf71d827e01f968900b05112090fd72b990557dd24a4cfa7"
+    },
+    {
+      "path": "runs.txt",
+      "sha256": "524c2fde61eb68b4fce29f60ac48db8dc6d6614804035e5a951b2d02f36a6aae"
+    },
+    {
+      "path": "test_rollback.py.txt",
+      "sha256": "9239186c8d6cca7fb418a1275f69be2a114a365fa211d503b4cf46858b919fd6"
+    }
+  ],
+  "barriers": [
+    {
+      "repeat": 1,
+      "barrier_seconds": [
+        0.7029999999795109,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "repeat": 2,
+      "barrier_seconds": [
+        1.2339999999385327,
+        1.1090000001713634,
+        0.46899999980814755
+      ]
+    },
+    {
+      "repeat": 3,
+      "barrier_seconds": [
+        0.25,
+        0.25,
+        0.23499999986961484
+      ]
+    }
+  ]
+}

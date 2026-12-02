@@ -1,6 +1,6 @@
 # L2 Book 本机微秒级交付代码优化方案
 
-日期：2026-12-02。状态：**设计完成，代码待实施，性能 UNVERIFIED**。
+日期：2026-12-02。状态：**LD0—LD5 代码与百量 Mock 开发验收完成；微秒级尾延时目标未通过**。
 
 执行范围修订（2026-12-02）：用户要求本轮仅做百量并发的当前延时样本，暂不做超量验收。当前按 100 只股票、一个 C++ 消费者执行，代码仍按 LD0—LD5 推进；下文的全市场高负载和两小时长稳移至后续验收。本轮必须保留规则、故障、归档完整性及实际延时证据，不能据此宣称全市场或生产性能通过。冻结参数见 [targets.json](../../verification/native/local_delivery/targets.json)。
 
@@ -99,7 +99,7 @@ flowchart LR
 
 ### 5.1 完整数据合同
 
-建议逻辑 schema 为 `qmt.book-frame.v1`。下表是待实现的布局合同，最终字节偏移、padding、对齐和大小在 LD0 冻结，不把 C++ 自动布局当作跨进程 ABI。
+建议逻辑 schema 为 `qmt.book-frame.v1`。下表的逻辑字段已由 LD0 冻结为 BookFrame ABI，最终字节偏移、padding、对齐和大小见 verification/native/local_delivery/contract.json，不把 C++ 自动布局当作跨进程 ABI。
 
 | 字段组 | 内容与约束 |
 | --- | --- |
@@ -194,21 +194,23 @@ HTTP/WS 网关从独立通道消费完整 Book，再更新既有公开池和序�
 | `native/qmt/tests/book_delivery_*`（新增） | 编码、队列、共享内存、故障与计时测试 | 验收项 D01—D15 |
 | `verification/native/local_delivery/`（新增） | 生成、差分、性能计划、证据聚合 | 空证据及错误证据拒绝 |
 
-建议新增版本化 `local_delivery` 配置段，至少包含 `enabled/backend/delivery_mode/wait_strategy/capacity/control_reserve/extension_bytes/required_consumers/cpu_affinity/metrics/archive_required`。默认关闭，新旧配置兼容策略须显式实现；当前 `config.py` 严格拒绝未知字段，不能直接把该段放入现配置使用。
+现已实现严格的 local_delivery 配置：关闭时仅含 enabled=false；开启时支持 enabled/backend/channel/capacity/archive_required/timing_profile/archive_group_seconds。默认关闭，默认调度 normal；必需归档不能关闭。现有根级 queue_capacity 控制接入和 Journal，本轮性能配置为 4096 槽并保留字节预算，Book 通道为 1024 槽、归档分组窗口 1 秒。其他原建议参数没有作为任意可用配置开放。可运行配置、C++ 接收、关闭与回退见 [运行说明](20261202_L2_BOOK_LOCAL_DELIVERY_RUNBOOK.md)。
 
 容量按峰值输出率、允许暂停时间和突发余量计算，控制和扩展区另计。内存预算至少包含 `每通道槽位数 × 槽位字节数 × 通道数量 + 扩展池 + 字典 + 采样缓存`。启动前校验乘法溢出和可用内存。5,600 只股票不等于 5,600 个专属轮询线程。
 
 ## 9 分阶段实施与退出成果
 
-| 阶段 | 工作 | 退出成果 | 初始状态 |
+| 阶段 | 工作 | 退出成果 | 当前开发范围结果 |
 | --- | --- | --- | --- |
-| LD0 合同与输入 | 冻结字段、来源门控、ABI、CPU 布局、Mock、目标及必需用例 | 可执行计划和编码原型差分 | NOT_STARTED |
-| LD1 单进程交付 | 原生观察点、BookFrame、SPSC、借用/复制、计时 | 同进程功能与微秒指标证据 | NOT_STARTED |
-| LD2 独立进程交付 | Windows 映射、原子协议、握手、崩溃和版本隔离 | 独立进程功能与性能证据 | NOT_STARTED |
-| LD3 单机集成 | 来源门控、SDK/Mock 桥、网关、完整归档、背压 | 实际新入口完整本机 Mock 对账 | NOT_STARTED |
-| LD4 容量与稳定性 | 5,600/6,000 只、多消费者、压力、故障、2 小时长稳 | 具备环境和负载边界的验收包 | NOT_STARTED |
-| LD5 回退与交付 | 开关、停止排空、消费者代际切换、验收聚合 | 代码、运行说明、证据与回退记录 | NOT_STARTED |
+| LD0 合同与输入 | 冻结字段、来源门控、ABI、CPU 布局、Mock、目标及必需用例 | 可执行计划和编码原型差分 | 开发范围 PASS |
+| LD1 单进程交付 | 原生观察点、BookFrame、SPSC、借用/复制、计时 | 同进程功能与微秒指标证据 | 开发范围 PASS |
+| LD2 独立进程交付 | Windows 映射、原子协议、握手、崩溃和版本隔离 | 独立进程功能与性能证据 | 开发范围 PASS |
+| LD3 单机集成 | 来源门控、SDK/Mock 桥、网关、完整归档、背压 | 实际新入口完整本机 Mock 对账 | 开发范围 PASS |
+| LD4 容量与稳定性 | 100 股票、1 业务消费者、两后端重复样本与有界故障；全市场和长稳后置 | 具备环境和负载边界的验收包 | 开发范围 PASS |
+| LD5 回退与交付 | 开关、停止排空、消费者代际切换、验收聚合 | 代码、运行说明、证据与回退记录 | 开发范围 PASS |
 
 每阶段执行[验收方案](20261202_L2_BOOK_LOCAL_DELIVERY_ACCEPTANCE_PLAN.md)的硬断言。正常退回旧通道时，停止新输入、排空必需队列和归档、关闭流，再切换配置，以新 epoch 恢复。异常终止时记录未完成区间并将旧流失效。历史十档仍不能激活实时 Book。
 
 LD1/LD2 微基准通过只证明组件范围；LD3/LD4 未通过时不能声明整体单机服务达标。真实 SDK、Linux、多物理节点及 9995WX 分别保留独立验收状态。
+
+当前实施边界与阶段证据以 [验收记录](20261202_LD_DEVELOPMENT_ACCEPTANCE.md) 和 [运行说明](20261202_L2_BOOK_LOCAL_DELIVERY_RUNBOOK.md) 为准：固定范围、单 Lane、一个业务消费者及内部兼容通道已接通；动态业务订阅、多 Lane 全负荷、Linux 与 cluster 本机交付接口尚未验收。所有字符串随帧携带，未实现外部共享字典。异常撤销以独立 SourceGate/进程存活检查保障，不保证异常时 FIFO Unavailable 帧还能送达。

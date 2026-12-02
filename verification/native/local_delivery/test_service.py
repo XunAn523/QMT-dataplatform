@@ -11,7 +11,7 @@ from uuid import uuid4
 import pytest
 
 from realtime.standalone.local_delivery import SourceGate
-from realtime.standalone.native import NativeProcess, l2_input
+from realtime.standalone.native import NativeFailure, NativeProcess, l2_input
 from realtime.fit_archive.writer import AsyncJournal
 from realtime.fit_archive.records import ArchiveError, gap, stream
 from verification.native.p6.workload import configuration
@@ -41,7 +41,10 @@ def service(tmp_path, backend="inproc_spsc", ready=True, capacity=16, copy=False
         yield process, gate, received
         if process.child.poll() is None and gate.state() == 1:
             assert process.call({"op":"end"})["error"] is None
-        process.close()
+        if gate.state()==2:
+            with pytest.raises(NativeFailure):process.close()
+        else:
+            process.close()
         process = None
         if consumer:
             out, err = consumer.communicate(timeout=10)
