@@ -20,6 +20,7 @@ class AsyncJournal:
         self.queue, self.bytes = deque(), 0
         self.missing = None
         self.gap_count = 0
+        self.backpressure_count = 0
         self.error = None
         self.closing = self.stopping = False
         self.changed = Condition()
@@ -44,9 +45,33 @@ class AsyncJournal:
             self.changed.notify()
             return True
 
-    def health(self):
+    def offer_required(self, row, timeout=5):
+        """Wait for admission; a rejected row never advances the generated cursor."""
+        size = len(canonical(row)) + 1
+        if size + 2 > MAX_BYTES or size > self.byte_budget:
+            raise ArchiveError("required archive row exceeds its resource budget")
+        deadline = time.monotonic() + timeout
+        with self.changed:
+            if self.closing or row["stream"] != self.meta or row["seq"] != self.generated + 1:
+                raise ValueError("writer requires a contiguous open stream")
+            while self.missing or len(self.queue) >= self.capacity or self.bytes + size > self.byte_budget:
+                self.backpressure_count += 1
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or self.closing or self.stopping or not self.thread.is_alive():
+                    raise ArchiveError("required archive admission deadline or writer failure")
+                self.changed.wait(min(remaining, .05))
+            if self.stopping or not self.thread.is_alive():
+                raise ArchiveError("required archive writer unavailable")
+            self.queue.append((row, size))
+            self.bytes += size
+            self.generated = row["end"]
+            self.changed.notify_all()
+            return True
+
+    def health(self, *, required=False):
         with self.changed:
             return dict(generated=self.generated, local_durable=self.durable, dropped=self.gap_count,
+                        **({"backpressure_count": self.backpressure_count} if required else {}),
                         archive_health="DEGRADED" if self.gap_count or self.error else "OK", error=self.error)
 
     def _take(self):
@@ -64,6 +89,7 @@ class AsyncJournal:
             if not rows and self.missing:
                 rows = [gap(self.meta, *self.missing, "ARCHIVE_QUEUE_OVERFLOW")]
                 self.missing = None
+            self.changed.notify_all()
             return rows
 
     def _run(self):

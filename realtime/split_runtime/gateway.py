@@ -519,6 +519,25 @@ class GatewayPool:
         with self.lock:
             return self.bar_ring.after(sequence, symbols, periods)
 
+    def reset_books(self):
+        """Apply a native L2 epoch/clear barrier without clearing L1 state."""
+        with self.lock:
+            for key, item in tuple(self.values.items()):
+                if key[0] != 'l2_book':
+                    continue
+                self.used_bytes -= len(item[2])
+                self.wire_cache_bytes -= getattr(item, 'cache_bytes', 0)
+                del self.values[key]
+                old = self.book_traces.pop(key, None)
+                if old:
+                    self.trace_bytes -= old[2]
+            self.l2_source_clock = None
+            self._l2_cleaned = False
+            self._l2_maintenance_day = None
+            self.version += 1
+            self._book_version = self.version
+            self._signal_book_unlocked()
+
     def clean(self, *, reason='CACHE_RESET', invalidate_sources=False):
         with self.lock:
             if invalidate_sources:

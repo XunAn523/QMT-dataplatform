@@ -120,6 +120,7 @@ class L1Lane:
                     self._close={k:v for k,v in saved_close.items() if k!='source_identity'}
                 else:self._close=dict(self._close,phase='CLOSING')
         resume_updates = []
+        missing_auctions = []
         from realtime.split_runtime.l1_lunch_resume import PREFIX, recover, digest
         expected_pm_cursor = self.ends.index(timestamp(day, 13, 1)) if self.ends else None
         for symbol in symbols:
@@ -155,12 +156,24 @@ class L1Lane:
                 self.incident('STARTUP_COVERAGE_GAP', symbol, {'until_ns': now_ns})
             checkpoint = wal.load_auction_checkpoint(symbol)
             if checkpoint is None and not self.cleaned:
-                auction_type = ObservedOpeningAuction if auction_policy == POLICY else OpeningAuction
-                wal.save_auction_checkpoint(auction_type(symbol=symbol, generation=wal.source_identity[1],
-                    trading_date=day, start_ns=timestamp(day, 9, 15), end_ns=timestamp(day, 9, 30),
-                    unit_contract=unit_contract, baseline_volume=Decimal(0) if baseline_zero_verified else None,
-                    baseline_amount=Decimal(0) if baseline_zero_verified else None,
-                    coverage_complete=baseline_zero_verified))
+                missing_auctions.append(symbol)
+        if missing_auctions:
+            auction_type = ObservedOpeningAuction if auction_policy == POLICY else OpeningAuction
+            start, end = timestamp(day, 9, 15), timestamp(day, 9, 30)
+            baseline = Decimal(0) if baseline_zero_verified else None
+            initial_auctions = (
+                auction_type(symbol=symbol, generation=wal.source_identity[1], trading_date=day,
+                             start_ns=start, end_ns=end, unit_contract=unit_contract,
+                             baseline_volume=baseline, baseline_amount=baseline,
+                             coverage_complete=baseline_zero_verified)
+                for symbol in missing_auctions
+            )
+            save_initial = getattr(wal, 'save_initial_auction_checkpoints', None)
+            if save_initial is None:
+                for builder in initial_auctions:
+                    wal.save_auction_checkpoint(builder)
+            else:
+                save_initial(initial_auctions)
         if resume_updates:
             with state.batch_updates():
                 for symbol, value in resume_updates:
@@ -180,6 +193,7 @@ class L1Lane:
         expected = self.ends.index(timestamp(self.day, 13, 1)) if self.ends else None
         clean = (drained and not self.cleaned and self.persistence_healthy
                  and not self._inflight and self.state.outbox_metrics()['items'] == 0)
+        source_timeline = self.source_clock.snapshot() if clean else None
         result = {}
         with self.state.batch_updates():
             self._save_source_progress()
@@ -188,7 +202,7 @@ class L1Lane:
                     unit_contract=self.unit_contract, proof=self.state.get('noon-baseline:' + symbol),
                     last_gap=self.state.get('l1-last-gap:' + symbol), next_cursor=self.next[symbol],
                     expected_cursor=expected, last_sequence=self._last_sequence.get(symbol),
-                    stopped_at_ns=now_ns, drained=clean,source_timeline=self.source_clock.snapshot())
+                    stopped_at_ns=now_ns, drained=clean, source_timeline=source_timeline)
                 self.state.put(PREFIX + symbol, value)
                 if value is None:
                     self.gap(symbol, 'PROCESS_STOP', now_ns)
@@ -231,7 +245,7 @@ class L1Lane:
                         self._build(item, end, progress, publish=False)
 
     def ingest_many(self, entries, now_ns, *, clock=None):
-        """Batch only uncomplicated adjacent current-minute facts.
+        """Batch only uncomplicated current-minute starts or adjacent facts.
 
         Gaps, epoch/minute transitions, auction, corrections and duplicate
         paths retain the original single-event path. No decision/publication
@@ -251,9 +265,10 @@ class L1Lane:
         if eligible:
             try:
                 for raw, admitted in entries:
+                    previous = expected.get(raw.symbol)
                     if (isinstance(raw, RawGap) or raw.symbol not in self.symbols
                             or (raw.source_session_id, raw.source_generation) != self.wal.source_identity
-                            or expected.get(raw.symbol) is None or raw.feed_sequence != expected[raw.symbol] + 1
+                            or (previous is not None and raw.feed_sequence != previous + 1)
                             or self.next[raw.symbol] >= len(self.ends)
                             or self.ends[self.next[raw.symbol]] != (minute + 1) * MINUTE):
                         raise ValueError('use ordered single-event path')

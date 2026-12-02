@@ -1,0 +1,14 @@
+.........F..........                                                     [100%]
+================================== FAILURES ===================================
+______________ test_t07_bounded_writer_overflow_and_ordered_gap _______________
+verification\native\p4\test_archive.py:194: in test_t07_bounded_writer_overflow_and_ordered_gap
+    assert writer.health() == {"generated": 4, "local_durable": 4, "dropped": 2,
+E   AssertionError: assert {'generated':...ount': 0, ...} == {'generated':...EGRADED', ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'backpressure_count': 0}
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED verification/native/p4/test_archive.py::test_t07_bounded_writer_overflow_and_ordered_gap
+1 failed, 19 passed in 11.26s

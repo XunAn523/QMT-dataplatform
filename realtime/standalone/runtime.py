@@ -34,6 +34,7 @@ from .config import exact, native_binary, pairs
 from .native import L1Kernel, NativeFailure, NativeProcess, l2_input, policy_wire, tagged, untagged
 from .bar_ring import BarRing
 from .telemetry import Histogram
+from .local_delivery import SourceGate
 
 MAX_FACT = 1024 * 1024
 
@@ -56,6 +57,10 @@ class Standalone:
         self.failure, self.archive_error = None, None
         self.archive_writer = None
         self.archive_scope = None
+        self.local_options = config.get("local_delivery", {"enabled": False})
+        self.source_gate = None
+        self.delivery_sequence = 0
+        self.delivery_timeline = None
         self.replay_lateness, self.l2_rpc_time, self.l2_effect_time = Histogram(), Histogram(), Histogram()
         self.l2_queue = BoundedFIFO(max_items=config["queue_capacity"], max_bytes=16 * 1024 * 1024)
         self.archive = LocalArchive(config["root"] / "l2-archive")
@@ -98,7 +103,9 @@ class Standalone:
                     source_ready=self.source_ready, replay_complete=self.drain_complete if self.replay else None,
                     failure=self.failure, archive_error=self.archive_error,
                     l1=self.l1.view(), l2_queue=self.l2_queue.metrics(),
-                    archive=self.archive_writer.health() if self.archive_writer else {},
+                    archive=self.archive_writer.health(required=bool(self.source_gate)) if self.archive_writer else {},
+                    local_delivery=dict(self.local_options, sequence=self.delivery_sequence,
+                                        gate_state=self.source_gate.state() if self.source_gate else None),
                     timings=dict(replay_lateness=self.replay_lateness.snapshot(), l2_rpc=self.l2_rpc_time.snapshot(),
                                  l2_queue_to_effect=self.l2_effect_time.snapshot()),
                     counters=counters, incidents=incidents)
@@ -109,6 +116,8 @@ class Standalone:
                 callback()
             except Exception as exc:
                 with self.source_lock:
+                    if self.source_gate:
+                        self.source_gate.revoke()
                     self.source_ready = False
                     self.pool.clean(reason="RUNTIME_FAILED", invalidate_sources=True)
                     self.failure = stage + ":" + type(exc).__name__
@@ -143,10 +152,21 @@ class Standalone:
         except (ArchiveError, OSError) as exc:
             self.archive_error = type(exc).__name__
             self.note("ARCHIVE_RECOVERY_FAILED", "", {"error_type": type(exc).__name__})
+        if self.local_options["enabled"]:
+            self.source_gate = SourceGate(self.cfg["native_bin"] / "qmt-source-gate.dll",
+                                          self.local_options["channel"] + ".gate")
+            self.stack.callback(self.source_gate.close)
         for name, args in (("l1", ()), ("l2", ("--fit-service-trace",))):
-            process = NativeProcess(native_binary(self.cfg, "qmt-" + name + "-replay"), *args)
+            binary, callback = "qmt-" + name + "-replay", None
+            if name == "l2" and self.source_gate:
+                binary, callback = "qmt-l2-local-service", self._local_delivery
+                args = ("--backend", self.local_options["backend"], "--channel", self.local_options["channel"],
+                        "--gate", self.source_gate.name, "--capacity", str(self.local_options["capacity"]))
+            process = NativeProcess(native_binary(self.cfg, binary), *args, on_delivery=callback)
             setattr(self, name + "_native", process)
             self.stack.callback(process.close)
+            if self.source_gate and self.source_gate.build != process.version["source_hash"]:
+                raise NativeFailure("source gate and native engine build differ")
         self.exception_io = AsyncLatestIO(
             lambda key, value: self.storage.write("exception:" + key, dict(lane="l1", **value)),
             max_items=128, max_bytes=1024 * 1024,
@@ -156,8 +176,13 @@ class Standalone:
                               offer_exception=self.exception_io.offer, wall_clock=self.clock,
                               kernel=L1Kernel(self.l1_native))
         self.stack.callback(self.l1.close)
-        self.raw_l1 = RawLatest(self.cfg["l1_symbols"])
-        self.raw_l2 = RawLatest(self.cfg["l2_symbols"])
+        # Budget one latest projection per symbol and feed, with room for bursts.
+        raw_bytes_per_feed = 2 * 1024
+        raw_minimum_bytes = 8 * 1024 * 1024
+        self.raw_l1 = RawLatest(self.cfg["l1_symbols"], max_bytes=max(
+            raw_minimum_bytes, raw_bytes_per_feed * len(self.cfg["l1_symbols"])))
+        self.raw_l2 = RawLatest(self.cfg["l2_symbols"], max_bytes=max(
+            raw_minimum_bytes, 3 * raw_bytes_per_feed * len(self.cfg["l2_symbols"])))
         self.l1_scope, self.l2_scope = set(self.cfg["l1_symbols"]), set(self.cfg["l2_symbols"])
         self.import_thread = self._thread("archive", self._archive_loop)
         self.l2_thread = self._thread("l2", self._l2_loop)
@@ -208,6 +233,8 @@ class Standalone:
             if self.replay:
                 with self.source_lock:
                     self.source_ready = not bool(self.failure)
+                    if self.source_ready and self.source_gate:
+                        self.source_gate.ready()
                 schedule, start_ns, last_offset = None, None, -1
                 with self.source["path"].open("rb") as source:
                     while not self.stop.is_set() and (line := source.readline(MAX_FACT + 1)):
@@ -256,7 +283,7 @@ class Standalone:
 
     def _owner_stream(self):
         symbols = tuple(sorted(self.l1_scope | self.l2_scope))
-        fence = SourceEpochFence(symbols=symbols, timeout_ns=3_000_000_000)
+        fence = SourceEpochFence(symbols=symbols, max_symbols=len(symbols), timeout_ns=3_000_000_000)
         spec = self.source
         with ZmqLiveSubscriber((spec["control"],), topics=(TOPIC,), high_watermark=64) as control, \
              ZmqLiveSubscriber((spec["raw"],), topics=lane_topics("L1", shard_index=0) +
@@ -268,10 +295,14 @@ class Standalone:
                 controls.pump(now_ns=mono, max_messages=32)
                 ready = controls.manifest_verified and fence.transport_available(now_ns=mono)
                 if self.source_ready and not ready:
+                    if self.source_gate:
+                        self.source_gate.revoke()
                     self.l1.gap("SOURCE_HEARTBEAT_LOST", self.clock(), fatal=True)
                     raise RuntimeError("SDK owner transport lost; reopen with a verified source")
                 with self.source_lock:
                     self.source_ready = ready and not self.failure
+                    if self.source_ready and self.source_gate:
+                        self.source_gate.ready()
                 for message in raw.poll(max_messages=32, timeout_ms=20):
                     fact = _decode_raw_live_message(message)
                     if (not ready or not fence.allows_epoch(session_id=fact.source_session_id,
@@ -401,7 +432,7 @@ class Standalone:
                     result = reply["result"]
                     books = [] if not isinstance(result, dict) else [untagged(book) for book in result["outputs"]]
                     with self.source_lock:
-                        if self.source_ready:
+                        if self.source_ready and not self.source_gate:
                             self.pool.status("l2", True, plan_verified=True, source_available=True,
                                              source_timeline=timeline.snapshot())
                             for book in books:
@@ -413,11 +444,49 @@ class Standalone:
                     self._increase("l2_processed")
         finally:
             if writer:
-                writer.close(timeout=8)
+                try:
+                    if self.source_gate:
+                        if self.failure or self.source_gate.state() == 2:
+                            request = dict(op="source_unavailable", reason=self.failure or "NATIVE_REVOKED")
+                            reply = dict(result=None, public=None, error=request["reason"], fitted=[], state={},
+                                         delivery=dict(last_observed=self.delivery_sequence, status="REVOKED_UNKNOWN_TAIL"))
+                        else:
+                            request = dict(op="end")
+                            reply = self.l2_native.call(request)
+                        self._archive_step(writer, meta, seq + 1, request, reply)
+                finally:
+                    writer.close(timeout=8)
 
     def _archive_step(self, writer, meta, seq, request, reply):
-        if not writer.offer(fit(meta, seq, request, reply)):
+        row = fit(meta, seq, request, reply)
+        if self.source_gate:
+            writer.offer_required(row)
+        elif not writer.offer(row):
             self._increase("archive_overflow")
+
+    def _local_delivery(self, value):
+        """Compatibility consumer; the fast C++ consumer already owns its complete view."""
+        with self.source_lock:
+            if value["sequence"] != self.delivery_sequence + 1:
+                raise NativeFailure("gateway delivery sequence gap")
+            self.delivery_sequence = value["sequence"]
+            self._increase("local_delivery_records")
+            if value["kind"] in (2, 4, 5):
+                self.pool.reset_books()
+                self.delivery_timeline = None
+            book = value.get("book")
+            if book is None or not self.source_ready or self.source_gate.state() != 1:
+                return
+            book = untagged(book)
+            source = book["trigger_source_time_ns"]
+            day = day_of(source)
+            if self.delivery_timeline is None or day > self.delivery_timeline.day:
+                self.delivery_timeline = L2SourceClock(day)
+            self.delivery_timeline.observe(source)
+            self.pool.status("l2", True, plan_verified=True, source_available=True,
+                             source_timeline=self.delivery_timeline.snapshot())
+            self.pool.publish("l2_book", book)
+            self._increase("local_book_publications")
 
     def _public_loop(self):
         while not self.publication_stop.is_set() or self.l1.outgoing.metrics()["items"]:

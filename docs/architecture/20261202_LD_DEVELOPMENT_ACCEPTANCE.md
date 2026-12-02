@@ -7,7 +7,7 @@
 | LD0 | PASS | 冻结 Book ABI、无损编码参考、百量样本目标；20 项测试通过，其中 14 项验证正常/错误证据判定。[最终结果](../../verification/native/reports/20261202_ld0_final/LD0.result.json) |
 | LD1 | 功能 PASS，样本完成 | 同进程 SPSC、完整视图与逐事件观测；12 轮、81,000 条计时样本。[结果](../../verification/native/reports/20261202_ld1/LD1.result.json)。P99 建议目标未达到，详见下文。 |
 | LD2 | 功能 PASS，样本完成 | Windows 独立进程共享内存、7 项进程故障用例和 12 轮样本。[结果](../../verification/native/reports/20261202_ld2/LD2.result.json)。P99 建议目标未达到。 |
-| LD3 | NOT_STARTED | 来源门控、归档、网关与单机入口集成 |
+| LD3 | 功能 PASS | 新原生入口、跨进程来源门控、后台兼容转换与必需归档；两后端各 100 股票完整对账。[结果](../../verification/native/reports/20261202_ld3_final/LD3.result.json) |
 | LD4 | NOT_STARTED | 百量样本、有限突发和多消费者功能；大容量长稳后置 |
 | LD5 | NOT_STARTED | 关闭、回退与完整交付汇总 |
 
@@ -36,3 +36,17 @@ LD0 实际执行 `verification/native/local_delivery/accept.py --stage LD0 --out
 本次沿用 LD1 的核心布局和普通优先级，不把两个不同桌面运行时段的差异解释为后端性能优势。完整归档与真实服务入口尚属 LD3。
 
 复现：`verification/native/local_delivery/accept.py --stage LD2 --output <新目录>`。[逐轮统计](../../verification/native/reports/20261202_ld2/latency.json) · [原始数据校验](../../verification/native/reports/20261202_ld2/raw_validation.json) · [证据索引](../../verification/native/reports/20261202_ld2/evidence.json)
+
+## LD3 实际单机入口与完整归档
+
+新增 `qmt-l2-local-service`，与离线入口复用原 Lane 规则，成功完成每条调用后发布完整 Book；归档响应和兼容网关 JSON 在后台生成。批处理中的 Book 不等待整批响应。`Publisher` 对必需目标逐个提交，后续目标背压时不重复发送给前面已成功的目标。
+
+来源 ready/revoke 使用独立 Windows Interlocked 共享门控；撤销不可在原代数恢复。原生服务监视来源进程退出，独立消费者同时检查来源与生产者存活。Start、Epoch、Clear、End 与 Book 共用有序通道，异常失效另以原子状态优先通知。新流名称不能覆盖仍被持有的旧映射。
+
+严格配置默认关闭；启用后，Python 兼容池只从新的网关消费通道发布 Book，旧 RPC 输出不再重复发布。必需归档入队等待容量，超时显式失败且不推进已生成游标；正常结束先排空消费者，记录 End，再完成 Journal 封口。收到内存 Book 与本地持久化、可查询水位仍是不同承诺。
+
+正式验收包括 4 项 CTest、23 项服务测试（含 19 组原 Lane 边界）、9 项配置测试、L2 209 组/7,572 步、L1 40 组/3,659 步、原 P8 的本机分片规划比较、20 项归档回归及 4 项旧单机入口回归。两个后端各运行 100 只股票的快照/委托/成交 300 条输入；300 个公开 Book 和 300 个内部拟合输出逐值对账，302 条配置/事实/结束记录在 Journal、Parquet、ClickHouse 一致。共享内存消费者实际独立进程收到 303 条 Book/控制帧，其中 Book 300 条；同进程接收游标亦独立核对。HTTP/WS 输出与历史记录一致。
+
+本阶段保留并纳入构建依赖的工作区已有 P8 Python 模块、L1 容量适配和 Windows 长路径归档适配；只重验 P8 本机分片规划与新开关拒绝行为，**没有重跑集群基础设施验收或全市场容量测试**。其余未涉及的历史文档和报告仍保留在工作区。首次正式回归发现新增监控字段改变旧 `health()` 字典合同，已恢复旧默认字段并通过最终全套验收；失败报告保留用于追溯。
+
+复现：`verification/native/local_delivery/accept.py --stage LD3 --output <新目录>`。[最终证据](../../verification/native/reports/20261202_ld3_final/evidence.json) · [同进程对账](../../verification/native/reports/20261202_ld3_final/inproc_spsc-integration.json) · [独立进程对账](../../verification/native/reports/20261202_ld3_final/win_shm_spsc-integration.json)。本阶段为功能集成验收，不能用这 300 条功能数据替代 LD4 的正式延时分布。

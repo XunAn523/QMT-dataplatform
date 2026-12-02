@@ -1,0 +1,1 @@
+{'status': 'PASS', 'steps': 24, 'scope': 'local partition planner only; no cluster infrastructure rerun'}

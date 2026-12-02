@@ -30,7 +30,8 @@ class NativeRejected(ValueError):
 
 
 class NativeProcess:
-    def __init__(self, executable, *args):
+    def __init__(self, executable, *args, on_delivery=None):
+        self.on_delivery = on_delivery
         self.version = json.loads(subprocess.check_output([str(executable), "--version"], timeout=10))
         self.child = subprocess.Popen([str(executable), *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.queue = Queue(maxsize=1)
@@ -43,19 +44,33 @@ class NativeProcess:
             try:
                 self.child.stdin.write(body + b"\n")
                 self.child.stdin.flush()
-                frame = self.child.stdout.readline(MAX_FRAME + 1)
-                if not frame.endswith(b"\n") or len(frame) > MAX_FRAME:
-                    raise NativeFailure("native process returned an invalid frame")
-                response = json.loads(frame)
+                while True:
+                    frame = self.child.stdout.readline(MAX_FRAME + 1)
+                    if not frame.endswith(b"\n") or len(frame) > MAX_FRAME:
+                        raise NativeFailure("native process returned an invalid frame")
+                    response = json.loads(frame)
+                    if self.on_delivery is not None and set(response) == {"delivery"}:
+                        self.on_delivery(response["delivery"])
+                        continue
+                    break
                 rows = response.get("batch") if expected_rows is not None and isinstance(response, dict) else [response]
                 if (not isinstance(rows, list) or len(rows) != (expected_rows or 1)
                         or not all(isinstance(row, dict) and {"result", "error", "state"} <= row.keys()
                                    for row in rows)):
                     raise NativeFailure("unexpected native result schema")
                 result.set_result(response if expected_rows is None else rows)
-            except (OSError, ValueError, NativeFailure):
+            except Exception:
                 result.set_exception(NativeFailure("native engine exchange failed"))
                 return
+        if self.on_delivery is not None:
+            self.child.stdin.close()
+            while frame := self.child.stdout.readline(MAX_FRAME + 1):
+                if not frame.endswith(b"\n") or len(frame) > MAX_FRAME:
+                    return
+                value = json.loads(frame)
+                if set(value) != {"delivery"}:
+                    return
+                self.on_delivery(value["delivery"])
 
     def call(self, request):
         return self._exchange(request)
@@ -87,7 +102,7 @@ class NativeProcess:
                 self.queue.put_nowait(None)
             except Full:
                 self.child.kill()
-            self.thread.join(2)
+            self.thread.join(8 if self.on_delivery is not None else 2)
         if self.thread.is_alive():
             self.child.kill()
             self.thread.join(2)

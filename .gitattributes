@@ -12,6 +12,12 @@ docs/benchmarks/*.json text eol=lf
 native/qmt/** -text
 verification/native/** -text
 realtime/fit_archive/** -text
+realtime/standalone/** -text
+realtime/cluster/** -text
+realtime/split_runtime/gateway.py -text
+realtime/split_runtime/l1.py -text
+realtime/split_runtime/l1_source_clock.py -text
+realtime/intraday_quote_bars/l1_minute_wal.py -text
 pyproject.toml text eol=lf
 
 # Preserve shell payload bytes when deployed as Linux container mounts.

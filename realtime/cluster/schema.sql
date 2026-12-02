@@ -31,3 +31,16 @@ CREATE TABLE IF NOT EXISTS qmt_cluster.queryable (
     projection_sha256 text NOT NULL, replica_set text NOT NULL,
     PRIMARY KEY (batch_id, replica_set)
 );
+
+CREATE TABLE IF NOT EXISTS qmt_cluster.execution_log (
+    scope text NOT NULL, source_epoch bigint NOT NULL, ordinal bigint NOT NULL,
+    route_epoch bigint NOT NULL, profile text NOT NULL, next_offset bigint NOT NULL,
+    wire bytea NOT NULL, wire_sha256 text NOT NULL, previous_sha256 text NOT NULL,
+    result bytea NOT NULL, chain_sha256 text NOT NULL, lanes jsonb NOT NULL,
+    owner_epoch bigint NOT NULL,
+    PRIMARY KEY (scope, source_epoch, ordinal)
+);
+CREATE TABLE IF NOT EXISTS qmt_cluster.offline_result (
+    job text NOT NULL, partition text NOT NULL, content bytea NOT NULL,
+    content_sha256 text NOT NULL, PRIMARY KEY(job,partition)
+);

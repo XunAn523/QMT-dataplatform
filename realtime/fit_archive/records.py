@@ -62,14 +62,17 @@ def fit(meta, seq, request, response):
         if "outcome" not in decision:
             decision = {"outcome": "fitted"}
     raw = request.get("input", {})
-    return record(meta, seq, seq, "fit" if outputs else "decision", {
+    body = {
         "request": request,
         "origin_id": raw.get("event_id"),
         "decision": decision,
         "error": response["error"],
         "state_sha256": digest(response["state"]),
         "outputs": outputs,
-    })
+    }
+    if "delivery" in response:
+        body["delivery"] = response["delivery"]
+    return record(meta, seq, seq, "fit" if outputs else "decision", body)
 
 
 def gap(meta, first, last, reason):

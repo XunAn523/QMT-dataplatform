@@ -1,0 +1,125 @@
+{
+  "candidate_hash": "f0dc39baaed5d8ee1ee1472462c8d06f4f7703568f260a73ba6546382bb1aa07",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "native.txt",
+          "sha256": "9b50b6019470e480ef224173e7efa7e56504ea57946c75b4ec3f6c7e541e358c"
+        },
+        {
+          "path": "native.xml",
+          "sha256": "63b06cdcd0e55ce6327b493de496a81c53af4fe4d1fe5ae037913e3e1a1d0f6b"
+        }
+      ],
+      "executed": 4,
+      "id": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "service_equivalence.txt",
+          "sha256": "ea236f2bd992c3764acc687bd2e4d9b6ff2e8793208344273eeaae4c50d0befc"
+        },
+        {
+          "path": "service_equivalence.xml",
+          "sha256": "901de61472bc79b4f1e05e8383801d5ccbcb8ce55d62062f110717efbb185e36"
+        }
+      ],
+      "executed": 23,
+      "id": "service_equivalence",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "configuration.txt",
+          "sha256": "49753eb7ace5f652cef915aac3d0cd38f2d524715eee18d235af61d10c58e375"
+        },
+        {
+          "path": "configuration.xml",
+          "sha256": "a82327cf451b6ab580b7c427774b7787d7f557681e872c826c2754a30714a68f"
+        }
+      ],
+      "executed": 9,
+      "id": "configuration",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p2.txt",
+          "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+        },
+        {
+          "path": "p2/differential.json",
+          "sha256": "acd2e98cf8992b9895da6e1d2be0f3f745b4a0717a4de881ec217e7c72e078fc"
+        }
+      ],
+      "executed": 209,
+      "id": "p2",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p3.txt",
+          "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+        },
+        {
+          "path": "p3/differential.json",
+          "sha256": "68740f3b8fe1c65d95afd45bca729f755408d60ec451daefed2ed946e1db161e"
+        }
+      ],
+      "executed": 40,
+      "id": "p3",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "cluster_local.txt",
+          "sha256": "bdf5cd93fbf2a265fd5acaa75ff82caf4e2118903629012f7cbfcb0f4f732712"
+        }
+      ],
+      "executed": 1,
+      "id": "cluster_local_regression",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "integrated.txt",
+          "sha256": "6a43067acb227eb0fcef37bf3e02649090d7fcc0a50df3c078227bc1123d8673"
+        },
+        {
+          "path": "integrated.xml",
+          "sha256": "3538cc1f63a26d1b65a271442ef4c1ccd03f2dcc2679ce0263205eb81b7966a2"
+        },
+        {
+          "path": "inproc_spsc-integration.json",
+          "sha256": "41e5676f9d4743f827e390d2a28d1de5935d4c5deda9cacabfb42b71edc771be"
+        },
+        {
+          "path": "inproc_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        },
+        {
+          "path": "win_shm_spsc-integration.json",
+          "sha256": "ca8745ced9dc5c21861e390f89b059824c9e9c99157de6104d23002c6aae65e9"
+        },
+        {
+          "path": "win_shm_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        }
+      ],
+      "executed": 2,
+      "id": "integrated",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "63bb0f841460a5a9a705b331a73a4c8fb5a9daa90f3f232daf6080a97d85b4b1",
+  "plan_hash": "2c68fb1dd5a56084be29143c9093550769963a2ce29187984b1d206e613c00b8",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

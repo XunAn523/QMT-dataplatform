@@ -1,0 +1,18 @@
+{
+  "candidate_hash": "7d1bf55e276a80b64371bb7b41139fbfaf1bb8844a6786a1cf4c7159c04002af",
+  "input_hash": "63bb0f841460a5a9a705b331a73a4c8fb5a9daa90f3f232daf6080a97d85b4b1",
+  "required_cases": [
+    "native_contracts",
+    "service_equivalence",
+    "configuration",
+    "p2",
+    "p3",
+    "cluster_local_regression",
+    "integrated",
+    "archive_regression",
+    "standalone_regression"
+  ],
+  "scope": "hundred_symbol_windows_standalone_integrated_functional",
+  "stage": "LD3",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

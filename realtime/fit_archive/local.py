@@ -57,13 +57,47 @@ CREATE TABLE IF NOT EXISTS retired_objects (path TEXT PRIMARY KEY);
 """
 
 
+
+_WINDOWS_PATH = "\\\\?\\"
+_WINDOWS_UNC = _WINDOWS_PATH + "UNC\\"
+
+
+def _file_path(path, *, traverse=False):
+    """Use explicit Win32 paths without changing the manifest's relative paths."""
+    if os.name != "nt" or (not traverse and len(str(path)) < 248):
+        return path
+    value = os.path.abspath(path)
+    if value.startswith(_WINDOWS_PATH):
+        return Path(value)
+    if value.startswith("\\\\"):
+        return Path(_WINDOWS_UNC + value[2:])
+    return Path(_WINDOWS_PATH + value)
+
+
+def _without_windows_prefix(path):
+    value = str(path)
+    if os.name == "nt":
+        if value.startswith(_WINDOWS_UNC):
+            value = "\\\\" + value[len(_WINDOWS_UNC):]
+        elif value.startswith(_WINDOWS_PATH):
+            value = value[len(_WINDOWS_PATH):]
+    return Path(value)
+
+
+@contextmanager
+def _read_parquet_file(path):
+    # Pass an open stream so Arrow doesn't re-normalize the Win32 prefix.
+    with _file_path(path).open("rb") as handle, pq.ParquetFile(handle) as parquet:
+        yield parquet
+
+
 def durable_move(source, target):
     """Publish completed files in the same directory."""
     if os.name == "nt":
         move = ctypes.WinDLL("kernel32", use_last_error=True).MoveFileExW
         move.argtypes = (ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint)
         move.restype = ctypes.c_int
-        if not move(str(source), str(target), 0x8):  # MOVEFILE_WRITE_THROUGH
+        if not move(str(_file_path(source)), str(_file_path(target)), 0x8):  # MOVEFILE_WRITE_THROUGH
             raise ctypes.WinError(ctypes.get_last_error())
     else:
         os.rename(source, target)
@@ -76,7 +110,7 @@ def durable_move(source, target):
 
 def file_sha(path):
     import hashlib
-    with path.open("rb") as handle:
+    with _file_path(path).open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
@@ -143,9 +177,10 @@ class LocalArchive:
 
     def _registered_path(self, path):
         target = self.root / path
-        if not target.resolve().is_relative_to(self.parquet):
+        if not _without_windows_prefix(_file_path(target).resolve()).is_relative_to(
+                _without_windows_prefix(self.parquet)):
             raise IntegrityError("manifest path escapes the archive")
-        return target
+        return _file_path(target)
 
     def _journal_path(self, batch):
         return self.journal / (batch + ".fit")
@@ -247,7 +282,7 @@ class LocalArchive:
                 self._append(db, decode(frame), frame)
             for path in self.journal.glob("*.partial"):
                 path.unlink()
-            for path in self.parquet.rglob("*.partial"):
+            for path in _file_path(self.parquet, traverse=True).rglob("*.partial"):
                 path.unlink()
             self._adopt_parquet(db)
         if failures:
@@ -257,11 +292,12 @@ class LocalArchive:
     def _adopt_parquet(self, db):
         known = {row[0] for row in db.execute("SELECT parquet_path FROM batches WHERE parquet_path IS NOT NULL")}
         known.update(row[0] for row in db.execute("SELECT path FROM retired_objects"))
-        for path in self.parquet.rglob("*.parquet"):
-            relative = path.relative_to(self.root).as_posix()
+        parquet_root = _file_path(self.parquet, traverse=True)
+        for path in parquet_root.rglob("*.parquet"):
+            relative = (Path("parquet") / path.relative_to(parquet_root)).as_posix()
             if relative in known:
                 continue
-            with pq.ParquetFile(path) as parquet:
+            with _read_parquet_file(path) as parquet:
                 if not 1 <= parquet.num_row_groups <= MAX_PACK_GROUPS:
                     raise IntegrityError("orphan Parquet group count")
                 keys = []
@@ -323,7 +359,7 @@ class LocalArchive:
         try:
             if verify_file and file_sha(path) != batch["parquet_sha"]:
                 raise IntegrityError("Parquet file checksum mismatch")
-            with pq.ParquetFile(path) as parquet:
+            with _read_parquet_file(path) as parquet:
                 if not parquet.schema_arrow.equals(PARQUET_SCHEMA, check_metadata=True):
                     raise IntegrityError("Parquet schema mismatch")
                 if group >= parquet.num_row_groups or parquet.metadata.row_group(group).num_rows != batch["rows"]:
@@ -373,19 +409,21 @@ class LocalArchive:
             raise ArchiveError("Parquet pack limit exceeded")
         key = sha(canonical([b["id"] for b in batches]))
         target = self.parquet / f"day={day}" / "kind=decision_bundle" / f"bucket={bucket}" / (key + ".parquet")
-        if not target.exists():
+        physical = _file_path(target)
+        if not physical.exists():
             self._space(2 * total + 64 * 1024)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            temp = target.with_suffix(".partial")
-            with pq.ParquetWriter(temp, PARQUET_SCHEMA, compression="zstd") as writer:
-                for group in rows:
-                    writer.write_table(pa.Table.from_pylist(self._arrow_rows(group), schema=PARQUET_SCHEMA))
-            with temp.open("r+b") as handle:
+            physical.parent.mkdir(parents=True, exist_ok=True)
+            temp = physical.with_suffix(".partial")
+            with temp.open("wb") as handle:
+                with pq.ParquetWriter(handle, PARQUET_SCHEMA, compression="zstd") as writer:
+                    for group in rows:
+                        writer.write_table(pa.Table.from_pylist(self._arrow_rows(group), schema=PARQUET_SCHEMA))
+                handle.flush()
                 os.fsync(handle.fileno())
             self.fault("parquet_before_publish")
-            durable_move(temp, target)
+            durable_move(temp, physical)
             self.fault("parquet_after_publish")
-        with pq.ParquetFile(target) as parquet:
+        with _read_parquet_file(physical) as parquet:
             if parquet.num_row_groups != len(batches):
                 raise IntegrityError("Parquet pack group count mismatch")
         checksum = file_sha(target)
@@ -459,7 +497,7 @@ class LocalArchive:
             return db.execute("SELECT * FROM batches ORDER BY run,shard,first").fetchall()
 
     def usage(self):
-        return {**{key: sum(path.stat().st_size for path in folder.rglob("*") if path.is_file())
+        return {**{key: sum(path.stat().st_size for path in _file_path(folder, traverse=True).rglob("*") if path.is_file())
                    for key, folder in (("journal_bytes", self.journal), ("parquet_bytes", self.parquet))},
                 "free_bytes": shutil.disk_usage(self.root).free, "reserve_bytes": self.reserve_bytes}
 

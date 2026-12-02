@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -31,8 +32,8 @@ def exact(value, names):
         raise ValueError("unexpected or missing profile field")
 
 
-def symbols(values, maximum):
-    if (not isinstance(values, list) or not 1 <= len(values) <= maximum
+def symbols(values, maximum=None):
+    if (not isinstance(values, list) or not values or (maximum is not None and len(values) > maximum)
             or not all(isinstance(s, str) and re.fullmatch(r"[0-9]{6}\.(SH|SZ|BJ)", s) for s in values)
             or len(set(values)) != len(values)):
         raise ValueError("invalid symbol scope")
@@ -63,6 +64,20 @@ def load(path):
     cfg = json.loads(data, object_pairs_hook=pairs)
     if not isinstance(cfg, dict):
         raise ValueError("standalone profile must be an object")
+    local = cfg.pop("local_delivery", {"enabled": False})
+    if not isinstance(local, dict) or type(local.get("enabled")) is not bool:
+        raise ValueError("invalid local delivery switch")
+    if local["enabled"]:
+        exact(local, "enabled backend channel capacity archive_required")
+        if os.name != "nt" or local["backend"] not in {"inproc_spsc", "win_shm_spsc"}:
+            raise ValueError("local delivery requires a verified Windows backend")
+        if not isinstance(local["channel"], str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,120}", local["channel"]):
+            raise ValueError("invalid local channel name")
+        bounded(local["capacity"], 1, 4096)
+        if local["archive_required"] is not True:
+            raise ValueError("local delivery requires lossless archive admission")
+    else:
+        exact(local, "enabled")
     tuning = cfg.pop("tuning", {})
     if not isinstance(tuning, dict) or set(tuning) - {"l2_batch_rows", "replay_drain_seconds"}:
         raise ValueError("invalid tuning profile")
@@ -75,7 +90,8 @@ def load(path):
     if cfg["schema"] != "qmt.standalone.v1":
         raise ValueError("unsupported standalone profile")
     cfg["tuning"] = tuning
-    cfg["l1_symbols"] = symbols(cfg["l1_symbols"], 4096)
+    cfg["local_delivery"] = local
+    cfg["l1_symbols"] = symbols(cfg["l1_symbols"])
     cfg["l2_symbols"] = symbols(cfg["l2_symbols"], 10000)
     if any(s.endswith(".BJ") for s in cfg["l2_symbols"]):
         raise ValueError("L2 policy currently supports only SH and SZ")

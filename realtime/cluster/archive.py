@@ -116,7 +116,7 @@ class SharedArchive:
         with self.store.transaction(write=False) as db:
             return self._manifest(db, batch_id)
 
-    def publish(self, term, rows):
+    def publish(self, term, rows, *, confirm=None):
         encoded = encode(rows)
         meta = rows[0]["stream"]
         if meta["profile"] != term.profile:
@@ -134,6 +134,8 @@ class SharedArchive:
             with self.store.guard(term) as db:
                 # Reconfirm the existing row even after an ambiguous local COMMIT.
                 db.execute("UPDATE qmt_cluster.manifest SET object_size=object_size WHERE batch_id=%s", (batch_id,))
+                if confirm is not None:
+                    confirm(db)
             return existing
 
         output = BytesIO()
@@ -150,6 +152,8 @@ class SharedArchive:
                     raise Conflict("concurrent batch has different logical content")
                 self.read(existing)
                 db.execute("UPDATE qmt_cluster.manifest SET object_size=object_size WHERE batch_id=%s", (batch_id,))
+                if confirm is not None:
+                    confirm(db)
                 return existing
             present = db.execute("SELECT max(last_seq),min(scope),min(profile),min(engine),min(trading_day) "
                                  "FROM qmt_cluster.manifest WHERE run=%s AND shard=%s",
@@ -163,6 +167,8 @@ class SharedArchive:
             fields = tuple(getattr(item, column) for column in _COLUMNS)
             db.execute(f"INSERT INTO qmt_cluster.manifest ({_FIELDS},owner_epoch) "
                        f"VALUES ({','.join(['%s'] * (len(fields) + 1))})", (*fields, term.epoch))
+            if confirm is not None:
+                confirm(db)
         return item
 
     def read(self, manifest):

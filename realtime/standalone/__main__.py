@@ -17,7 +17,12 @@ from .runtime import Standalone
 
 def check_binaries(config):
     values = {}
-    for name in ("qmt-l1-replay", "qmt-l2-replay", "qmt-standalone-gateway"):
+    names = ["qmt-l1-replay", "qmt-l2-replay", "qmt-standalone-gateway"]
+    if config.get("local_delivery", {}).get("enabled"):
+        names.append("qmt-l2-local-service")
+        if not (config["native_bin"] / "qmt-source-gate.dll").is_file():
+            raise ValueError("missing native source gate library")
+    for name in names:
         path = native_binary(config, name)
         if not path.is_file():
             raise ValueError(f"missing standalone binary {name}")

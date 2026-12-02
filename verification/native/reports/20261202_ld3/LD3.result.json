@@ -1,0 +1,6 @@
+{
+  "candidate_hash": "f0dc39baaed5d8ee1ee1472462c8d06f4f7703568f260a73ba6546382bb1aa07",
+  "error": "test group failed: archive_regression",
+  "stage": "LD3",
+  "status": "FAIL"
+}

@@ -1,0 +1,14 @@
+{
+  "archive": "RECONCILED_BOTH_BACKENDS",
+  "candidate_hash": "7d1bf55e276a80b64371bb7b41139fbfaf1bb8844a6786a1cf4c7159c04002af",
+  "cluster_infrastructure": "NOT_RERUN",
+  "full_market": "UNVERIFIED",
+  "latency": "COMPONENT_SAMPLES_ONLY_LD4_PENDING",
+  "mock_symbols": 100,
+  "real_sdk": "UNVERIFIED",
+  "required": 9,
+  "scope": "hundred_symbol_windows_standalone_integrated_functional",
+  "scratch": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\local-delivery-LD3-0c0528b00160",
+  "stage": "LD3",
+  "status": "PASS"
+}

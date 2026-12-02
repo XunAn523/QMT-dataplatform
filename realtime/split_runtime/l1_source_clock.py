@@ -1,4 +1,4 @@
-"""Bounded L1 source progress. Host clocks are deliberately absent."""
+"""Source progress for the configured L1 universe, driven by feed timestamps."""
 from datetime import date
 import json
 
@@ -41,9 +41,9 @@ class L1SourceClock:
                 or type(identity[1]) is not int or identity[1] <= 0):
             raise ValueError('explicit L1 source identity required')
         symbols = tuple(symbols)
-        if (not 0 < len(symbols) <= 4096 or len(set(symbols)) != len(symbols)
-                or any(not isinstance(s, str) or not s or len(s) > 32 for s in symbols)):
-            raise ValueError('bounded explicit L1 symbol set required')
+        if (not symbols or any(not isinstance(s, str) or not s or len(s) > 32 for s in symbols)
+                or len(set(symbols)) != len(symbols)):
+            raise ValueError('explicit L1 symbol set required')
         if day is not None and date.fromisoformat(day).isoformat() != day:
             raise ValueError('invalid source day')
         self.source_identity, self.symbols, self.day = identity, symbols, day

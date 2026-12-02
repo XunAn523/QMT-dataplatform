@@ -1,0 +1,155 @@
+{
+  "candidate_hash": "7d1bf55e276a80b64371bb7b41139fbfaf1bb8844a6786a1cf4c7159c04002af",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "native.txt",
+          "sha256": "35eadfb86ba38f6e0b1484dcfddfcc35b8b1e6e7cb36032c9b13fa2e4eaee6ff"
+        },
+        {
+          "path": "native.xml",
+          "sha256": "f9f04e8ffc09ca132fe2dc3b56f3485502e6caafb68a3c4c0695a87123f75c70"
+        }
+      ],
+      "executed": 4,
+      "id": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "service_equivalence.txt",
+          "sha256": "ff1f74181e6885cb874eb94b2d774714883ebc7cefd56fc0e9b165eab1dca4b8"
+        },
+        {
+          "path": "service_equivalence.xml",
+          "sha256": "ffbcf6a6cef3f69ee39013f1ea8a469be05e4cdafdef2c13575173c95fb97429"
+        }
+      ],
+      "executed": 23,
+      "id": "service_equivalence",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "configuration.txt",
+          "sha256": "ea4d7a822f27e6e8be684d4aeeafcf38f15ce89032b94e0a2b65a36fb0a1aba5"
+        },
+        {
+          "path": "configuration.xml",
+          "sha256": "ce755135ea779be935fcc4f5ece48bcceff4e16844c880b35595a50ed2b169a4"
+        }
+      ],
+      "executed": 9,
+      "id": "configuration",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p2.txt",
+          "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+        },
+        {
+          "path": "p2/differential.json",
+          "sha256": "ea784789b120966e52b3b4890b010bd37f4a2d3a40bb505399bdac8f9c73f5ca"
+        }
+      ],
+      "executed": 209,
+      "id": "p2",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p3.txt",
+          "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+        },
+        {
+          "path": "p3/differential.json",
+          "sha256": "028f3fb6dcf4fb6caff5bb921f9d59468621aa4207e88b6ebef90d823c977cca"
+        }
+      ],
+      "executed": 40,
+      "id": "p3",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "cluster_local.txt",
+          "sha256": "bdf5cd93fbf2a265fd5acaa75ff82caf4e2118903629012f7cbfcb0f4f732712"
+        }
+      ],
+      "executed": 1,
+      "id": "cluster_local_regression",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "integrated.txt",
+          "sha256": "d354bfac505e1774d934aa39cd2cf3a5ed994ab6077cc8ed3ab7a8721517e71b"
+        },
+        {
+          "path": "integrated.xml",
+          "sha256": "1f47e0f2d1bff2e103ef1305ea4c4ae858785b3b32caf36957add5b27deab3bd"
+        },
+        {
+          "path": "inproc_spsc-integration.json",
+          "sha256": "41e5676f9d4743f827e390d2a28d1de5935d4c5deda9cacabfb42b71edc771be"
+        },
+        {
+          "path": "inproc_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        },
+        {
+          "path": "win_shm_spsc-integration.json",
+          "sha256": "756e60be2fe2931d824b3cbeb7d33c4265bd4fbf27d5f1fbc112e183afe52add"
+        },
+        {
+          "path": "win_shm_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        }
+      ],
+      "executed": 2,
+      "id": "integrated",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "archive_regression.txt",
+          "sha256": "05c6501f6fd70492013f93451cfa0ff190ab4d5603bb988f32d9a9bd2baefe50"
+        },
+        {
+          "path": "archive_regression.xml",
+          "sha256": "b8fa1cd7a61a924c2a5cfbe8c19caeef4e19b4b09ee2fa9fc9b496b19ac57549"
+        }
+      ],
+      "executed": 20,
+      "id": "archive_regression",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "standalone_regression.txt",
+          "sha256": "8d268a9ac6d7c1c612b1117a2f713a96e9f5f5b9765e11ff5b0c98bdcba3e2ef"
+        },
+        {
+          "path": "standalone_regression.xml",
+          "sha256": "11086e77850b999138b2a38846d9ad781ffc0f0836834251eb64d13ed64a644b"
+        }
+      ],
+      "executed": 4,
+      "id": "standalone_regression",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "63bb0f841460a5a9a705b331a73a4c8fb5a9daa90f3f232daf6080a97d85b4b1",
+  "plan_hash": "4c682be561bda999b41271647edee89f06db9a816313dc8e05ef88061adbfe0f",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

@@ -6,6 +6,7 @@ The marker, database and lock authority must be in dedicated private paths.
 No ClickHouse write or day-end deletion is performed by this module.
 """
 from contextlib import contextmanager
+from itertools import islice
 from dataclasses import dataclass
 from hashlib import sha256
 import json
@@ -58,7 +59,7 @@ class L1MinuteWal:
                 or not re.fullmatch(r'l1-minute-wal-[A-Za-z0-9_-]{1,64}', root.name)
                 or not isinstance(session_id, str) or not session_id or len(session_id) > 128
                 or type(generation) is not int or not 0 < generation < 2**63
-                or not isinstance(symbols, tuple) or not 1 <= len(symbols) <= 10_000
+                or not isinstance(symbols, tuple) or not symbols
                 or any(not isinstance(s, str) or not re.fullmatch(r'[0-9]{6}\.(SH|SZ|BJ)', s) for s in symbols)
                 or len(set(symbols)) != len(symbols)
                 or not callable(getattr(fence, 'hold', None))
@@ -514,6 +515,14 @@ class L1MinuteWal:
     def save_auction_checkpoint(self, builder) -> None:
         with self._transaction():
             self._save_auction_unlocked(builder)
+
+    def save_initial_auction_checkpoints(self, builders) -> None:
+        """Persist the configured universe in bounded, durable startup batches."""
+        builders = iter(builders)
+        while batch := tuple(islice(builders, 128)):
+            with self._transaction():
+                for builder in batch:
+                    self._save_auction_unlocked(builder)
 
     def _save_auction_unlocked(self, builder) -> None:
         from realtime.intraday_quote_bars.opening_auction import OpeningAuction

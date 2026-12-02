@@ -62,11 +62,13 @@ def ld0(output):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", choices=["LD0", "LD1", "LD2"], required=True)
+    parser.add_argument("--stage", choices=["LD0", "LD1", "LD2", "LD3"], required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.stage=="LD0":return ld0(args.output.resolve())
-    if args.stage == "LD2":
+    if args.stage == "LD3":
+        from verification.native.local_delivery.ld3 import accept
+    elif args.stage == "LD2":
         from verification.native.local_delivery.ld2 import accept
     else:
         from verification.native.local_delivery.ld1 import accept
