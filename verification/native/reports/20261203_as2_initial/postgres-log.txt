@@ -1,0 +1,100 @@
+FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts,
+	    FOREIGN KEY(deployment,op_id) REFERENCES qmt_storage.operations DEFERRABLE INITIALLY DEFERRED
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.outbox (
+	    deployment text NOT NULL, namespace text NOT NULL, key text NOT NULL,
+	    revision bigint NOT NULL CHECK(revision>=0), receipt_id text NOT NULL,
+	    payload_sha256 bytea NOT NULL CHECK(octet_length(payload_sha256)=32),
+	    metadata jsonb NOT NULL, PRIMARY KEY(deployment,namespace,key),
+	    FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.generations (
+	    deployment text NOT NULL REFERENCES qmt_storage.deployments,
+	    name text NOT NULL, active boolean NOT NULL,
+	    PRIMARY KEY(deployment,name)
+	);
+	CREATE UNIQUE INDEX IF NOT EXISTS qmt_storage_active_generation
+	    ON qmt_storage.generations(deployment) WHERE active;
+	CREATE TABLE IF NOT EXISTS qmt_storage.manifest (
+	    deployment text NOT NULL, batch_id text NOT NULL, receipt_id text NOT NULL,
+	    run text NOT NULL, shard text NOT NULL, first_seq bigint NOT NULL, last_seq bigint NOT NULL,
+	    row_count integer NOT NULL CHECK(row_count>0), rows_sha256 bytea NOT NULL CHECK(octet_length(rows_sha256)=32),
+	    object_reference jsonb, retired boolean NOT NULL DEFAULT false,
+	    PRIMARY KEY(deployment,batch_id), UNIQUE(deployment,run,shard,first_seq),
+	    FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts,
+	    CHECK(first_seq>0 AND last_seq>=first_seq)
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.publication_clock (
+	    deployment text PRIMARY KEY REFERENCES qmt_storage.deployments,
+	    value bigint NOT NULL CHECK(value>=0)
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.imports (
+	    deployment text NOT NULL, generation text NOT NULL, batch_id text NOT NULL,
+	    status text NOT NULL CHECK(status IN ('PENDING','INGESTING','VERIFIED','QUERYABLE','QUARANTINED')),
+	    publication bigint, replica_proof jsonb, error text,
+	    PRIMARY KEY(deployment,generation,batch_id), UNIQUE(deployment,publication),
+	    FOREIGN KEY(deployment,generation) REFERENCES qmt_storage.generations,
+	    FOREIGN KEY(deployment,batch_id) REFERENCES qmt_storage.manifest
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.snapshots (
+	    deployment text NOT NULL, token text NOT NULL, generation text NOT NULL,
+	    publication bigint NOT NULL CHECK(publication>=0), filters jsonb NOT NULL,
+	    coverage jsonb NOT NULL, expires_ns bigint NOT NULL,
+	    PRIMARY KEY(deployment,token),
+	    FOREIGN KEY(deployment,generation) REFERENCES qmt_storage.generations
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.tasks (
+	    deployment text NOT NULL REFERENCES qmt_storage.deployments, kind text NOT NULL, key text NOT NULL,
+	    version bigint NOT NULL CHECK(version>=0), payload jsonb NOT NULL,
+	    status text NOT NULL CHECK(status IN ('PLANNED','APPLIED','CONFIRMED','FAILED')),
+	    payload_sha256 bytea NOT NULL CHECK(octet_length(payload_sha256)=32),
+	    PRIMARY KEY(deployment,kind,key)
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.streams (
+	    deployment text NOT NULL REFERENCES qmt_storage.deployments,
+	    run text NOT NULL, shard text NOT NULL, metadata jsonb NOT NULL,
+	    durable bigint NOT NULL DEFAULT 0 CHECK(durable>=0), sealed boolean NOT NULL DEFAULT false,
+	    PRIMARY KEY(deployment,run,shard)
+	);
+	CREATE TABLE IF NOT EXISTS qmt_storage.snapshot_batches (
+	    deployment text NOT NULL, token text NOT NULL, batch_id text NOT NULL,
+	    PRIMARY KEY(deployment,token,batch_id),
+	    FOREIGN KEY(deployment,token) REFERENCES qmt_storage.snapshots ON DELETE CASCADE,
+	    FOREIGN KEY(deployment,batch_id) REFERENCES qmt_storage.manifest
+	);
+	ALTER TABLE qmt_storage.receipts ADD COLUMN IF NOT EXISTS payload_bytes bigint NOT NULL DEFAULT 0
+	    CHECK(payload_bytes>=0);
+	ALTER TABLE qmt_storage.manifest ADD COLUMN IF NOT EXISTS gaps jsonb NOT NULL DEFAULT '[]';
+	ALTER TABLE qmt_storage.manifest ADD COLUMN IF NOT EXISTS created_ns bigint NOT NULL DEFAULT 0;
+	CREATE TABLE IF NOT EXISTS qmt_storage.object_gc (
+	    deployment text NOT NULL, batch_id text NOT NULL, reference jsonb NOT NULL,
+	    status text NOT NULL CHECK(status IN ('PLANNED','CONFIRMED')),
+	    PRIMARY KEY(deployment,batch_id),
+	    FOREIGN KEY(deployment,batch_id) REFERENCES qmt_storage.manifest
+	);
+	
+2026-12-03 04:12:28.014 UTC [741] ERROR:  canceling statement due to statement timeout
+2026-12-03 04:12:28.014 UTC [741] CONTEXT:  while locking tuple (0,4) in relation "deployments"
+2026-12-03 04:12:28.014 UTC [741] STATEMENT:  SELECT epoch,profile_sha256 FROM qmt_storage.deployments WHERE deployment=$1 FOR UPDATE
+2026-12-03 04:12:30.619 UTC [667] LOG:  checkpoint starting: time
+2026-12-03 04:12:51.180 UTC [1] LOG:  received fast shutdown request
+2026-12-03 04:12:51.189 UTC [1] LOG:  aborting any active transactions
+2026-12-03 04:12:51.191 UTC [1] LOG:  background worker "logical replication launcher" (PID 676) exited with exit code 1
+2026-12-03 04:12:50.505 UTC [667] LOG:  checkpoint complete: wrote 217 buffers (10.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.905 s, sync=0.000 s, total=19.887 s; sync files=185, longest=0.015 s, average=0.002 s; distance=974 kB, estimate=974 kB; lsn=0/1A958B8, redo lsn=0/1A19828
+2026-12-03 04:12:50.505 UTC [667] LOG:  shutting down
+2026-12-03 04:12:50.516 UTC [667] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 04:12:50.672 UTC [667] LOG:  checkpoint complete: wrote 52 buffers (2.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.020 s, sync=0.071 s, total=0.167 s; sync files=21, longest=0.015 s, average=0.004 s; distance=496 kB, estimate=926 kB; lsn=0/1A95930, redo lsn=0/1A95930
+2026-12-03 04:12:50.678 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-03 04:12:52.244 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03 04:12:52.244 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-03 04:12:52.244 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-03 04:12:52.274 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 04:12:52.308 UTC [29] LOG:  database system was shut down at 2026-12-03 04:12:50 UTC
+2026-12-03 04:12:52.326 UTC [1] LOG:  database system is ready to accept connections
+2026-12-03 04:13:22.376 UTC [27] LOG:  checkpoint starting: time
+2026-12-03 04:13:22.478 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.038 s, sync=0.008 s, total=0.103 s; sync files=2, longest=0.004 s, average=0.004 s; distance=0 kB, estimate=0 kB; lsn=0/1A95A18, redo lsn=0/1A959E0
+2026-12-03 04:13:52.523 UTC [27] LOG:  checkpoint starting: time
+2026-12-03 04:13:58.583 UTC [27] LOG:  checkpoint complete: wrote 6 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.858 s, sync=0.582 s, total=6.060 s; sync files=5, longest=0.474 s, average=0.117 s; distance=13 kB, estimate=13 kB; lsn=0/1A98E98, redo lsn=0/1A98E60

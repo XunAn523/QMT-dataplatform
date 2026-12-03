@@ -1,0 +1,10 @@
+{
+  "pyproject.toml": "cb94764ec122842efa01c101649d1c22fe9ecdfa2d5153fa1df398ae697b06d8",
+  "realtime/async_storage/__init__.py": "17dd79247ccf6d387d11bf7d124705f9efef32b4b422e97b0c3c29b27c52934f",
+  "realtime/async_storage/catalog.py": "17e19d666a05c3405230c07bc88959a803e23645b35200b5f93b2432929f9cd2",
+  "realtime/async_storage/fence.py": "be73d2e9ace5069667f10893f313b289fdbb0b73092dc424489bb57c075d4e82",
+  "realtime/async_storage/metadata.py": "fe33b7bd79e455ae44ffcb20ac0c4e82eb099507830a652867ae52be48095498",
+  "realtime/async_storage/schema.sql": "5c6ace7f35a540ca40bcab6b03ee587c2674a2c855fea7b3dcc6ee68989f9407",
+  "verification/native/async_storage/as2.py": "b0acb949b35102ad6cdcd68e3cf31c709113bda19fe04addd8bf7319686ba031",
+  "verification/native/async_storage/test_metadata.py": "6abc787ded00d8934ba95b853e94073e59da555f698678de032a1da1ea8d37ce"
+}

@@ -1,0 +1,7 @@
+{
+  "error": "RuntimeError: failed tests.txt (retained log)",
+  "scope": "current_host_metadata_service",
+  "source": "mock",
+  "stage": "AS2",
+  "status": "FAIL"
+}

@@ -1,0 +1,10 @@
+{
+  "container": "qmt-as2-72793a819615",
+  "container_id": "e6eaaac4d4fe80eccd6702f9653212d43978d21345653d128c226fc277ab2aa6",
+  "fsync": "on",
+  "image": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+  "memory_limit_bytes": 402653184,
+  "real_database": true,
+  "synchronous_commit": "on",
+  "version": "postgres (PostgreSQL) 16.15"
+}

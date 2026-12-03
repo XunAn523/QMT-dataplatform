@@ -16,6 +16,7 @@ docs/architecture/diagrams/20261202/*.mmd -text
 realtime/fit_archive/** -text
 realtime/standalone/** -text
 realtime/cluster/** -text
+realtime/async_storage/** -text
 realtime/split_runtime/gateway.py -text
 realtime/split_runtime/l1.py -text
 realtime/split_runtime/l1_source_clock.py -text

@@ -1,0 +1,11 @@
+{
+  "AS2.result.json": "d2e598dfe1f8b9009f56949dfec56ffcbb5809ade54dc95f75e5deedc9ff7908",
+  "environment-end.json": "c9237a5600fe0e077b106327313ca76c2eaa66b611a7a0eff5e0cb90f50db6c1",
+  "environment-start.json": "908c5b43300aa9675869a1ebaee71fc8403143bb4ca4d5709f6aa8b1853117ee",
+  "postgres-log.txt": "38fc6a5195eb07333f5c8e18eedf4dcce494d55377a55ab2f37da60981a0bea7",
+  "postgres.json": "bdde533f24518f3bda3896c0b874b6c923e3d9899ee3ba00f856857d60f34d8d",
+  "resources.json": "643213b83ca8d383ac0044e1ad694fe41a165d321aefb58a62144b612d3dbf16",
+  "sources.json": "e92c021d33caea2a59ced54bf786cdc8f3b65a269283f30627799292250a8986",
+  "tests.txt": "aba04facff2ad533e5cb4d889824e27c750977effef6f1c1748f0971c010ad02",
+  "tests.xml": "9bbcdcfe46b803083a6a2799b232b67d381ab42826604cc6f340980f8fe7f745"
+}

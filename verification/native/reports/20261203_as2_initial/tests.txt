@@ -1,0 +1,677 @@
+FFFFFFFFF.....F..F.FFF                                                   [100%]
+================================== FAILURES ===================================
+_____________ test_racing_publication_and_used_key_content_change _____________
+verification\native\async_storage\test_metadata.py:98: in test_racing_publication_and_used_key_content_change
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:88: in run
+    async with service() as (s,p):
+               ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    pool = await asyncpg.create_pool(dsn, min_size=1, max_size=policy.pool_size, init=init,
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1278: in _connect
+    conn = await _connect_addr(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1092: in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1162: in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1004: in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+E   ConnectionError: unexpected connection_lost() call
+____________________ test_reservation_batch_boundaries[1] _____________________
+verification\native\async_storage\test_metadata.py:113: in test_reservation_batch_boundaries
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:104: in run
+    async with service() as (s,p):
+               ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    pool = await asyncpg.create_pool(dsn, min_size=1, max_size=policy.pool_size, init=init,
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1173: in __connect_addr
+    await connected
+E   asyncpg.exceptions.CannotConnectNowError: the database system is starting up
+____________________ test_reservation_batch_boundaries[2] _____________________
+verification\native\async_storage\test_metadata.py:113: in test_reservation_batch_boundaries
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:104: in run
+    async with service() as (s,p):
+               ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    pool = await asyncpg.create_pool(dsn, min_size=1, max_size=policy.pool_size, init=init,
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1173: in __connect_addr
+    await connected
+E   asyncpg.exceptions.CannotConnectNowError: the database system is starting up
+____________________ test_reservation_batch_boundaries[3] _____________________
+verification\native\async_storage\test_metadata.py:113: in test_reservation_batch_boundaries
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:104: in run
+    async with service() as (s,p):
+               ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    pool = await asyncpg.create_pool(dsn, min_size=1, max_size=policy.pool_size, init=init,
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1173: in __connect_addr
+    await connected
+E   asyncpg.exceptions.CannotConnectNowError: the database system is starting up
+____________________ test_reservation_batch_boundaries[4] _____________________
+verification\native\async_storage\test_metadata.py:113: in test_reservation_batch_boundaries
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:104: in run
+    async with service() as (s,p):
+               ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    pool = await asyncpg.create_pool(dsn, min_size=1, max_size=policy.pool_size, init=init,
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1173: in __connect_addr
+    await connected
+E   asyncpg.exceptions.CannotConnectNowError: the database system is starting up
+____________________ test_reservation_batch_boundaries[5] _____________________
+realtime\async_storage\metadata.py:246: in _transaction
+    yield db
+realtime\async_storage\metadata.py:190: in open
+    await db.execute(schema)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:220: in _transaction
+    async with asyncio.timeout(self.policy.timeout_seconds):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_metadata.py:113: in test_reservation_batch_boundaries
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:104: in run
+    async with service() as (s,p):
+               ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:188: in open
+    async with self._transaction(startup=True) as db:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:231: in __aexit__
+    await self.gen.athrow(value)
+realtime\async_storage\metadata.py:265: in _transaction
+    raise Unavailable('PostgreSQL transaction not confirmed') from exc
+E   realtime.async_storage.metadata.Unavailable: PostgreSQL transaction not confirmed
+____________ test_state_barrier_rollback_exact_bytes_and_revisions ____________
+realtime\async_storage\metadata.py:246: in _transaction
+    yield db
+realtime\async_storage\metadata.py:190: in open
+    await db.execute(schema)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:220: in _transaction
+    async with asyncio.timeout(self.policy.timeout_seconds):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_metadata.py:128: in test_state_barrier_rollback_exact_bytes_and_revisions
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:118: in run
+    async with service() as (s,p):
+               ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:188: in open
+    async with self._transaction(startup=True) as db:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:231: in __aexit__
+    await self.gen.athrow(value)
+realtime\async_storage\metadata.py:265: in _transaction
+    raise Unavailable('PostgreSQL transaction not confirmed') from exc
+E   realtime.async_storage.metadata.Unavailable: PostgreSQL transaction not confirmed
+________________ test_commit_response_lost_suppresses_publish _________________
+realtime\async_storage\metadata.py:246: in _transaction
+    yield db
+realtime\async_storage\metadata.py:190: in open
+    await db.execute(schema)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:220: in _transaction
+    async with asyncio.timeout(self.policy.timeout_seconds):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_metadata.py:145: in test_commit_response_lost_suppresses_publish
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:136: in run
+    async with service(fault=fault) as (s,p):
+               ^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:188: in open
+    async with self._transaction(startup=True) as db:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:231: in __aexit__
+    await self.gen.athrow(value)
+realtime\async_storage\metadata.py:265: in _transaction
+    raise Unavailable('PostgreSQL transaction not confirmed') from exc
+E   realtime.async_storage.metadata.Unavailable: PostgreSQL transaction not confirmed
+__________________ test_disconnect_before_commit_rolls_back ___________________
+realtime\async_storage\metadata.py:246: in _transaction
+    yield db
+realtime\async_storage\metadata.py:190: in open
+    await db.execute(schema)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:220: in _transaction
+    async with asyncio.timeout(self.policy.timeout_seconds):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_metadata.py:165: in test_disconnect_before_commit_rolls_back
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:158: in run
+    async with service(fault=fault) as (s,p):
+               ^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:188: in open
+    async with self._transaction(startup=True) as db:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:231: in __aexit__
+    await self.gen.athrow(value)
+realtime\async_storage\metadata.py:265: in _transaction
+    raise Unavailable('PostgreSQL transaction not confirmed') from exc
+E   realtime.async_storage.metadata.Unavailable: PostgreSQL transaction not confirmed
+_______________ test_manifest_prefix_seal_and_content_conflict ________________
+realtime\async_storage\metadata.py:248: in _transaction
+    await tx.commit()
+.venv\Lib\site-packages\asyncpg\transaction.py:219: in commit
+    await self.__commit()
+.venv\Lib\site-packages\asyncpg\transaction.py:187: in __commit
+    await self._connection.execute(query)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:220: in _transaction
+    async with asyncio.timeout(self.policy.timeout_seconds):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_metadata.py:272: in test_manifest_prefix_seal_and_content_conflict
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:261: in run
+    await archived(s,p,2)
+verification\native\async_storage\test_metadata.py:82: in archived
+    await store.archive_object('object'+str(n),bid,{'path':bid+'.parquet','sha256':HASH,'group':0})
+realtime\async_storage\catalog.py:88: in archive_object
+    batch = await self.batch(batch_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\catalog.py:77: in batch
+    async with self._transaction() as db:
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:217: in __aexit__
+    await anext(self.gen)
+realtime\async_storage\metadata.py:262: in _transaction
+    raise CommitUnknown('COMMIT result unknown; reconcile original operation') from exc
+E   realtime.async_storage.metadata.CommitUnknown: COMMIT result unknown; reconcile original operation
+________________ test_snapshot_gc_race_and_recovery_reference _________________
+verification\native\async_storage\test_metadata.py:341: in test_snapshot_gc_race_and_recovery_reference
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:334: in run
+    retired = await s.retire('retire','batch1',trading_day_before='2026-12-04',created_before_ns=cut)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\catalog.py:327: in retire
+    return await self._operation(op_id, 'retire', dict(batch=batch_id,day=trading_day_before,created_before_ns=created_before_ns), apply)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:297: in _operation
+    value = await apply(db)
+            ^^^^^^^^^^^^^^^
+realtime\async_storage\catalog.py:312: in apply
+    raise Conflict('retention requires sealed, archived, sufficiently old batch')
+E   realtime.async_storage.metadata.Conflict: retention requires sealed, archived, sufficiently old batch
+____________ test_pg_restart_recovers_decisions_tasks_and_snapshot ____________
+verification\native\async_storage\test_metadata.py:387: in test_pg_restart_recovers_decisions_tasks_and_snapshot
+    await s.generation('early_switch','g2',activate=True,expected_active='g1')
+    ^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:382: in run
+    await archived(s,p,1)
+           ^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    await db.set_type_codec(kind, schema='pg_catalog', encoder=lambda v: canonical(v).decode(),
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1278: in _connect
+    conn = await _connect_addr(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1092: in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1162: in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:996: in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1127: in create_connection
+    raise exceptions[0]
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1102: in create_connection
+    sock = await self._connect_sock(
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1005: in _connect_sock
+    await self.sock_connect(sock, address)
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py:729: in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py:803: in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py:599: in finish_connect
+    ov.getresult()
+E   ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。
+_____________________ test_epoch_change_rejects_late_ack ______________________
+verification\native\async_storage\test_metadata.py:403: in test_epoch_change_rejects_late_ack
+    await s.task('task','exception','e',1,'PLANNED',{'value':'0.001'})
+    ^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:392: in run
+    with pytest.raises(Conflict):
+           ^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    await db.set_type_codec(kind, schema='pg_catalog', encoder=lambda v: canonical(v).decode(),
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1278: in _connect
+    conn = await _connect_addr(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1092: in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1162: in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:996: in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1127: in create_connection
+    raise exceptions[0]
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1102: in create_connection
+    sock = await self._connect_sock(
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1005: in _connect_sock
+    await self.sock_connect(sock, address)
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py:729: in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py:803: in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py:599: in finish_connect
+    ov.getresult()
+E   ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。
+_________ test_cluster_requires_replication_policy_and_backend_fence __________
+verification\native\async_storage\test_metadata.py:433: in test_cluster_requires_replication_policy_and_backend_fence
+    with pytest.raises(Conflict):
+    ^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:419: in run
+    assert len((await s.snapshot_page('snap'))['batches']) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:62: in service
+    store = await Metadata.open(DSN,dep,1,PROFILE,receipts=proofs,objects=proofs,projection=proofs,**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:181: in open
+    await db.set_type_codec(kind, schema='pg_catalog', encoder=lambda v: canonical(v).decode(),
+.venv\Lib\site-packages\asyncpg\pool.py:496: in _async__init__
+    await self._initialize()
+.venv\Lib\site-packages\asyncpg\pool.py:530: in _initialize
+    await first_ch.connect()
+.venv\Lib\site-packages\asyncpg\pool.py:172: in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\pool.py:655: in _get_new_connection
+    con = await self._connect(
+.venv\Lib\site-packages\asyncpg\connection.py:2498: in connect
+    return await connect_utils._connect(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1307: in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1278: in _connect
+    conn = await _connect_addr(
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1092: in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:1162: in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\asyncpg\connect_utils.py:996: in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1127: in create_connection
+    raise exceptions[0]
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1102: in create_connection
+    sock = await self._connect_sock(
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:1005: in _connect_sock
+    await self.sock_connect(sock, address)
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py:729: in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py:803: in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py:599: in finish_connect
+    ov.getresult()
+E   ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_metadata.py::test_racing_publication_and_used_key_content_change
+FAILED verification/native/async_storage/test_metadata.py::test_reservation_batch_boundaries[1]
+FAILED verification/native/async_storage/test_metadata.py::test_reservation_batch_boundaries[2]
+FAILED verification/native/async_storage/test_metadata.py::test_reservation_batch_boundaries[3]
+FAILED verification/native/async_storage/test_metadata.py::test_reservation_batch_boundaries[4]
+FAILED verification/native/async_storage/test_metadata.py::test_reservation_batch_boundaries[5]
+FAILED verification/native/async_storage/test_metadata.py::test_state_barrier_rollback_exact_bytes_and_revisions
+FAILED verification/native/async_storage/test_metadata.py::test_commit_response_lost_suppresses_publish
+FAILED verification/native/async_storage/test_metadata.py::test_disconnect_before_commit_rolls_back
+FAILED verification/native/async_storage/test_metadata.py::test_manifest_prefix_seal_and_content_conflict
+FAILED verification/native/async_storage/test_metadata.py::test_snapshot_gc_race_and_recovery_reference
+FAILED verification/native/async_storage/test_metadata.py::test_pg_restart_recovers_decisions_tasks_and_snapshot
+FAILED verification/native/async_storage/test_metadata.py::test_epoch_change_rejects_late_ack
+FAILED verification/native/async_storage/test_metadata.py::test_cluster_requires_replication_policy_and_backend_fence
+14 failed, 8 passed in 174.34s (0:02:54)

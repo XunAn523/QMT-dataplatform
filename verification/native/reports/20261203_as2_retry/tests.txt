@@ -1,0 +1,67 @@
+............F.....F....                                                  [100%]
+================================== FAILURES ===================================
+____________ test_nonblocking_locks_timeout_and_bounded_admission _____________
+realtime\async_storage\metadata.py:255: in _transaction
+    await tx.commit()
+.venv\Lib\site-packages\asyncpg\transaction.py:219: in commit
+    await self.__commit()
+.venv\Lib\site-packages\asyncpg\transaction.py:187: in __commit
+    await self._connection.execute(query)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:227: in _transaction
+    async with asyncio.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_metadata.py:239: in test_nonblocking_locks_timeout_and_bounded_admission
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:238: in run
+    assert not await s.state_page('l1')
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:429: in state_page
+    async with self._transaction() as db:
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:217: in __aexit__
+    await anext(self.gen)
+realtime\async_storage\metadata.py:271: in _transaction
+    raise CommitUnknown('COMMIT result unknown; reconcile original operation') from exc
+E   realtime.async_storage.metadata.CommitUnknown: COMMIT result unknown; reconcile original operation
+______________ test_real_commit_wait_timeout_has_unknown_result _______________
+verification\native\async_storage\test_metadata.py:376: in test_real_commit_wait_timeout_has_unknown_result
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_metadata.py:363: in run
+    with pytest.raises(CommitUnknown):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CommitUnknown
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_metadata.py::test_nonblocking_locks_timeout_and_bounded_admission
+FAILED verification/native/async_storage/test_metadata.py::test_real_commit_wait_timeout_has_unknown_result
+2 failed, 21 passed in 61.83s (0:01:01)

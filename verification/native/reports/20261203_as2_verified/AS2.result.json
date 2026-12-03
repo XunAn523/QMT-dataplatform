@@ -1,0 +1,12 @@
+{
+  "independent_replication": "UNVERIFIED",
+  "payload_proof_adapter": "controlled_ledger_AS3_native_integration_pending",
+  "physical_power_loss": "UNVERIFIED",
+  "real_sdk": "UNVERIFIED",
+  "runtime_cutover": "NOT_RUN",
+  "scope": "current_host_metadata_service",
+  "source": "mock",
+  "stage": "AS2",
+  "status": "PASS",
+  "tests": 23
+}

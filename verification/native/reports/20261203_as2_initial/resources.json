@@ -1,0 +1,1012 @@
+{
+  "peak_data_bytes": 49414144,
+  "samples": [
+    {
+      "data_bytes": 47992832,
+      "stats": {
+        "BlockIO": "23MB / 52.3MB",
+        "CPUPerc": "3.39%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "6.50%",
+        "MemUsage": "24.94MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "3"
+      },
+      "utc": "2026-12-03T04:11:57Z"
+    },
+    {
+      "data_bytes": 47992832,
+      "stats": {
+        "BlockIO": "23MB / 52.6MB",
+        "CPUPerc": "0.05%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "5.73%",
+        "MemUsage": "22MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "1"
+      },
+      "utc": "2026-12-03T04:12:00Z"
+    },
+    {
+      "data_bytes": 47915008,
+      "stats": {
+        "BlockIO": "23MB / 52.6MB",
+        "CPUPerc": "2.89%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "7.89%",
+        "MemUsage": "30.3MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "4.07kB / 2.73kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:02Z"
+    },
+    {
+      "data_bytes": 47964160,
+      "stats": {
+        "BlockIO": "23MB / 52.8MB",
+        "CPUPerc": "0.25%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.34%",
+        "MemUsage": "32.02MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "11.8kB / 4.32kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:04Z"
+    },
+    {
+      "data_bytes": 48037888,
+      "stats": {
+        "BlockIO": "23MB / 52.9MB",
+        "CPUPerc": "0.33%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.41%",
+        "MemUsage": "32.28MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "11.8kB / 4.32kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:06Z"
+    },
+    {
+      "data_bytes": 48119808,
+      "stats": {
+        "BlockIO": "23.1MB / 53.1MB",
+        "CPUPerc": "1.29%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.41%",
+        "MemUsage": "32.31MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "21.1kB / 7.49kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:09Z"
+    },
+    {
+      "data_bytes": 48128000,
+      "stats": {
+        "BlockIO": "23.1MB / 53.4MB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.29%",
+        "MemUsage": "31.84MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "21.1kB / 7.49kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:14Z"
+    },
+    {
+      "data_bytes": 48095232,
+      "stats": {
+        "BlockIO": "23.1MB / 53.5MB",
+        "CPUPerc": "0.22%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.34%",
+        "MemUsage": "32.01MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "30.5kB / 10.6kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:16Z"
+    },
+    {
+      "data_bytes": 48152576,
+      "stats": {
+        "BlockIO": "23.1MB / 53.6MB",
+        "CPUPerc": "0.22%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.19%",
+        "MemUsage": "31.47MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "30.5kB / 10.6kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:19Z"
+    },
+    {
+      "data_bytes": 48177152,
+      "stats": {
+        "BlockIO": "23.1MB / 53.7MB",
+        "CPUPerc": "0.28%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.21%",
+        "MemUsage": "31.53MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "39.8kB / 13.6kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:22Z"
+    },
+    {
+      "data_bytes": 48242688,
+      "stats": {
+        "BlockIO": "23.1MB / 53.9MB",
+        "CPUPerc": "0.19%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "7.61%",
+        "MemUsage": "29.22MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "39.8kB / 13.6kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:27Z"
+    },
+    {
+      "data_bytes": 48848896,
+      "stats": {
+        "BlockIO": "23.2MB / 54.8MB",
+        "CPUPerc": "0.37%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "7.96%",
+        "MemUsage": "30.55MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "154kB / 96.6kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:30Z"
+    },
+    {
+      "data_bytes": 48668672,
+      "stats": {
+        "BlockIO": "23.2MB / 54.9MB",
+        "CPUPerc": "0.38%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.49%",
+        "MemUsage": "32.59MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "156kB / 97.9kB",
+        "PIDs": "8"
+      },
+      "utc": "2026-12-03T04:12:33Z"
+    },
+    {
+      "data_bytes": 48676864,
+      "stats": {
+        "BlockIO": "23.2MB / 55MB",
+        "CPUPerc": "0.43%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.51%",
+        "MemUsage": "32.7MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "159kB / 101kB",
+        "PIDs": "8"
+      },
+      "utc": "2026-12-03T04:12:35Z"
+    },
+    {
+      "data_bytes": 48697344,
+      "stats": {
+        "BlockIO": "23.2MB / 55.1MB",
+        "CPUPerc": "0.23%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.53%",
+        "MemUsage": "32.76MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "161kB / 103kB",
+        "PIDs": "8"
+      },
+      "utc": "2026-12-03T04:12:39Z"
+    },
+    {
+      "data_bytes": 48898048,
+      "stats": {
+        "BlockIO": "23.2MB / 55.6MB",
+        "CPUPerc": "0.36%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.03%",
+        "MemUsage": "30.84MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "173kB / 112kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:46Z"
+    },
+    {
+      "data_bytes": 48979968,
+      "stats": {
+        "BlockIO": "23.2MB / 56.9MB",
+        "CPUPerc": "5.90%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.17%",
+        "MemUsage": "31.36MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "248kB / 173kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:48Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "23.2MB / 58.3MB",
+        "CPUPerc": "14.23%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "8.57%",
+        "MemUsage": "32.9MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "376kB / 272kB",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:12:51Z"
+    },
+    {
+      "data_bytes": 48889856,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.85%",
+        "MemUsage": "10.95MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "910B / 84B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:12:54Z"
+    },
+    {
+      "data_bytes": 48889856,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.85%",
+        "MemUsage": "10.95MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:12:57Z"
+    },
+    {
+      "data_bytes": 48889856,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.85%",
+        "MemUsage": "10.96MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:12:59Z"
+    },
+    {
+      "data_bytes": 48889856,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.86%",
+        "MemUsage": "10.96MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:01Z"
+    },
+    {
+      "data_bytes": 48889856,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.85%",
+        "MemUsage": "10.96MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:04Z"
+    },
+    {
+      "data_bytes": 48889856,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.04%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.86%",
+        "MemUsage": "10.97MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:07Z"
+    },
+    {
+      "data_bytes": 48889856,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.78%",
+        "MemUsage": "10.68MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:10Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.97%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.94%",
+        "MemUsage": "11.27MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:12Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.94%",
+        "MemUsage": "11.28MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:15Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.94%",
+        "MemUsage": "11.28MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:18Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.94%",
+        "MemUsage": "11.28MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:20Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 28.7kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.94%",
+        "MemUsage": "11.29MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:22Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 32.8kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.94%",
+        "MemUsage": "11.3MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:25Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 229kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.95%",
+        "MemUsage": "11.32MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:28Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 229kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.94%",
+        "MemUsage": "11.31MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:30Z"
+    },
+    {
+      "data_bytes": 49086464,
+      "stats": {
+        "BlockIO": "2.64MB / 229kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "2.95%",
+        "MemUsage": "11.31MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:32Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 262kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.36MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:35Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 262kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.37MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:37Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 262kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.37MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:39Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 262kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.37MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:41Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 262kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.37MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:44Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 426kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.37MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:47Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 426kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.37MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:49Z"
+    },
+    {
+      "data_bytes": 49250304,
+      "stats": {
+        "BlockIO": "2.64MB / 426kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.22%",
+        "MemUsage": "12.37MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:51Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.09%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.44%",
+        "MemUsage": "13.2MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:54Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.44%",
+        "MemUsage": "13.2MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:57Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.10%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.44%",
+        "MemUsage": "13.2MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:13:59Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.03%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.44%",
+        "MemUsage": "13.2MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:02Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.44%",
+        "MemUsage": "13.2MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:04Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.44%",
+        "MemUsage": "13.2MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:07Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.44%",
+        "MemUsage": "13.21MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:10Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.48%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.06MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:13Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.06MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:15Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.07MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:18Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 463kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.07MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:20Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.41%",
+        "MemUsage": "13.08MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:22Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.06MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:25Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.07MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:28Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.07MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:30Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.16%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.63%",
+        "MemUsage": "13.95MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "7"
+      },
+      "utc": "2026-12-03T04:14:34Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.04MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:36Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.04MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:39Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.39%",
+        "MemUsage": "13.04MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:41Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.40%",
+        "MemUsage": "13.04MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:43Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.38%",
+        "MemUsage": "12.96MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:46Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.01%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.38%",
+        "MemUsage": "12.97MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:49Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.38%",
+        "MemUsage": "12.96MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:51Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.38%",
+        "MemUsage": "12.96MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:54Z"
+    },
+    {
+      "data_bytes": 49414144,
+      "stats": {
+        "BlockIO": "3.43MB / 627kB",
+        "CPUPerc": "0.02%",
+        "Container": "qmt-as2-5a9296f9a459",
+        "ID": "38044da41ae6",
+        "MemPerc": "3.34%",
+        "MemUsage": "12.84MiB / 384MiB",
+        "Name": "qmt-as2-5a9296f9a459",
+        "NetIO": "1.17kB / 126B",
+        "PIDs": "6"
+      },
+      "utc": "2026-12-03T04:14:56Z"
+    }
+  ],
+  "sampling": "docker stats and database directory sampled; peaks between samples not proven",
+  "task_container_removed": true
+}

@@ -67,3 +67,4 @@ namespaces = true
 "realtime" = ["migrations/postgresql/*.sql"]
 "realtime.fit_archive" = ["*.sql"]
 "realtime.cluster" = ["*.sql"]
+"realtime.async_storage" = ["*.sql"]
