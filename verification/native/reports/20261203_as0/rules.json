@@ -1,0 +1,184 @@
+[
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_safe_lane.py;realtime/tests/runtime/test_l2_input_projection.py",
+    "contract": "source/session/generation、字段版本冲突、重复和序号回退的接受/拒绝及清理结果",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-01"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_source_time_only.py;realtime/tests/runtime/test_l2_source_close.py",
+    "contract": "交易日、盘中/收盘边界只由源时间决定；触发时间与实际应用时间分别保留",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-02"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_quantity_contract.py;realtime/tests/runtime/test_l2_working_increment.py",
+    "contract": "v1/v2 数量及 working 模式不混用；ID 不经 double；精度与数量上限边界一致",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-03"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_price_grid.py;realtime/tests/runtime/test_l2_working_increment.py",
+    "contract": "PROOF_GATED 与 USER_APPROVED_WORKING 的增量资格不同；无批准 tick 时不猜价格网格",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-04"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_book_policy.py;realtime/tests/runtime/test_safe_l2_fitter.py",
+    "contract": "无合法 quote 的等待基线；等于 quote cut 的事件在 working 模式下 quote 优先",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-05"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_book_reference_goldens.py;realtime/tests/runtime/test_safe_l2_fitter.py",
+    "contract": "迟到 quote 先回退前像、校准，再按原规则只重放 cut 之后的增量一次",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-06"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_safe_l2_fitter.py;realtime/tests/runtime/test_l2_book_reference_goldens.py",
+    "contract": "cut 早于历史下界、前像缺失、逻辑 recent_bytes 淘汰及顺序歧义保持原拒绝/降级",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-07"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_safe_l2_fitter.py;realtime/tests/runtime/test_l2_quantity_contract.py",
+    "contract": "订单身份复用、零价、方向错误、未知撤单、容量边界不能被新容器“顺手修正”",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-08"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_safe_l2_fitter.py;realtime/tests/runtime/test_l2_working_increment.py",
+    "contract": "成交部分引用缺失时，仍可能扣减通过全部检查的已知侧；下溢先检查再变更",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-09"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_quantity_contract.py;realtime/tests/runtime/test_safe_l2_fitter.py",
+    "contract": "深圳撤单标志及引用组合、缺口后引用有效性、重复事实处理一致",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-10"
+  },
+  {
+    "baseline_tests": "tests/test_public_book_projection.py;realtime/tests/runtime/test_l2_quality_assessment.py",
+    "contract": "GENERATION_ONLY 与 EVIDENCE 分别比较；COMPLETE 不得错误吞掉 diagnostic_reasons",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-11"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_book_reference_goldens.py;realtime/tests/runtime/test_l2_encoded_output.py",
+    "contract": "输出/无输出、book_sequence、档位顺序、空档、交叉簿、源时间及原因集合一致",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-12"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l2_memory_only.py;realtime/tests/runtime/test_l2_memory_lifecycle.py",
+    "contract": "live-only 重启等待新合法基线；历史展示数据不得激活实时订单簿",
+    "native_stage": "P2",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L2-13"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_qmt_l1_native_units.py;realtime/tests/runtime/test_qmt_l1_precise_units.py",
+    "contract": "v1 native lots/cny 与 v2 pvolume lots/cny 单位合同；v2 缺失/非法 pvolume 不回退 volume",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-01"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l1_precise_pipeline.py;tests/test_l1_zero_volume_contract.py",
+    "contract": "Decimal 精确换算与上下文、舍入、指数/null/序列化一致；不得全改 double 或 int128",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-02"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l1_source_clock.py;realtime/tests/runtime/test_l1_source_sealing.py",
+    "contract": "单个股票无新报价时，其他股票仍可推进合法全局源进度；墙钟不得提前封口",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-03"
+  },
+  {
+    "baseline_tests": "tests/test_l1_snapshot_minute.py;tests/test_l1_two_minute_buffer.py",
+    "contract": "OHLC 使用原源时间规则，累计量检查保留原序号规则；分钟窗与边界点归属一致",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-04"
+  },
+  {
+    "baseline_tests": "tests/test_l1_opening_auction.py;realtime/tests/runtime/test_l1_zero_auction_replay.py",
+    "contract": "09:30 竞价标签及零量证据；竞价进入高周期恰好一次",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-05"
+  },
+  {
+    "baseline_tests": "tests/test_l1_two_minute_buffer.py;realtime/tests/runtime/test_l1_minute_commit.py",
+    "contract": "两分钟缓冲、允许迟到范围、越界隔离和已提交分钟的处理一致",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-06"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l1_carry_forward_contract.py;realtime/tests/runtime/test_l1_no_update_recovery.py",
+    "contract": "carry-forward 价格与相邻序号 no-update 证据不能互换；scope/units/generation 必须覆盖",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-07"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l1_lunch_resume.py;realtime/tests/runtime/test_l1_pm_zero_continuity.py",
+    "contract": "11:30 条件尾部、午休、下午零桥接和重启恢复一致",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-08"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l1_wal_minute_commit.py;realtime/tests/runtime/test_l1_io_failure_evidence.py",
+    "contract": "WAL group 持久确认在决策之前；写失败、缺口和历史读取失败保留原语义",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-09"
+  },
+  {
+    "baseline_tests": "tests/test_l1_one_shot_gate.py;realtime/tests/runtime/test_l1_close_delivery.py",
+    "contract": "一次性决策键先持久预留再发送；发送失败后不能重发已消费键；历史补写不产生新 WS",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-10"
+  },
+  {
+    "baseline_tests": "tests/test_l1_intraday_rollup.py;realtime/tests/runtime/test_l1_committed_history.py",
+    "contract": "5/15/30/60 分钟使用已提交历史与当前分钟，保留 revision/质量/单位且不跨午休拼窗",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-11"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l1_closing_finalization.py;realtime/tests/runtime/test_l1_close_delivery.py",
+    "contract": "15:00 边界与 15:00:03 源进度收尾；先排空 cutoff 前已接纳事实，cutoff 后不改 Bar",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-12"
+  },
+  {
+    "baseline_tests": "realtime/tests/runtime/test_l1_cleanup_recovery.py;realtime/tests/runtime/test_l1_source_recovery.py",
+    "contract": "15:40 清理及重启决策恢复；不能连带删除 L2 拟合历史或重新发布已用键",
+    "native_stage": "P3",
+    "native_status": "NOT_STARTED",
+    "rule_id": "L1-13"
+  }
+]

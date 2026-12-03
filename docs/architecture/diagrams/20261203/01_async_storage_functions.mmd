@@ -1,0 +1,22 @@
+flowchart TB
+  S["Mock / QMT SDK"] --> N["规范化与有界接纳"]
+  N --> L2["C++ L2 拟合分片"]
+  N --> L1["C++ L1 全局顺序状态机"]
+  L2 --> V["进程内 / SHM Book 交付"]
+  V --> C["一个业务消费者"]
+  L1 --> G["持久决策确认后的一次发布"]
+  N --> Q["有界存储请求 / 完成事件"]
+  L2 --> Q
+  L1 --> Q
+  Q --> ST["qmt-storage 存储服务"]
+  ST --> J["分段 Journal / 二进制快照"]
+  ST --> PG["PostgreSQL 决策 / 目录 / 任务"]
+  J --> A["异步归档与导入服务"]
+  A --> P["Parquet 本地文件 / Ceph RGW"]
+  A --> CH["ClickHouse L1 / L2 查询投影"]
+  A --> PG
+  PG --> H["历史查询与快照服务"]
+  CH --> H
+  P --> H
+  K["集群选配 Kafka + etcd"] -.-> N
+  K -.-> ST

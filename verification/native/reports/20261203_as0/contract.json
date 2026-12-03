@@ -1,0 +1,222 @@
+{
+  "admission_is_durable": false,
+  "completion_identity": [
+    "request_identity",
+    "first_seq",
+    "last_seq",
+    "payload_sha256"
+  ],
+  "completion_order_is_business_order": false,
+  "durable_order": [
+    "data_write_complete",
+    "data_flush_complete",
+    "checkpoint_write_complete",
+    "checkpoint_flush_complete",
+    "ack"
+  ],
+  "excluded_qualifications": [
+    "real_sdk",
+    "full_market",
+    "9995wx",
+    "physical_power_loss",
+    "independent_failure_domains",
+    "long_soak"
+  ],
+  "journal": {
+    "byte_order": "little",
+    "checkpoint_bytes": 4096,
+    "checkpoint_digest": "sha256(first_96_bytes_plus_padding_zero)",
+    "checkpoint_fields": [
+      [
+        "magic",
+        8
+      ],
+      [
+        "version",
+        4
+      ],
+      [
+        "reserved_zero",
+        4
+      ],
+      [
+        "generation",
+        8
+      ],
+      [
+        "segment",
+        8
+      ],
+      [
+        "offset",
+        8
+      ],
+      [
+        "sequence",
+        8
+      ],
+      [
+        "epoch",
+        8
+      ],
+      [
+        "stream",
+        8
+      ],
+      [
+        "record_sha256",
+        32
+      ],
+      [
+        "checkpoint_sha256",
+        32
+      ],
+      [
+        "padding_zero",
+        3968
+      ]
+    ],
+    "checkpoint_magic": "QMTCKP01",
+    "checkpoint_slots": 2,
+    "fields": [
+      [
+        "magic",
+        8
+      ],
+      [
+        "version",
+        4
+      ],
+      [
+        "header_bytes",
+        4
+      ],
+      [
+        "sequence",
+        8
+      ],
+      [
+        "epoch",
+        8
+      ],
+      [
+        "stream",
+        8
+      ],
+      [
+        "request_hi",
+        8
+      ],
+      [
+        "request_lo",
+        8
+      ],
+      [
+        "payload_bytes",
+        8
+      ],
+      [
+        "payload_sha256",
+        32
+      ],
+      [
+        "reserved_zero",
+        32
+      ]
+    ],
+    "header_bytes": 128,
+    "magic": "QMTJNL01",
+    "trailer_bytes": 48,
+    "trailer_fields": [
+      [
+        "magic",
+        8
+      ],
+      [
+        "sequence",
+        8
+      ],
+      [
+        "record_sha256",
+        32
+      ]
+    ],
+    "trailer_magic": "QMTEND01",
+    "unknown_tail": "retain_and_reconcile_no_automatic_promotion",
+    "version": 1
+  },
+  "l1_owner": "single_global_prefix",
+  "l2_recovery": "live_only_new_baseline",
+  "limits": {
+    "case_growth_bytes": 268435456,
+    "default_group_window_us": 1000,
+    "free_reserve_bytes": 268435456,
+    "group_windows_us": [
+      500,
+      1000,
+      2000
+    ],
+    "physical_segment_bytes": 33554432,
+    "pool_bytes": 67108864,
+    "queue_bytes": 33554432,
+    "queue_items": 4096,
+    "request_bytes": 16777216,
+    "reserve_control_items": 64,
+    "stage_growth_bytes": 536870912
+  },
+  "linux_backend": "io_uring_write_completion_then_fsync_completion",
+  "mock": {
+    "business_consumers": 1,
+    "measurement_seconds": 10,
+    "repeats": 3,
+    "seed": "deterministic_mixed_v1",
+    "symbols": 100,
+    "timing": "unbound_above_normal",
+    "total_rate": 350,
+    "warmup_seconds": 3
+  },
+  "numeric_encoding": "tagged_decimal_integer_float64_preserved",
+  "outbox_ack": [
+    "key",
+    "revision",
+    "sha256"
+  ],
+  "outcomes": [
+    "durable",
+    "backpressure",
+    "rejected",
+    "unknown",
+    "failed"
+  ],
+  "performance_gate": {
+    "max_input_drain_seconds": 5,
+    "p99_median_ratio_max": 1.2,
+    "runtime_barrier_seconds": 12,
+    "zero_unexplained_loss": true
+  },
+  "production_scope": [
+    "realtime",
+    "native/qmt",
+    "scripts/realtime",
+    "deploy/realtime"
+  ],
+  "publication_authority": "postgresql",
+  "publication_key": [
+    "trading_date",
+    "symbol",
+    "period",
+    "label_ns"
+  ],
+  "publication_max_keys": 5,
+  "reference_commit": "97b2997f0744f01745df5bc1f43a5eb07bfd7f3d",
+  "request_identity": [
+    "deployment",
+    "stream",
+    "epoch",
+    "request_id"
+  ],
+  "reserved_publication_restart": "suppress",
+  "schema": "qmt.async-storage.contract.v1",
+  "unknown_requires_reconciliation": true,
+  "windows_backend": "overlapped_iocp_with_dedicated_flush_worker"
+}

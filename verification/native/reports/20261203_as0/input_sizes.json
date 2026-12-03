@@ -1,0 +1,8 @@
+{
+  "archive_request_max_bytes": 16777216,
+  "bound_source": "native MAX_FRAME and fit_archive MAX_BYTES; not inferred from observed mean",
+  "count": 4550,
+  "max_bytes": 4422,
+  "mean_bytes": 2668.1068131868133,
+  "sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1"
+}

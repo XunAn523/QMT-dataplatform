@@ -1,0 +1,223 @@
+{
+  "schema": "qmt.async-storage.contract.v1",
+  "reference_commit": "97b2997f0744f01745df5bc1f43a5eb07bfd7f3d",
+  "production_scope": [
+    "realtime",
+    "native/qmt",
+    "scripts/realtime",
+    "deploy/realtime"
+  ],
+  "request_identity": [
+    "deployment",
+    "stream",
+    "epoch",
+    "request_id"
+  ],
+  "completion_identity": [
+    "request_identity",
+    "first_seq",
+    "last_seq",
+    "payload_sha256"
+  ],
+  "outcomes": [
+    "durable",
+    "backpressure",
+    "rejected",
+    "unknown",
+    "failed"
+  ],
+  "admission_is_durable": false,
+  "completion_order_is_business_order": false,
+  "unknown_requires_reconciliation": true,
+  "publication_authority": "postgresql",
+  "publication_key": [
+    "trading_date",
+    "symbol",
+    "period",
+    "label_ns"
+  ],
+  "publication_max_keys": 5,
+  "reserved_publication_restart": "suppress",
+  "outbox_ack": [
+    "key",
+    "revision",
+    "sha256"
+  ],
+  "l1_owner": "single_global_prefix",
+  "l2_recovery": "live_only_new_baseline",
+  "numeric_encoding": "tagged_decimal_integer_float64_preserved",
+  "windows_backend": "overlapped_iocp_with_dedicated_flush_worker",
+  "linux_backend": "io_uring_write_completion_then_fsync_completion",
+  "durable_order": [
+    "data_write_complete",
+    "data_flush_complete",
+    "checkpoint_write_complete",
+    "checkpoint_flush_complete",
+    "ack"
+  ],
+  "journal": {
+    "magic": "QMTJNL01",
+    "version": 1,
+    "byte_order": "little",
+    "header_bytes": 128,
+    "fields": [
+      [
+        "magic",
+        8
+      ],
+      [
+        "version",
+        4
+      ],
+      [
+        "header_bytes",
+        4
+      ],
+      [
+        "sequence",
+        8
+      ],
+      [
+        "epoch",
+        8
+      ],
+      [
+        "stream",
+        8
+      ],
+      [
+        "request_hi",
+        8
+      ],
+      [
+        "request_lo",
+        8
+      ],
+      [
+        "payload_bytes",
+        8
+      ],
+      [
+        "payload_sha256",
+        32
+      ],
+      [
+        "reserved_zero",
+        32
+      ]
+    ],
+    "trailer_bytes": 48,
+    "trailer_fields": [
+      [
+        "magic",
+        8
+      ],
+      [
+        "sequence",
+        8
+      ],
+      [
+        "record_sha256",
+        32
+      ]
+    ],
+    "trailer_magic": "QMTEND01",
+    "checkpoint_slots": 2,
+    "checkpoint_bytes": 4096,
+    "checkpoint_magic": "QMTCKP01",
+    "checkpoint_fields": [
+      [
+        "magic",
+        8
+      ],
+      [
+        "version",
+        4
+      ],
+      [
+        "reserved_zero",
+        4
+      ],
+      [
+        "generation",
+        8
+      ],
+      [
+        "segment",
+        8
+      ],
+      [
+        "offset",
+        8
+      ],
+      [
+        "sequence",
+        8
+      ],
+      [
+        "epoch",
+        8
+      ],
+      [
+        "stream",
+        8
+      ],
+      [
+        "record_sha256",
+        32
+      ],
+      [
+        "checkpoint_sha256",
+        32
+      ],
+      [
+        "padding_zero",
+        3968
+      ]
+    ],
+    "checkpoint_digest": "sha256(first_96_bytes_plus_padding_zero)",
+    "unknown_tail": "retain_and_reconcile_no_automatic_promotion"
+  },
+  "limits": {
+    "request_bytes": 16777216,
+    "physical_segment_bytes": 33554432,
+    "queue_bytes": 33554432,
+    "queue_items": 4096,
+    "pool_bytes": 67108864,
+    "reserve_control_items": 64,
+    "case_growth_bytes": 268435456,
+    "stage_growth_bytes": 536870912,
+    "free_reserve_bytes": 268435456,
+    "group_windows_us": [
+      500,
+      1000,
+      2000
+    ],
+    "default_group_window_us": 1000
+  },
+  "mock": {
+    "symbols": 100,
+    "business_consumers": 1,
+    "total_rate": 350,
+    "warmup_seconds": 3,
+    "measurement_seconds": 10,
+    "repeats": 3,
+    "timing": "unbound_above_normal",
+    "seed": "deterministic_mixed_v1"
+  },
+  "performance_gate": {
+    "p99_median_ratio_max": 1.2,
+    "zero_unexplained_loss": true,
+    "max_input_drain_seconds": 5,
+    "runtime_barrier_seconds": 12
+  },
+  "excluded_qualifications": [
+    "real_sdk",
+    "full_market",
+    "9995wx",
+    "physical_power_loss",
+    "independent_failure_domains",
+    "long_soak"
+  ],
+  "metadata_schema": "metadata_v1.sql"
+}

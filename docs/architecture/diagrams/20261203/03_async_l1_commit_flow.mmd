@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant S as 输入顺序流
+  participant L as L1 全局所有者
+  participant J as Journal 服务
+  participant P as PostgreSQL 元数据服务
+  participant G as 发布端口
+  participant H as 历史入库服务
+  S->>L: 固定源序号和业务时间
+  L->>J: 异步追加原始事实
+  Note over L: 返回事件循环，依赖此前缀的动作暂挂
+  J-->>L: LocalDurable 连续前缀
+  L->>L: 按原顺序计算分钟与发布意图
+  L->>J: 异步追加输出载荷和状态快照
+  J-->>L: 载荷持久引用
+  L->>P: 原子登记发布键、版本 outbox 和状态引用
+  P-->>L: 已提交且本次取得发布资格
+  L->>G: 一次发送尝试
+  P-->>H: 可执行的 outbox 任务
+  H->>H: 异步入库并核对精确版本
+  H->>P: 仅确认匹配身份和摘要的任务
+  Note over L,G: 决策已占用但发送失败或崩溃，不自动再次发布

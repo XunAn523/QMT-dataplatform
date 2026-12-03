@@ -1,0 +1,4121 @@
+{
+  "sqlite": [
+    {
+      "disposition": "new native async storage ports; old adapter only isolated oracle/migration",
+      "group": "NATIVE_L1",
+      "lines": [
+        8,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        24,
+        28,
+        32,
+        37,
+        40,
+        43,
+        47,
+        50,
+        60,
+        107,
+        110,
+        111,
+        116,
+        143,
+        150,
+        378,
+        576
+      ],
+      "path": "native/qmt/adapters/qmt/l1_sqlite.hpp",
+      "sha256": "44d29a6dce6c44a20b558764ee34fddc1e4da7ba7f247ca8fa7334b72a7ed72e",
+      "stage": "AS4"
+    },
+    {
+      "disposition": "new native async storage ports; old adapter only isolated oracle/migration",
+      "group": "NATIVE_L1",
+      "lines": [
+        6
+      ],
+      "path": "native/qmt/apps/l1_replay.cpp",
+      "sha256": "3058b1e1f9966a973ca0b4f62411299a216213d815aaa13b711da4d9b6b954ef",
+      "stage": "AS4"
+    },
+    {
+      "disposition": "production build excludes SQLite; cluster engine uses common native asynchronous port",
+      "group": "BUILD_CLUSTER",
+      "lines": [
+        24,
+        25,
+        26,
+        28,
+        39
+      ],
+      "path": "native/qmt/p3.cmake",
+      "sha256": "74a08d8c8fe1bce50dd8b8bcf5f262f316ccde4abd734623a7a627725184beac",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "production build excludes SQLite; cluster engine uses common native asynchronous port",
+      "group": "BUILD_CLUSTER",
+      "lines": [
+        3
+      ],
+      "path": "native/qmt/p3.dependencies.json",
+      "sha256": "aa7c508f8855f9e9fbb6e1b57920ecdd8f365571171bbd27b90bd20641502525",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "production build excludes SQLite; cluster engine uses common native asynchronous port",
+      "group": "BUILD_CLUSTER",
+      "lines": [
+        219
+      ],
+      "path": "realtime/cluster/worker.py",
+      "sha256": "94c79960e2e75973631c5b531ce26e53547315f85a0651286aef0eb41f3d49d5",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "C++ Journal and PostgreSQL manifest/generation/import/snapshot/GC",
+      "group": "L2_ARCHIVE",
+      "lines": [
+        7,
+        132,
+        142,
+        143,
+        157,
+        168
+      ],
+      "path": "realtime/fit_archive/local.py",
+      "sha256": "9529c57c7d79d7f1ae8b9f3678b21cfbbd2a8f8198c2d443c6240080b6cdd717",
+      "stage": "AS3"
+    },
+    {
+      "disposition": "C++ Journal and PostgreSQL manifest/generation/import/snapshot/GC",
+      "group": "L2_ARCHIVE",
+      "lines": [
+        3,
+        106
+      ],
+      "path": "realtime/fit_archive/writer.py",
+      "sha256": "bfc341df2261ae9c00e28c17214fbf05f7142bab379ec8f517bd06d86c46274f",
+      "stage": "AS3"
+    },
+    {
+      "disposition": "C++ Journal fact/loss/checkpoint records and PostgreSQL task state",
+      "group": "L1_FACTS",
+      "lines": [
+        15,
+        66,
+        85
+      ],
+      "path": "realtime/intraday_quote_bars/l1_loss_spool.py",
+      "sha256": "2a80cae3879d310c32207148044b7fc4b787beea605b59cb50150c50e85867a4",
+      "stage": "AS4"
+    },
+    {
+      "disposition": "C++ Journal fact/loss/checkpoint records and PostgreSQL task state",
+      "group": "L1_FACTS",
+      "lines": [
+        16,
+        106,
+        126
+      ],
+      "path": "realtime/intraday_quote_bars/l1_minute_wal.py",
+      "sha256": "e38e4d1ac772ba6ca9d15196402fee82044794c31f0e83449bdef6258f825fd9",
+      "stage": "AS4"
+    },
+    {
+      "disposition": "PostgreSQL shared business-key authority",
+      "group": "PUBLICATION_GATE",
+      "lines": [
+        9,
+        41,
+        58,
+        67,
+        74,
+        77,
+        80,
+        112
+      ],
+      "path": "realtime/intraday_quote_bars/one_shot_gate.py",
+      "sha256": "f3e4729389076fb03d7ca2f3063748c1b89b09c06329c51588cdbc1742d88110",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async administration against new metadata, journal retention and generation barriers",
+      "group": "MAINTENANCE",
+      "lines": [
+        12,
+        192,
+        193,
+        201,
+        204,
+        226
+      ],
+      "path": "realtime/maintenance/daily_qmt_backend.py",
+      "sha256": "f715f127f8066d335988d66b6b075472fe6717f80a40456546ecbbf6f72b40a2",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async administration against new metadata, journal retention and generation barriers",
+      "group": "MAINTENANCE",
+      "lines": [
+        6,
+        15,
+        47,
+        51,
+        64,
+        67,
+        78
+      ],
+      "path": "realtime/maintenance/preopen_cache.py",
+      "sha256": "35a00650d4e3714be2b8ae0f510ca367f36735c12ad9f0e460f8c867c61c4f65",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async administration against new metadata, journal retention and generation barriers",
+      "group": "MAINTENANCE",
+      "lines": [
+        12,
+        39,
+        40,
+        56,
+        59,
+        60,
+        89
+      ],
+      "path": "realtime/maintenance/reset_realtime_state.py",
+      "sha256": "4dce4fa28caec41f88daefba1d1d300bde71b186bfc0a9e88a90aea65ff95615",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "bounded SHM transport plus Journal records and durable consumer progress",
+      "group": "IPC",
+      "lines": [
+        8,
+        93,
+        94,
+        178,
+        260
+      ],
+      "path": "realtime/runtime/ipc.py",
+      "sha256": "d629d2caa579b0f2c163ecaed4a3fab4819768309dc315c532074444cac8965e",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        18
+      ],
+      "path": "realtime/split_runtime/auxiliary_io.py",
+      "sha256": "3a0499553d826f6b2b8a2e676933039d0a941f93acd2422f0dcfbf186e7dfc8f",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        7,
+        83
+      ],
+      "path": "realtime/split_runtime/auxiliary_worker.py",
+      "sha256": "d51910fe97263c773c93872b67168770d29efcc24890e0eb0290265563a1765d",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async administration against new metadata, journal retention and generation barriers",
+      "group": "MAINTENANCE",
+      "lines": [
+        4,
+        52,
+        55
+      ],
+      "path": "realtime/split_runtime/cleanup.py",
+      "sha256": "af569aff3cb790255e4c2a0277170c912385eaaca3bfb12809638898ea0d1d9c",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        10,
+        32,
+        77,
+        82
+      ],
+      "path": "realtime/split_runtime/exception_admin.py",
+      "sha256": "a53a2fc09d81318ff2b51f9ab96183b110a19230ad840cfe1072c12cbe78480f",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async PostgreSQL session/revision/decisions/outbox; RAM state snapshot plus Journal payload",
+      "group": "L1_STATE",
+      "lines": [
+        12,
+        79,
+        82
+      ],
+      "path": "realtime/split_runtime/infra.py",
+      "sha256": "8bab5ad838a53afec287fc47a5676169c929a2f773bb9b0112ee2f245a816802",
+      "stage": "AS4"
+    },
+    {
+      "disposition": "async PostgreSQL session/revision/decisions/outbox; RAM state snapshot plus Journal payload",
+      "group": "L1_STATE",
+      "lines": [
+        268
+      ],
+      "path": "realtime/split_runtime/l1_service.py",
+      "sha256": "c207b8b0e74ef3bfa446ab2f9fc09e8d2308c4acfb13dd5d50686a2c3227acc9",
+      "stage": "AS4"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        2,
+        10,
+        12
+      ],
+      "path": "realtime/split_runtime/l2_audit_delivery.py",
+      "sha256": "80cbd3ead84f8df9de74d1968fc1b4eb20fd9038e1d3d88d61e690ea12e5fe73",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        8,
+        27,
+        41,
+        47,
+        61,
+        82,
+        119,
+        130,
+        131
+      ],
+      "path": "realtime/split_runtime/l2_audit_store.py",
+      "sha256": "8a20826933476e42d0918a418a384b9341b99a35ceda59f1678b8b9315e89cb4",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        10,
+        27,
+        29
+      ],
+      "path": "realtime/split_runtime/reliable_exception_io.py",
+      "sha256": "432527048a4a2a5279cbe2752641aa6252cdb509a813dfc6838313b002cb21cd",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        5,
+        46,
+        49,
+        57
+      ],
+      "path": "realtime/split_runtime/slow_audit_budget.py",
+      "sha256": "c576230eb47023c43fe6d055f2d4ae6e6eda6f157e325b988b9f442ea5275beb",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "group": "AUDIT",
+      "lines": [
+        7,
+        187,
+        190,
+        281,
+        283
+      ],
+      "path": "realtime/split_runtime/storage.py",
+      "sha256": "862ab2d201a590f0c634a12e2ad938f8a16f2e9676f15b7ffa67bdcc9cbf5305",
+      "stage": "AS5"
+    },
+    {
+      "disposition": "async administration against new metadata, journal retention and generation barriers",
+      "group": "MAINTENANCE",
+      "lines": [
+        8,
+        68,
+        70,
+        78,
+        80
+      ],
+      "path": "scripts/verify/split_acceptance_snapshot.py",
+      "sha256": "91d1a489e946ce8d6851430283d4b994bfb7e7836290cb18b12208b9e28f212a",
+      "stage": "AS5"
+    }
+  ],
+  "storage_call_candidates": [
+    {
+      "calls": [
+        {
+          "line": 37,
+          "target": "Path('/proc/self/statm').read_text"
+        },
+        {
+          "line": 124,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 126,
+          "target": "path.with_suffix(path.suffix + '.sha256').read_text"
+        },
+        {
+          "line": 135,
+          "target": "runner_path.read_bytes"
+        },
+        {
+          "line": 137,
+          "target": "runner_path.with_suffix(runner_path.suffix + '.sha256').read_text"
+        },
+        {
+          "line": 181,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 183,
+          "target": "path.with_suffix(path.suffix + '.sha256').read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/benchmarks/long_run_acceptance.py",
+      "sha256": "225a619c9f053324e73fd7254510a3609d3c2345d9814f1e682a59779fd7fb24"
+    },
+    {
+      "calls": [
+        {
+          "line": 74,
+          "target": "Path(path).read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/__main__.py",
+      "sha256": "7177258cb7d0737bce19e9045d0e46717eb8a3bd04c2b861b09b49b5edfafa5e"
+    },
+    {
+      "calls": [
+        {
+          "line": 111,
+          "target": "db.execute"
+        },
+        {
+          "line": 136,
+          "target": "db.execute"
+        },
+        {
+          "line": 147,
+          "target": "db.execute"
+        },
+        {
+          "line": 154,
+          "target": "db.execute"
+        },
+        {
+          "line": 158,
+          "target": "db.execute"
+        },
+        {
+          "line": 168,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/archive.py",
+      "sha256": "cad1504ca80dc3cca7e504d9460cb0faad343e5d63f2586b6c7048364a75fcd4"
+    },
+    {
+      "calls": [
+        {
+          "line": 36,
+          "target": "db.execute"
+        },
+        {
+          "line": 42,
+          "target": "db.execute"
+        },
+        {
+          "line": 74,
+          "target": "db.execute"
+        },
+        {
+          "line": 79,
+          "target": "db.execute"
+        },
+        {
+          "line": 88,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/execution.py",
+      "sha256": "0bf9007c5796e7373da59ea26e2fa62707f6af781e753730463766304abdd666"
+    },
+    {
+      "calls": [
+        {
+          "line": 33,
+          "target": "DDL.format(database=self.generation, table=table).replace"
+        },
+        {
+          "line": 70,
+          "target": "db.execute"
+        },
+        {
+          "line": 75,
+          "target": "db.execute"
+        },
+        {
+          "line": 85,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/history.py",
+      "sha256": "50055be34da0f1a7adb631dac75b04c2b1b80ba5f3cf52f72ae9336774bdbd1b"
+    },
+    {
+      "calls": [
+        {
+          "line": 123,
+          "target": "db.execute"
+        },
+        {
+          "line": 133,
+          "target": "db.execute"
+        },
+        {
+          "line": 135,
+          "target": "db.execute"
+        },
+        {
+          "line": 139,
+          "target": "db.execute"
+        },
+        {
+          "line": 145,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/offline.py",
+      "sha256": "b4ff02c87c30e72942da77b0197bfa96f89a624f6cd1da90b2370a379758071b"
+    },
+    {
+      "calls": [
+        {
+          "line": 22,
+          "target": "args.config.read_text"
+        },
+        {
+          "line": 23,
+          "target": "args.job.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/offline_cli.py",
+      "sha256": "eecb0565b9cf2032cccd1f90c48aa9de97d694eeab1ed936964d618a451693df"
+    },
+    {
+      "calls": [
+        {
+          "line": 25,
+          "target": "psycopg.connect"
+        },
+        {
+          "line": 29,
+          "target": "db.execute"
+        },
+        {
+          "line": 29,
+          "target": "Path(__file__).with_name('schema.sql').read_text"
+        },
+        {
+          "line": 36,
+          "target": "self.connect"
+        },
+        {
+          "line": 50,
+          "target": "db.execute"
+        },
+        {
+          "line": 56,
+          "target": "db.execute"
+        },
+        {
+          "line": 57,
+          "target": "db.execute"
+        },
+        {
+          "line": 81,
+          "target": "db.execute"
+        },
+        {
+          "line": 87,
+          "target": "db.execute"
+        },
+        {
+          "line": 95,
+          "target": "db.execute"
+        },
+        {
+          "line": 105,
+          "target": "db.execute"
+        },
+        {
+          "line": 122,
+          "target": "db.execute"
+        },
+        {
+          "line": 124,
+          "target": "db.execute"
+        },
+        {
+          "line": 129,
+          "target": "db.execute"
+        },
+        {
+          "line": 142,
+          "target": "db.execute"
+        },
+        {
+          "line": 149,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/postgres.py",
+      "sha256": "dfe74788e2df70b5b0c0bee2ca925a80a35935c7a6e02909cf85b1106a5e90dc"
+    },
+    {
+      "calls": [
+        {
+          "line": 110,
+          "target": "self.engine.execute"
+        },
+        {
+          "line": 113,
+          "target": "self.engine.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/cluster/worker.py",
+      "sha256": "94c79960e2e75973631c5b531ce26e53547315f85a0651286aef0eb41f3d49d5"
+    },
+    {
+      "calls": [
+        {
+          "line": 80,
+          "target": "(self._root / 'token.txt').read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/consumer/auth.py",
+      "sha256": "4a2f85489a6743a8b53ed8165947e700ff372796e5d4ee39777cc71fda7bd0e8"
+    },
+    {
+      "calls": [
+        {
+          "line": 129,
+          "target": "self.flush"
+        },
+        {
+          "line": 130,
+          "target": "self.flush"
+        },
+        {
+          "line": 197,
+          "target": "path.read_text"
+        },
+        {
+          "line": 210,
+          "target": "path.parent.mkdir"
+        },
+        {
+          "line": 213,
+          "target": "temporary.open"
+        },
+        {
+          "line": 221,
+          "target": "handle.flush"
+        },
+        {
+          "line": 222,
+          "target": "os.fsync"
+        },
+        {
+          "line": 223,
+          "target": "os.replace"
+        },
+        {
+          "line": 225,
+          "target": "temporary.unlink"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/consumer/session.py",
+      "sha256": "b945f9673fbfb315a15fe4aa28e08bec380d55bab22f00f5f1ce8bd3c51fd22e"
+    },
+    {
+      "calls": [
+        {
+          "line": 61,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 62,
+          "target": "cursor.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/control_plane/owner_probe.py",
+      "sha256": "55de8a6fde857b012a0ec1666186fcf116dcf62e3a6e1a75766c87aafc224713"
+    },
+    {
+      "calls": [
+        {
+          "line": 56,
+          "target": "psycopg.connect"
+        },
+        {
+          "line": 59,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 88,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 105,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 125,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 186,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 194,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 255,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 295,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 334,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 343,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 428,
+          "target": "cursor.execute"
+        },
+        {
+          "line": 555,
+          "target": "cursor.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/control_plane/postgres.py",
+      "sha256": "df7e995678e2afe71e8dbf8b8f691634c50592c2e357f62225c4acf33e17d818"
+    },
+    {
+      "calls": [
+        {
+          "line": 44,
+          "target": "path.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/deployment/blue_green.py",
+      "sha256": "fda501bcd4fbf46a99cb0c52ce562a28d29255ae16c5dde7ff2e28446af464d2"
+    },
+    {
+      "calls": [
+        {
+          "line": 91,
+          "target": "path.read_bytes"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/deployment/cold_retirement.py",
+      "sha256": "de4dfe960ac6b4aad91bc38d554adeb4cdf0be1ca3b0ecd252fe7f36c1fd321b"
+    },
+    {
+      "calls": [
+        {
+          "line": 10,
+          "target": "text.replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/deployment/scoped_release.py",
+      "sha256": "c6335ab6715f597375c010723da27a53e604e1020ee1c0b29c3867e522dade50"
+    },
+    {
+      "calls": [
+        {
+          "line": 34,
+          "target": "child.stdin.flush"
+        },
+        {
+          "line": 95,
+          "target": "args.input.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/fit_archive/cli.py",
+      "sha256": "914cf76744cb1f0c227070989d24ff2117e0faa1a7e21ddbb4025a5de818069e"
+    },
+    {
+      "calls": [
+        {
+          "line": 17,
+          "target": "files(__package__).joinpath('schema_v1.sql').read_text"
+        },
+        {
+          "line": 117,
+          "target": "db.execute"
+        },
+        {
+          "line": 125,
+          "target": "db.execute"
+        },
+        {
+          "line": 131,
+          "target": "db.execute"
+        },
+        {
+          "line": 150,
+          "target": "db.execute"
+        },
+        {
+          "line": 160,
+          "target": "db.execute"
+        },
+        {
+          "line": 163,
+          "target": "db.execute"
+        },
+        {
+          "line": 173,
+          "target": "db.execute"
+        },
+        {
+          "line": 176,
+          "target": "db.execute"
+        },
+        {
+          "line": 181,
+          "target": "db.execute"
+        },
+        {
+          "line": 182,
+          "target": "db.execute"
+        },
+        {
+          "line": 191,
+          "target": "db.execute"
+        },
+        {
+          "line": 196,
+          "target": "db.execute"
+        },
+        {
+          "line": 202,
+          "target": "db.execute"
+        },
+        {
+          "line": 208,
+          "target": "db.execute"
+        },
+        {
+          "line": 246,
+          "target": "db.execute"
+        },
+        {
+          "line": 250,
+          "target": "db.execute"
+        },
+        {
+          "line": 251,
+          "target": "db.execute"
+        },
+        {
+          "line": 258,
+          "target": "db.execute"
+        },
+        {
+          "line": 278,
+          "target": "db.execute"
+        },
+        {
+          "line": 279,
+          "target": "db.execute"
+        },
+        {
+          "line": 291,
+          "target": "db.execute"
+        },
+        {
+          "line": 331,
+          "target": "db.execute"
+        },
+        {
+          "line": 338,
+          "target": "db.execute"
+        },
+        {
+          "line": 345,
+          "target": "db.execute"
+        },
+        {
+          "line": 346,
+          "target": "db.execute"
+        },
+        {
+          "line": 359,
+          "target": "db.execute"
+        },
+        {
+          "line": 361,
+          "target": "db.execute"
+        },
+        {
+          "line": 368,
+          "target": "db.execute"
+        },
+        {
+          "line": 371,
+          "target": "db.execute"
+        },
+        {
+          "line": 373,
+          "target": "db.execute"
+        },
+        {
+          "line": 376,
+          "target": "self.local.parquet_path(batch).unlink"
+        },
+        {
+          "line": 377,
+          "target": "self.local._journal_path(batch['id']).unlink"
+        },
+        {
+          "line": 379,
+          "target": "update.execute"
+        },
+        {
+          "line": 382,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/fit_archive/history.py",
+      "sha256": "4aed83bd2b01612115e969c455166a951490252e19f7d9bcd4432b104a4e93bb"
+    },
+    {
+      "calls": [
+        {
+          "line": 90,
+          "target": "_file_path(path).open"
+        },
+        {
+          "line": 103,
+          "target": "os.rename"
+        },
+        {
+          "line": 104,
+          "target": "os.open"
+        },
+        {
+          "line": 106,
+          "target": "os.fsync"
+        },
+        {
+          "line": 113,
+          "target": "_file_path(path).open"
+        },
+        {
+          "line": 128,
+          "target": "self.journal.mkdir"
+        },
+        {
+          "line": 129,
+          "target": "self.parquet.mkdir"
+        },
+        {
+          "line": 132,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 133,
+          "target": "db.execute"
+        },
+        {
+          "line": 135,
+          "target": "db.execute"
+        },
+        {
+          "line": 136,
+          "target": "db.execute"
+        },
+        {
+          "line": 142,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 145,
+          "target": "db.execute"
+        },
+        {
+          "line": 146,
+          "target": "db.execute"
+        },
+        {
+          "line": 147,
+          "target": "db.execute"
+        },
+        {
+          "line": 157,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 159,
+          "target": "lock.execute"
+        },
+        {
+          "line": 172,
+          "target": "db.execute"
+        },
+        {
+          "line": 199,
+          "target": "db.execute"
+        },
+        {
+          "line": 200,
+          "target": "db.execute"
+        },
+        {
+          "line": 204,
+          "target": "db.execute"
+        },
+        {
+          "line": 232,
+          "target": "temp.open"
+        },
+        {
+          "line": 234,
+          "target": "out.flush"
+        },
+        {
+          "line": 237,
+          "target": "out.flush"
+        },
+        {
+          "line": 239,
+          "target": "os.fsync"
+        },
+        {
+          "line": 244,
+          "target": "db.execute"
+        },
+        {
+          "line": 247,
+          "target": "db.execute"
+        },
+        {
+          "line": 252,
+          "target": "path.open"
+        },
+        {
+          "line": 260,
+          "target": "db.execute"
+        },
+        {
+          "line": 269,
+          "target": "db.execute"
+        },
+        {
+          "line": 285,
+          "target": "path.unlink"
+        },
+        {
+          "line": 287,
+          "target": "path.unlink"
+        },
+        {
+          "line": 294,
+          "target": "db.execute"
+        },
+        {
+          "line": 295,
+          "target": "db.execute"
+        },
+        {
+          "line": 316,
+          "target": "db.execute"
+        },
+        {
+          "line": 320,
+          "target": "db.execute"
+        },
+        {
+          "line": 322,
+          "target": "db.execute"
+        },
+        {
+          "line": 323,
+          "target": "db.execute"
+        },
+        {
+          "line": 327,
+          "target": "db.execute"
+        },
+        {
+          "line": 387,
+          "target": "db.execute"
+        },
+        {
+          "line": 400,
+          "target": "db.execute"
+        },
+        {
+          "line": 406,
+          "target": "db.executemany"
+        },
+        {
+          "line": 409,
+          "target": "db.executemany"
+        },
+        {
+          "line": 432,
+          "target": "physical.parent.mkdir"
+        },
+        {
+          "line": 434,
+          "target": "temp.open"
+        },
+        {
+          "line": 443,
+          "target": "handle.flush"
+        },
+        {
+          "line": 444,
+          "target": "os.fsync"
+        },
+        {
+          "line": 464,
+          "target": "db.execute"
+        },
+        {
+          "line": 477,
+          "target": "db.execute"
+        },
+        {
+          "line": 509,
+          "target": "db.execute"
+        },
+        {
+          "line": 514,
+          "target": "db.executemany"
+        },
+        {
+          "line": 521,
+          "target": "db.execute"
+        },
+        {
+          "line": 523,
+          "target": "db.execute"
+        },
+        {
+          "line": 526,
+          "target": "self._registered_path(row['path']).unlink"
+        },
+        {
+          "line": 527,
+          "target": "db.execute"
+        },
+        {
+          "line": 532,
+          "target": "db.execute"
+        },
+        {
+          "line": 542,
+          "target": "db.execute"
+        },
+        {
+          "line": 546,
+          "target": "db.execute"
+        },
+        {
+          "line": 548,
+          "target": "db.execute"
+        },
+        {
+          "line": 549,
+          "target": "self._journal_path(row['id']).unlink"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/fit_archive/local.py",
+      "sha256": "9529c57c7d79d7f1ae8b9f3678b21cfbbd2a8f8198c2d443c6240080b6cdd717"
+    },
+    {
+      "calls": [
+        {
+          "line": 157,
+          "target": "Path(path).read_bytes"
+        },
+        {
+          "line": 195,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 196,
+          "target": "(root / 'owner.lock').open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/function_public_gateway.py",
+      "sha256": "f05991a81b5a671504f95686f46f72cc1765573cb01ea3a5ede570f3eb1361d6"
+    },
+    {
+      "calls": [
+        {
+          "line": 6,
+          "target": "role.replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/gateway_layout.py",
+      "sha256": "652045bc1ba7b9885a8bdb0ba57aafcb3d7bd33959c8fb7fd8996169cf591346"
+    },
+    {
+      "calls": [
+        {
+          "line": 99,
+          "target": "self._opener.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/intraday_quote_bars/clickhouse_minute_backend.py",
+      "sha256": "1e0caea7f1bdeadf71adbd08f29064d901e61ff9bf3ed96d581d3f7564baa2d0"
+    },
+    {
+      "calls": [
+        {
+          "line": 60,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 72,
+          "target": "marker.read_text"
+        },
+        {
+          "line": 79,
+          "target": "marker.open"
+        },
+        {
+          "line": 81,
+          "target": "handle.flush"
+        },
+        {
+          "line": 82,
+          "target": "os.fsync"
+        },
+        {
+          "line": 85,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 87,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 89,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 90,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 91,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 93,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 96,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 100,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 102,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 127,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 130,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 133,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 156,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 161,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 164,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 171,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 176,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 184,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 189,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 203,
+          "target": "self._db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/intraday_quote_bars/l1_loss_spool.py",
+      "sha256": "2a80cae3879d310c32207148044b7fc4b787beea605b59cb50150c50e85867a4"
+    },
+    {
+      "calls": [
+        {
+          "line": 37,
+          "target": "os.open"
+        },
+        {
+          "line": 39,
+          "target": "os.fsync"
+        },
+        {
+          "line": 100,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 113,
+          "target": "marker.read_text"
+        },
+        {
+          "line": 120,
+          "target": "marker.open"
+        },
+        {
+          "line": 122,
+          "target": "handle.flush"
+        },
+        {
+          "line": 123,
+          "target": "os.fsync"
+        },
+        {
+          "line": 126,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 128,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 130,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 131,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 132,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 134,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 159,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 161,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 164,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 165,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 221,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 225,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 229,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 237,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 240,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 243,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 264,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 272,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 275,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 279,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 289,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 298,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 300,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 301,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 304,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 311,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 314,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 320,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 321,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 322,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 323,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 350,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 354,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 358,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 392,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 395,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 411,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 415,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 427,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 428,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 429,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 430,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 431,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 438,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 491,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 496,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 593,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 611,
+          "target": "self._db.execute"
+        },
+        {
+          "line": 625,
+          "target": "self._db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/intraday_quote_bars/l1_minute_wal.py",
+      "sha256": "e38e4d1ac772ba6ca9d15196402fee82044794c31f0e83449bdef6258f825fd9"
+    },
+    {
+      "calls": [
+        {
+          "line": 67,
+          "target": "local.replace"
+        },
+        {
+          "line": 68,
+          "target": "local.replace"
+        },
+        {
+          "line": 70,
+          "target": "local.replace"
+        },
+        {
+          "line": 71,
+          "target": "local.replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/intraday_quote_bars/l1_wal_minute_build.py",
+      "sha256": "d7cbeb59f5bfaac3f0582b143700d678af6efd0c58c9edebc990f72cc0cc161a"
+    },
+    {
+      "calls": [
+        {
+          "line": 38,
+          "target": "connection.execute"
+        },
+        {
+          "line": 52,
+          "target": "os.open"
+        },
+        {
+          "line": 58,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 59,
+          "target": "connection.execute"
+        },
+        {
+          "line": 61,
+          "target": "connection.execute"
+        },
+        {
+          "line": 62,
+          "target": "connection.execute"
+        },
+        {
+          "line": 63,
+          "target": "connection.execute"
+        },
+        {
+          "line": 64,
+          "target": "connection.execute"
+        },
+        {
+          "line": 65,
+          "target": "connection.execute"
+        },
+        {
+          "line": 66,
+          "target": "connection.execute"
+        },
+        {
+          "line": 77,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 78,
+          "target": "connection.execute"
+        },
+        {
+          "line": 102,
+          "target": "connection.execute"
+        },
+        {
+          "line": 104,
+          "target": "connection.execute"
+        },
+        {
+          "line": 105,
+          "target": "connection.execute"
+        },
+        {
+          "line": 107,
+          "target": "connection.execute"
+        },
+        {
+          "line": 109,
+          "target": "connection.execute"
+        },
+        {
+          "line": 110,
+          "target": "connection.execute"
+        },
+        {
+          "line": 116,
+          "target": "connection.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/intraday_quote_bars/one_shot_gate.py",
+      "sha256": "f3e4729389076fb03d7ca2f3063748c1b89b09c06329c51588cdbc1742d88110"
+    },
+    {
+      "calls": [
+        {
+          "line": 399,
+          "target": "websockets.connect"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/legacy_compat/app.py",
+      "sha256": "f72d3d2a6ce2708fb2689e95324c5d9d70a371a55c0c01861888c9018297a2d9"
+    },
+    {
+      "calls": [
+        {
+          "line": 19,
+          "target": "open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/legacy_compat/http_latest.py",
+      "sha256": "2e91ca7c6eb003553a9ae75e88febdd6abe9e39ba5a99f681ef9c0030cda69b6"
+    },
+    {
+      "calls": [
+        {
+          "line": 69,
+          "target": "str(payload.get('subscription_status') or payload.get('status') or '').strip().lower().replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/legacy_compat/quote_selection.py",
+      "sha256": "8f128458d1fa94933e75d5501177c789c457373fc7306221e5518fc5c61981ef"
+    },
+    {
+      "calls": [
+        {
+          "line": 91,
+          "target": "os.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/legacy_compat/subscription_scope.py",
+      "sha256": "6dfe3becec593898be92c0eea03c58c679563c2691d3ca30632b9d18ca436e00"
+    },
+    {
+      "calls": [
+        {
+          "line": 43,
+          "target": "path.open"
+        },
+        {
+          "line": 90,
+          "target": "os.open"
+        },
+        {
+          "line": 91,
+          "target": "stream.flush"
+        },
+        {
+          "line": 91,
+          "target": "os.fsync"
+        },
+        {
+          "line": 92,
+          "target": "os.replace"
+        },
+        {
+          "line": 93,
+          "target": "os.open"
+        },
+        {
+          "line": 94,
+          "target": "os.fsync"
+        },
+        {
+          "line": 101,
+          "target": "self.root.mkdir"
+        },
+        {
+          "line": 109,
+          "target": "os.open"
+        },
+        {
+          "line": 113,
+          "target": "stream.flush"
+        },
+        {
+          "line": 113,
+          "target": "os.fsync"
+        },
+        {
+          "line": 114,
+          "target": "os.open"
+        },
+        {
+          "line": 115,
+          "target": "os.fsync"
+        },
+        {
+          "line": 121,
+          "target": "os.open"
+        },
+        {
+          "line": 122,
+          "target": "stream.flush"
+        },
+        {
+          "line": 122,
+          "target": "os.fsync"
+        },
+        {
+          "line": 137,
+          "target": "os.open"
+        },
+        {
+          "line": 138,
+          "target": "stream.flush"
+        },
+        {
+          "line": 138,
+          "target": "os.fsync"
+        },
+        {
+          "line": 193,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 194,
+          "target": "db.execute"
+        },
+        {
+          "line": 195,
+          "target": "db.execute"
+        },
+        {
+          "line": 197,
+          "target": "db.execute"
+        },
+        {
+          "line": 204,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 205,
+          "target": "db.execute"
+        },
+        {
+          "line": 205,
+          "target": "db.execute"
+        },
+        {
+          "line": 218,
+          "target": "opener.open"
+        },
+        {
+          "line": 317,
+          "target": "os.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/maintenance/daily_qmt_backend.py",
+      "sha256": "f715f127f8066d335988d66b6b075472fe6717f80a40456546ecbbf6f72b40a2"
+    },
+    {
+      "calls": [
+        {
+          "line": 30,
+          "target": "local.time().replace"
+        },
+        {
+          "line": 33,
+          "target": "local.time().replace"
+        },
+        {
+          "line": 34,
+          "target": "local.time().replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/maintenance/daily_qmt_memory.py",
+      "sha256": "a0aeec1cb80053a6ac049ae2dd991c87e8d32c90e0b77e6997790bfe6cbba683"
+    },
+    {
+      "calls": [
+        {
+          "line": 140,
+          "target": "self.root.mkdir"
+        },
+        {
+          "line": 146,
+          "target": "Path('/proc/sys/kernel/random/boot_id').read_text"
+        },
+        {
+          "line": 240,
+          "target": "opener.open"
+        },
+        {
+          "line": 292,
+          "target": "open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/maintenance/hot_only_recovery.py",
+      "sha256": "e81da33faa6e42ccd5af0957e2ba5054c6681f91ac917185f08d15f0f4876a66"
+    },
+    {
+      "calls": [
+        {
+          "line": 15,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 16,
+          "target": "db.execute"
+        },
+        {
+          "line": 17,
+          "target": "db.execute"
+        },
+        {
+          "line": 51,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 52,
+          "target": "db.execute"
+        },
+        {
+          "line": 62,
+          "target": "marker.read_text"
+        },
+        {
+          "line": 78,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 80,
+          "target": "db.execute"
+        },
+        {
+          "line": 80,
+          "target": "db.execute"
+        },
+        {
+          "line": 83,
+          "target": "db.execute"
+        },
+        {
+          "line": 84,
+          "target": "db.execute"
+        },
+        {
+          "line": 84,
+          "target": "db.execute"
+        },
+        {
+          "line": 86,
+          "target": "db.execute"
+        },
+        {
+          "line": 87,
+          "target": "db.execute"
+        },
+        {
+          "line": 88,
+          "target": "db.execute"
+        },
+        {
+          "line": 91,
+          "target": "db.execute"
+        },
+        {
+          "line": 94,
+          "target": "db.execute"
+        },
+        {
+          "line": 99,
+          "target": "path.unlink"
+        },
+        {
+          "line": 100,
+          "target": "path.with_name(path.name + '-journal').unlink"
+        },
+        {
+          "line": 102,
+          "target": "(path.parent / 'ownership.json').unlink"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/maintenance/preopen_cache.py",
+      "sha256": "35a00650d4e3714be2b8ae0f510ca367f36735c12ad9f0e460f8c867c61c4f65"
+    },
+    {
+      "calls": [
+        {
+          "line": 58,
+          "target": "os.open"
+        },
+        {
+          "line": 61,
+          "target": "target.flush"
+        },
+        {
+          "line": 61,
+          "target": "os.fsync"
+        },
+        {
+          "line": 62,
+          "target": "os.replace"
+        },
+        {
+          "line": 63,
+          "target": "temp.unlink"
+        },
+        {
+          "line": 67,
+          "target": "os.open"
+        },
+        {
+          "line": 70,
+          "target": "target.flush"
+        },
+        {
+          "line": 70,
+          "target": "os.fsync"
+        },
+        {
+          "line": 79,
+          "target": "self.journal.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/maintenance/preopen_reset.py",
+      "sha256": "92b385f1070eedfdf20344ee9e00b937a7cd46ed5edf9ef4ad01b2a169d38ace"
+    },
+    {
+      "calls": [
+        {
+          "line": 20,
+          "target": "Path(path).open"
+        },
+        {
+          "line": 40,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 41,
+          "target": "db.execute"
+        },
+        {
+          "line": 42,
+          "target": "db.execute"
+        },
+        {
+          "line": 44,
+          "target": "db.execute"
+        },
+        {
+          "line": 54,
+          "target": "marker.read_text"
+        },
+        {
+          "line": 60,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 61,
+          "target": "db.execute"
+        },
+        {
+          "line": 62,
+          "target": "db.execute"
+        },
+        {
+          "line": 76,
+          "target": "backup.mkdir"
+        },
+        {
+          "line": 85,
+          "target": "(backup / 'manifest.json').write_text"
+        },
+        {
+          "line": 89,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 90,
+          "target": "db.execute"
+        },
+        {
+          "line": 90,
+          "target": "db.execute"
+        },
+        {
+          "line": 93,
+          "target": "db.execute"
+        },
+        {
+          "line": 94,
+          "target": "db.execute"
+        },
+        {
+          "line": 94,
+          "target": "db.execute"
+        },
+        {
+          "line": 96,
+          "target": "db.execute"
+        },
+        {
+          "line": 97,
+          "target": "db.execute"
+        },
+        {
+          "line": 98,
+          "target": "db.execute"
+        },
+        {
+          "line": 100,
+          "target": "db.execute"
+        },
+        {
+          "line": 101,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/maintenance/reset_realtime_state.py",
+      "sha256": "4dce4fa28caec41f88daefba1d1d300bde71b186bfc0a9e88a90aea65ff95615"
+    },
+    {
+      "calls": [
+        {
+          "line": 121,
+          "target": "Path(path).read_bytes"
+        },
+        {
+          "line": 146,
+          "target": "manifest.read_bytes"
+        },
+        {
+          "line": 166,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 167,
+          "target": "(root / 'owner.lock').open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/original_public_gateway.py",
+      "sha256": "40de1a2944a003a6f2f3e1690f66429a05a11364cfe74cc28ec4087a27ddb243"
+    },
+    {
+      "calls": [
+        {
+          "line": 36,
+          "target": "Path(path).read_text"
+        },
+        {
+          "line": 84,
+          "target": "platform.read_text"
+        },
+        {
+          "line": 93,
+          "target": "platform.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/poller_owner/owner_observer.py",
+      "sha256": "e7fa2cca4e2c3973881b044e31b47c98b78762284fd7f5803983d6e71d266701"
+    },
+    {
+      "calls": [
+        {
+          "line": 73,
+          "target": "path.open"
+        },
+        {
+          "line": 106,
+          "target": "path.open"
+        },
+        {
+          "line": 176,
+          "target": "path.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/poller_owner/replay_callback_adapter.py",
+      "sha256": "a322117be50a7aafbbc5a3ff186b8632c94570bac205b13c347f4c8afc3ec6b2"
+    },
+    {
+      "calls": [
+        {
+          "line": 239,
+          "target": "path.open"
+        },
+        {
+          "line": 410,
+          "target": "xtdata.connect"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/providers/qmt/real_binding.py",
+      "sha256": "e3bdc2e127ce01b33d38cb01e487ade804820f7bb36851cb8f16599a3a34de9f"
+    },
+    {
+      "calls": [
+        {
+          "line": 48,
+          "target": "self._client.connect"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/providers/qmt/sdk_owner.py",
+      "sha256": "e5761071d6a0d616c71ed8f6becdfd4699ba26556f445bbe9fc76a1bbd447d13"
+    },
+    {
+      "calls": [
+        {
+          "line": 78,
+          "target": "path.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/providers/qmt/vendor_identity.py",
+      "sha256": "a6fd9b2776d45e46e3bb40165b05f16a43f7a675753e95334720e4750f6cc0c8"
+    },
+    {
+      "calls": [
+        {
+          "line": 23,
+          "target": "opener.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/public_gateway_monitor.py",
+      "sha256": "85115e3bd1f4148f0ca4f3c5a8168926ca95cb3a63844c068907e27b465e225d"
+    },
+    {
+      "calls": [
+        {
+          "line": 217,
+          "target": "self._writer.flush"
+        },
+        {
+          "line": 325,
+          "target": "self._writer.flush"
+        },
+        {
+          "line": 409,
+          "target": "self._writer.flush"
+        },
+        {
+          "line": 452,
+          "target": "self._writer.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/async_persistence.py",
+      "sha256": "58474a9b57e3ac5f9426ed1bb2eb01737090c8717168173c2697c55e88130d3e"
+    },
+    {
+      "calls": [
+        {
+          "line": 29,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 33,
+          "target": "os.open"
+        },
+        {
+          "line": 79,
+          "target": "self._file.flush"
+        },
+        {
+          "line": 79,
+          "target": "os.fsync"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/book_ownership.py",
+      "sha256": "35713c3061b3353c0a1a6c76a6405afc7635d013c743ba33db85f8dd60b22b2b"
+    },
+    {
+      "calls": [
+        {
+          "line": 36,
+          "target": "path.open"
+        },
+        {
+          "line": 41,
+          "target": "handle.flush"
+        },
+        {
+          "line": 41,
+          "target": "os.fsync"
+        },
+        {
+          "line": 43,
+          "target": "os.open"
+        },
+        {
+          "line": 44,
+          "target": "os.fsync"
+        },
+        {
+          "line": 59,
+          "target": "path.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/book_recovery.py",
+      "sha256": "c0d9e30e174f50ec82b860a65e0bd91c016870c72f9b1801cd2c4f8b74f01172"
+    },
+    {
+      "calls": [
+        {
+          "line": 144,
+          "target": "self._temporary.open"
+        },
+        {
+          "line": 146,
+          "target": "handle.flush"
+        },
+        {
+          "line": 147,
+          "target": "os.fsync"
+        },
+        {
+          "line": 148,
+          "target": "os.replace"
+        },
+        {
+          "line": 150,
+          "target": "os.open"
+        },
+        {
+          "line": 152,
+          "target": "os.fsync"
+        },
+        {
+          "line": 177,
+          "target": "self._root.mkdir"
+        },
+        {
+          "line": 179,
+          "target": "marker.write_text"
+        },
+        {
+          "line": 185,
+          "target": "self._temporary.unlink"
+        },
+        {
+          "line": 187,
+          "target": "os.open"
+        },
+        {
+          "line": 189,
+          "target": "os.fsync"
+        },
+        {
+          "line": 201,
+          "target": "self._path.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/derived_offset.py",
+      "sha256": "cd1e424c14c02ceaa4d1c988197e7d1feadcf985b1f3f7e38cf486a2e9d758f9"
+    },
+    {
+      "calls": [
+        {
+          "line": 26,
+          "target": "path.read_text"
+        },
+        {
+          "line": 50,
+          "target": "root.parent.mkdir"
+        },
+        {
+          "line": 51,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 57,
+          "target": "Path('/proc/self/mountinfo').read_text"
+        },
+        {
+          "line": 62,
+          "target": "Path('/proc/sys/kernel/random/boot_id').read_text"
+        },
+        {
+          "line": 135,
+          "target": "os.replace"
+        },
+        {
+          "line": 140,
+          "target": "temporary.unlink"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/hotpath_runtime.py",
+      "sha256": "ede0634b94d558193b6db6027e137a470eee670ffdb88e40719e904303218759"
+    },
+    {
+      "calls": [
+        {
+          "line": 53,
+          "target": "os.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/hotpath_timing_ring.py",
+      "sha256": "d610aa5a727228f4697fe1ed836139d06d3324aa7f1c0e5ce1ab73ef364d3c2c"
+    },
+    {
+      "calls": [
+        {
+          "line": 93,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 99,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 100,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 137,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 139,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 147,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 149,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 151,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 155,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 157,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 168,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 173,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 177,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 180,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 205,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 210,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 242,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 251,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 253,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 259,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 262,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 272,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 275,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 305,
+          "target": "self._root.mkdir"
+        },
+        {
+          "line": 307,
+          "target": "marker.write_text"
+        },
+        {
+          "line": 323,
+          "target": "config_path.read_text"
+        },
+        {
+          "line": 330,
+          "target": "(self._root / 'locks').mkdir"
+        },
+        {
+          "line": 357,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 362,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 368,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 372,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 391,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 398,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 402,
+          "target": "self._connection.execute"
+        },
+        {
+          "line": 451,
+          "target": "self._path.parent.mkdir"
+        },
+        {
+          "line": 452,
+          "target": "self._path.open"
+        },
+        {
+          "line": 455,
+          "target": "handle.flush"
+        },
+        {
+          "line": 503,
+          "target": "temporary.open"
+        },
+        {
+          "line": 505,
+          "target": "handle.flush"
+        },
+        {
+          "line": 506,
+          "target": "os.fsync"
+        },
+        {
+          "line": 507,
+          "target": "os.replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/ipc.py",
+      "sha256": "d629d2caa579b0f2c163ecaed4a3fab4819768309dc315c532074444cac8965e"
+    },
+    {
+      "calls": [
+        {
+          "line": 58,
+          "target": "Path('/proc/sys/kernel/random/boot_id').read_text"
+        },
+        {
+          "line": 65,
+          "target": "self.root.mkdir"
+        },
+        {
+          "line": 150,
+          "target": "temp.open"
+        },
+        {
+          "line": 151,
+          "target": "os.replace"
+        },
+        {
+          "line": 164,
+          "target": "(self.root / f'trace-{self.shard:04d}.jsonl').open"
+        },
+        {
+          "line": 173,
+          "target": "self.handle.flush"
+        },
+        {
+          "line": 191,
+          "target": "self.handle.flush"
+        },
+        {
+          "line": 193,
+          "target": "(self.root / 'manifest.jsonl').open"
+        },
+        {
+          "line": 200,
+          "target": "self.flush"
+        },
+        {
+          "line": 201,
+          "target": "self.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/latency_attribution.py",
+      "sha256": "70b6d58b80647589fe50d98a9bcb34890e55038a73e0b987de002828e4b6c12f"
+    },
+    {
+      "calls": [
+        {
+          "line": 111,
+          "target": "(directory / name).read_text"
+        },
+        {
+          "line": 172,
+          "target": "sys.stdout.flush"
+        },
+        {
+          "line": 173,
+          "target": "sys.stderr.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/linux_l2_datacenter.py",
+      "sha256": "ac1a5737de9baa8b503827fa885ddd2f9467d47f764d81cf8691c88e3c8946f0"
+    },
+    {
+      "calls": [
+        {
+          "line": 46,
+          "target": "path.open"
+        },
+        {
+          "line": 224,
+          "target": "legacy_approval_file.read_text"
+        },
+        {
+          "line": 245,
+          "target": "enable_marker.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/linux_l2_source.py",
+      "sha256": "5bcabd2958a0e1ad7b9ab9409f4950e2ed5e098641f761d6468d9b8ee4254a83"
+    },
+    {
+      "calls": [
+        {
+          "line": 217,
+          "target": "path.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/live_metrics.py",
+      "sha256": "7f236dd00f1da2715ea9ce000383cf66d73c1b67d80e04ff8eadf650f6223df5"
+    },
+    {
+      "calls": [
+        {
+          "line": 42,
+          "target": "Path('/proc/sys/kernel/random/boot_id').read_text"
+        },
+        {
+          "line": 47,
+          "target": "os.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/private_source_timing.py",
+      "sha256": "825013d77ac9848b2a02390d5f0e82bd77500197719f588cec68d5caee0477f2"
+    },
+    {
+      "calls": [
+        {
+          "line": 746,
+          "target": "l2_store.flush"
+        },
+        {
+          "line": 746,
+          "target": "bar_store.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/qmt_pipeline.py",
+      "sha256": "1dd7d749fe420556fba7a8e28d287b86184240e2ad7f2e2f2bbb1dbd3e2e792c"
+    },
+    {
+      "calls": [
+        {
+          "line": 685,
+          "target": "Path('/proc/self/statm').read_text"
+        },
+        {
+          "line": 1212,
+          "target": "client.connect"
+        },
+        {
+          "line": 1235,
+          "target": "path.read_bytes"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/role_service.py",
+      "sha256": "852156d4705f2952dabc0cb403a3d02f210fc50e42f4213c893082915064fce6"
+    },
+    {
+      "calls": [
+        {
+          "line": 57,
+          "target": "marker.read_text"
+        },
+        {
+          "line": 214,
+          "target": "path.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/windows_qmt_source.py",
+      "sha256": "9ea932bdcc093cbd4fbefd4c348b379c8f963f3530915b1ee1944ad22a69d8c6"
+    },
+    {
+      "calls": [
+        {
+          "line": 78,
+          "target": "self.path.parent.mkdir"
+        },
+        {
+          "line": 85,
+          "target": "os.replace"
+        },
+        {
+          "line": 90,
+          "target": "temporary.unlink"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/worker_latency.py",
+      "sha256": "8295c29f0ac9bee6506836e1ce3707cb18e990feb5a0d0ae2e6d65cd64878527"
+    },
+    {
+      "calls": [
+        {
+          "line": 41,
+          "target": "path.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/ws_test_source_service.py",
+      "sha256": "b5943f7d10c6037a46ec2102049d1ca28d9813fa86ed21b0cd2c50e340501004"
+    },
+    {
+      "calls": [
+        {
+          "line": 113,
+          "target": "self._socket.connect"
+        },
+        {
+          "line": 339,
+          "target": "self._socket.connect"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/runtime/zmq_live_bus.py",
+      "sha256": "a02f99454a23cd44e3ec18f8a0f535aa11d706f7de321bd468c5a6a95f54c951"
+    },
+    {
+      "calls": [
+        {
+          "line": 85,
+          "target": "self.process.stdin.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/auxiliary_io.py",
+      "sha256": "3a0499553d826f6b2b8a2e676933039d0a941f93acd2422f0dcfbf186e7dfc8f"
+    },
+    {
+      "calls": [
+        {
+          "line": 63,
+          "target": "tmp.open"
+        },
+        {
+          "line": 64,
+          "target": "handle.flush"
+        },
+        {
+          "line": 64,
+          "target": "os.fsync"
+        },
+        {
+          "line": 65,
+          "target": "os.replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/auxiliary_worker.py",
+      "sha256": "d51910fe97263c773c93872b67168770d29efcc24890e0eb0290265563a1765d"
+    },
+    {
+      "calls": [
+        {
+          "line": 20,
+          "target": "self.writer.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/book_slot_transport.py",
+      "sha256": "eafae0f216ad1aba601053c9ad906715a83ea124dd026492df3cfc4acf4b7638"
+    },
+    {
+      "calls": [
+        {
+          "line": 49,
+          "target": "(root / 'ownership.json').read_text"
+        },
+        {
+          "line": 55,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 56,
+          "target": "db.execute"
+        },
+        {
+          "line": 58,
+          "target": "db.execute"
+        },
+        {
+          "line": 59,
+          "target": "db.execute"
+        },
+        {
+          "line": 60,
+          "target": "db.execute"
+        },
+        {
+          "line": 61,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/cleanup.py",
+      "sha256": "af569aff3cb790255e4c2a0277170c912385eaaca3bfb12809638898ea0d1d9c"
+    },
+    {
+      "calls": [
+        {
+          "line": 14,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 56,
+          "target": "source_path.read_bytes"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/config.py",
+      "sha256": "fce85ec6f3d3322cd14869733323ae37a17f0b0f4a1a3d106e52fd40256f7d7b"
+    },
+    {
+      "calls": [
+        {
+          "line": 30,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 35,
+          "target": "aggregate_log.db.execute"
+        },
+        {
+          "line": 79,
+          "target": "(root / 'ownership.json').read_text"
+        },
+        {
+          "line": 82,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 83,
+          "target": "connection.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/exception_admin.py",
+      "sha256": "a53a2fc09d81318ff2b51f9ab96183b110a19230ad840cfe1072c12cbe78480f"
+    },
+    {
+      "calls": [
+        {
+          "line": 20,
+          "target": "(root / name).open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/gap_attribution.py",
+      "sha256": "4ac9fc7962167ac1b4356d1a8a774cb59acad62cdd4b705798221ea6d1b831c2"
+    },
+    {
+      "calls": [
+        {
+          "line": 23,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 30,
+          "target": "self.io.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/gateway_health.py",
+      "sha256": "b86c1c16ae19e4066418f54f98e99924a17512ebf405c5cdbd3599f19bdf6f9a"
+    },
+    {
+      "calls": [
+        {
+          "line": 6,
+          "target": "Path('/proc/sys/kernel/random/boot_id').read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/hotpath.py",
+      "sha256": "4072041c556ddd44348ac491cb9c8b006a4c32c4f61472b61e8089914bc3336a"
+    },
+    {
+      "calls": [
+        {
+          "line": 38,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 42,
+          "target": "os.open"
+        },
+        {
+          "line": 78,
+          "target": "directory.mkdir"
+        },
+        {
+          "line": 82,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 86,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 87,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 88,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 89,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 104,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 111,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 123,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 128,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 132,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 139,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 164,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 198,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 199,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 205,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 213,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 226,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 229,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 231,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 237,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 245,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 248,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 255,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 264,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 266,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 267,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 268,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 270,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 272,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 274,
+          "target": "self.db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/infra.py",
+      "sha256": "8bab5ad838a53afec287fc47a5676169c929a2f773bb9b0112ee2f245a816802"
+    },
+    {
+      "calls": [
+        {
+          "line": 12,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 13,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 13,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 14,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 15,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 23,
+          "target": "previous.read_bytes"
+        },
+        {
+          "line": 25,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 31,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 33,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 36,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 37,
+          "target": "self.db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/l2_audit_delivery.py",
+      "sha256": "80cbd3ead84f8df9de74d1968fc1b4eb20fd9038e1d3d88d61e690ea12e5fe73"
+    },
+    {
+      "calls": [
+        {
+          "line": 33,
+          "target": "order.read_bytes"
+        },
+        {
+          "line": 41,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 42,
+          "target": "db.execute"
+        },
+        {
+          "line": 61,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 63,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 65,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 65,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 66,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 67,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 74,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 75,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 92,
+          "target": "os.open"
+        },
+        {
+          "line": 94,
+          "target": "f.flush"
+        },
+        {
+          "line": 94,
+          "target": "os.fsync"
+        },
+        {
+          "line": 95,
+          "target": "os.replace"
+        },
+        {
+          "line": 97,
+          "target": "os.open"
+        },
+        {
+          "line": 98,
+          "target": "os.fsync"
+        },
+        {
+          "line": 105,
+          "target": "db.execute"
+        },
+        {
+          "line": 106,
+          "target": "db.execute"
+        },
+        {
+          "line": 106,
+          "target": "db.execute"
+        },
+        {
+          "line": 112,
+          "target": "self.handles[path].db.execute"
+        },
+        {
+          "line": 136,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 192,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 210,
+          "target": "log.db.execute"
+        },
+        {
+          "line": 214,
+          "target": "log.db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/l2_audit_store.py",
+      "sha256": "8a20826933476e42d0918a418a384b9341b99a35ceda59f1678b8b9315e89cb4"
+    },
+    {
+      "calls": [
+        {
+          "line": 158,
+          "target": "os.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/l2_book_policy.py",
+      "sha256": "0d71512c458a53c45012adc3693dd021ab02a74e5a4266c13f823a83b0203c80"
+    },
+    {
+      "calls": [
+        {
+          "line": 42,
+          "target": "os.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/l2_increment_contract.py",
+      "sha256": "a9b06ab3a33e0bf8d7e628537acaa4897810c63a9fdf8930888ccbeb56595fba"
+    },
+    {
+      "calls": [
+        {
+          "line": 19,
+          "target": "(Path('/proc') / str(pid) / 'stat').read_text"
+        },
+        {
+          "line": 26,
+          "target": "Path('/proc/mounts').read_text"
+        },
+        {
+          "line": 29,
+          "target": "root.mkdir"
+        },
+        {
+          "line": 59,
+          "target": "os.open"
+        },
+        {
+          "line": 99,
+          "target": "path.open"
+        },
+        {
+          "line": 104,
+          "target": "path.unlink"
+        },
+        {
+          "line": 105,
+          "target": "os.open"
+        },
+        {
+          "line": 110,
+          "target": "self.path.unlink"
+        },
+        {
+          "line": 174,
+          "target": "self.path.unlink"
+        },
+        {
+          "line": 195,
+          "target": "os.open"
+        },
+        {
+          "line": 236,
+          "target": "self.path.unlink"
+        },
+        {
+          "line": 251,
+          "target": "self.path.unlink"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/latest_book_slots.py",
+      "sha256": "f080094f0f70c7dfaf645735be85e1b8fed12b2d48e4cdcff84b6f82ad2e1881"
+    },
+    {
+      "calls": [
+        {
+          "line": 36,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 84,
+          "target": "path.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/monitor.py",
+      "sha256": "36d7cb28eb3a38600f3b42beb2409aaf13002edaa1e93b4221018303c9e4c442"
+    },
+    {
+      "calls": [
+        {
+          "line": 34,
+          "target": "self.flush"
+        },
+        {
+          "line": 44,
+          "target": "self.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/owner_latest_io.py",
+      "sha256": "15eeb821bb0cc9099fee02162e0ca43f98a22caaa60180f08849fcd910e5d004"
+    },
+    {
+      "calls": [
+        {
+          "line": 19,
+          "target": "datetime.fromisoformat(f'{day}T{hour:02d}:{minute:02d}:{second:02d}').replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/protocol.py",
+      "sha256": "5d539ce3694933c7e415f52753be27e95e6382368c122d2f67ca040a8b4dc8e1"
+    },
+    {
+      "calls": [
+        {
+          "line": 128,
+          "target": "output.mkdir"
+        },
+        {
+          "line": 131,
+          "target": "(repo / 'deploy/realtime/split/split-runtime.example.json').read_text"
+        },
+        {
+          "line": 134,
+          "target": "(output / 'split-subscriptions.json').write_bytes"
+        },
+        {
+          "line": 152,
+          "target": "(output / name).write_text"
+        },
+        {
+          "line": 157,
+          "target": "(repo / 'deploy/realtime/split' / source).read_text"
+        },
+        {
+          "line": 158,
+          "target": "text.replace('@SHA@', candidate).replace('@RELEASE@', release).replace"
+        },
+        {
+          "line": 158,
+          "target": "text.replace('@SHA@', candidate).replace"
+        },
+        {
+          "line": 158,
+          "target": "text.replace"
+        },
+        {
+          "line": 159,
+          "target": "(output / target).write_text"
+        },
+        {
+          "line": 163,
+          "target": "(output / 'split-runtime.json').write_bytes"
+        },
+        {
+          "line": 171,
+          "target": "(output / name).write_text"
+        },
+        {
+          "line": 189,
+          "target": "(output / 'manifest.json').write_bytes"
+        },
+        {
+          "line": 202,
+          "target": "Path(args.source_identity).read_text"
+        },
+        {
+          "line": 203,
+          "target": "Path(args.ingress_snapshot).read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/release.py",
+      "sha256": "c2f5d3a929321c7b5858562dc4404877aab97ece7aecc979965e0fd85e92d0cb"
+    },
+    {
+      "calls": [
+        {
+          "line": 38,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 39,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 43,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 47,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 49,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 52,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 59,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 62,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 66,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 75,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 76,
+          "target": "self.db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/reliable_exception_io.py",
+      "sha256": "432527048a4a2a5279cbe2752641aa6252cdb509a813dfc6838313b002cb21cd"
+    },
+    {
+      "calls": [
+        {
+          "line": 47,
+          "target": "credential_path.read_text"
+        },
+        {
+          "line": 57,
+          "target": "temporary.open"
+        },
+        {
+          "line": 59,
+          "target": "handle.flush"
+        },
+        {
+          "line": 60,
+          "target": "os.fsync"
+        },
+        {
+          "line": 61,
+          "target": "os.replace"
+        },
+        {
+          "line": 309,
+          "target": "slots.flush"
+        },
+        {
+          "line": 486,
+          "target": "io.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/service.py",
+      "sha256": "0921b06422f2bd7b0de9eba7e98ea0e4915f208e53c20afd20ee8ea032195a0f"
+    },
+    {
+      "calls": [
+        {
+          "line": 16,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 24,
+          "target": "os.open"
+        },
+        {
+          "line": 26,
+          "target": "handle.flush"
+        },
+        {
+          "line": 26,
+          "target": "os.fsync"
+        },
+        {
+          "line": 27,
+          "target": "os.replace"
+        },
+        {
+          "line": 29,
+          "target": "os.open"
+        },
+        {
+          "line": 30,
+          "target": "os.fsync"
+        },
+        {
+          "line": 54,
+          "target": "mirror.read_bytes"
+        },
+        {
+          "line": 57,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 58,
+          "target": "db.execute"
+        },
+        {
+          "line": 58,
+          "target": "db.execute"
+        },
+        {
+          "line": 59,
+          "target": "db.execute"
+        },
+        {
+          "line": 60,
+          "target": "db.execute"
+        },
+        {
+          "line": 64,
+          "target": "db.execute"
+        },
+        {
+          "line": 66,
+          "target": "db.execute"
+        },
+        {
+          "line": 68,
+          "target": "db.execute"
+        },
+        {
+          "line": 75,
+          "target": "db.execute"
+        },
+        {
+          "line": 78,
+          "target": "db.executemany"
+        },
+        {
+          "line": 78,
+          "target": "db.execute"
+        },
+        {
+          "line": 79,
+          "target": "db.execute"
+        },
+        {
+          "line": 82,
+          "target": "os.open"
+        },
+        {
+          "line": 83,
+          "target": "handle.flush"
+        },
+        {
+          "line": 83,
+          "target": "os.fsync"
+        },
+        {
+          "line": 84,
+          "target": "os.replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/slow_audit_budget.py",
+      "sha256": "c576230eb47023c43fe6d055f2d4ae6e6eda6f157e325b988b9f442ea5275beb"
+    },
+    {
+      "calls": [
+        {
+          "line": 58,
+          "target": "database.replace"
+        },
+        {
+          "line": 60,
+          "target": "table.replace"
+        },
+        {
+          "line": 68,
+          "target": "kind.replace('Decimal256(18)', 'Decimal(76,18)').replace"
+        },
+        {
+          "line": 68,
+          "target": "kind.replace"
+        },
+        {
+          "line": 72,
+          "target": "row['type'].replace"
+        },
+        {
+          "line": 190,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 191,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 192,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 193,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 194,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 195,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 196,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 198,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 210,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 221,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 235,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 242,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 249,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 251,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 252,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 254,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 256,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 261,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 265,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 267,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 269,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 270,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 272,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 276,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 279,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 283,
+          "target": "sqlite3.connect"
+        },
+        {
+          "line": 284,
+          "target": "connection.execute"
+        },
+        {
+          "line": 288,
+          "target": "self.db.execute"
+        },
+        {
+          "line": 292,
+          "target": "self.db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/split_runtime/storage.py",
+      "sha256": "862ab2d201a590f0c634a12e2ad938f8a16f2e9676f15b7ffa67bdcc9cbf5305"
+    },
+    {
+      "calls": [
+        {
+          "line": 39,
+          "target": "self.child.stdin.flush"
+        },
+        {
+          "line": 127,
+          "target": "db.execute"
+        },
+        {
+          "line": 138,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/standalone/archive_worker.py",
+      "sha256": "0fa387242243d1c86b1ff638a0a5b6ed96dc270d12b9b2b9b7172c47fbb6ad16"
+    },
+    {
+      "calls": [
+        {
+          "line": 26,
+          "target": "path.open"
+        },
+        {
+          "line": 60,
+          "target": "path.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/standalone/config.py",
+      "sha256": "477a7aa08764eba4d04b0a9db84ed2cbb1e5d89b382f2140202e57cdba789c3f"
+    },
+    {
+      "calls": [
+        {
+          "line": 49,
+          "target": "self.child.stdin.flush"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/standalone/native.py",
+      "sha256": "b882eaeeea78271a19ea3680be5d177471bd34f649da466b43e3fb5b9d0b853d"
+    },
+    {
+      "calls": [
+        {
+          "line": 266,
+          "target": "self.source['path'].open"
+        },
+        {
+          "line": 567,
+          "target": "db.execute"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/standalone/runtime.py",
+      "sha256": "95d321101f9ca428a1f758b2e6893284619a676335821bb59757fe88141fc3ce"
+    },
+    {
+      "calls": [
+        {
+          "line": 98,
+          "target": "path.parent.mkdir"
+        },
+        {
+          "line": 102,
+          "target": "temporary.open"
+        },
+        {
+          "line": 104,
+          "target": "handle.flush"
+        },
+        {
+          "line": 105,
+          "target": "os.fsync"
+        },
+        {
+          "line": 106,
+          "target": "os.replace"
+        },
+        {
+          "line": 115,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 138,
+          "target": "path.unlink"
+        },
+        {
+          "line": 158,
+          "target": "self._root.mkdir"
+        },
+        {
+          "line": 160,
+          "target": "marker.write_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/streaming/bar_checkpoint.py",
+      "sha256": "5bded80620c29338a5952825b4d3f5ae4c9d7fa1c972f55545c725cbd4ea2499"
+    },
+    {
+      "calls": [
+        {
+          "line": 102,
+          "target": "path.parent.mkdir"
+        },
+        {
+          "line": 108,
+          "target": "temporary.open"
+        },
+        {
+          "line": 110,
+          "target": "handle.flush"
+        },
+        {
+          "line": 111,
+          "target": "os.fsync"
+        },
+        {
+          "line": 112,
+          "target": "os.replace"
+        },
+        {
+          "line": 121,
+          "target": "path.read_bytes"
+        },
+        {
+          "line": 146,
+          "target": "path.unlink"
+        },
+        {
+          "line": 166,
+          "target": "self._root.mkdir"
+        },
+        {
+          "line": 168,
+          "target": "marker.write_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/streaming/l2_checkpoint.py",
+      "sha256": "903db08c941bc1cf05f600282d6593c87dcc9e315039c7ee0da9956139432e3c"
+    },
+    {
+      "calls": [
+        {
+          "line": 506,
+          "target": "path.parent.mkdir"
+        },
+        {
+          "line": 507,
+          "target": "path.open"
+        },
+        {
+          "line": 510,
+          "target": "os.fsync"
+        },
+        {
+          "line": 514,
+          "target": "path.parent.mkdir"
+        },
+        {
+          "line": 515,
+          "target": "path.open"
+        },
+        {
+          "line": 521,
+          "target": "os.fsync"
+        },
+        {
+          "line": 606,
+          "target": "os.fsync"
+        },
+        {
+          "line": 764,
+          "target": "path.open"
+        },
+        {
+          "line": 785,
+          "target": "path.open"
+        },
+        {
+          "line": 857,
+          "target": "candidate.read_bytes"
+        },
+        {
+          "line": 887,
+          "target": "candidate.unlink"
+        },
+        {
+          "line": 989,
+          "target": "self._root.mkdir"
+        },
+        {
+          "line": 993,
+          "target": "lock_path.open"
+        },
+        {
+          "line": 994,
+          "target": "handle.flush"
+        },
+        {
+          "line": 995,
+          "target": "os.fsync"
+        },
+        {
+          "line": 1001,
+          "target": "marker.write_text"
+        },
+        {
+          "line": 1009,
+          "target": "config_path.read_text"
+        },
+        {
+          "line": 1018,
+          "target": "config_path.open"
+        },
+        {
+          "line": 1020,
+          "target": "handle.flush"
+        },
+        {
+          "line": 1021,
+          "target": "os.fsync"
+        },
+        {
+          "line": 1088,
+          "target": "path.open"
+        },
+        {
+          "line": 1154,
+          "target": "path.open"
+        },
+        {
+          "line": 1174,
+          "target": "path.read_text"
+        },
+        {
+          "line": 1308,
+          "target": "temporary.open"
+        },
+        {
+          "line": 1310,
+          "target": "handle.flush"
+        },
+        {
+          "line": 1311,
+          "target": "os.fsync"
+        },
+        {
+          "line": 1312,
+          "target": "os.replace"
+        },
+        {
+          "line": 1314,
+          "target": "os.open"
+        },
+        {
+          "line": 1316,
+          "target": "os.fsync"
+        },
+        {
+          "line": 1368,
+          "target": "path.open"
+        },
+        {
+          "line": 1469,
+          "target": "path.unlink"
+        },
+        {
+          "line": 1608,
+          "target": "path.open"
+        },
+        {
+          "line": 1690,
+          "target": "temporary.open"
+        },
+        {
+          "line": 1692,
+          "target": "handle.flush"
+        },
+        {
+          "line": 1693,
+          "target": "os.fsync"
+        },
+        {
+          "line": 1694,
+          "target": "os.replace"
+        },
+        {
+          "line": 1696,
+          "target": "os.open"
+        },
+        {
+          "line": 1698,
+          "target": "os.fsync"
+        },
+        {
+          "line": 1714,
+          "target": "marker.read_text"
+        },
+        {
+          "line": 1999,
+          "target": "path.open"
+        },
+        {
+          "line": 2023,
+          "target": "path.open"
+        },
+        {
+          "line": 2055,
+          "target": "path.open"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/streaming/raw_journal.py",
+      "sha256": "29a33bffd524d42d0550013f8497cd30ae36714a83111045d61c4410c46d995b"
+    },
+    {
+      "calls": [
+        {
+          "line": 206,
+          "target": "path.read_text"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/streaming/trading_calendar.py",
+      "sha256": "09337c3a5d92a5e4a78e4fb2bf9b8c7735b62865ef080470fe5c9a8e83c29da5"
+    },
+    {
+      "calls": [
+        {
+          "line": 46,
+          "target": "self._path.open"
+        },
+        {
+          "line": 48,
+          "target": "os.fsync"
+        },
+        {
+          "line": 61,
+          "target": "self._path.read_bytes"
+        },
+        {
+          "line": 71,
+          "target": "self._root.mkdir"
+        },
+        {
+          "line": 79,
+          "target": "self._path.read_bytes"
+        },
+        {
+          "line": 144,
+          "target": "temporary.open"
+        },
+        {
+          "line": 146,
+          "target": "handle.flush"
+        },
+        {
+          "line": 147,
+          "target": "os.fsync"
+        },
+        {
+          "line": 148,
+          "target": "os.replace"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/ws_gateway/audit.py",
+      "sha256": "e086b9eb5579f1b94b8d83916ed5356f7b35ab6e5da93bc8cd47a8084f462b05"
+    },
+    {
+      "calls": [
+        {
+          "line": 115,
+          "target": "path.read_bytes"
+        }
+      ],
+      "disposition": "audit_AS5_io_thread_or_pre_source_ready_management_only",
+      "path": "realtime/ws_gateway/token_renewal.py",
+      "sha256": "bffecd75285d008acf34f270ecaba87c84ac7e62bd3c367b7cf85be8ba9dc899"
+    }
+  ]
+}

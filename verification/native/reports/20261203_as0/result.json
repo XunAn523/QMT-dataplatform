@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "io_candidate_files": 94,
+      "name": "contracts_inventory_rules",
+      "rules": 26,
+      "sqlite_files": 26,
+      "status": "PASS"
+    },
+    {
+      "cases": 209,
+      "name": "p2",
+      "status": "PASS",
+      "steps": 7572
+    },
+    {
+      "cases": 40,
+      "name": "p3",
+      "status": "PASS",
+      "steps": 3659
+    },
+    {
+      "name": "latency_baseline",
+      "runs": 6,
+      "samples": 21000,
+      "status": "PASS"
+    }
+  ],
+  "production": "UNVERIFIED",
+  "scope": "contract_freeze_and_current_host_mock",
+  "stage": "AS0",
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+{
+  "baseline_report": "result.json",
+  "baseline_runtime_unchanged": true,
+  "contract_sources": {
+    "__init__.py": "b2a9ac5ff1befafb73f9e89e373b92ec4ff00bd82208f9c3870754434917fdc9",
+    "as0.py": "6134848e0db77a1fb6a46f14f8cd1b7d6cef419288cb32e540e51bdf04b56e92",
+    "contract.json": "abbcb5f06cd10c9fe710f2320bbc0cca337099f3f79c80dc66438532d448b31c",
+    "metadata_v1.sql": "5c25478983735be4fb3cc0cdf83a98284ab1448ad9847356771a268d83fdb652",
+    "migration_map.json": "cae88b4cd2a2328376ecd0ff844054242d7a25c5ca49452fb3976eb63c497b33",
+    "seal_as0.py": "75e94a4ad5bd68dd1f4fec09dc3aefb03d306aa78a60af0cd039e5852a8cd778",
+    "test_contract.py": "1997fae1dddc0c5cfc3adb6edc8a79e5778d159cd2312af3735933e4b7467b34"
+  },
+  "contract_tests": 10,
+  "current_host_only": true,
+  "independent_multihost": "UNVERIFIED",
+  "io_candidate_files": 94,
+  "latency_policy": "1.20 ratio; AS6 still requires contemporaneous paired baseline",
+  "migration_groups": 9,
+  "p99_reference_limits_us": {
+    "inproc_spsc": 15.48,
+    "win_shm_spsc": 29.279999999999998
+  },
+  "real_sdk": "UNVERIFIED",
+  "sqlite_files": 26,
+  "stage": "AS0",
+  "status": "PASS",
+  "storage_observation": "retained native/local test data measured; Docker peak growth not independently sampled in baseline"
+}

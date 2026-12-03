@@ -1,0 +1,171 @@
+{
+  "entrypoints": [
+    {
+      "name": "realtime.standalone",
+      "policy": "migrate supported profile preserving public API"
+    },
+    {
+      "name": "realtime.cluster",
+      "policy": "migrate common engine and retain existing server fence contract"
+    },
+    {
+      "name": "realtime.split_runtime and runtime workers",
+      "policy": "preserve existing supported APIs through new storage ports; no automatic old-backend fallback"
+    },
+    {
+      "name": "native replay CLIs",
+      "policy": "production replay uses new ports; frozen old oracle remains verification-only"
+    },
+    {
+      "name": "maintenance and deployment scripts",
+      "policy": "update supported scripts to new generation/retention APIs; legacy operational entrypoints must reject before opening storage"
+    }
+  ],
+  "groups": [
+    {
+      "barrier": "state/outbox flush and reserve_many retain separate old boundaries; reserve commit before one send",
+      "id": "L1_STATE",
+      "paths": [
+        "realtime/split_runtime/infra.py",
+        "realtime/split_runtime/l1_service.py"
+      ],
+      "recovery": "used keys suppress sends; exact digest ACK only; pending tasks survive",
+      "stage": "AS4",
+      "target": "async PostgreSQL session/revision/decisions/outbox; RAM state snapshot plus Journal payload",
+      "tests": [
+        "realtime/tests/runtime/test_l1_write_batching.py",
+        "realtime/tests/runtime/test_l1_idle_transactions.py"
+      ]
+    },
+    {
+      "barrier": "WAL fact durable before dependent decision; planned/applied/synced loss states persist",
+      "id": "L1_FACTS",
+      "paths": [
+        "realtime/intraday_quote_bars/l1_minute_wal.py",
+        "realtime/intraday_quote_bars/l1_loss_spool.py"
+      ],
+      "recovery": "same two-minute business window, auction checkpoint and expiration receipts; no time from ACK",
+      "stage": "AS4",
+      "target": "C++ Journal fact/loss/checkpoint records and PostgreSQL task state",
+      "tests": [
+        "realtime/tests/runtime/test_l1_minute_wal.py",
+        "realtime/tests/runtime/test_l1_loss_spool.py",
+        "realtime/tests/runtime/test_l1_auction_wal_checkpoint.py"
+      ]
+    },
+    {
+      "barrier": "same WAL/confirm/reserve/outbox boundaries and encoded exact numeric values",
+      "id": "NATIVE_L1",
+      "paths": [
+        "native/qmt/adapters/qmt/l1_sqlite.hpp",
+        "native/qmt/apps/l1_replay.cpp"
+      ],
+      "recovery": "no production SQLite fallback; standalone and cluster replay use new port",
+      "stage": "AS4",
+      "target": "new native async storage ports; old adapter only isolated oracle/migration",
+      "tests": [
+        "verification/native/p3/check.py",
+        "verification/native/p3/storage.py"
+      ]
+    },
+    {
+      "barrier": "journal data durable before catalog; Parquet file immutable before directory commit; CH readback before queryable",
+      "id": "L2_ARCHIVE",
+      "paths": [
+        "realtime/fit_archive/local.py",
+        "realtime/fit_archive/writer.py"
+      ],
+      "recovery": "dedup and exact hashes, unknown tails retained, pinned query snapshots protect objects",
+      "stage": "AS3",
+      "target": "C++ Journal and PostgreSQL manifest/generation/import/snapshot/GC",
+      "tests": [
+        "verification/native/p4/test_archive.py",
+        "verification/native/local_delivery/test_archive_concurrency.py"
+      ]
+    },
+    {
+      "barrier": "unique reservation durably committed before any send attempt",
+      "id": "PUBLICATION_GATE",
+      "paths": [
+        "realtime/intraday_quote_bars/one_shot_gate.py"
+      ],
+      "recovery": "existing key remains used even if send was not observed",
+      "stage": "AS5",
+      "target": "PostgreSQL shared business-key authority",
+      "tests": [
+        "tests/test_l1_one_shot_gate.py"
+      ]
+    },
+    {
+      "barrier": "bounded quota reservation; durable incident before delivery-state ACK; exact identity/version matching",
+      "id": "AUDIT",
+      "paths": [
+        "realtime/split_runtime/storage.py",
+        "realtime/split_runtime/l2_audit_store.py",
+        "realtime/split_runtime/l2_audit_delivery.py",
+        "realtime/split_runtime/reliable_exception_io.py",
+        "realtime/split_runtime/slow_audit_budget.py",
+        "realtime/split_runtime/auxiliary_io.py",
+        "realtime/split_runtime/auxiliary_worker.py",
+        "realtime/split_runtime/exception_admin.py"
+      ],
+      "recovery": "retain unresolved incidents and reviews, full disk is failure not dropped required audit",
+      "stage": "AS5",
+      "target": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "tests": [
+        "realtime/tests/runtime/test_l2_segmented_audit.py",
+        "realtime/tests/runtime/test_l1_reliable_exception_io.py",
+        "realtime/tests/runtime/test_l2_audit_rpc_integration.py"
+      ]
+    },
+    {
+      "barrier": "memory transport accepted is not durable; retained messages require storage ACK",
+      "id": "IPC",
+      "paths": [
+        "realtime/runtime/ipc.py"
+      ],
+      "recovery": "preserve supported consumer cursor semantics and ownership; no SQLite IPC fallback",
+      "stage": "AS5",
+      "target": "bounded SHM transport plus Journal records and durable consumer progress",
+      "tests": [
+        "realtime/tests/runtime/test_ipc.py"
+      ]
+    },
+    {
+      "barrier": "join/fence writers before clearing; do not delete objects referenced by recovery/tasks/query snapshots",
+      "id": "MAINTENANCE",
+      "paths": [
+        "realtime/maintenance/daily_qmt_backend.py",
+        "realtime/maintenance/preopen_cache.py",
+        "realtime/maintenance/reset_realtime_state.py",
+        "realtime/split_runtime/cleanup.py",
+        "scripts/verify/split_acceptance_snapshot.py"
+      ],
+      "recovery": "idempotent tasks and receipts; retain backup and old SQLite read-only migration evidence",
+      "stage": "AS5",
+      "target": "async administration against new metadata, journal retention and generation barriers",
+      "tests": [
+        "realtime/tests/runtime/test_preopen_owned_cache.py",
+        "realtime/tests/deployment/test_reset_realtime_state.py",
+        "realtime/tests/deployment/test_daily_qmt_backend.py"
+      ]
+    },
+    {
+      "barrier": "workers submit to server-owned fenced ports; only reconstructible shared payload references commit",
+      "id": "BUILD_CLUSTER",
+      "paths": [
+        "native/qmt/p3.cmake",
+        "native/qmt/p3.dependencies.json",
+        "realtime/cluster/worker.py"
+      ],
+      "recovery": "late old-owner completion cannot publish; deployment recovery preserves PG committed keys",
+      "stage": "AS5",
+      "target": "production build excludes SQLite; cluster engine uses common native asynchronous port",
+      "tests": [
+        "verification/native/p7/accept.py",
+        "verification/native/p8/accept.py"
+      ]
+    }
+  ],
+  "schema": "qmt.async-storage.migrations.v1"
+}

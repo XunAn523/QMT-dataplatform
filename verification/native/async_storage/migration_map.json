@@ -1,0 +1,171 @@
+{
+  "schema": "qmt.async-storage.migrations.v1",
+  "groups": [
+    {
+      "id": "L1_STATE",
+      "stage": "AS4",
+      "paths": [
+        "realtime/split_runtime/infra.py",
+        "realtime/split_runtime/l1_service.py"
+      ],
+      "target": "async PostgreSQL session/revision/decisions/outbox; RAM state snapshot plus Journal payload",
+      "barrier": "state/outbox flush and reserve_many retain separate old boundaries; reserve commit before one send",
+      "recovery": "used keys suppress sends; exact digest ACK only; pending tasks survive",
+      "tests": [
+        "realtime/tests/runtime/test_l1_write_batching.py",
+        "realtime/tests/runtime/test_l1_idle_transactions.py"
+      ]
+    },
+    {
+      "id": "L1_FACTS",
+      "stage": "AS4",
+      "paths": [
+        "realtime/intraday_quote_bars/l1_minute_wal.py",
+        "realtime/intraday_quote_bars/l1_loss_spool.py"
+      ],
+      "target": "C++ Journal fact/loss/checkpoint records and PostgreSQL task state",
+      "barrier": "WAL fact durable before dependent decision; planned/applied/synced loss states persist",
+      "recovery": "same two-minute business window, auction checkpoint and expiration receipts; no time from ACK",
+      "tests": [
+        "realtime/tests/runtime/test_l1_minute_wal.py",
+        "realtime/tests/runtime/test_l1_loss_spool.py",
+        "realtime/tests/runtime/test_l1_auction_wal_checkpoint.py"
+      ]
+    },
+    {
+      "id": "NATIVE_L1",
+      "stage": "AS4",
+      "paths": [
+        "native/qmt/adapters/qmt/l1_sqlite.hpp",
+        "native/qmt/apps/l1_replay.cpp"
+      ],
+      "target": "new native async storage ports; old adapter only isolated oracle/migration",
+      "barrier": "same WAL/confirm/reserve/outbox boundaries and encoded exact numeric values",
+      "recovery": "no production SQLite fallback; standalone and cluster replay use new port",
+      "tests": [
+        "verification/native/p3/check.py",
+        "verification/native/p3/storage.py"
+      ]
+    },
+    {
+      "id": "L2_ARCHIVE",
+      "stage": "AS3",
+      "paths": [
+        "realtime/fit_archive/local.py",
+        "realtime/fit_archive/writer.py"
+      ],
+      "target": "C++ Journal and PostgreSQL manifest/generation/import/snapshot/GC",
+      "barrier": "journal data durable before catalog; Parquet file immutable before directory commit; CH readback before queryable",
+      "recovery": "dedup and exact hashes, unknown tails retained, pinned query snapshots protect objects",
+      "tests": [
+        "verification/native/p4/test_archive.py",
+        "verification/native/local_delivery/test_archive_concurrency.py"
+      ]
+    },
+    {
+      "id": "PUBLICATION_GATE",
+      "stage": "AS5",
+      "paths": [
+        "realtime/intraday_quote_bars/one_shot_gate.py"
+      ],
+      "target": "PostgreSQL shared business-key authority",
+      "barrier": "unique reservation durably committed before any send attempt",
+      "recovery": "existing key remains used even if send was not observed",
+      "tests": [
+        "tests/test_l1_one_shot_gate.py"
+      ]
+    },
+    {
+      "id": "AUDIT",
+      "stage": "AS5",
+      "paths": [
+        "realtime/split_runtime/storage.py",
+        "realtime/split_runtime/l2_audit_store.py",
+        "realtime/split_runtime/l2_audit_delivery.py",
+        "realtime/split_runtime/reliable_exception_io.py",
+        "realtime/split_runtime/slow_audit_budget.py",
+        "realtime/split_runtime/auxiliary_io.py",
+        "realtime/split_runtime/auxiliary_worker.py",
+        "realtime/split_runtime/exception_admin.py"
+      ],
+      "target": "async Journal incidents plus PostgreSQL review/delivery/quota state",
+      "barrier": "bounded quota reservation; durable incident before delivery-state ACK; exact identity/version matching",
+      "recovery": "retain unresolved incidents and reviews, full disk is failure not dropped required audit",
+      "tests": [
+        "realtime/tests/runtime/test_l2_segmented_audit.py",
+        "realtime/tests/runtime/test_l1_reliable_exception_io.py",
+        "realtime/tests/runtime/test_l2_audit_rpc_integration.py"
+      ]
+    },
+    {
+      "id": "IPC",
+      "stage": "AS5",
+      "paths": [
+        "realtime/runtime/ipc.py"
+      ],
+      "target": "bounded SHM transport plus Journal records and durable consumer progress",
+      "barrier": "memory transport accepted is not durable; retained messages require storage ACK",
+      "recovery": "preserve supported consumer cursor semantics and ownership; no SQLite IPC fallback",
+      "tests": [
+        "realtime/tests/runtime/test_ipc.py"
+      ]
+    },
+    {
+      "id": "MAINTENANCE",
+      "stage": "AS5",
+      "paths": [
+        "realtime/maintenance/daily_qmt_backend.py",
+        "realtime/maintenance/preopen_cache.py",
+        "realtime/maintenance/reset_realtime_state.py",
+        "realtime/split_runtime/cleanup.py",
+        "scripts/verify/split_acceptance_snapshot.py"
+      ],
+      "target": "async administration against new metadata, journal retention and generation barriers",
+      "barrier": "join/fence writers before clearing; do not delete objects referenced by recovery/tasks/query snapshots",
+      "recovery": "idempotent tasks and receipts; retain backup and old SQLite read-only migration evidence",
+      "tests": [
+        "realtime/tests/runtime/test_preopen_owned_cache.py",
+        "realtime/tests/deployment/test_reset_realtime_state.py",
+        "realtime/tests/deployment/test_daily_qmt_backend.py"
+      ]
+    },
+    {
+      "id": "BUILD_CLUSTER",
+      "stage": "AS5",
+      "paths": [
+        "native/qmt/p3.cmake",
+        "native/qmt/p3.dependencies.json",
+        "realtime/cluster/worker.py"
+      ],
+      "target": "production build excludes SQLite; cluster engine uses common native asynchronous port",
+      "barrier": "workers submit to server-owned fenced ports; only reconstructible shared payload references commit",
+      "recovery": "late old-owner completion cannot publish; deployment recovery preserves PG committed keys",
+      "tests": [
+        "verification/native/p7/accept.py",
+        "verification/native/p8/accept.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "name": "realtime.standalone",
+      "policy": "migrate supported profile preserving public API"
+    },
+    {
+      "name": "realtime.cluster",
+      "policy": "migrate common engine and retain existing server fence contract"
+    },
+    {
+      "name": "realtime.split_runtime and runtime workers",
+      "policy": "preserve existing supported APIs through new storage ports; no automatic old-backend fallback"
+    },
+    {
+      "name": "native replay CLIs",
+      "policy": "production replay uses new ports; frozen old oracle remains verification-only"
+    },
+    {
+      "name": "maintenance and deployment scripts",
+      "policy": "update supported scripts to new generation/retention APIs; legacy operational entrypoints must reject before opening storage"
+    }
+  ]
+}

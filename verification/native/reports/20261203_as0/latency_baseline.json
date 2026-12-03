@@ -1,0 +1,84 @@
+{
+  "runs": [
+    {
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 346.4,
+        "p50": 1.1,
+        "p99": 12.9,
+        "p999": 58.5,
+        "samples": 3500
+      },
+      "processing_drain_seconds": 0.0942302,
+      "repeat": 1,
+      "retained_bytes": 41895153
+    },
+    {
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 89.2,
+        "p50": 2.1,
+        "p99": 24.4,
+        "p999": 70.6,
+        "samples": 3500
+      },
+      "processing_drain_seconds": 0.0046021,
+      "repeat": 1,
+      "retained_bytes": 83774740
+    },
+    {
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 737.6,
+        "p50": 1.1,
+        "p99": 12.9,
+        "p999": 659.0,
+        "samples": 3500
+      },
+      "processing_drain_seconds": 0.0064059,
+      "repeat": 2,
+      "retained_bytes": 125674630
+    },
+    {
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 294.6,
+        "p50": 2.0,
+        "p99": 28.7,
+        "p999": 221.8,
+        "samples": 3500
+      },
+      "processing_drain_seconds": 0.0017174,
+      "repeat": 2,
+      "retained_bytes": 167566202
+    },
+    {
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 280.1,
+        "p50": 1.1,
+        "p99": 16.2,
+        "p999": 200.4,
+        "samples": 3500
+      },
+      "processing_drain_seconds": 0.0326488,
+      "repeat": 3,
+      "retained_bytes": 209443088
+    },
+    {
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 737.6,
+        "p50": 2.0,
+        "p99": 22.3,
+        "p999": 91.7,
+        "samples": 3500
+      },
+      "processing_drain_seconds": 0.0022696,
+      "repeat": 3,
+      "retained_bytes": 251330524
+    }
+  ],
+  "scope": "current_host_mock_100_symbols",
+  "status": "PASS"
+}
