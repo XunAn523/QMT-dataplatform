@@ -88,15 +88,23 @@ class SessionState:
         pages = max_bytes // self.db.execute('PRAGMA page_size').fetchone()[0]
         if self.db.execute(f'PRAGMA max_page_count={pages}').fetchone()[0] > pages:
             raise RuntimeError('session disk budget exceeded')
-        self.db.executescript('''
-          CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v BLOB NOT NULL,h TEXT NOT NULL);
-          CREATE TABLE IF NOT EXISTS decisions(k TEXT PRIMARY KEY);
-          CREATE TABLE IF NOT EXISTS outbox(k TEXT PRIMARY KEY,v BLOB NOT NULL,h TEXT NOT NULL);
-        ''')
-        identity = dict(schema='split-session.v1', day=day, lane=owner.lane)
-        if self.get('identity') not in (None, identity):
-            raise RuntimeError('session identity mismatch')
-        self.put('identity', identity)
+        try:
+            # Initialization is not externally visible until construction returns.
+            # One FULL-synchronous commit avoids a separate durable flush per DDL.
+            self.db.executescript('''
+              BEGIN IMMEDIATE;
+              CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v BLOB NOT NULL,h TEXT NOT NULL);
+              CREATE TABLE IF NOT EXISTS decisions(k TEXT PRIMARY KEY);
+              CREATE TABLE IF NOT EXISTS outbox(k TEXT PRIMARY KEY,v BLOB NOT NULL,h TEXT NOT NULL);
+            ''')
+            identity = dict(schema='split-session.v1', day=day, lane=owner.lane)
+            if self.get('identity') not in (None, identity):
+                raise RuntimeError('session identity mismatch')
+            self.put('identity', identity)
+            self.db.execute('COMMIT')
+        except BaseException:
+            self.db.close()  # Rolls back unfinished schema/identity initialization.
+            raise
 
     def get(self, key, default=None):
         self.owner.guard()

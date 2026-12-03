@@ -34,6 +34,15 @@ def test_local_config_rejects_unsupported_profiles(tmp_path,change):
         load(path)
 
 
+@pytest.mark.parametrize('timing',['normal','unbound_above_normal','pinned_above_normal'])
+def test_explicit_scheduling_profiles(tmp_path,timing):
+    cfg=profile(tmp_path,port=8123,input_frames=[])
+    cfg['local_delivery']=dict(enabled=True,backend='inproc_spsc',channel='qmt.schedule',capacity=1024,
+        archive_required=True,timing_profile=timing)
+    path=tmp_path/'profile.json';path.write_bytes(canonical(cfg))
+    assert load(path)['local_delivery']['timing_profile']==timing
+
+
 def test_default_off_and_explicit_rollback_configuration(tmp_path):
     cfg=profile(tmp_path,port=8123,input_frames=[])
     path=tmp_path/"profile.json";path.write_bytes(canonical(cfg))

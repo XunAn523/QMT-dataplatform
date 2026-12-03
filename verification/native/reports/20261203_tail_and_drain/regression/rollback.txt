@@ -1,0 +1,50 @@
+.F...                                                                    [100%]
+================================== FAILURES ===================================
+_______________ test_t06_raw_bars_books_history_and_slow_client _______________
+verification\native\p5\test_standalone.py:178: in test_t06_raw_bars_books_history_and_slow_client
+    seen = [response(bars, lambda item: item.get("event_type") == "bar.final")["payload"] for _ in range(3)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verification\native\p5\test_standalone.py:117: in response
+    item = json.loads(ws.recv(timeout=max(.05, until - monotonic())))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\websockets\sync\connection.py:317: in recv
+    return self.recv_messages.get(timeout, decode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\websockets\sync\messages.py:169: in get
+    frame = self.get_next_frame(deadline.timeout(raise_if_elapsed=False))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\websockets\sync\messages.py:89: in get_next_frame
+    raise TimeoutError(f"timed out in {timeout:.1f}s") from None
+E   TimeoutError: timed out in 5.0s
+
+The above exception was the direct cause of the following exception:
+verification\native\p5\test_standalone.py:181: in test_t06_raw_bars_books_history_and_slow_client
+    raise AssertionError(state) from exc
+E   AssertionError: {'mode': 'replay', 'profile': 'b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c', 'scope': {'run': '971b16b55a294be7acbbca484bbca69f', 'shard': '0', 'day': '2026-11-10', 'profile': 'b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c', 'engine': 'b294bbe85bf566966544a65d97ebc765c8508e64cc5be61c1b589a70f8c15a64'}, 'source_ready': True, 'replay_complete': False, 'failure': None, 'archive_error': None, 'l1': {'day': None, 'ready': False, 'housekeeping': None, 'sampled_mono_ns': 1875916593000000, 'cleaned': False, 'source_timeline': None, 'source_time_policy': 'l1-source-time-only.v1', 'epoch': None, 'persistence_healthy': True, 'auction_policy': 'legacy', 'unit_contract': 'qmt-l1-pvolume-lots-cny.v2', 'preopen_reset': {'enabled': False, 'scope': 'l1-worker', 'policy': '0850-v1', 'phase': 'WAITING', 'stale_inputs': 0}, 'cleanup_recovery': {}, 'pending_minutes': {'items': 0, 'bytes': 0}, 'ingest_max_ns': 0, 'tick_max_ns': 0, 'history': {}, 'closing': {}, 'minute_evidence': {}, 'lunch_resume': {}, 'state_writes': {}, 'ch_write_work': {}, 'wal_work': {}, 'wal_projection_cache': {}, 'failed': False, 'unadmitted_total': 0, 'empty_minute_policy': 'last_l1_price_zero_quantity.v1', 'aborted_accepted_total': 0, 'close_fence': None, 'accepted_serial': 2, 'midday_fence': None, 'processed_serial': 2, 'after_close_inputs': 0, 'stop_checkpoint': {}, 'preopen_resetting': False, 'preopen_unadmitted': 0}, 'l2_queue': {'items': 0, 'bytes': 0, 'peak_items': 5, 'peak_bytes': 6446, 'rejected_total': 0, 'wait_max_ns': 0, 'discarded_total': 0, 'oldest_age_ns': 0}, 'archive': {'generated': 6, 'local_durable': 6, 'dropped': 0, 'archive_health': 'OK', 'error': None}, 'local_delivery': {'enabled': False, 'sequence': 0, 'gate_state': None}, 'timings': {'replay_lateness': {'count': 0, 'max_ns': 0, 'p50_upper_ns': None, 'p99_upper_ns': None, 'p999_upper_ns': None}, 'l2_rpc': {'count': 2, 'max_ns': 1341700, 'p50_upper_ns': 1048575, 'p99_upper_ns': 1341700, 'p999_upper_ns': 1341700}, 'l2_queue_to_effect': {'count': 5, 'max_ns': 5149400, 'p50_upper_ns': 5149400, 'p99_upper_ns': 5149400, 'p999_upper_ns': 5149400}}, 'counters': {'l2_accepted': 5, 'l2_native_calls': 2, 'l2_processed': 5}, 'incidents': [], 'runtime_diagnostics': {'last_drain': {'blocked': ['L1_VIEW_NOT_REFRESHED'], 'elapsed_seconds': 7.985, 'deadline_seconds': 12, 'durable_required': True, 'l1_accepted': 2, 'l1_processed': 2, 'l2_accepted': 5, 'l2_processed': 5, 'l2_queue_items': 0, 'l1_output_items': 0, 'l1_pending_minutes': 0, 'l1_failed': False, 'l1_stopped': False, 'l1_view_age_seconds': 8.032, 'workers_alive': {'l2_thread': True, 'import_thread': True, 'output_thread': True}, 'journal': {'generated': 6, 'local_durable': 6, 'dropped': 0, 'healthy': True}}, 'first_failure': None, 'failures': []}}
+---------------------------- Captured stdout call -----------------------------
+{"mode": "replay", "url": "http://127.0.0.1:49159"}
+---------------------------- Captured stderr call -----------------------------
+INFO:     Started server process [37492]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49190 - "WebSocket /ws/l2-book?symbols=600900.SH" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:49198 - "WebSocket /ws/bars" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49202 - "WebSocket /ws/l2-book?symbol=600900.SH" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49210 - "WebSocket /ws/quote?symbol=600900.SH" 403
+INFO:     connection rejected (403 Forbidden)
+-------------------------- Captured stderr teardown ---------------------------
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37492]
+---------------------------- Captured log teardown ----------------------------
+INFO     uvicorn.error:server.py:282 Shutting down
+INFO     uvicorn.error:on.py:67 Waiting for application shutdown.
+INFO     uvicorn.error:on.py:76 Application shutdown complete.
+INFO     uvicorn.error:server.py:113 Finished server process [37492]
+=========================== short test summary info ===========================
+FAILED verification/native/p5/test_standalone.py::test_t06_raw_bars_books_history_and_slow_client
+1 failed, 4 passed in 27.47s

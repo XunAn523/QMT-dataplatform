@@ -1,5 +1,6 @@
 #pragma once
 #include "contracts/book_frame.hpp"
+#include "delivery/trace.hpp"
 #include <rigtorp/SPSCQueue.h>
 #include <atomic>
 #include <optional>
@@ -47,7 +48,7 @@ public:
     static std::size_t checked_count(std::size_t n,std::size_t reserve) {
         if(!n||!reserve||n>1048576||reserve>65536)throw std::invalid_argument("SPSC capacity");return n+reserve;
     }
-    bool try_push(std::span<const std::byte> frame,bool control=false) {
+    bool try_push(std::span<const std::byte> frame,bool control=false,QueueTrace* trace=nullptr) {
         own(producer_);if(closed_.load(std::memory_order_acquire))return false;
         if(frame.size()<fixed_bytes||frame.size()>max_frame_bytes)throw std::length_error("SPSC frame bounds");
         if(written_-consumed_.load(std::memory_order_acquire)>=(control?capacity_+reserve_:capacity_))return false;
@@ -55,12 +56,15 @@ public:
         if(written_bytes_>UINT64_MAX-padding-frame.size()||written_==UINT64_MAX)throw std::overflow_error("SPSC sequence exhausted");
         auto end=written_bytes_+padding+frame.size();if(end-consumed_bytes_.load(std::memory_order_acquire)>arena_.size())return false;
         auto begin=(written_bytes_+padding)%arena_.size();std::memcpy(arena_.data()+begin,frame.data(),frame.size());
+        if(trace){trace->copied=ticks();trace->commit_begin=ticks();}
         if(!queue_.try_push(Descriptor{begin,end,frame.size()}))throw std::logic_error("SPSC descriptor accounting");
+        if(trace)trace->commit_end=ticks();
         written_bytes_=end;++written_;return true;
     }
-    std::optional<Lease> try_acquire() {
+    std::optional<Lease> try_acquire(std::uint64_t* observed=nullptr) {
         own(consumer_);if(leased_)throw std::logic_error("nested Book lease");
         auto* p=queue_.front();if(!p)return std::nullopt;
+        if(observed)*observed=ticks();
         BookView view(std::span<const std::byte>(arena_).subspan(static_cast<std::size_t>(p->begin),p->size));
         leased_=true;return Lease(this,view);
     }

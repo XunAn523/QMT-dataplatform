@@ -1,0 +1,156 @@
+{
+  "candidate_hash": "931ac8ad6f1c922abe8715cbe5707a2746b2d842dfc7c5df0819eeb6ef873f70",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "prior_stages.json",
+          "sha256": "62c8f6692d0f9ff0ad0c5a7420261d725d664a6da0f1f828727b8f7a4899e706"
+        }
+      ],
+      "executed": 5,
+      "id": "prior_chain",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "native.txt",
+          "sha256": "693c1b5cb59cb197684e6f2acb6c52a0935cff812d96c828090d4797912a080f"
+        },
+        {
+          "path": "native.xml",
+          "sha256": "4cd30f9ca4d73b0b5bf12e5b23102a5073861036ab5316c06debc08ed5ed0b6e"
+        }
+      ],
+      "executed": 5,
+      "id": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "lifecycle_and_service.txt",
+          "sha256": "79eff76bc430c903c4d56e5f1443347e5331586add0550fa4e0203322522ea5a"
+        },
+        {
+          "path": "lifecycle_and_service.xml",
+          "sha256": "587f33dbc71cada4ea1dcd7622bdf2ea06608f50f96453a42e5bde447ccf7113"
+        }
+      ],
+      "executed": 51,
+      "id": "lifecycle_and_service",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "shared_faults.txt",
+          "sha256": "0ded918aae0b000ec91a873c259bd23e411e91cd5f26ede8256ab4f97eaf0aa2"
+        },
+        {
+          "path": "shared_faults.xml",
+          "sha256": "14743f171d991315f7fd1e23c656ed915f51b0197936ade077b24cb165aa0eca"
+        }
+      ],
+      "executed": 7,
+      "id": "shared_faults",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "verifiers.txt",
+          "sha256": "e8c130b63de772c995321f9a09d76213b9726933b3cea121d57b650b76f758e5"
+        },
+        {
+          "path": "verifiers.xml",
+          "sha256": "f9aeb159c8982bd5752713a54db773e5800cacf72059867bc9eca210b4e63453"
+        }
+      ],
+      "executed": 26,
+      "id": "verifiers",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p2.txt",
+          "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+        },
+        {
+          "path": "p2/differential.json",
+          "sha256": "f6d014be0af0f73c1e78a47f7aab5ffd32ec8e507737cc26b1fd7a7eaa00bbb9"
+        }
+      ],
+      "executed": 209,
+      "id": "p2",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p3.txt",
+          "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+        },
+        {
+          "path": "p3/differential.json",
+          "sha256": "a1a1156096149d6c6ea810df56e1be7dae89fbaa911f2ed238cff5aa046dd359"
+        }
+      ],
+      "executed": 40,
+      "id": "p3",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "integrated.txt",
+          "sha256": "9a25e11fac6e10526a728dedef4f811f35764e2c653b4effd4198fc8a8128f11"
+        },
+        {
+          "path": "integrated.xml",
+          "sha256": "4b3bbd9a718040a1ccf4c5507c1272ff1ae358c6dc5975ac1b5d5ff637a651fe"
+        },
+        {
+          "path": "inproc_spsc-integration.json",
+          "sha256": "41e5676f9d4743f827e390d2a28d1de5935d4c5deda9cacabfb42b71edc771be"
+        },
+        {
+          "path": "inproc_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        },
+        {
+          "path": "win_shm_spsc-integration.json",
+          "sha256": "38370e63c657b5182f19aa24890d74c7398c59e3e8df9a350527ea50df44bfa6"
+        },
+        {
+          "path": "win_shm_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        }
+      ],
+      "executed": 3,
+      "id": "integrated",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "archive_regression.txt",
+          "sha256": "b21b3a48cca90bd46f9ad6f12164b665642fb0c767fb13258052f6a3da238166"
+        },
+        {
+          "path": "archive_regression.xml",
+          "sha256": "31c03acb851a080609b42c128d23f5df0a4fdbffaea4517409c4b60db390c124"
+        }
+      ],
+      "executed": 20,
+      "id": "archive_regression",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "49c46e159af04f0c36e16789858e5c6eecb7b254fdf5c5784066e10830e1a2a0",
+  "latency": [],
+  "plan_hash": "27046fc1cb20551e185d5cc4efc68d2b055c0c9d88c12f1f30650fdfaf007251",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

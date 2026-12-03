@@ -1,0 +1,187 @@
+{
+  "results": [
+    {
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 181.6,
+        "p50": 1.1,
+        "p99": 19.4,
+        "p999": 101.7,
+        "samples": 3500
+      },
+      "run": "inproc_spsc-1-trace0",
+      "tracing": false
+    },
+    {
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 185.5,
+        "p50": 1.1,
+        "p99": 19.4,
+        "p999": 139.6,
+        "samples": 3500
+      },
+      "over_1ms": 0,
+      "run": "inproc_spsc-1-trace1",
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 4.4,
+          "p50": 0.1,
+          "p99": 1.5,
+          "p999": 2.4000000000000004,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.2,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 16.8,
+          "p50": 0.4,
+          "p99": 2.8000000000000003,
+          "p999": 5.9,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 0.5,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.30000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 179.70000000000002,
+          "p50": 0.1,
+          "p99": 12.9,
+          "p999": 138.3,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 179.8,
+          "p50": 0.1,
+          "p99": 13.0,
+          "p999": 138.3,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 86.4,
+          "p50": 0.5,
+          "p99": 4.4,
+          "p999": 14.200000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 187.5,
+          "p50": 1.5,
+          "p99": 20.200000000000003,
+          "p999": 139.8,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 30.5,
+          "p50": 0.30000000000000004,
+          "p99": 1.6,
+          "p999": 9.700000000000001,
+          "samples": 3500
+        }
+      },
+      "tracing": true
+    },
+    {
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 429.5,
+        "p50": 1.9,
+        "p99": 23.3,
+        "p999": 198.0,
+        "samples": 3500
+      },
+      "run": "win_shm_spsc-1-trace0",
+      "tracing": false
+    },
+    {
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 372.2,
+        "p50": 2.0,
+        "p99": 31.5,
+        "p999": 231.8,
+        "samples": 3500
+      },
+      "over_1ms": 0,
+      "run": "win_shm_spsc-1-trace1",
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 16.6,
+          "p50": 0.5,
+          "p99": 3.8000000000000003,
+          "p999": 9.0,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 16.900000000000002,
+          "p50": 0.4,
+          "p99": 1.1,
+          "p999": 7.5,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 2.2,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.5,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 365.90000000000003,
+          "p50": 0.30000000000000004,
+          "p99": 19.200000000000003,
+          "p999": 184.60000000000002,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 366.0,
+          "p50": 0.4,
+          "p99": 19.200000000000003,
+          "p999": 184.60000000000002,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 35.2,
+          "p50": 0.5,
+          "p99": 4.5,
+          "p999": 8.700000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 372.6,
+          "p50": 2.4000000000000004,
+          "p99": 32.5,
+          "p999": 232.5,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 300.3,
+          "p50": 0.4,
+          "p99": 9.1,
+          "p999": 28.3,
+          "samples": 3500
+        }
+      },
+      "tracing": true
+    }
+  ],
+  "scope": "bounded measurement and integrity only",
+  "status": "PASS",
+  "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\tail-3790273bcd9c"
+}

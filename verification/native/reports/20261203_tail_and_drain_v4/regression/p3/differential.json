@@ -1,0 +1,606 @@
+{
+  "baseline": "9c3c6548c51f20b4a4bb97e730b0687c313955b2",
+  "binary_sha256": "b93edea186006865a2d841f5a1fcac4d726f1e385c60f617eb9f6558cbab9f94",
+  "build": {
+    "compiler": "MSVC 19.44.35228.0",
+    "mode": "offline_only",
+    "mpdecimal": "4.0.1",
+    "schema": "qmt.l1.build.v1",
+    "source_hash": "b294bbe85bf566966544a65d97ebc765c8508e64cc5be61c1b589a70f8c15a64"
+  },
+  "case_count": 40,
+  "cases": [
+    {
+      "actual_sha256": "4009bc3fbd5dc6c8826639b1d00d6cc9c3d6b8728fcd52ad51ec00c2249fc569",
+      "exit_code": 0,
+      "expected_sha256": "4009bc3fbd5dc6c8826639b1d00d6cc9c3d6b8728fcd52ad51ec00c2249fc569",
+      "first_difference": null,
+      "input_sha256": "9688f19d0463d73b5e4b66319ee7dbbde6ea35e1dc1efe6df15a1d70044a6d30",
+      "name": "lossless_projection",
+      "rules": [
+        "L1-01",
+        "L1-02",
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 96
+    },
+    {
+      "actual_sha256": "6fe0ecf797416f8d98e132e01512a735dc379f132f94623aeda5989b62dd3de5",
+      "exit_code": 0,
+      "expected_sha256": "6fe0ecf797416f8d98e132e01512a735dc379f132f94623aeda5989b62dd3de5",
+      "first_difference": null,
+      "input_sha256": "ba632e2d4222b5a70e09698e79d0dba83e6ab5ba8707c6d22b17cc19a57ddc20",
+      "name": "decimal_contexts",
+      "rules": [
+        "L1-02"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2712
+    },
+    {
+      "actual_sha256": "7202ea39337c63409f4329f76529b1ae5cacf48b05e472cbd3f5bc4bdb4905f7",
+      "exit_code": 0,
+      "expected_sha256": "7202ea39337c63409f4329f76529b1ae5cacf48b05e472cbd3f5bc4bdb4905f7",
+      "first_difference": null,
+      "input_sha256": "178865df2eaf6645135f5397cc399f89110951a1205c48f1be50b40e05bbb190",
+      "name": "public_decimal_serialization",
+      "rules": [
+        "L1-01",
+        "L1-02"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 48
+    },
+    {
+      "actual_sha256": "bc3071f9fb67e07b94163ec907661919e8618dddaa098dd81898505bd517f227",
+      "exit_code": 0,
+      "expected_sha256": "bc3071f9fb67e07b94163ec907661919e8618dddaa098dd81898505bd517f227",
+      "first_difference": null,
+      "input_sha256": "e8174dbe54dd4b8056c28b7da01ea3494c40d05d285cb6f1f31d3f2f88211c98",
+      "name": "minute_boundaries",
+      "rules": [
+        "L1-02",
+        "L1-04",
+        "L1-08",
+        "L1-12"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 350
+    },
+    {
+      "actual_sha256": "e24bc94b465ae6075fd2d57b167ee8555cb546a993b4c5af2137ae6a2c9e37d8",
+      "exit_code": 0,
+      "expected_sha256": "e24bc94b465ae6075fd2d57b167ee8555cb546a993b4c5af2137ae6a2c9e37d8",
+      "first_difference": null,
+      "input_sha256": "e03c470b1b99bb9023b5337f6eab18ca6c8d2adb3f79ff31b22958462ea239a9",
+      "name": "carry_and_adjacency",
+      "rules": [
+        "L1-07"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 25
+    },
+    {
+      "actual_sha256": "d32852390303116ba0faae3d764e9ae3996e9ab065ade3f8f302f2a4697c073f",
+      "exit_code": 0,
+      "expected_sha256": "d32852390303116ba0faae3d764e9ae3996e9ab065ade3f8f302f2a4697c073f",
+      "first_difference": null,
+      "input_sha256": "2c26fae98cc1743cf20695e5d7a1f10f33f882899a8ab3ef1febe99195cf4a96",
+      "name": "pm_counter_boundary",
+      "rules": [
+        "L1-08"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 80
+    },
+    {
+      "actual_sha256": "cd88a65735a941100fc7a2aa1f48d13246aa1e003fa3302ca7ce5301bd021239",
+      "exit_code": 0,
+      "expected_sha256": "cd88a65735a941100fc7a2aa1f48d13246aa1e003fa3302ca7ce5301bd021239",
+      "first_difference": null,
+      "input_sha256": "2cf2c6082403c70dd470e140f4ccd6be4ae897ff59d9a77a6bc5352a9f640945",
+      "name": "pm_zero_bridge",
+      "rules": [
+        "L1-08"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 9
+    },
+    {
+      "actual_sha256": "07ad0ab00ce4338be498282285aac5e15468721d05b13007f877f73385e33b51",
+      "exit_code": 0,
+      "expected_sha256": "07ad0ab00ce4338be498282285aac5e15468721d05b13007f877f73385e33b51",
+      "first_difference": null,
+      "input_sha256": "2e9208c3ad8fd24fe733d1284228ee053c0864bfe528345a2f2607bdd908dfe6",
+      "name": "lunch_restart_proof",
+      "rules": [
+        "L1-08"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "f8c00d64fcbb792e56415f838980fbc9e6c42b5918549010b6e2e5ba2ce42f7c",
+      "exit_code": 0,
+      "expected_sha256": "f8c00d64fcbb792e56415f838980fbc9e6c42b5918549010b6e2e5ba2ce42f7c",
+      "first_difference": null,
+      "input_sha256": "1d3c559c27fb268f908b984d00316c5fce6f5315a61259e58efde0cf98f803d4",
+      "name": "auction_False_normal",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "80c029cee3cfa8af5853f3257e87802904816490161ff29086b4d2ac46753208",
+      "exit_code": 0,
+      "expected_sha256": "80c029cee3cfa8af5853f3257e87802904816490161ff29086b4d2ac46753208",
+      "first_difference": null,
+      "input_sha256": "d8c8de2b9c2602029df868003f4d787af7406a176065c54ce2401ba0143b7eab",
+      "name": "auction_False_gap",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "4ac1fe3dffec2e0f88676adf823b6318cff4480dfc7e2f8813d2ac4c9c020d57",
+      "exit_code": 0,
+      "expected_sha256": "4ac1fe3dffec2e0f88676adf823b6318cff4480dfc7e2f8813d2ac4c9c020d57",
+      "first_difference": null,
+      "input_sha256": "096416cbc9a210947ba6f5989946e93415b9238f8ff3d97b041f5db82698bde0",
+      "name": "auction_False_reorder",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "9bdff9dfc86e6bbd342a92690983c082671fca0efebcd5816289425634137a98",
+      "exit_code": 0,
+      "expected_sha256": "9bdff9dfc86e6bbd342a92690983c082671fca0efebcd5816289425634137a98",
+      "first_difference": null,
+      "input_sha256": "6e2fe8be79f52b448b6582fe77c4fe0bd5fa4f29b830cb89449a6336903ab15a",
+      "name": "auction_False_regress",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "f8c00d64fcbb792e56415f838980fbc9e6c42b5918549010b6e2e5ba2ce42f7c",
+      "exit_code": 0,
+      "expected_sha256": "f8c00d64fcbb792e56415f838980fbc9e6c42b5918549010b6e2e5ba2ce42f7c",
+      "first_difference": null,
+      "input_sha256": "1d3c559c27fb268f908b984d00316c5fce6f5315a61259e58efde0cf98f803d4",
+      "name": "auction_False_zero",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "f8c00d64fcbb792e56415f838980fbc9e6c42b5918549010b6e2e5ba2ce42f7c",
+      "exit_code": 0,
+      "expected_sha256": "f8c00d64fcbb792e56415f838980fbc9e6c42b5918549010b6e2e5ba2ce42f7c",
+      "first_difference": null,
+      "input_sha256": "1d3c559c27fb268f908b984d00316c5fce6f5315a61259e58efde0cf98f803d4",
+      "name": "auction_False_reference",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "5f252ad5e9e9212bb6442b67cd6acac023d3a33832b6e3ede2e97c2e60a0d67a",
+      "exit_code": 0,
+      "expected_sha256": "5f252ad5e9e9212bb6442b67cd6acac023d3a33832b6e3ede2e97c2e60a0d67a",
+      "first_difference": null,
+      "input_sha256": "6f2998d5976730db2262c7e41a57d1a2d4c7bd304433a7476e3bf86cca473073",
+      "name": "auction_False_duplicate",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "98d7d5c30f0a83e182deef8255ac43e522378d14721947fbb143135e12188d65",
+      "exit_code": 0,
+      "expected_sha256": "98d7d5c30f0a83e182deef8255ac43e522378d14721947fbb143135e12188d65",
+      "first_difference": null,
+      "input_sha256": "dcaffc2c8d2299f6407c0ca38791768a05e047b7b197c7b0d1c6f4a23d589a88",
+      "name": "auction_False_empty",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 4
+    },
+    {
+      "actual_sha256": "d5b1ee9065971988c9f44681c1f36c23450e8d62cae580d998980ca7324ea651",
+      "exit_code": 0,
+      "expected_sha256": "d5b1ee9065971988c9f44681c1f36c23450e8d62cae580d998980ca7324ea651",
+      "first_difference": null,
+      "input_sha256": "800cec6b5c75b2f23a9d2011eae8f3aad65f8e312ebc5be4f218fa685015cb9d",
+      "name": "auction_False_unconfirmed",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "6490021253b47c8be73cbad44db08e5c336049b24cd9b1224a3c24d5bd65a79f",
+      "exit_code": 0,
+      "expected_sha256": "6490021253b47c8be73cbad44db08e5c336049b24cd9b1224a3c24d5bd65a79f",
+      "first_difference": null,
+      "input_sha256": "4a3a110744537861b117b3cacf10b81a1653c88853ca4ea7940f12d653924e29",
+      "name": "corrupt_auction_checkpoint_False",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 23
+    },
+    {
+      "actual_sha256": "c2d3e4f2eb34ba9c3d30351aca960ef9f72735ee99cdf3981f4dff99a8287249",
+      "exit_code": 0,
+      "expected_sha256": "c2d3e4f2eb34ba9c3d30351aca960ef9f72735ee99cdf3981f4dff99a8287249",
+      "first_difference": null,
+      "input_sha256": "73f3d435f9483654c01f9de49f18868c2f314cc0b0cb9330f58de97dcc2282f9",
+      "name": "auction_True_normal",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "5782fe38c1e1b098bfc15f2866f43887175b10cf93c583b32a1b2c1222a1e812",
+      "exit_code": 0,
+      "expected_sha256": "5782fe38c1e1b098bfc15f2866f43887175b10cf93c583b32a1b2c1222a1e812",
+      "first_difference": null,
+      "input_sha256": "5ddc5490435c9d9da4fdd94ab8ec3bba37cb9a7c3811b802804df40f9c305ca3",
+      "name": "auction_True_gap",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "87ec33620b8e4527821269e8b3e1d9f38646caa6a37852914934cc74e89ec17f",
+      "exit_code": 0,
+      "expected_sha256": "87ec33620b8e4527821269e8b3e1d9f38646caa6a37852914934cc74e89ec17f",
+      "first_difference": null,
+      "input_sha256": "d1b35551962017b89ca0582d5357152c3f333b9f3302abc21d2863c3596558bb",
+      "name": "auction_True_reorder",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "c2a7d4e793e0b4146e45e264dd80b77cddd96db254053dc65adfa0f45a055d65",
+      "exit_code": 0,
+      "expected_sha256": "c2a7d4e793e0b4146e45e264dd80b77cddd96db254053dc65adfa0f45a055d65",
+      "first_difference": null,
+      "input_sha256": "70053bbe1cc7ed33a2868357780ec828dda50dae17fd7d6fb5c63ce8f648f8bf",
+      "name": "auction_True_regress",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "307a3f9385f33c4ac88b86b9ec2008f85d6af44a354dfae7264e8163b6945ecc",
+      "exit_code": 0,
+      "expected_sha256": "307a3f9385f33c4ac88b86b9ec2008f85d6af44a354dfae7264e8163b6945ecc",
+      "first_difference": null,
+      "input_sha256": "0129b5e7bd41b8c15a36c6f4d83da9001341ce8d2e6a2ecee149305a19042b9d",
+      "name": "auction_True_zero",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "d63fce0f32dcf1cb3d9b1e8db39bcdabed6731c581063e9209bd23ed59eb501d",
+      "exit_code": 0,
+      "expected_sha256": "d63fce0f32dcf1cb3d9b1e8db39bcdabed6731c581063e9209bd23ed59eb501d",
+      "first_difference": null,
+      "input_sha256": "72385a706abcf1dc8a66c5b2c38288a7379ee06d0e5c2f70823d2d4f8af51408",
+      "name": "auction_True_reference",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 12
+    },
+    {
+      "actual_sha256": "5e4e16f42ef2b0fd720e698438117a00592640b5d1037d05a4f40f9f9be0e40a",
+      "exit_code": 0,
+      "expected_sha256": "5e4e16f42ef2b0fd720e698438117a00592640b5d1037d05a4f40f9f9be0e40a",
+      "first_difference": null,
+      "input_sha256": "02168785a4406f904b83d5f025f9d028b1495ea3f22feed0bd9de692195777ed",
+      "name": "auction_True_duplicate",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 10
+    },
+    {
+      "actual_sha256": "d23419367313815cbf3ef76c9b38ea9073ae9f95443af5b778844311db11c4c2",
+      "exit_code": 0,
+      "expected_sha256": "d23419367313815cbf3ef76c9b38ea9073ae9f95443af5b778844311db11c4c2",
+      "first_difference": null,
+      "input_sha256": "2e7ba60a85d532f4e7322c7ac3b63d341e2f3ee4cfe9d7faed8b581bf56309fa",
+      "name": "auction_True_empty",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 4
+    },
+    {
+      "actual_sha256": "32d50c17dc0113ddbee2888bebf43d25f5a029133ac0c4cc5905300c1946b795",
+      "exit_code": 0,
+      "expected_sha256": "32d50c17dc0113ddbee2888bebf43d25f5a029133ac0c4cc5905300c1946b795",
+      "first_difference": null,
+      "input_sha256": "149942cd06b8f0d1d6f74ead7b97318598c717a9d99ae81564bcfcf059befc4c",
+      "name": "auction_True_unconfirmed",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 8
+    },
+    {
+      "actual_sha256": "dc7d836fbe6af52b8f34cfab65bf7416bedd95fba6a7ce2f4553e100b51ec672",
+      "exit_code": 0,
+      "expected_sha256": "dc7d836fbe6af52b8f34cfab65bf7416bedd95fba6a7ce2f4553e100b51ec672",
+      "first_difference": null,
+      "input_sha256": "1e1927d0f0d96d14076381c778b07d2c6f17c4b12b7d58c311613fda9eb02b01",
+      "name": "corrupt_auction_checkpoint_True",
+      "rules": [
+        "L1-05"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 43
+    },
+    {
+      "actual_sha256": "9fa0f8475e6933b1b203417c472f01c66c24058aa6692fbfd8be4731ac41f404",
+      "exit_code": 0,
+      "expected_sha256": "9fa0f8475e6933b1b203417c472f01c66c24058aa6692fbfd8be4731ac41f404",
+      "first_difference": null,
+      "input_sha256": "ed37301ba4c874e27714aafbd23d1816ebd886fe8502c7775e3c8adf9d467bf7",
+      "name": "source_clock_restore",
+      "rules": [
+        "L1-03",
+        "L1-08",
+        "L1-12"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 25
+    },
+    {
+      "actual_sha256": "cabe3d71c02aa72a44fb5b761d47358a31dbb61fa43a9ff58efc46ccae8745d5",
+      "exit_code": 0,
+      "expected_sha256": "cabe3d71c02aa72a44fb5b761d47358a31dbb61fa43a9ff58efc46ccae8745d5",
+      "first_difference": null,
+      "input_sha256": "cbd7b62d9bf6bba7c953b642d38028dee8398893e30ae5ba419e5b11ead20177",
+      "name": "rollup_history",
+      "rules": [
+        "L1-05",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 64
+    },
+    {
+      "actual_sha256": "47be1724794c7edfa20439d020553639fc12c83a6adb321201035c155db42e8f",
+      "exit_code": 0,
+      "expected_sha256": "47be1724794c7edfa20439d020553639fc12c83a6adb321201035c155db42e8f",
+      "first_difference": null,
+      "input_sha256": "8fa92b966c812b19ceb3c08f6b48799d62fcb6d5832432b0483f4c6f1148e6b5",
+      "name": "publication_success",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "0ab29d0091e19d8845f491f2d871518f1fd4a4f417a724a575aff39276ec38d8",
+      "exit_code": 0,
+      "expected_sha256": "0ab29d0091e19d8845f491f2d871518f1fd4a4f417a724a575aff39276ec38d8",
+      "first_difference": null,
+      "input_sha256": "eccf9782ed74c46d9b163e3c5b3b74caa1d8381befb3c24bbfdec608d54c8af5",
+      "name": "publication_gate_error",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "ef67f9288df08165befb1499726447cbe5a2fa812e894766858586571e8fba72",
+      "exit_code": 0,
+      "expected_sha256": "ef67f9288df08165befb1499726447cbe5a2fa812e894766858586571e8fba72",
+      "first_difference": null,
+      "input_sha256": "2a0d6b8e38ca2ecb499ac9cb92b1bce38ae860631492d03989441c2d2679a35b",
+      "name": "publication_send_reject",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "54934d737cc3807e5c7cf6226afa08ca6bd0c4a3056232eadedd16c2b4bb20ec",
+      "exit_code": 0,
+      "expected_sha256": "54934d737cc3807e5c7cf6226afa08ca6bd0c4a3056232eadedd16c2b4bb20ec",
+      "first_difference": null,
+      "input_sha256": "c110b07f9e40877e919896fa0b801b68c7ff5b1578e154f34bc6306e844923cd",
+      "name": "publication_send_throw",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "a5dfad4b769ee9ab157ea07b035568ea94d960b60532eabe1563889708f0ac16",
+      "exit_code": 0,
+      "expected_sha256": "a5dfad4b769ee9ab157ea07b035568ea94d960b60532eabe1563889708f0ac16",
+      "first_difference": null,
+      "input_sha256": "b2ec8af7eb02081829405ffc49cfeebba45f98de2fef5afd267c6be84c61b7e6",
+      "name": "publication_persist_reject",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "e498b684b23acb3ca5fe344355370c5b4fb1b943e532c872e72ce82cc2e4fc8e",
+      "exit_code": 0,
+      "expected_sha256": "e498b684b23acb3ca5fe344355370c5b4fb1b943e532c872e72ce82cc2e4fc8e",
+      "first_difference": null,
+      "input_sha256": "2b9bf890298c00fa85406308ae516d3ec768c78205162a87b1379b21f9793db8",
+      "name": "publication_persist_throw",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "7ee8cd451458c547a3692945e4cfe3ad6175a079e30b97e33cad32d572681f2b",
+      "exit_code": 0,
+      "expected_sha256": "7ee8cd451458c547a3692945e4cfe3ad6175a079e30b97e33cad32d572681f2b",
+      "first_difference": null,
+      "input_sha256": "44f195c1df3382a2493e25bb013fa8ac0d67d9f8373fec27f127e4969504b355",
+      "name": "publication_history_error",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "d8cedf3e8d456f034d55e616cc1dfc1841c64a5190ecc408f456af1a57c56ea1",
+      "exit_code": 0,
+      "expected_sha256": "d8cedf3e8d456f034d55e616cc1dfc1841c64a5190ecc408f456af1a57c56ea1",
+      "first_difference": null,
+      "input_sha256": "e76fd02226ac3f8e674e7dc4524187bbe36d57416459af4fa6d090cb6c1704af",
+      "name": "publication_missing",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "7febfeb818e19e8d45dca715eddaff34adb8471dc1ba2d2f638fa65b80d7c540",
+      "exit_code": 0,
+      "expected_sha256": "7febfeb818e19e8d45dca715eddaff34adb8471dc1ba2d2f638fa65b80d7c540",
+      "first_difference": null,
+      "input_sha256": "2b1d02c2c2f006befeb3b4fe1aaa540556123b5c8de13fae2d91463d3637845d",
+      "name": "publication_partial",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    },
+    {
+      "actual_sha256": "a5d5d9255c920bbb9184c67b1430105cc514ac5f1c546224bbe887c18c0678de",
+      "exit_code": 0,
+      "expected_sha256": "a5d5d9255c920bbb9184c67b1430105cc514ac5f1c546224bbe887c18c0678de",
+      "first_difference": null,
+      "input_sha256": "9df2ec6b437b64a6d39b3c6e575826dc75cf516ba2dd0c6f999fe4f68de15a7b",
+      "name": "publication_units",
+      "rules": [
+        "L1-09",
+        "L1-10",
+        "L1-11"
+      ],
+      "status": "PASS",
+      "stderr": "",
+      "steps": 2
+    }
+  ],
+  "scope": "frozen component and transition contracts; production/full-market UNVERIFIED",
+  "status": "PASS",
+  "step_count": 3659
+}

@@ -1,0 +1,72 @@
+{
+  "measured": 3500,
+  "over_1ms": 0,
+  "publication": "bracketed commit; lower/upper bounds, not exact scheduler attribution",
+  "stages_us": {
+    "attempt_to_copied": {
+      "maximum": 4.800000000000001,
+      "p50": 0.1,
+      "p99": 3.1,
+      "p999": 4.3,
+      "samples": 3500
+    },
+    "encoded_to_attempt": {
+      "maximum": 0.1,
+      "p50": 0.0,
+      "p99": 0.1,
+      "p999": 0.1,
+      "samples": 3500
+    },
+    "post_view_checks": {
+      "maximum": 30.3,
+      "p50": 0.30000000000000004,
+      "p99": 2.8000000000000003,
+      "p999": 15.3,
+      "samples": 3500
+    },
+    "publish_interval": {
+      "maximum": 3.5,
+      "p50": 0.0,
+      "p99": 0.2,
+      "p999": 0.4,
+      "samples": 3500
+    },
+    "published_to_observed_lower": {
+      "maximum": 195.60000000000002,
+      "p50": 0.1,
+      "p99": 16.400000000000002,
+      "p999": 129.20000000000002,
+      "samples": 3500
+    },
+    "published_to_observed_upper": {
+      "maximum": 195.60000000000002,
+      "p50": 0.1,
+      "p99": 16.5,
+      "p999": 129.20000000000002,
+      "samples": 3500
+    },
+    "ready_to_encoded": {
+      "maximum": 233.60000000000002,
+      "p50": 0.5,
+      "p99": 4.800000000000001,
+      "p999": 10.100000000000001,
+      "samples": 3500
+    },
+    "ready_to_usable": {
+      "maximum": 237.5,
+      "p50": 1.4000000000000001,
+      "p99": 22.6,
+      "p999": 150.3,
+      "samples": 3500
+    },
+    "view_validation": {
+      "maximum": 14.4,
+      "p50": 0.4,
+      "p99": 1.6,
+      "p999": 5.1000000000000005,
+      "samples": 3500
+    }
+  },
+  "status": "PASS",
+  "tails": []
+}

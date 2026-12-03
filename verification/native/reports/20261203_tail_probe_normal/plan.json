@@ -1,0 +1,12 @@
+{
+  "interpretation": "paired measurement, no automatic microsecond-tail claim",
+  "repeats": 1,
+  "scope": "100 stocks / 1 C++ business consumer / 350 total inputs per second",
+  "seconds": 10,
+  "timing": "normal",
+  "trace_modes": [
+    false,
+    true
+  ],
+  "warmup": 3
+}

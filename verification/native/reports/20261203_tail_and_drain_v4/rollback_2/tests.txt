@@ -1,0 +1,28 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_disabled_local_delivery_rolls_back_to_original_service _________
+verification\native\local_delivery\test_rollback.py:38: in test_disabled_local_delivery_rolls_back_to_original_service
+    assert state["failure"] is None,state
+E   AssertionError: {'mode': 'replay', 'profile': 'b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c', 'scope': {'run': 'd0...1-10', 'profile': 'b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c', ...}, 'source_ready': False, ...}
+E   assert 'source:RuntimeError' is None
+---------------------------- Captured stdout call -----------------------------
+{"mode": "replay", "url": "http://127.0.0.1:59211"}
+---------------------------- Captured stderr call -----------------------------
+INFO:     Started server process [29104]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+------------------------------ Captured log call ------------------------------
+WARNING  clickhouse_connect.driver.httpclient:httpclient.py:556 Unexpected Http Driver Exception
+-------------------------- Captured stderr teardown ---------------------------
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [29104]
+---------------------------- Captured log teardown ----------------------------
+INFO     uvicorn.error:server.py:282 Shutting down
+INFO     uvicorn.error:on.py:67 Waiting for application shutdown.
+INFO     uvicorn.error:on.py:76 Application shutdown complete.
+INFO     uvicorn.error:server.py:113 Finished server process [29104]
+=========================== short test summary info ===========================
+FAILED verification/native/local_delivery/test_rollback.py::test_disabled_local_delivery_rolls_back_to_original_service
+1 failed in 43.19s

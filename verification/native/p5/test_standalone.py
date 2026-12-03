@@ -111,8 +111,8 @@ def available(action, *, check=lambda value: bool(value), seconds=14):
     raise AssertionError("service condition did not become ready")
 
 
-def response(ws, condition):
-    until = monotonic() + 10
+def response(ws, condition, *, seconds=10):
+    until = monotonic() + seconds
     while monotonic() < until:
         item = json.loads(ws.recv(timeout=max(.05, until - monotonic())))
         if condition(item):
@@ -175,9 +175,23 @@ def test_t06_raw_bars_books_history_and_slow_client(launch):
                 with connect(websocket + "/ws/quote?symbol=" + SYMBOL, additional_headers=AUTH, open_timeout=3):
                     pass
             try:
-                seen = [response(bars, lambda item: item.get("event_type") == "bar.final")["payload"] for _ in range(3)]
+                # This functional replay has a 2.3s startup pause and two
+                # 12s drain barriers before its final bars. A generic 10s
+                # client timeout can expire while the runtime is still valid.
+                # The runtime's 12s deadline is unchanged and fails closed.
+                seen = [response(bars, lambda item: item.get("event_type") == "bar.final",
+                                 seconds=27)["payload"] for _ in range(3)]
             except (AssertionError, TimeoutError) as exc:
                 state = client.get("/api/v1/realtime/status", headers=AUTH).json()
+                # A client timeout can precede the 12-second runtime barrier deadline.
+                # Preserve owned thread positions at that earlier failure too.
+                from threading import enumerate as live_threads
+                from realtime.standalone.diagnostics import thread_locations
+                state['test_worker_stacks'] = thread_locations({t.name:t for t in live_threads()
+                    if t.name.startswith('qmt-p5-') or t.name=='split-l1-bars'})
+                report = os.getenv('QMT_LOCAL_REPORT')
+                if report:
+                    (Path(report)/'t06-timeout-state.json').write_bytes(canonical(state)+b'\n')
                 raise AssertionError(state) from exc
             assert [row["label_ns"] for row in seen] == [START, START + 60*NS, START + 120*NS]
             assert seen[1]["exact_decimal"]["volume"] == "1.35"

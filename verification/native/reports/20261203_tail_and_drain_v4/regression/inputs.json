@@ -1,0 +1,8 @@
+{
+  "configurations": {
+    "repository_defaults": "5b39830f51a425efa2624202fcda85caad901f0251a8b1bacd08e677646f20ef",
+    "synthetic_verified": "bc70c9995c653cb9064f304a2a74930ebe4f52856b2dc2c3659eb0676307cfea"
+  },
+  "prior_sha256": "62c8f6692d0f9ff0ad0c5a7420261d725d664a6da0f1f828727b8f7a4899e706",
+  "requests_sha256": "fbe3883223ed521be373af187f852f60e8a1ae7499392f6c4f2c37fa9db51bea"
+}

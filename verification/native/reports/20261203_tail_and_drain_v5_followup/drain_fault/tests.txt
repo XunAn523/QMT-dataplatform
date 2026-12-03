@@ -1,0 +1,57 @@
+....                                                                     [100%]
+============================== warnings summary ===============================
+verification/native/local_delivery/test_drain_integration.py::test_unmodified_replay_barriers[3]
+  D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: 'clickhouse_connect.driverc.buffer.ResponseBuffer.__dealloc__'
+  
+  Traceback (most recent call last):
+    File "D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\urllib3\response.py", line 929, in _error_catcher
+      yield
+    File "D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\urllib3\response.py", line 1046, in _raw_read
+      data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\urllib3\response.py", line 1029, in _fp_read
+      return self._fp.read(amt) if amt is not None else self._fp.read()
+             ^^^^^^^^^^^^^^^^^^
+    File "C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 465, in read
+      if self.fp is None:
+         ^^^^^^^
+  AttributeError: 'HTTPResponse' object has no attribute 'fp'
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 432, in close
+      super().close() # set "closed" flag
+      ^^^^^^^^^^^^^^^
+    File "C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 444, in flush
+      if self.fp:
+         ^^^^^^^
+  AttributeError: 'HTTPResponse' object has no attribute 'fp'
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "clickhouse_connect/driverc/buffer.pyx", line 336, in clickhouse_connect.driverc.buffer.ResponseBuffer.close
+    File "D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\clickhouse_connect\driver\httputil.py", line 266, in close
+      self.response.drain_conn()
+    File "D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\urllib3\response.py", line 824, in drain_conn
+      while self._raw_read(_READ_CHUNK_SIZE):
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\urllib3\response.py", line 1045, in _raw_read
+      with self._error_catcher():
+           ^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+      self.gen.throw(value)
+    File "D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\urllib3\response.py", line 965, in _error_catcher
+      self._original_response.close()
+    File "C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 434, in close
+      if self.fp:
+         ^^^^^^^
+  AttributeError: 'HTTPResponse' object has no attribute 'fp'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 55.51s

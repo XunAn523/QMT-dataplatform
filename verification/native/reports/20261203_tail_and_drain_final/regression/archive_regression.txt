@@ -1,0 +1,10 @@
+........F...........                                                     [100%]
+================================== FAILURES ===================================
+______________ test_t07_disk_budget_and_sync_error_hold_receipt _______________
+verification\native\p4\test_archive.py:156: in test_t07_disk_budget_and_sync_error_hold_receipt
+    with pytest.raises(OSError, match="free-space"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE OSError
+=========================== short test summary info ===========================
+FAILED verification/native/p4/test_archive.py::test_t07_disk_budget_and_sync_error_hold_receipt
+1 failed, 19 passed in 138.12s (0:02:18)

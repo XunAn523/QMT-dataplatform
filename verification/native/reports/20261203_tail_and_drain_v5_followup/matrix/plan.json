@@ -1,0 +1,20 @@
+{
+  "archive_group_seconds": 1.0,
+  "ingress_capacity": 4096,
+  "interpretation": "paired measurement, no automatic microsecond-tail claim",
+  "journal_capacity": 4096,
+  "max_input_drain_seconds": 5,
+  "profiles": [
+    "normal",
+    "unbound_above_normal",
+    "pinned_above_normal"
+  ],
+  "repeats": 3,
+  "scope": "100 stocks / 1 C++ business consumer / 350 total inputs per second",
+  "seconds": 10,
+  "timing": "pinned_above_normal",
+  "trace_modes": [
+    true
+  ],
+  "warmup": 3
+}

@@ -1,0 +1,271 @@
+{
+  "candidate_hash": "47d10fc9fdee663ca89fdd72234d697307ad0708deb4e65e20566eee46e9b975",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "prior_stages.json",
+          "sha256": "62c8f6692d0f9ff0ad0c5a7420261d725d664a6da0f1f828727b8f7a4899e706"
+        }
+      ],
+      "executed": 5,
+      "id": "prior_chain",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "native.txt",
+          "sha256": "554d1c047add40c72c0044047e950b6a2670ebde8b90b1bc2ed91263a58a77f9"
+        },
+        {
+          "path": "native.xml",
+          "sha256": "7c08ddc854d7c77ff055c9ad455355ca11ef5320fd525b0abf2a47d50aa14418"
+        }
+      ],
+      "executed": 5,
+      "id": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "lifecycle_and_service.txt",
+          "sha256": "29638ed4c0ba9904b4d3f2ceb0c97f0e28068d7819c6bb4bd8d0960a23759907"
+        },
+        {
+          "path": "lifecycle_and_service.xml",
+          "sha256": "3546a8be06485fd567e60f267556c3c1095b658023f139d72483e8dcfbaadb84"
+        }
+      ],
+      "executed": 51,
+      "id": "lifecycle_and_service",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "shared_faults.txt",
+          "sha256": "d5c524df8059c7ae0bdc68029a76a19cde684b25fe13492ee922e68ed53fce78"
+        },
+        {
+          "path": "shared_faults.xml",
+          "sha256": "74d97b0c539eb0a193feb136c6ae11d57b27ae8c1701a590dac00f5e9871fb15"
+        }
+      ],
+      "executed": 7,
+      "id": "shared_faults",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "verifiers.txt",
+          "sha256": "43dc8cf7e6c4294beb86fd9af2455965edea2bdb0c57082fcbff48101476a8d8"
+        },
+        {
+          "path": "verifiers.xml",
+          "sha256": "5538c2a83f8113400beeb30e64e8dc0507e5df3e8b08639786dc8289c52b0434"
+        }
+      ],
+      "executed": 26,
+      "id": "verifiers",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p2.txt",
+          "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+        },
+        {
+          "path": "p2/differential.json",
+          "sha256": "93d19d8f775f239a35c014b69fa2081562b2aa6ff5e88ac02038c5f38a80d4d9"
+        }
+      ],
+      "executed": 209,
+      "id": "p2",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p3.txt",
+          "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+        },
+        {
+          "path": "p3/differential.json",
+          "sha256": "0ab48d8f00c5e5955deb6c1731d8c6a683e1abdadbdd430cefb0530c7f075b32"
+        }
+      ],
+      "executed": 40,
+      "id": "p3",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "integrated.txt",
+          "sha256": "4a6043a813c321d004d517e61304ce3f3007042effdc77aa2f936eb61b3a8f34"
+        },
+        {
+          "path": "integrated.xml",
+          "sha256": "e2f5311813a84e71188e02bb29d737ddc2a3dc39911d839190b829f5f1093a47"
+        },
+        {
+          "path": "inproc_spsc-integration.json",
+          "sha256": "41e5676f9d4743f827e390d2a28d1de5935d4c5deda9cacabfb42b71edc771be"
+        },
+        {
+          "path": "inproc_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        },
+        {
+          "path": "win_shm_spsc-integration.json",
+          "sha256": "77909787360d25229a93849244dba7c8eeb34ad2ff15ff3a005a02ddc9890edf"
+        },
+        {
+          "path": "win_shm_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        }
+      ],
+      "executed": 3,
+      "id": "integrated",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "archive_regression.txt",
+          "sha256": "00ad0417ebafb73bfcbf61c14b1de8ca2e2df9bf168353bb9d1deccc2f2681c9"
+        },
+        {
+          "path": "archive_regression.xml",
+          "sha256": "ae0d6a7cc1982010a4b9352560d93ddf2aeb12d612ac00a35e9f243e551733c3"
+        }
+      ],
+      "executed": 20,
+      "id": "archive_regression",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "rollback.txt",
+          "sha256": "1ecfabfc05de71eee3afca1993f592b391a8038cc1f04942fdb365537f94dad7"
+        },
+        {
+          "path": "rollback.xml",
+          "sha256": "76f981b9c0fc3788327816b7fed7839a708818cc97efe5f1e59ec9c6ef31b60e"
+        },
+        {
+          "path": "rollback-state.json",
+          "sha256": "40d019131953aa1798692c51ee860cba6104dd0996aa2f4c2ae57224cac001c5"
+        }
+      ],
+      "executed": 5,
+      "id": "rollback",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "latency.json",
+          "sha256": "bc55d405d99b6a5132806ff54d420b17a7d714f962c3e9313f8c0707693d576f"
+        },
+        {
+          "path": "inproc_spsc-repository_defaults.json",
+          "sha256": "f2c8025560d3785f4ddfe3de5e7f6d100d6476bfb383959301e626f592c1db29"
+        },
+        {
+          "path": "inproc_spsc-repository_defaults.json.csv",
+          "sha256": "d6c30da636f1399aee9a14545d8a795d34a24b03a43c5049ff3c6a6f11020115"
+        },
+        {
+          "path": "inproc_spsc-repository_defaults.txt",
+          "sha256": "addc0f19f203f1e8a10bd909cbf089450f777b43285db543e1bd1f0bcec9e933"
+        },
+        {
+          "path": "win_shm_spsc-repository_defaults.json",
+          "sha256": "69ab3d1911dda6611c3b7a154b84f90f60e0c8f3f15adab6ff11836f99178db1"
+        },
+        {
+          "path": "win_shm_spsc-repository_defaults.json.csv",
+          "sha256": "ee5ac05e12c75112b878e27139b266bc5befec996f619708ec3a65b1f2fdb1e4"
+        },
+        {
+          "path": "win_shm_spsc-repository_defaults.txt",
+          "sha256": "7521ef51078ea733d300e645777afa1769653addc07ac2a37af71b5d4c109421"
+        },
+        {
+          "path": "inproc_spsc-synthetic_verified.json",
+          "sha256": "991d95fc57f2e0b891c355890f1a97645e2e197bfd7d5c090a6d1ee19773f1c8"
+        },
+        {
+          "path": "inproc_spsc-synthetic_verified.json.csv",
+          "sha256": "1ecf1a0f06e523209a5d92f51f445d9d1005dd2f788cbf9fb45044d4bb465b13"
+        },
+        {
+          "path": "inproc_spsc-synthetic_verified.txt",
+          "sha256": "79a98253f50b05d55183e53d0215224327b436e4d7deba96379ec1b5d4be6d90"
+        },
+        {
+          "path": "win_shm_spsc-synthetic_verified.json",
+          "sha256": "fd7b3dc875f8f14e9f18cc201f8f857015e896e2357ef587ac602628c0fb1314"
+        },
+        {
+          "path": "win_shm_spsc-synthetic_verified.json.csv",
+          "sha256": "e479979451c9d16653705b91afb63db21c49a0dfabf335c6a20405f60d80d01a"
+        },
+        {
+          "path": "win_shm_spsc-synthetic_verified.txt",
+          "sha256": "be008d3cdd1dc7ae7207f9730b9de435e69ead4b73aa575c2bb4ac9e8d84f3de"
+        }
+      ],
+      "executed": 4,
+      "id": "final_candidate_samples",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "49c46e159af04f0c36e16789858e5c6eecb7b254fdf5c5784066e10830e1a2a0",
+  "latency": [
+    {
+      "expected": 1050,
+      "maximum": 13206.3,
+      "p50": 1.2,
+      "p99": 5960.9,
+      "p999": 13184.8,
+      "sample_loss": 0,
+      "samples": 1050
+    },
+    {
+      "expected": 1050,
+      "maximum": 8722.5,
+      "p50": 4.8,
+      "p99": 6978.7,
+      "p999": 8662.2,
+      "sample_loss": 0,
+      "samples": 1050
+    },
+    {
+      "expected": 1050,
+      "maximum": 23050.6,
+      "p50": 1.3,
+      "p99": 8624.3,
+      "p999": 23021.0,
+      "sample_loss": 0,
+      "samples": 1050
+    },
+    {
+      "expected": 1050,
+      "maximum": 10244.6,
+      "p50": 1.7,
+      "p99": 4253.7,
+      "p999": 10206.5,
+      "sample_loss": 0,
+      "samples": 1050
+    }
+  ],
+  "plan_hash": "7cde8cef5c9caccf572758b46490d68697775540d638a07c0879e1603447c3e4",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

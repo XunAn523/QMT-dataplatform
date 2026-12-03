@@ -1,0 +1,36 @@
+{
+  "archive_group_seconds": 1.0,
+  "candidate_hash": "78794c96982974f1f8e9dbe2b8d83dcd90bbf0cd98bf459ee3b2d65f14f2e645",
+  "ingress_capacity": 4096,
+  "input_hash": "49c46e159af04f0c36e16789858e5c6eecb7b254fdf5c5784066e10830e1a2a0",
+  "journal_capacity": 4096,
+  "latency_policy": "LD4 is the 24-run sample matrix; LD5 short samples have a separate candidate identity",
+  "max_input_drain_seconds": 5,
+  "required_cases": [
+    "prior_chain",
+    "native_contracts",
+    "lifecycle_and_service",
+    "shared_faults",
+    "verifiers",
+    "p2",
+    "p3",
+    "integrated",
+    "archive_regression",
+    "rollback",
+    "final_candidate_samples"
+  ],
+  "sample_backends": [
+    "inproc_spsc",
+    "win_shm_spsc"
+  ],
+  "sample_profiles": [
+    "repository_defaults",
+    "synthetic_verified"
+  ],
+  "sample_rate": 350,
+  "sample_seconds": 3,
+  "sample_warmup_seconds": 3,
+  "scope": "hundred_stock_mock_lifecycle_rollback_and_final_candidate_smoke",
+  "stage": "LD5",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

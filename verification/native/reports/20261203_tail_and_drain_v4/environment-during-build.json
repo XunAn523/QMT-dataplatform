@@ -1,0 +1,22 @@
+{
+  "memory": {
+    "AvailableMBytes": 641,
+    "PagesInputPersec": 22685,
+    "PageReadsPersec": 1666
+  },
+  "disk": [
+    {
+      "Name": "0 C: D:",
+      "PercentDiskTime": 588,
+      "CurrentDiskQueueLength": 2,
+      "DiskBytesPersec": 168324273
+    },
+    {
+      "Name": "_Total",
+      "PercentDiskTime": 588,
+      "CurrentDiskQueueLength": 2,
+      "DiskBytesPersec": 168324273
+    }
+  ],
+  "sampled_at": "2026-12-03T10:02:20.8694067+08:00"
+}

@@ -31,7 +31,7 @@ Python 负责来源验证、原始事实无损归一化和有界输入。C++ 顺
     "channel": "qmt.book.RUN_UNIQUE_ID",
     "capacity": 1024,
     "archive_required": true,
-    "timing_profile": "pinned_above_normal",
+    "timing_profile": "normal",
     "archive_group_seconds": 1.0
   }
 }
@@ -39,7 +39,7 @@ Python 负责来源验证、原始事实无损归一化和有界输入。C++ 顺
 
 性能配置同时将现有根级 queue_capacity 设为 4096，用于接入和 Journal 有界暂停吸收；本机 Book 通道 capacity 仍为 1024。接入按 16 MiB、Journal 按 32 MiB 序列化字节预算约束，不能把槽位数等同于可用物理内存。报告记录队列峰值及持久水位之外的序号跨度，且要求供数结束后 5 秒内处理完积压。
 
-backend 也可以是 inproc_spsc；当前可执行程序内置接收线程用于嵌入示范和采样，接入业务逻辑需在该线程使用 BookAccess 并重新编译，外部进程不能附着此队列。独立业务程序选择 win_shm_spsc。capacity 为 1–4096；归档必须开启。timing_profile 默认 normal；可选 pinned_above_normal 将拟合、业务接收和兼容转换分别绑定可用性能核，采用 ABOVE_NORMAL 线程优先级。没有实时优先级，也没有硬实时保证。忙轮询会持续消耗 CPU；实际绑定记录在每轮报告的 cpu_roles 中。
+backend 也可以是 inproc_spsc；当前可执行程序内置接收线程用于嵌入示范和采样，接入业务逻辑需在该线程使用 BookAccess 并重新编译，外部进程不能附着此队列。独立业务程序选择 win_shm_spsc。capacity 为 1–4096；归档必须开启。timing_profile 默认 normal，由操作系统调度；unbound_above_normal 只提高线程优先级而不固定 CPU；pinned_above_normal 同时固定拟合、业务接收和兼容转换的性能核与 ABOVE_NORMAL 优先级。固定绑核不是低尾延时保证，当前电脑先采用 normal，其他配置用于显式对照。没有实时优先级，也没有硬实时保证。忙轮询会持续消耗 CPU；配置的固定核记录在 cpu_roles 中，不绑核时此列表为空。
 
 archive_group_seconds 默认 0.02，范围 0.001–1。样本采用 1.0，表示 Journal 分组等待上限配置，不表示每条记录的持久化 SLA；磁盘或下游阻塞会延长实际完成时间。未经重新验收不把调大窗口当成免费优化。
 

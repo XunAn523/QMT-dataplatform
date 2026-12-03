@@ -1,0 +1,6278 @@
+{
+  "scope": "unmodified replay; bounded observation only",
+  "state": {
+    "mode": "replay",
+    "profile": "b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c",
+    "scope": {
+      "run": "aeb79f136ba44927ab4493f1c6dde2d6",
+      "shard": "0",
+      "day": "2026-11-10",
+      "profile": "b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c",
+      "engine": "b294bbe85bf566966544a65d97ebc765c8508e64cc5be61c1b589a70f8c15a64"
+    },
+    "source_ready": true,
+    "replay_complete": true,
+    "failure": null,
+    "archive_error": null,
+    "l1": {
+      "day": "2026-11-10",
+      "ready": true,
+      "housekeeping": null,
+      "sampled_mono_ns": 1878744796000000,
+      "cleaned": false,
+      "source_timeline": {
+        "schema": "l1-source-timeline.v1",
+        "policy_revision": "l1-source-time-only.v1",
+        "source_identity": [
+          "provider-fixture",
+          1
+        ],
+        "day": "2026-11-10",
+        "max_source_time_ns": 1794274325000000000,
+        "symbol_source_time_ns": {
+          "600900.SH": 1794274325000000000
+        },
+        "processed_serial": 4,
+        "closed": false,
+        "phase": "AM",
+        "publication_closed": false,
+        "closing_phase": "OPEN",
+        "cleaned": false
+      },
+      "source_time_policy": "l1-source-time-only.v1",
+      "epoch": [
+        "provider-fixture",
+        1
+      ],
+      "persistence_healthy": true,
+      "auction_policy": "legacy",
+      "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+      "preopen_reset": {
+        "enabled": false,
+        "scope": "l1-worker",
+        "policy": "0850-v1",
+        "phase": "WAITING",
+        "stale_inputs": 0
+      },
+      "cleanup_recovery": {},
+      "pending_minutes": {
+        "items": 0,
+        "bytes": 0
+      },
+      "ingest_max_ns": 1266000000,
+      "tick_max_ns": 1421000000,
+      "history": {
+        "rows": 3,
+        "bytes": 1720,
+        "dirty": 0,
+        "fetch_completed": 0,
+        "fetch_failed": 0,
+        "fetch_work": {
+          "count": 0,
+          "total_ns": 0,
+          "max_ns": 0,
+          "scope": "async_operation_including_decode",
+          "failures": 0
+        }
+      },
+      "closing": {
+        "phase": "OPEN",
+        "data_cutoff_ns": 1794294003000000000,
+        "drain_deadline_ns": null,
+        "decision_at_ns": null,
+        "time_policy": "l1-source-time-only.v1"
+      },
+      "minute_evidence": {
+        "scope": "LOCAL_BAR_INPUT_NOT_SDK_COVERAGE",
+        "out_of_scope": 2,
+        "rows": [
+          {
+            "symbol": "600900.SH",
+            "minute": 29904571,
+            "observed": 1,
+            "wal_appended": 1,
+            "wal_rejected_or_duplicate": 0,
+            "built": 1,
+            "no_bar": 0,
+            "ch_confirmed": 1,
+            "first_source_sequence": 8,
+            "last_source_sequence": 8,
+            "first_source_time_ns": 1794274265000000000,
+            "last_source_time_ns": 1794274265000000000,
+            "first_admitted_at_ns": 1794274265001000000,
+            "last_admitted_at_ns": 1794274265001000000,
+            "first_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376",
+            "last_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376"
+          },
+          {
+            "symbol": "600900.SH",
+            "minute": 29904572,
+            "observed": 1,
+            "wal_appended": 1,
+            "wal_rejected_or_duplicate": 0,
+            "built": 0,
+            "no_bar": 0,
+            "ch_confirmed": 0,
+            "first_source_sequence": 9,
+            "last_source_sequence": 9,
+            "first_source_time_ns": 1794274325000000000,
+            "last_source_time_ns": 1794274325000000000,
+            "first_admitted_at_ns": 1794274325001000000,
+            "last_admitted_at_ns": 1794274325001000000,
+            "first_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1",
+            "last_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1"
+          }
+        ]
+      },
+      "lunch_resume": {
+        "600900.SH": {
+          "reason": "NO_CHECKPOINT",
+          "checkpoint_accepted": false
+        }
+      },
+      "state_writes": {
+        "commits": 13,
+        "rollbacks": 0,
+        "commit_failures": 0,
+        "commit_max_ns": 735000000,
+        "flush_barriers": 6
+      },
+      "ch_write_work": {
+        "count": 3,
+        "total_ns": 126000000,
+        "max_ns": 63000000,
+        "scope": "async_operation_including_decode",
+        "failures": 0
+      },
+      "wal_work": {
+        "disk_check": {
+          "count": 9,
+          "total_ns": 0,
+          "max_ns": 0
+        },
+        "read_snapshot": {
+          "count": 7,
+          "total_ns": 0,
+          "max_ns": 0
+        },
+        "write_commit": {
+          "count": 7,
+          "total_ns": 1500000000,
+          "max_ns": 641000000
+        },
+        "append": {
+          "count": 4,
+          "total_ns": 0,
+          "max_ns": 0
+        },
+        "advance_append": {
+          "count": 4,
+          "total_ns": 640000000,
+          "max_ns": 609000000
+        },
+        "minute_projection": {
+          "count": 2,
+          "total_ns": 0,
+          "max_ns": 0
+        }
+      },
+      "wal_projection_cache": {
+        "items": 1,
+        "bytes": 614,
+        "max_items": 10000,
+        "max_bytes": 4194304
+      },
+      "failed": false,
+      "unadmitted_total": 0,
+      "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+      "aborted_accepted_total": 0,
+      "close_fence": null,
+      "accepted_serial": 4,
+      "midday_fence": null,
+      "processed_serial": 4,
+      "after_close_inputs": 0,
+      "stop_checkpoint": {},
+      "preopen_resetting": false,
+      "preopen_unadmitted": 0
+    },
+    "l2_queue": {
+      "items": 0,
+      "bytes": 0,
+      "peak_items": 5,
+      "peak_bytes": 6446,
+      "rejected_total": 0,
+      "wait_max_ns": 0,
+      "discarded_total": 0,
+      "oldest_age_ns": 0
+    },
+    "archive": {
+      "generated": 6,
+      "local_durable": 6,
+      "dropped": 0,
+      "archive_health": "OK",
+      "error": null
+    },
+    "local_delivery": {
+      "enabled": false,
+      "sequence": 0,
+      "gate_state": null
+    },
+    "timings": {
+      "replay_lateness": {
+        "count": 0,
+        "max_ns": 0,
+        "p50_upper_ns": null,
+        "p99_upper_ns": null,
+        "p999_upper_ns": null
+      },
+      "l2_rpc": {
+        "count": 2,
+        "max_ns": 1359300,
+        "p50_upper_ns": 524287,
+        "p99_upper_ns": 1359300,
+        "p999_upper_ns": 1359300
+      },
+      "l2_queue_to_effect": {
+        "count": 5,
+        "max_ns": 4791800,
+        "p50_upper_ns": 4791800,
+        "p99_upper_ns": 4791800,
+        "p999_upper_ns": 4791800
+      }
+    },
+    "counters": {
+      "l2_accepted": 5,
+      "l2_native_calls": 2,
+      "l2_processed": 5,
+      "bar_publication_attempt": 3
+    },
+    "incidents": [],
+    "runtime_diagnostics": {
+      "last_drain": {
+        "blocked": [],
+        "elapsed_seconds": 0.25,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 4,
+        "l1_processed": 4,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 0.032,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "first_failure": null,
+      "failures": []
+    }
+  },
+  "snapshots": [
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 1.141,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 1.188,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 355
+            },
+            {
+              "file": "l1_loss_spool.py",
+              "function": "__init__",
+              "line": 96
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 565
+            },
+            {
+              "file": "local.py",
+              "function": "archive_pending",
+              "line": 495
+            },
+            {
+              "file": "local.py",
+              "function": "_archive_pack",
+              "line": 395
+            },
+            {
+              "file": "local.py",
+              "function": "_prepare_pack",
+              "line": 444
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 1.422,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 1.469,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 355
+            },
+            {
+              "file": "l1_loss_spool.py",
+              "function": "__init__",
+              "line": 96
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 565
+            },
+            {
+              "file": "local.py",
+              "function": "archive_pending",
+              "line": 495
+            },
+            {
+              "file": "local.py",
+              "function": "_archive_pack",
+              "line": 395
+            },
+            {
+              "file": "local.py",
+              "function": "_prepare_pack",
+              "line": 446
+            },
+            {
+              "file": "local.py",
+              "function": "durable_move",
+              "line": 100
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 1.703,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 1.75,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 367
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "__init__",
+              "line": 123
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 565
+            },
+            {
+              "file": "local.py",
+              "function": "archive_pending",
+              "line": 495
+            },
+            {
+              "file": "local.py",
+              "function": "_archive_pack",
+              "line": 396
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 150
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 1.985,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 2.032,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 367
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "__init__",
+              "line": 137
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 565
+            },
+            {
+              "file": "local.py",
+              "function": "archive_pending",
+              "line": 495
+            },
+            {
+              "file": "local.py",
+              "function": "_archive_pack",
+              "line": 396
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 152
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 2.266,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 2.313,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 367
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "__init__",
+              "line": 137
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 565
+            },
+            {
+              "file": "local.py",
+              "function": "archive_pending",
+              "line": 495
+            },
+            {
+              "file": "local.py",
+              "function": "_archive_pack",
+              "line": 396
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 152
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 2.547,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 2.594,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 374
+            },
+            {
+              "file": "infra.py",
+              "function": "put",
+              "line": 128
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 171
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 150
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 2.797,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 2.844,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 374
+            },
+            {
+              "file": "infra.py",
+              "function": "put",
+              "line": 128
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 171
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 150
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 3.063,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 3.11,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 374
+            },
+            {
+              "file": "infra.py",
+              "function": "put",
+              "line": 128
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 171
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 152
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 3.313,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 3.36,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 376
+            },
+            {
+              "file": "l1.py",
+              "function": "__init__",
+              "line": 75
+            },
+            {
+              "file": "infra.py",
+              "function": "put",
+              "line": 128
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 171
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 152
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 3.563,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 3.61,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 376
+            },
+            {
+              "file": "l1.py",
+              "function": "__init__",
+              "line": 75
+            },
+            {
+              "file": "infra.py",
+              "function": "put",
+              "line": 128
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 171
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 152
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 3.844,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 3.891,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 376
+            },
+            {
+              "file": "l1.py",
+              "function": "__init__",
+              "line": 176
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "save_initial_auction_checkpoints",
+              "line": 527
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "_save_auction_unlocked",
+              "line": 593
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "poolmanager.py",
+              "function": "urlopen",
+              "line": 459
+            },
+            {
+              "file": "connectionpool.py",
+              "function": "urlopen",
+              "line": 793
+            },
+            {
+              "file": "connectionpool.py",
+              "function": "_make_request",
+              "line": 540
+            },
+            {
+              "file": "connection.py",
+              "function": "getresponse",
+              "line": 638
+            },
+            {
+              "file": "client.py",
+              "function": "getresponse",
+              "line": 1428
+            },
+            {
+              "file": "client.py",
+              "function": "begin",
+              "line": 331
+            },
+            {
+              "file": "client.py",
+              "function": "_read_status",
+              "line": 292
+            },
+            {
+              "file": "socket.py",
+              "function": "readinto",
+              "line": 720
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 4.11,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 4.157,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 376
+            },
+            {
+              "file": "l1.py",
+              "function": "__init__",
+              "line": 176
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "save_initial_auction_checkpoints",
+              "line": 525
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "_transaction",
+              "line": 225
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "poolmanager.py",
+              "function": "urlopen",
+              "line": 459
+            },
+            {
+              "file": "connectionpool.py",
+              "function": "urlopen",
+              "line": 793
+            },
+            {
+              "file": "connectionpool.py",
+              "function": "_make_request",
+              "line": 540
+            },
+            {
+              "file": "connection.py",
+              "function": "getresponse",
+              "line": 638
+            },
+            {
+              "file": "client.py",
+              "function": "getresponse",
+              "line": 1428
+            },
+            {
+              "file": "client.py",
+              "function": "begin",
+              "line": 331
+            },
+            {
+              "file": "client.py",
+              "function": "_read_status",
+              "line": 292
+            },
+            {
+              "file": "socket.py",
+              "function": "readinto",
+              "line": 720
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 4.391,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 4.438,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 393
+            },
+            {
+              "file": "infra.py",
+              "function": "put",
+              "line": 128
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 195
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 150
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 4.672,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 4.719,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 393
+            },
+            {
+              "file": "infra.py",
+              "function": "put",
+              "line": 128
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 195
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 150
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 4.922,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 4.969,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 404
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest_many",
+              "line": 296
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest",
+              "line": 424
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "append_after_advance",
+              "line": 375
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "_transaction",
+              "line": 225
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 195
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 152
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 5.157,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 5.204,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 404
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest_many",
+              "line": 296
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest",
+              "line": 424
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "append_after_advance",
+              "line": 375
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "_transaction",
+              "line": 225
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 574
+            },
+            {
+              "file": "history.py",
+              "function": "ingest",
+              "line": 168
+            },
+            {
+              "file": "history.py",
+              "function": "_ingest",
+              "line": 195
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "local.py",
+              "function": "connection",
+              "line": 152
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 5.438,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 5.485,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 404
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest_many",
+              "line": 296
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest",
+              "line": 442
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "fold_auction_facts",
+              "line": 606
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "_transaction",
+              "line": 225
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 5.719,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 5.766,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 404
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest_many",
+              "line": 296
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest",
+              "line": 442
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "fold_auction_facts",
+              "line": 606
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "_transaction",
+              "line": 225
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 5.969,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 6.016,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 404
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest_many",
+              "line": 296
+            },
+            {
+              "file": "l1.py",
+              "function": "ingest",
+              "line": 442
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "fold_auction_facts",
+              "line": 606
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__exit__",
+              "line": 144
+            },
+            {
+              "file": "l1_minute_wal.py",
+              "function": "_transaction",
+              "line": 225
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 6.203,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 2,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 6.25,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 410
+            },
+            {
+              "file": "l1.py",
+              "function": "tick",
+              "line": 812
+            },
+            {
+              "file": "l1.py",
+              "function": "_finish",
+              "line": 705
+            },
+            {
+              "file": "l1.py",
+              "function": "_build",
+              "line": 659
+            },
+            {
+              "file": "emit_coordinator.py",
+              "function": "emit_minute",
+              "line": 65
+            },
+            {
+              "file": "infra.py",
+              "function": "reserve_many",
+              "line": 196
+            },
+            {
+              "file": "infra.py",
+              "function": "_commit_updates",
+              "line": 139
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 6.516,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 2,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 6.563,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 410
+            },
+            {
+              "file": "l1.py",
+              "function": "tick",
+              "line": 812
+            },
+            {
+              "file": "l1.py",
+              "function": "_finish",
+              "line": 705
+            },
+            {
+              "file": "l1.py",
+              "function": "_build",
+              "line": 659
+            },
+            {
+              "file": "emit_coordinator.py",
+              "function": "emit_minute",
+              "line": 65
+            },
+            {
+              "file": "infra.py",
+              "function": "reserve_many",
+              "line": 196
+            },
+            {
+              "file": "infra.py",
+              "function": "_commit_updates",
+              "line": 139
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 6.766,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 2,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 6.813,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 410
+            },
+            {
+              "file": "l1.py",
+              "function": "tick",
+              "line": 812
+            },
+            {
+              "file": "l1.py",
+              "function": "_finish",
+              "line": 705
+            },
+            {
+              "file": "l1.py",
+              "function": "_build",
+              "line": 659
+            },
+            {
+              "file": "emit_coordinator.py",
+              "function": "emit_minute",
+              "line": 65
+            },
+            {
+              "file": "infra.py",
+              "function": "reserve_many",
+              "line": 196
+            },
+            {
+              "file": "infra.py",
+              "function": "_commit_updates",
+              "line": 139
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 7.032,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 2,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 7.079,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 410
+            },
+            {
+              "file": "l1.py",
+              "function": "tick",
+              "line": 812
+            },
+            {
+              "file": "l1.py",
+              "function": "_finish",
+              "line": 705
+            },
+            {
+              "file": "l1.py",
+              "function": "_build",
+              "line": 659
+            },
+            {
+              "file": "emit_coordinator.py",
+              "function": "emit_minute",
+              "line": 65
+            },
+            {
+              "file": "infra.py",
+              "function": "reserve_many",
+              "line": 201
+            },
+            {
+              "file": "infra.py",
+              "function": "_commit_updates",
+              "line": 139
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 7.313,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 2,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 7.36,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 410
+            },
+            {
+              "file": "l1.py",
+              "function": "tick",
+              "line": 812
+            },
+            {
+              "file": "l1.py",
+              "function": "_finish",
+              "line": 705
+            },
+            {
+              "file": "l1.py",
+              "function": "_build",
+              "line": 659
+            },
+            {
+              "file": "emit_coordinator.py",
+              "function": "emit_minute",
+              "line": 65
+            },
+            {
+              "file": "infra.py",
+              "function": "reserve_many",
+              "line": 201
+            },
+            {
+              "file": "infra.py",
+              "function": "_commit_updates",
+              "line": 139
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 564
+            },
+            {
+              "file": "history.py",
+              "function": "initialize",
+              "line": 123
+            },
+            {
+              "file": "contextlib.py",
+              "function": "__enter__",
+              "line": 137
+            },
+            {
+              "file": "local.py",
+              "function": "history_writer",
+              "line": 159
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drain": {
+        "blocked": [
+          "L1_PERSISTENCE_PENDING"
+        ],
+        "elapsed_seconds": 7.594,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 2,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 1,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 0.141,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "threads": {
+        "split-l1-bars": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "l1_service.py",
+              "function": "_run",
+              "line": 303
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-archive": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_archive_loop",
+              "line": 581
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-l2": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_l2_loop",
+              "line": 403
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-publication": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_public_loop",
+              "line": 521
+            },
+            {
+              "file": "l1_pipeline.py",
+              "function": "take",
+              "line": 34
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        },
+        "qmt-p5-source": {
+          "alive": true,
+          "stack": [
+            {
+              "file": "threading.py",
+              "function": "_bootstrap",
+              "line": 1032
+            },
+            {
+              "file": "threading.py",
+              "function": "_bootstrap_inner",
+              "line": 1075
+            },
+            {
+              "file": "threading.py",
+              "function": "run",
+              "line": 1012
+            },
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 247
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 655
+            },
+            {
+              "file": "threading.py",
+              "function": "wait",
+              "line": 359
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

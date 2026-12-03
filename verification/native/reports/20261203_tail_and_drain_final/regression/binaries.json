@@ -1,0 +1,21 @@
+{
+  "qmt-book-delivery-benchmark.exe": "3b6e462482f68b50e5792b5f11a399074206d4589fbb34d4f93921c8c6a176a0",
+  "qmt-book-delivery-tests.exe": "92f91acfdb8961ebe61703454b831216719c3345f65d4a1334559b8e4fe045b5",
+  "qmt-book-local-consumer.exe": "5d645a7b4e586a9603b519743b97855bed94b06ce572ff4ae03d77bbcfa0b0ae",
+  "qmt-book-publisher-tests.exe": "cbdf6bd944e0905562cfda55748d20d19d69ae72a41583777fdebbb1839aaa3e",
+  "qmt-book-shared-benchmark.exe": "b11508413caf2c953c62184e3cdb79a0dec6c58b43c3b60bf442fecb4e5e4474",
+  "qmt-book-shm-probe.exe": "c32317752a8a090d6353c0c1922f918e0f857b86c988cb0b43488947342ea7aa",
+  "qmt-core.exe": "50dee531a848b91a28a44443f37fcbd70e4efc9798d0dc57467fa79abb78b0b3",
+  "qmt-l1-benchmark.exe": "6324b75c0358a758b886918fcefdfc69e1275b1dbacba42eda05c61240ae761a",
+  "qmt-l1-replay.exe": "392b3ce54e3d62ad4d1d2620abbcd91a87cfdd8a1d4d48478d03c313232ebddd",
+  "qmt-l1-tests.exe": "18d3d5b397d64bc9dbeae062e00356b8563a2d906feb16d6e3133f995304e052",
+  "qmt-l2-benchmark.exe": "2cb00633397fee0cf92b51858de54af6003175f028699a498947f9503bdb19ab",
+  "qmt-l2-local-service.exe": "e31a854b3df05b535da467dd75a732d02d80e153b86dbbd95bd8035e2cff4466",
+  "qmt-l2-numeric-probe.exe": "15373b19f7d258280ca62f5906615d835bee7cebfde5700c75cc6e83b0a85563",
+  "qmt-l2-replay.exe": "c64472b5c7d67f63faab77c2dd89173031e5fdc4d0d2a495aff0b3f8bb5300c9",
+  "qmt-l2-tests.exe": "5ee10e2ecc8d13f4474df7054a97c450104eef7a99c645eaf92de684a231d7c7",
+  "qmt-queue-benchmark.exe": "9bc626f01043cae559ab0a02d7bea628df3461c76fb13e3aaa7e34d326676199",
+  "qmt-runtime-tests.exe": "cb901c60a616c506ecca338d8f26acecbf79a0a98c610ecf4f74f6898016f46c",
+  "qmt-source-gate.dll": "0021182551e9223275b277b25bdd7de0059104fe480dc4149165c0bf9e570003",
+  "qmt-standalone-gateway.exe": "32e2252d9cdfabcf7cb8a2d943e2ea245f5a8b2d31bba901f14d441a1c708e7e"
+}

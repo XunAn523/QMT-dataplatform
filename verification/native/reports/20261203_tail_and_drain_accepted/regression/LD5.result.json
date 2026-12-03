@@ -1,0 +1,6 @@
+{
+  "candidate_hash": "aa12869ed53d3f107a6257c1152f4bd3d0473d109e2f7ba53ae92d6ea87429c6",
+  "error": "Command '['C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.EXE', 'stop', '-t', '2', 'qmt-p4-c4936c25c6824e7b']' timed out after 30 seconds",
+  "stage": "LD5",
+  "status": "FAIL"
+}

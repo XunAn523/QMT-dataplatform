@@ -1,0 +1,863 @@
+{
+  "state": {
+    "mode": "replay",
+    "profile": "b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c",
+    "scope": {
+      "run": "32dce3adf65942f28956f1159ea35cdc",
+      "shard": "0",
+      "day": "2026-11-10",
+      "profile": "b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c",
+      "engine": "b294bbe85bf566966544a65d97ebc765c8508e64cc5be61c1b589a70f8c15a64"
+    },
+    "source_ready": true,
+    "replay_complete": true,
+    "failure": null,
+    "archive_error": null,
+    "l1": {
+      "day": "2026-11-10",
+      "ready": true,
+      "housekeeping": null,
+      "sampled_mono_ns": 1878810656000000,
+      "cleaned": false,
+      "source_timeline": {
+        "schema": "l1-source-timeline.v1",
+        "policy_revision": "l1-source-time-only.v1",
+        "source_identity": [
+          "provider-fixture",
+          1
+        ],
+        "day": "2026-11-10",
+        "max_source_time_ns": 1794274325000000000,
+        "symbol_source_time_ns": {
+          "600900.SH": 1794274325000000000
+        },
+        "processed_serial": 4,
+        "closed": false,
+        "phase": "AM",
+        "publication_closed": false,
+        "closing_phase": "OPEN",
+        "cleaned": false
+      },
+      "source_time_policy": "l1-source-time-only.v1",
+      "epoch": [
+        "provider-fixture",
+        1
+      ],
+      "persistence_healthy": true,
+      "auction_policy": "legacy",
+      "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+      "preopen_reset": {
+        "enabled": false,
+        "scope": "l1-worker",
+        "policy": "0850-v1",
+        "phase": "WAITING",
+        "stale_inputs": 0
+      },
+      "cleanup_recovery": {},
+      "pending_minutes": {
+        "items": 0,
+        "bytes": 0
+      },
+      "ingest_max_ns": 141000000,
+      "tick_max_ns": 63000000,
+      "history": {
+        "rows": 3,
+        "bytes": 1720,
+        "dirty": 0,
+        "fetch_completed": 0,
+        "fetch_failed": 0,
+        "fetch_work": {
+          "count": 0,
+          "total_ns": 0,
+          "max_ns": 0,
+          "scope": "async_operation_including_decode",
+          "failures": 0
+        }
+      },
+      "closing": {
+        "phase": "OPEN",
+        "data_cutoff_ns": 1794294003000000000,
+        "drain_deadline_ns": null,
+        "decision_at_ns": null,
+        "time_policy": "l1-source-time-only.v1"
+      },
+      "minute_evidence": {
+        "scope": "LOCAL_BAR_INPUT_NOT_SDK_COVERAGE",
+        "out_of_scope": 2,
+        "rows": [
+          {
+            "symbol": "600900.SH",
+            "minute": 29904571,
+            "observed": 1,
+            "wal_appended": 1,
+            "wal_rejected_or_duplicate": 0,
+            "built": 1,
+            "no_bar": 0,
+            "ch_confirmed": 1,
+            "first_source_sequence": 8,
+            "last_source_sequence": 8,
+            "first_source_time_ns": 1794274265000000000,
+            "last_source_time_ns": 1794274265000000000,
+            "first_admitted_at_ns": 1794274265001000000,
+            "last_admitted_at_ns": 1794274265001000000,
+            "first_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376",
+            "last_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376"
+          },
+          {
+            "symbol": "600900.SH",
+            "minute": 29904572,
+            "observed": 1,
+            "wal_appended": 1,
+            "wal_rejected_or_duplicate": 0,
+            "built": 0,
+            "no_bar": 0,
+            "ch_confirmed": 0,
+            "first_source_sequence": 9,
+            "last_source_sequence": 9,
+            "first_source_time_ns": 1794274325000000000,
+            "last_source_time_ns": 1794274325000000000,
+            "first_admitted_at_ns": 1794274325001000000,
+            "last_admitted_at_ns": 1794274325001000000,
+            "first_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1",
+            "last_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1"
+          }
+        ]
+      },
+      "lunch_resume": {
+        "600900.SH": {
+          "reason": "NO_CHECKPOINT",
+          "checkpoint_accepted": false
+        }
+      },
+      "state_writes": {
+        "commits": 13,
+        "rollbacks": 0,
+        "commit_failures": 0,
+        "commit_max_ns": 63000000,
+        "flush_barriers": 6
+      },
+      "ch_write_work": {
+        "count": 3,
+        "total_ns": 140000000,
+        "max_ns": 78000000,
+        "scope": "async_operation_including_decode",
+        "failures": 0
+      },
+      "wal_work": {
+        "disk_check": {
+          "count": 10,
+          "total_ns": 31000000,
+          "max_ns": 31000000
+        },
+        "read_snapshot": {
+          "count": 7,
+          "total_ns": 0,
+          "max_ns": 0
+        },
+        "write_commit": {
+          "count": 7,
+          "total_ns": 125000000,
+          "max_ns": 47000000
+        },
+        "append": {
+          "count": 4,
+          "total_ns": 0,
+          "max_ns": 0
+        },
+        "advance_append": {
+          "count": 4,
+          "total_ns": 204000000,
+          "max_ns": 79000000
+        },
+        "minute_projection": {
+          "count": 2,
+          "total_ns": 0,
+          "max_ns": 0
+        }
+      },
+      "wal_projection_cache": {
+        "items": 1,
+        "bytes": 614,
+        "max_items": 10000,
+        "max_bytes": 4194304
+      },
+      "failed": false,
+      "unadmitted_total": 0,
+      "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+      "aborted_accepted_total": 0,
+      "close_fence": null,
+      "accepted_serial": 4,
+      "midday_fence": null,
+      "processed_serial": 4,
+      "after_close_inputs": 0,
+      "stop_checkpoint": {},
+      "preopen_resetting": false,
+      "preopen_unadmitted": 0
+    },
+    "l2_queue": {
+      "items": 0,
+      "bytes": 0,
+      "peak_items": 5,
+      "peak_bytes": 6446,
+      "rejected_total": 0,
+      "wait_max_ns": 0,
+      "discarded_total": 0,
+      "oldest_age_ns": 0
+    },
+    "archive": {
+      "generated": 6,
+      "local_durable": 6,
+      "dropped": 0,
+      "archive_health": "OK",
+      "error": null
+    },
+    "local_delivery": {
+      "enabled": false,
+      "sequence": 0,
+      "gate_state": null
+    },
+    "timings": {
+      "replay_lateness": {
+        "count": 0,
+        "max_ns": 0,
+        "p50_upper_ns": null,
+        "p99_upper_ns": null,
+        "p999_upper_ns": null
+      },
+      "l2_rpc": {
+        "count": 2,
+        "max_ns": 1452000,
+        "p50_upper_ns": 1048575,
+        "p99_upper_ns": 1452000,
+        "p999_upper_ns": 1452000
+      },
+      "l2_queue_to_effect": {
+        "count": 5,
+        "max_ns": 4558300,
+        "p50_upper_ns": 4558300,
+        "p99_upper_ns": 4558300,
+        "p999_upper_ns": 4558300
+      }
+    },
+    "counters": {
+      "l2_accepted": 5,
+      "l2_native_calls": 2,
+      "l2_processed": 5,
+      "bar_publication_attempt": 3
+    },
+    "incidents": [],
+    "runtime_diagnostics": {
+      "last_drain": {
+        "blocked": [],
+        "elapsed_seconds": 0.25,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 4,
+        "l1_processed": 4,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 0.031,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        }
+      },
+      "first_failure": null,
+      "failures": []
+    }
+  },
+  "barriers": [
+    {
+      "seconds": 1.2190000000409782,
+      "error": null,
+      "l1": {
+        "day": "2026-11-10",
+        "ready": true,
+        "housekeeping": null,
+        "sampled_mono_ns": 1878809875000000,
+        "cleaned": false,
+        "source_timeline": {
+          "schema": "l1-source-timeline.v1",
+          "policy_revision": "l1-source-time-only.v1",
+          "source_identity": [
+            "provider-fixture",
+            1
+          ],
+          "day": "2026-11-10",
+          "max_source_time_ns": 1794274202000000000,
+          "symbol_source_time_ns": {
+            "600900.SH": 1794274202000000000
+          },
+          "processed_serial": 2,
+          "closed": false,
+          "phase": "AM",
+          "publication_closed": false,
+          "closing_phase": "OPEN",
+          "cleaned": false
+        },
+        "source_time_policy": "l1-source-time-only.v1",
+        "epoch": [
+          "provider-fixture",
+          1
+        ],
+        "persistence_healthy": true,
+        "auction_policy": "legacy",
+        "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+        "preopen_reset": {
+          "enabled": false,
+          "scope": "l1-worker",
+          "policy": "0850-v1",
+          "phase": "WAITING",
+          "stale_inputs": 0
+        },
+        "cleanup_recovery": {},
+        "pending_minutes": {
+          "items": 0,
+          "bytes": 0
+        },
+        "ingest_max_ns": 78000000,
+        "tick_max_ns": 63000000,
+        "history": {
+          "rows": 1,
+          "bytes": 573,
+          "dirty": 0,
+          "fetch_completed": 0,
+          "fetch_failed": 0,
+          "fetch_work": {
+            "count": 0,
+            "total_ns": 0,
+            "max_ns": 0,
+            "scope": "async_operation_including_decode",
+            "failures": 0
+          }
+        },
+        "closing": {
+          "phase": "OPEN",
+          "data_cutoff_ns": 1794294003000000000,
+          "drain_deadline_ns": null,
+          "decision_at_ns": null,
+          "time_policy": "l1-source-time-only.v1"
+        },
+        "minute_evidence": {
+          "scope": "LOCAL_BAR_INPUT_NOT_SDK_COVERAGE",
+          "out_of_scope": 0,
+          "rows": [
+            {
+              "symbol": "600900.SH",
+              "minute": 29904569,
+              "observed": 1,
+              "wal_appended": 1,
+              "wal_rejected_or_duplicate": 0,
+              "built": 1,
+              "no_bar": 0,
+              "ch_confirmed": 0,
+              "first_source_sequence": 1,
+              "last_source_sequence": 1,
+              "first_source_time_ns": 1794274199000000000,
+              "last_source_time_ns": 1794274199000000000,
+              "first_admitted_at_ns": 1794274199001000000,
+              "last_admitted_at_ns": 1794274199001000000,
+              "first_payload_sha256": "b5ad6cc26ec2ca788f4ed056c44ed077f843456ab0982a94a6be6b26f8665ac9",
+              "last_payload_sha256": "b5ad6cc26ec2ca788f4ed056c44ed077f843456ab0982a94a6be6b26f8665ac9"
+            },
+            {
+              "symbol": "600900.SH",
+              "minute": 29904570,
+              "observed": 1,
+              "wal_appended": 1,
+              "wal_rejected_or_duplicate": 0,
+              "built": 0,
+              "no_bar": 0,
+              "ch_confirmed": 0,
+              "first_source_sequence": 3,
+              "last_source_sequence": 3,
+              "first_source_time_ns": 1794274202000000000,
+              "last_source_time_ns": 1794274202000000000,
+              "first_admitted_at_ns": 1794274202001000000,
+              "last_admitted_at_ns": 1794274202001000000,
+              "first_payload_sha256": "f87c7eaa0d8f5c002d0a7998d4edea277ce221e3ce1bd413daebd35346ec7f30",
+              "last_payload_sha256": "f87c7eaa0d8f5c002d0a7998d4edea277ce221e3ce1bd413daebd35346ec7f30"
+            }
+          ]
+        },
+        "lunch_resume": {
+          "600900.SH": {
+            "reason": "NO_CHECKPOINT",
+            "checkpoint_accepted": false
+          }
+        },
+        "state_writes": {
+          "commits": 4,
+          "rollbacks": 0,
+          "commit_failures": 0,
+          "commit_max_ns": 63000000,
+          "flush_barriers": 2
+        },
+        "ch_write_work": {
+          "count": 1,
+          "total_ns": 15000000,
+          "max_ns": 15000000,
+          "scope": "async_operation_including_decode",
+          "failures": 0
+        },
+        "wal_work": {
+          "disk_check": {
+            "count": 6,
+            "total_ns": 0,
+            "max_ns": 0
+          },
+          "read_snapshot": {
+            "count": 3,
+            "total_ns": 0,
+            "max_ns": 0
+          },
+          "write_commit": {
+            "count": 4,
+            "total_ns": 110000000,
+            "max_ns": 47000000
+          },
+          "append": {
+            "count": 2,
+            "total_ns": 0,
+            "max_ns": 0
+          },
+          "advance_append": {
+            "count": 2,
+            "total_ns": 63000000,
+            "max_ns": 47000000
+          }
+        },
+        "wal_projection_cache": {
+          "items": 0,
+          "bytes": 0,
+          "max_items": 10000,
+          "max_bytes": 4194304
+        },
+        "failed": false,
+        "unadmitted_total": 0,
+        "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+        "aborted_accepted_total": 0,
+        "close_fence": null,
+        "accepted_serial": 2,
+        "midday_fence": null,
+        "processed_serial": 2,
+        "after_close_inputs": 0,
+        "stop_checkpoint": {},
+        "preopen_resetting": false,
+        "preopen_unadmitted": 0
+      },
+      "l2_queue": {
+        "items": 0,
+        "bytes": 0,
+        "peak_items": 5,
+        "peak_bytes": 6446,
+        "rejected_total": 0,
+        "wait_max_ns": 0,
+        "discarded_total": 0,
+        "oldest_age_ns": 0
+      }
+    },
+    {
+      "seconds": 0.5309999999590218,
+      "error": null,
+      "l1": {
+        "day": "2026-11-10",
+        "ready": true,
+        "housekeeping": null,
+        "sampled_mono_ns": 1878810406000000,
+        "cleaned": false,
+        "source_timeline": {
+          "schema": "l1-source-timeline.v1",
+          "policy_revision": "l1-source-time-only.v1",
+          "source_identity": [
+            "provider-fixture",
+            1
+          ],
+          "day": "2026-11-10",
+          "max_source_time_ns": 1794274325000000000,
+          "symbol_source_time_ns": {
+            "600900.SH": 1794274325000000000
+          },
+          "processed_serial": 4,
+          "closed": false,
+          "phase": "AM",
+          "publication_closed": false,
+          "closing_phase": "OPEN",
+          "cleaned": false
+        },
+        "source_time_policy": "l1-source-time-only.v1",
+        "epoch": [
+          "provider-fixture",
+          1
+        ],
+        "persistence_healthy": true,
+        "auction_policy": "legacy",
+        "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+        "preopen_reset": {
+          "enabled": false,
+          "scope": "l1-worker",
+          "policy": "0850-v1",
+          "phase": "WAITING",
+          "stale_inputs": 0
+        },
+        "cleanup_recovery": {},
+        "pending_minutes": {
+          "items": 0,
+          "bytes": 0
+        },
+        "ingest_max_ns": 141000000,
+        "tick_max_ns": 63000000,
+        "history": {
+          "rows": 3,
+          "bytes": 1720,
+          "dirty": 0,
+          "fetch_completed": 0,
+          "fetch_failed": 0,
+          "fetch_work": {
+            "count": 0,
+            "total_ns": 0,
+            "max_ns": 0,
+            "scope": "async_operation_including_decode",
+            "failures": 0
+          }
+        },
+        "closing": {
+          "phase": "OPEN",
+          "data_cutoff_ns": 1794294003000000000,
+          "drain_deadline_ns": null,
+          "decision_at_ns": null,
+          "time_policy": "l1-source-time-only.v1"
+        },
+        "minute_evidence": {
+          "scope": "LOCAL_BAR_INPUT_NOT_SDK_COVERAGE",
+          "out_of_scope": 2,
+          "rows": [
+            {
+              "symbol": "600900.SH",
+              "minute": 29904571,
+              "observed": 1,
+              "wal_appended": 1,
+              "wal_rejected_or_duplicate": 0,
+              "built": 1,
+              "no_bar": 0,
+              "ch_confirmed": 1,
+              "first_source_sequence": 8,
+              "last_source_sequence": 8,
+              "first_source_time_ns": 1794274265000000000,
+              "last_source_time_ns": 1794274265000000000,
+              "first_admitted_at_ns": 1794274265001000000,
+              "last_admitted_at_ns": 1794274265001000000,
+              "first_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376",
+              "last_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376"
+            },
+            {
+              "symbol": "600900.SH",
+              "minute": 29904572,
+              "observed": 1,
+              "wal_appended": 1,
+              "wal_rejected_or_duplicate": 0,
+              "built": 0,
+              "no_bar": 0,
+              "ch_confirmed": 0,
+              "first_source_sequence": 9,
+              "last_source_sequence": 9,
+              "first_source_time_ns": 1794274325000000000,
+              "last_source_time_ns": 1794274325000000000,
+              "first_admitted_at_ns": 1794274325001000000,
+              "last_admitted_at_ns": 1794274325001000000,
+              "first_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1",
+              "last_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1"
+            }
+          ]
+        },
+        "lunch_resume": {
+          "600900.SH": {
+            "reason": "NO_CHECKPOINT",
+            "checkpoint_accepted": false
+          }
+        },
+        "state_writes": {
+          "commits": 13,
+          "rollbacks": 0,
+          "commit_failures": 0,
+          "commit_max_ns": 63000000,
+          "flush_barriers": 6
+        },
+        "ch_write_work": {
+          "count": 3,
+          "total_ns": 140000000,
+          "max_ns": 78000000,
+          "scope": "async_operation_including_decode",
+          "failures": 0
+        },
+        "wal_work": {
+          "disk_check": {
+            "count": 9,
+            "total_ns": 31000000,
+            "max_ns": 31000000
+          },
+          "read_snapshot": {
+            "count": 7,
+            "total_ns": 0,
+            "max_ns": 0
+          },
+          "write_commit": {
+            "count": 7,
+            "total_ns": 125000000,
+            "max_ns": 47000000
+          },
+          "append": {
+            "count": 4,
+            "total_ns": 0,
+            "max_ns": 0
+          },
+          "advance_append": {
+            "count": 4,
+            "total_ns": 204000000,
+            "max_ns": 79000000
+          },
+          "minute_projection": {
+            "count": 2,
+            "total_ns": 0,
+            "max_ns": 0
+          }
+        },
+        "wal_projection_cache": {
+          "items": 1,
+          "bytes": 614,
+          "max_items": 10000,
+          "max_bytes": 4194304
+        },
+        "failed": false,
+        "unadmitted_total": 0,
+        "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+        "aborted_accepted_total": 0,
+        "close_fence": null,
+        "accepted_serial": 4,
+        "midday_fence": null,
+        "processed_serial": 4,
+        "after_close_inputs": 0,
+        "stop_checkpoint": {},
+        "preopen_resetting": false,
+        "preopen_unadmitted": 0
+      },
+      "l2_queue": {
+        "items": 0,
+        "bytes": 0,
+        "peak_items": 5,
+        "peak_bytes": 6446,
+        "rejected_total": 0,
+        "wait_max_ns": 0,
+        "discarded_total": 0,
+        "oldest_age_ns": 0
+      }
+    },
+    {
+      "seconds": 0.25,
+      "error": null,
+      "l1": {
+        "day": "2026-11-10",
+        "ready": true,
+        "housekeeping": null,
+        "sampled_mono_ns": 1878810656000000,
+        "cleaned": false,
+        "source_timeline": {
+          "schema": "l1-source-timeline.v1",
+          "policy_revision": "l1-source-time-only.v1",
+          "source_identity": [
+            "provider-fixture",
+            1
+          ],
+          "day": "2026-11-10",
+          "max_source_time_ns": 1794274325000000000,
+          "symbol_source_time_ns": {
+            "600900.SH": 1794274325000000000
+          },
+          "processed_serial": 4,
+          "closed": false,
+          "phase": "AM",
+          "publication_closed": false,
+          "closing_phase": "OPEN",
+          "cleaned": false
+        },
+        "source_time_policy": "l1-source-time-only.v1",
+        "epoch": [
+          "provider-fixture",
+          1
+        ],
+        "persistence_healthy": true,
+        "auction_policy": "legacy",
+        "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+        "preopen_reset": {
+          "enabled": false,
+          "scope": "l1-worker",
+          "policy": "0850-v1",
+          "phase": "WAITING",
+          "stale_inputs": 0
+        },
+        "cleanup_recovery": {},
+        "pending_minutes": {
+          "items": 0,
+          "bytes": 0
+        },
+        "ingest_max_ns": 141000000,
+        "tick_max_ns": 63000000,
+        "history": {
+          "rows": 3,
+          "bytes": 1720,
+          "dirty": 0,
+          "fetch_completed": 0,
+          "fetch_failed": 0,
+          "fetch_work": {
+            "count": 0,
+            "total_ns": 0,
+            "max_ns": 0,
+            "scope": "async_operation_including_decode",
+            "failures": 0
+          }
+        },
+        "closing": {
+          "phase": "OPEN",
+          "data_cutoff_ns": 1794294003000000000,
+          "drain_deadline_ns": null,
+          "decision_at_ns": null,
+          "time_policy": "l1-source-time-only.v1"
+        },
+        "minute_evidence": {
+          "scope": "LOCAL_BAR_INPUT_NOT_SDK_COVERAGE",
+          "out_of_scope": 2,
+          "rows": [
+            {
+              "symbol": "600900.SH",
+              "minute": 29904571,
+              "observed": 1,
+              "wal_appended": 1,
+              "wal_rejected_or_duplicate": 0,
+              "built": 1,
+              "no_bar": 0,
+              "ch_confirmed": 1,
+              "first_source_sequence": 8,
+              "last_source_sequence": 8,
+              "first_source_time_ns": 1794274265000000000,
+              "last_source_time_ns": 1794274265000000000,
+              "first_admitted_at_ns": 1794274265001000000,
+              "last_admitted_at_ns": 1794274265001000000,
+              "first_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376",
+              "last_payload_sha256": "4d18109ca129d66188dc0e6682277c692f846c829f6a3d0d2be8b9e2ff1cf376"
+            },
+            {
+              "symbol": "600900.SH",
+              "minute": 29904572,
+              "observed": 1,
+              "wal_appended": 1,
+              "wal_rejected_or_duplicate": 0,
+              "built": 0,
+              "no_bar": 0,
+              "ch_confirmed": 0,
+              "first_source_sequence": 9,
+              "last_source_sequence": 9,
+              "first_source_time_ns": 1794274325000000000,
+              "last_source_time_ns": 1794274325000000000,
+              "first_admitted_at_ns": 1794274325001000000,
+              "last_admitted_at_ns": 1794274325001000000,
+              "first_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1",
+              "last_payload_sha256": "a590c8484fedbe0d7455121ee9e4969eb5d31e46ce834f372a730c2fc60501d1"
+            }
+          ]
+        },
+        "lunch_resume": {
+          "600900.SH": {
+            "reason": "NO_CHECKPOINT",
+            "checkpoint_accepted": false
+          }
+        },
+        "state_writes": {
+          "commits": 13,
+          "rollbacks": 0,
+          "commit_failures": 0,
+          "commit_max_ns": 63000000,
+          "flush_barriers": 6
+        },
+        "ch_write_work": {
+          "count": 3,
+          "total_ns": 140000000,
+          "max_ns": 78000000,
+          "scope": "async_operation_including_decode",
+          "failures": 0
+        },
+        "wal_work": {
+          "disk_check": {
+            "count": 10,
+            "total_ns": 31000000,
+            "max_ns": 31000000
+          },
+          "read_snapshot": {
+            "count": 7,
+            "total_ns": 0,
+            "max_ns": 0
+          },
+          "write_commit": {
+            "count": 7,
+            "total_ns": 125000000,
+            "max_ns": 47000000
+          },
+          "append": {
+            "count": 4,
+            "total_ns": 0,
+            "max_ns": 0
+          },
+          "advance_append": {
+            "count": 4,
+            "total_ns": 204000000,
+            "max_ns": 79000000
+          },
+          "minute_projection": {
+            "count": 2,
+            "total_ns": 0,
+            "max_ns": 0
+          }
+        },
+        "wal_projection_cache": {
+          "items": 1,
+          "bytes": 614,
+          "max_items": 10000,
+          "max_bytes": 4194304
+        },
+        "failed": false,
+        "unadmitted_total": 0,
+        "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+        "aborted_accepted_total": 0,
+        "close_fence": null,
+        "accepted_serial": 4,
+        "midday_fence": null,
+        "processed_serial": 4,
+        "after_close_inputs": 0,
+        "stop_checkpoint": {},
+        "preopen_resetting": false,
+        "preopen_unadmitted": 0
+      },
+      "l2_queue": {
+        "items": 0,
+        "bytes": 0,
+        "peak_items": 5,
+        "peak_bytes": 6446,
+        "rejected_total": 0,
+        "wait_max_ns": 0,
+        "discarded_total": 0,
+        "oldest_age_ns": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,2167 @@
+{
+  "results": [
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 955,
+          "peak_queued_bytes": 7024795,
+          "peak_queued_records": 788
+        },
+        "importer_pid": 67636,
+        "importer_status": {
+          "generation": "qmt_l2_fit_1aa31a5133064d9ea635aca70541344a",
+          "imported_batches": 10,
+          "pid": 67636,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 235.8,
+        "p50": 1.1,
+        "p99": 20.4,
+        "p999": 150.2,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 185640,
+        "peak_items": 44,
+        "rejected_total": 0,
+        "wait_max_ns": 203000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.1409802,
+      "run": "inproc_spsc-normal-1-trace1",
+      "source_offer_seconds": 13.0119626,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 4.800000000000001,
+          "p50": 0.1,
+          "p99": 3.1,
+          "p999": 4.3,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 30.3,
+          "p50": 0.30000000000000004,
+          "p99": 2.8000000000000003,
+          "p999": 15.3,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.5,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.4,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 195.60000000000002,
+          "p50": 0.1,
+          "p99": 16.400000000000002,
+          "p999": 129.20000000000002,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 195.60000000000002,
+          "p50": 0.1,
+          "p99": 16.5,
+          "p999": 129.20000000000002,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 233.60000000000002,
+          "p50": 0.5,
+          "p99": 4.800000000000001,
+          "p999": 10.100000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 237.5,
+          "p50": 1.4000000000000001,
+          "p99": 22.6,
+          "p999": 150.3,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 14.4,
+          "p50": 0.4,
+          "p99": 1.6,
+          "p999": 5.1000000000000005,
+          "samples": 3500
+        }
+      },
+      "timing": "normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1296,
+          "peak_queued_bytes": 9083190,
+          "peak_queued_records": 1024
+        },
+        "importer_pid": 19556,
+        "importer_status": {
+          "generation": "qmt_l2_fit_f404d762617c4683af45a9e7120d7a33",
+          "imported_batches": 8,
+          "pid": 19556,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 160.7,
+        "p50": 1.1,
+        "p99": 13.3,
+        "p999": 95.5,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 231428,
+        "peak_items": 67,
+        "rejected_total": 0,
+        "wait_max_ns": 188000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0167803,
+      "run": "inproc_spsc-unbound_above_normal-1-trace1",
+      "source_offer_seconds": 12.9995473,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 106.10000000000001,
+          "p50": 0.1,
+          "p99": 3.0,
+          "p999": 4.2,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 3.2,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 16.1,
+          "p50": 0.30000000000000004,
+          "p99": 3.7,
+          "p999": 8.5,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.3000000000000003,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.30000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 157.0,
+          "p50": 0.1,
+          "p99": 9.3,
+          "p999": 73.0,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 157.0,
+          "p50": 0.1,
+          "p99": 9.4,
+          "p999": 73.0,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 21.200000000000003,
+          "p50": 0.4,
+          "p99": 3.9000000000000004,
+          "p999": 12.0,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 161.9,
+          "p50": 1.4000000000000001,
+          "p99": 15.0,
+          "p999": 95.7,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 22.6,
+          "p50": 0.4,
+          "p99": 3.6,
+          "p999": 7.0,
+          "samples": 3500
+        }
+      },
+      "timing": "unbound_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 776,
+          "peak_queued_bytes": 5580692,
+          "peak_queued_records": 636
+        },
+        "importer_pid": 9928,
+        "importer_status": {
+          "generation": "qmt_l2_fit_891ad8a33b0843f7a11fc02dadf3ef9a",
+          "imported_batches": 12,
+          "pid": 9928,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 15053.1,
+        "p50": 1.3,
+        "p99": 7094.7,
+        "p999": 14948.1,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 128180,
+        "peak_items": 53,
+        "rejected_total": 0,
+        "wait_max_ns": 110000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 515,
+      "processing_drain_seconds": 0.0033815,
+      "run": "inproc_spsc-pinned_above_normal-1-trace1",
+      "source_offer_seconds": 13.0030349,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 4.7,
+          "p50": 0.1,
+          "p99": 3.2,
+          "p999": 4.4,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.2,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 417.6,
+          "p50": 0.30000000000000004,
+          "p99": 4.800000000000001,
+          "p999": 53.1,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 0.5,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.4,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 15033.300000000001,
+          "p50": 0.1,
+          "p99": 7093.6,
+          "p999": 14947.2,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 15033.400000000001,
+          "p50": 0.2,
+          "p99": 7093.6,
+          "p999": 14947.2,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 16.7,
+          "p50": 0.4,
+          "p99": 5.1000000000000005,
+          "p999": 6.9,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 15055.2,
+          "p50": 1.6,
+          "p99": 7094.8,
+          "p999": 14948.2,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 196.70000000000002,
+          "p50": 0.4,
+          "p99": 3.6,
+          "p999": 4.7,
+          "samples": 3500
+        }
+      },
+      "timing": "pinned_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1519,
+          "peak_queued_bytes": 8981475,
+          "peak_queued_records": 1027
+        },
+        "importer_pid": 27908,
+        "importer_status": {
+          "generation": "qmt_l2_fit_2d91ecfe532f46168b1c0452c3e739f0",
+          "imported_batches": 9,
+          "pid": 27908,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 391.8,
+        "p50": 2.1,
+        "p99": 46.6,
+        "p999": 309.8,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 204464,
+        "peak_items": 61,
+        "rejected_total": 0,
+        "wait_max_ns": 297000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.1934219,
+      "run": "win_shm_spsc-normal-1-trace1",
+      "source_offer_seconds": 13.0866564,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 11.200000000000001,
+          "p50": 0.6000000000000001,
+          "p99": 4.2,
+          "p999": 6.300000000000001,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 6.4,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 107.10000000000001,
+          "p50": 0.4,
+          "p99": 1.2000000000000002,
+          "p999": 4.9,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.2,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.4,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 385.3,
+          "p50": 0.4,
+          "p99": 42.0,
+          "p999": 282.3,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 385.3,
+          "p50": 0.4,
+          "p99": 42.0,
+          "p999": 282.3,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 18.400000000000002,
+          "p50": 0.5,
+          "p99": 4.4,
+          "p999": 7.300000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 392.3,
+          "p50": 2.5,
+          "p99": 53.1,
+          "p999": 311.1,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 308.3,
+          "p50": 0.4,
+          "p99": 8.9,
+          "p999": 23.700000000000003,
+          "samples": 3500
+        }
+      },
+      "timing": "normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1554,
+          "peak_queued_bytes": 8709500,
+          "peak_queued_records": 976
+        },
+        "importer_pid": 79504,
+        "importer_status": {
+          "generation": "qmt_l2_fit_882a73106776410b9ee7f555a5d1aee9",
+          "imported_batches": 7,
+          "pid": 79504,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 903.1,
+        "p50": 2.1,
+        "p99": 24.2,
+        "p999": 110.4,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 257516,
+        "peak_items": 116,
+        "rejected_total": 0,
+        "wait_max_ns": 297000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0068229,
+      "run": "win_shm_spsc-unbound_above_normal-1-trace1",
+      "source_offer_seconds": 13.0004867,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 132.5,
+          "p50": 0.6000000000000001,
+          "p99": 6.1000000000000005,
+          "p999": 15.600000000000001,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.2,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 20.400000000000002,
+          "p50": 0.4,
+          "p99": 1.2000000000000002,
+          "p999": 6.5,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.6,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 3.4000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 122.10000000000001,
+          "p50": 0.30000000000000004,
+          "p99": 8.4,
+          "p999": 83.5,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 122.2,
+          "p50": 0.4,
+          "p99": 8.4,
+          "p999": 83.5,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 895.9000000000001,
+          "p50": 0.5,
+          "p99": 5.9,
+          "p999": 10.700000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 903.8000000000001,
+          "p50": 2.5,
+          "p99": 25.6,
+          "p999": 110.9,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 48.0,
+          "p50": 0.4,
+          "p99": 9.700000000000001,
+          "p999": 21.700000000000003,
+          "samples": 3500
+        }
+      },
+      "timing": "unbound_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1800,
+          "peak_queued_bytes": 9681017,
+          "peak_queued_records": 1099
+        },
+        "importer_pid": 63832,
+        "importer_status": {
+          "generation": "qmt_l2_fit_970bdea40d1646758a59c698e3c46631",
+          "imported_batches": 8,
+          "pid": 63832,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 8934.3,
+        "p50": 1.7,
+        "p99": 3854.9,
+        "p999": 8860.7,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 277550,
+        "peak_items": 86,
+        "rejected_total": 0,
+        "wait_max_ns": 187000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 98,
+      "processing_drain_seconds": 0.0098211,
+      "run": "win_shm_spsc-pinned_above_normal-1-trace1",
+      "source_offer_seconds": 13.001203,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 25.3,
+          "p50": 0.30000000000000004,
+          "p99": 3.7,
+          "p999": 11.8,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 3.3000000000000003,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 233.10000000000002,
+          "p50": 0.30000000000000004,
+          "p99": 0.8,
+          "p999": 3.9000000000000004,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 7.7,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 3.4000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 8922.2,
+          "p50": 0.2,
+          "p99": 3853.8,
+          "p999": 8859.800000000001,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 8922.2,
+          "p50": 0.30000000000000004,
+          "p99": 3853.8,
+          "p999": 8859.800000000001,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 6.2,
+          "p50": 0.4,
+          "p99": 3.8000000000000003,
+          "p999": 5.7,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 8935.0,
+          "p50": 2.0,
+          "p99": 3855.1000000000004,
+          "p999": 8861.0,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 424.40000000000003,
+          "p50": 0.4,
+          "p99": 6.1000000000000005,
+          "p999": 30.700000000000003,
+          "samples": 3500
+        }
+      },
+      "timing": "pinned_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 2236,
+          "peak_queued_bytes": 14934438,
+          "peak_queued_records": 1682
+        },
+        "importer_pid": 81528,
+        "importer_status": {
+          "generation": "qmt_l2_fit_2e48421c2f204f8b944cbcb0bb6d29fe",
+          "imported_batches": 8,
+          "pid": 81528,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 90.1,
+        "p50": 1.1,
+        "p99": 11.7,
+        "p999": 49.7,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 260846,
+        "peak_items": 98,
+        "rejected_total": 0,
+        "wait_max_ns": 235000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0555679,
+      "run": "inproc_spsc-unbound_above_normal-2-trace1",
+      "source_offer_seconds": 13.0055476,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 12.0,
+          "p50": 0.1,
+          "p99": 3.4000000000000004,
+          "p999": 4.5,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 3.4000000000000004,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 32.7,
+          "p50": 0.30000000000000004,
+          "p99": 2.8000000000000003,
+          "p999": 6.0,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.4000000000000004,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.30000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 89.10000000000001,
+          "p50": 0.1,
+          "p99": 6.6000000000000005,
+          "p999": 49.0,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 89.10000000000001,
+          "p50": 0.1,
+          "p99": 6.7,
+          "p999": 49.0,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 31.700000000000003,
+          "p50": 0.4,
+          "p99": 4.1000000000000005,
+          "p999": 10.5,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 90.5,
+          "p50": 1.4000000000000001,
+          "p99": 13.600000000000001,
+          "p999": 49.800000000000004,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 8.9,
+          "p50": 0.4,
+          "p99": 3.6,
+          "p999": 4.9,
+          "samples": 3500
+        }
+      },
+      "timing": "unbound_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1377,
+          "peak_queued_bytes": 7884829,
+          "peak_queued_records": 895
+        },
+        "importer_pid": 3060,
+        "importer_status": {
+          "generation": "qmt_l2_fit_2b37df964a02464eb2a6ab05219d48cc",
+          "imported_batches": 9,
+          "pid": 3060,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 9716.2,
+        "p50": 1.2,
+        "p99": 8098.0,
+        "p999": 9613.5,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 190060,
+        "peak_items": 44,
+        "rejected_total": 0,
+        "wait_max_ns": 125000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 344,
+      "processing_drain_seconds": 0.001467,
+      "run": "inproc_spsc-pinned_above_normal-2-trace1",
+      "source_offer_seconds": 13.0100977,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 5.2,
+          "p50": 0.1,
+          "p99": 3.2,
+          "p999": 4.5,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.2,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 396.70000000000005,
+          "p50": 0.30000000000000004,
+          "p99": 3.1,
+          "p999": 44.2,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.6,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.4,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 9711.2,
+          "p50": 0.1,
+          "p99": 8096.900000000001,
+          "p999": 9612.6,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 9711.300000000001,
+          "p50": 0.1,
+          "p99": 8096.900000000001,
+          "p999": 9612.6,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 17.8,
+          "p50": 0.5,
+          "p99": 3.7,
+          "p999": 5.7,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 9719.2,
+          "p50": 1.5,
+          "p99": 8098.1,
+          "p999": 9613.7,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 314.8,
+          "p50": 0.4,
+          "p99": 3.4000000000000004,
+          "p999": 38.5,
+          "samples": 3500
+        }
+      },
+      "timing": "pinned_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1505,
+          "peak_queued_bytes": 8930221,
+          "peak_queued_records": 1024
+        },
+        "importer_pid": 82076,
+        "importer_status": {
+          "generation": "qmt_l2_fit_b654f4dfff2f4d0ebf008aae803bf798",
+          "imported_batches": 9,
+          "pid": 82076,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 846.2,
+        "p50": 1.1,
+        "p99": 88.1,
+        "p999": 729.3,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 286040,
+        "peak_items": 75,
+        "rejected_total": 0,
+        "wait_max_ns": 203000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0035889,
+      "run": "inproc_spsc-normal-2-trace1",
+      "source_offer_seconds": 13.059505,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 18.900000000000002,
+          "p50": 0.1,
+          "p99": 3.0,
+          "p999": 4.4,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 63.800000000000004,
+          "p50": 0.30000000000000004,
+          "p99": 3.7,
+          "p999": 29.6,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.5,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.5,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 840.2,
+          "p50": 0.1,
+          "p99": 80.5,
+          "p999": 728.6,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 840.3000000000001,
+          "p50": 0.2,
+          "p99": 80.5,
+          "p999": 728.6,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 115.5,
+          "p50": 0.5,
+          "p99": 4.4,
+          "p999": 9.3,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 847.9000000000001,
+          "p50": 1.4000000000000001,
+          "p99": 88.2,
+          "p999": 729.5,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 66.8,
+          "p50": 0.4,
+          "p99": 3.6,
+          "p999": 11.9,
+          "samples": 3500
+        }
+      },
+      "timing": "normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1740,
+          "peak_queued_bytes": 9196310,
+          "peak_queued_records": 1029
+        },
+        "importer_pid": 84468,
+        "importer_status": {
+          "generation": "qmt_l2_fit_fd9a0681c4c149abbd7bb4a6dc744620",
+          "imported_batches": 7,
+          "pid": 84468,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 354.4,
+        "p50": 1.7,
+        "p99": 25.4,
+        "p999": 255.3,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 282914,
+        "peak_items": 64,
+        "rejected_total": 0,
+        "wait_max_ns": 188000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0044706,
+      "run": "win_shm_spsc-unbound_above_normal-2-trace1",
+      "source_offer_seconds": 13.0007215,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 14.600000000000001,
+          "p50": 0.30000000000000004,
+          "p99": 3.8000000000000003,
+          "p999": 10.3,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 82.30000000000001,
+          "p50": 0.30000000000000004,
+          "p99": 1.3,
+          "p999": 4.6000000000000005,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 18.7,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 3.5,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 345.8,
+          "p50": 0.30000000000000004,
+          "p99": 13.5,
+          "p999": 253.60000000000002,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 345.8,
+          "p50": 0.30000000000000004,
+          "p99": 13.600000000000001,
+          "p999": 253.70000000000002,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 23.900000000000002,
+          "p50": 0.4,
+          "p99": 4.0,
+          "p999": 12.4,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 354.90000000000003,
+          "p50": 2.1,
+          "p99": 27.8,
+          "p999": 255.70000000000002,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 36.300000000000004,
+          "p50": 0.4,
+          "p99": 8.6,
+          "p999": 24.400000000000002,
+          "samples": 3500
+        }
+      },
+      "timing": "unbound_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1561,
+          "peak_queued_bytes": 7204784,
+          "peak_queued_records": 828
+        },
+        "importer_pid": 31184,
+        "importer_status": {
+          "generation": "qmt_l2_fit_abe0631e5c3742e9bad6ff318d4eda58",
+          "imported_batches": 8,
+          "pid": 31184,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 9498.7,
+        "p50": 1.7,
+        "p99": 4467.0,
+        "p999": 9427.2,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 185654,
+        "peak_items": 43,
+        "rejected_total": 0,
+        "wait_max_ns": 125000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 72,
+      "processing_drain_seconds": 0.012636,
+      "run": "win_shm_spsc-pinned_above_normal-2-trace1",
+      "source_offer_seconds": 13.062104,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 6.7,
+          "p50": 0.30000000000000004,
+          "p99": 3.6,
+          "p999": 5.800000000000001,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 35.6,
+          "p50": 0.30000000000000004,
+          "p99": 0.9,
+          "p999": 4.0,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.5,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 3.4000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 9491.9,
+          "p50": 0.2,
+          "p99": 4466.1,
+          "p999": 9426.300000000001,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 9492.0,
+          "p50": 0.30000000000000004,
+          "p99": 4466.1,
+          "p999": 9426.300000000001,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 8.9,
+          "p50": 0.4,
+          "p99": 4.0,
+          "p999": 5.9,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 9499.2,
+          "p50": 2.0,
+          "p99": 4467.2,
+          "p999": 9427.5,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 630.0,
+          "p50": 0.4,
+          "p99": 6.5,
+          "p999": 36.9,
+          "samples": 3500
+        }
+      },
+      "timing": "pinned_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1332,
+          "peak_queued_bytes": 8225036,
+          "peak_queued_records": 936
+        },
+        "importer_pid": 79656,
+        "importer_status": {
+          "generation": "qmt_l2_fit_f8c4c11c766e4750ba71bc0b1731d2f0",
+          "imported_batches": 9,
+          "pid": 79656,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 725.6,
+        "p50": 1.9,
+        "p99": 73.9,
+        "p999": 658.1,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 178924,
+        "peak_items": 60,
+        "rejected_total": 0,
+        "wait_max_ns": 172000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0029911,
+      "run": "win_shm_spsc-normal-2-trace1",
+      "source_offer_seconds": 13.0065037,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 24.400000000000002,
+          "p50": 0.30000000000000004,
+          "p99": 4.3,
+          "p999": 11.4,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 71.9,
+          "p50": 0.30000000000000004,
+          "p99": 1.7000000000000002,
+          "p999": 8.8,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.8000000000000003,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 3.5,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 717.1,
+          "p50": 0.30000000000000004,
+          "p99": 67.60000000000001,
+          "p999": 657.0,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 717.2,
+          "p50": 0.30000000000000004,
+          "p99": 67.60000000000001,
+          "p999": 657.0,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 14.5,
+          "p50": 0.5,
+          "p99": 5.4,
+          "p999": 12.100000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 728.3000000000001,
+          "p50": 2.2,
+          "p99": 81.9,
+          "p999": 658.5,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 80.30000000000001,
+          "p50": 0.4,
+          "p99": 10.100000000000001,
+          "p999": 37.0,
+          "samples": 3500
+        }
+      },
+      "timing": "normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1877,
+          "peak_queued_bytes": 9207841,
+          "peak_queued_records": 1028
+        },
+        "importer_pid": 57868,
+        "importer_status": {
+          "generation": "qmt_l2_fit_bb2d5e46b4af42e6820f3fae65fd3191",
+          "imported_batches": 7,
+          "pid": 57868,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 23014.9,
+        "p50": 1.2,
+        "p99": 8552.3,
+        "p999": 22948.5,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 413700,
+        "peak_items": 96,
+        "rejected_total": 0,
+        "wait_max_ns": 282000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 350,
+      "processing_drain_seconds": 0.0055178,
+      "run": "inproc_spsc-pinned_above_normal-3-trace1",
+      "source_offer_seconds": 12.9997525,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 4.800000000000001,
+          "p50": 0.1,
+          "p99": 3.3000000000000003,
+          "p999": 4.4,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 67.60000000000001,
+          "p50": 0.2,
+          "p99": 3.9000000000000004,
+          "p999": 15.600000000000001,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 10.3,
+          "p50": 0.0,
+          "p99": 0.30000000000000004,
+          "p999": 0.5,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 23006.300000000003,
+          "p50": 0.1,
+          "p99": 8551.300000000001,
+          "p999": 22947.600000000002,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 23006.5,
+          "p50": 0.2,
+          "p99": 8551.300000000001,
+          "p999": 22947.600000000002,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 37.9,
+          "p50": 0.4,
+          "p99": 4.0,
+          "p999": 9.5,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 23017.7,
+          "p50": 1.5,
+          "p99": 8552.5,
+          "p999": 22948.600000000002,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 99.4,
+          "p50": 0.4,
+          "p99": 3.7,
+          "p999": 29.6,
+          "samples": 3500
+        }
+      },
+      "timing": "pinned_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 2190,
+          "peak_queued_bytes": 11241048,
+          "peak_queued_records": 1267
+        },
+        "importer_pid": 54104,
+        "importer_status": {
+          "generation": "qmt_l2_fit_98de2cd40da64c6f828787903b02a3b7",
+          "imported_batches": 6,
+          "pid": 54104,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 538.4,
+        "p50": 1.1,
+        "p99": 14.9,
+        "p999": 191.9,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 228200,
+        "peak_items": 88,
+        "rejected_total": 0,
+        "wait_max_ns": 250000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0032233,
+      "run": "inproc_spsc-normal-3-trace1",
+      "source_offer_seconds": 13.0045662,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 4.6000000000000005,
+          "p50": 0.1,
+          "p99": 1.5,
+          "p999": 4.3,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 13.0,
+          "p50": 0.4,
+          "p99": 3.3000000000000003,
+          "p999": 6.2,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.9000000000000004,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.30000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 536.4,
+          "p50": 0.1,
+          "p99": 9.3,
+          "p999": 191.0,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 536.4,
+          "p50": 0.1,
+          "p99": 9.3,
+          "p999": 191.10000000000002,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 32.2,
+          "p50": 0.5,
+          "p99": 5.7,
+          "p999": 14.700000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 539.8000000000001,
+          "p50": 1.5,
+          "p99": 16.2,
+          "p999": 192.10000000000002,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 14.8,
+          "p50": 0.30000000000000004,
+          "p99": 1.7000000000000002,
+          "p999": 8.3,
+          "samples": 3500
+        }
+      },
+      "timing": "normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 3142,
+          "peak_queued_bytes": 20084695,
+          "peak_queued_records": 2266
+        },
+        "importer_pid": 63116,
+        "importer_status": {
+          "generation": "qmt_l2_fit_86f15d0414d1434cbd765767f2cbdd4b",
+          "imported_batches": 6,
+          "pid": 63116,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "inproc_spsc",
+      "delivery_us": {
+        "maximum": 141.4,
+        "p50": 1.1,
+        "p99": 13.5,
+        "p999": 64.5,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 220998,
+        "peak_items": 67,
+        "rejected_total": 0,
+        "wait_max_ns": 187000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0036142,
+      "run": "inproc_spsc-unbound_above_normal-3-trace1",
+      "source_offer_seconds": 13.0025629,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 5.6000000000000005,
+          "p50": 0.1,
+          "p99": 3.3000000000000003,
+          "p999": 4.4,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 11.9,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 21.8,
+          "p50": 0.30000000000000004,
+          "p99": 3.5,
+          "p999": 6.300000000000001,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.4000000000000004,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 0.4,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 106.10000000000001,
+          "p50": 0.1,
+          "p99": 5.9,
+          "p999": 47.1,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 106.10000000000001,
+          "p50": 0.1,
+          "p99": 5.9,
+          "p999": 47.2,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 21.3,
+          "p50": 0.5,
+          "p99": 5.2,
+          "p999": 13.100000000000001,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 143.0,
+          "p50": 1.4000000000000001,
+          "p99": 15.4,
+          "p999": 64.7,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 40.5,
+          "p50": 0.30000000000000004,
+          "p99": 1.7000000000000002,
+          "p999": 24.900000000000002,
+          "samples": 3500
+        }
+      },
+      "timing": "unbound_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1289,
+          "peak_queued_bytes": 7428504,
+          "peak_queued_records": 836
+        },
+        "importer_pid": 50620,
+        "importer_status": {
+          "generation": "qmt_l2_fit_43c5c1c7f90d498dbd043409d5337d52",
+          "imported_batches": 8,
+          "pid": 50620,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 28124.9,
+        "p50": 2.7,
+        "p99": 9969.1,
+        "p999": 28059.4,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 212104,
+        "peak_items": 63,
+        "rejected_total": 0,
+        "wait_max_ns": 188000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 620,
+      "processing_drain_seconds": 0.0022203,
+      "run": "win_shm_spsc-pinned_above_normal-3-trace1",
+      "source_offer_seconds": 13.008224,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 7.9,
+          "p50": 0.30000000000000004,
+          "p99": 2.9000000000000004,
+          "p999": 3.9000000000000004,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 108.80000000000001,
+          "p50": 0.30000000000000004,
+          "p99": 1.1,
+          "p999": 25.6,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.30000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 28116.5,
+          "p50": 0.4,
+          "p99": 9967.800000000001,
+          "p999": 28058.2,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 28116.600000000002,
+          "p50": 0.4,
+          "p99": 9967.900000000001,
+          "p999": 28058.2,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 29.700000000000003,
+          "p50": 0.4,
+          "p99": 2.6,
+          "p999": 5.5,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 28125.5,
+          "p50": 3.0,
+          "p99": 9969.400000000001,
+          "p999": 28059.7,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 756.5,
+          "p50": 0.4,
+          "p99": 6.800000000000001,
+          "p999": 119.10000000000001,
+          "samples": 3500
+        }
+      },
+      "timing": "pinned_above_normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 451,
+          "peak_queued_bytes": 3677056,
+          "peak_queued_records": 412
+        },
+        "importer_pid": 72784,
+        "importer_status": {
+          "generation": "qmt_l2_fit_b8f2b191923342b0bbbb0ee835eb1c58",
+          "imported_batches": 13,
+          "pid": 72784,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 1292.2,
+        "p50": 2.1,
+        "p99": 46.1,
+        "p999": 1145.6,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 137020,
+        "peak_items": 32,
+        "rejected_total": 0,
+        "wait_max_ns": 156000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 7,
+      "processing_drain_seconds": 0.095928,
+      "run": "win_shm_spsc-normal-3-trace1",
+      "source_offer_seconds": 13.0315366,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 22.5,
+          "p50": 0.6000000000000001,
+          "p99": 6.2,
+          "p999": 13.4,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 25.200000000000003,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 31.3,
+          "p50": 0.4,
+          "p99": 3.6,
+          "p999": 11.9,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 3.6,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 3.4000000000000004,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 1275.6000000000001,
+          "p50": 0.4,
+          "p99": 37.7,
+          "p999": 1142.2,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 1275.7,
+          "p50": 0.4,
+          "p99": 37.7,
+          "p999": 1142.2,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 176.70000000000002,
+          "p50": 0.5,
+          "p99": 6.800000000000001,
+          "p999": 11.4,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 1293.7,
+          "p50": 2.5,
+          "p99": 47.7,
+          "p999": 1146.0,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 135.9,
+          "p50": 0.4,
+          "p99": 11.100000000000001,
+          "p999": 25.8,
+          "samples": 3500
+        }
+      },
+      "timing": "normal",
+      "tracing": true
+    },
+    {
+      "archive": {
+        "byte_budget": 33554432,
+        "capacity": 4096,
+        "clickhouse_rows": 4552,
+        "group_seconds": 1.0,
+        "health": {
+          "archive_health": "OK",
+          "backpressure_count": 0,
+          "dropped": 0,
+          "error": null,
+          "generated": 4552,
+          "local_durable": 4552,
+          "peak_pending_sequence_span": 1205,
+          "peak_queued_bytes": 6270725,
+          "peak_queued_records": 705
+        },
+        "importer_pid": 54884,
+        "importer_status": {
+          "generation": "qmt_l2_fit_cae47cba213b4a909994b58fd50530a7",
+          "imported_batches": 11,
+          "pid": 54884,
+          "status": "drained"
+        },
+        "journal_rows": 4552,
+        "parquet_rows": 4552,
+        "public_sha256": "4f0d938c88f26f7a59d9ae78ecabe5d645fecc7de940f913293e51b0f9b3bf59",
+        "required": true
+      },
+      "backend": "win_shm_spsc",
+      "delivery_us": {
+        "maximum": 371.0,
+        "p50": 2.1,
+        "p99": 29.7,
+        "p999": 115.2,
+        "samples": 3500
+      },
+      "ingress": {
+        "bytes": 0,
+        "discarded_total": 0,
+        "items": 0,
+        "oldest_age_ns": 0,
+        "peak_bytes": 198880,
+        "peak_items": 51,
+        "rejected_total": 0,
+        "wait_max_ns": 141000000
+      },
+      "input_sha256": "305eb5f69c3eab01b3a0bc71d7a4f4f3c2b946774589a908eb79aacad2f613c1",
+      "over_1ms": 0,
+      "processing_drain_seconds": 0.0161284,
+      "run": "win_shm_spsc-unbound_above_normal-3-trace1",
+      "source_offer_seconds": 12.9989381,
+      "stages_us": {
+        "attempt_to_copied": {
+          "maximum": 24.900000000000002,
+          "p50": 0.6000000000000001,
+          "p99": 6.1000000000000005,
+          "p999": 11.4,
+          "samples": 3500
+        },
+        "encoded_to_attempt": {
+          "maximum": 0.1,
+          "p50": 0.0,
+          "p99": 0.1,
+          "p999": 0.1,
+          "samples": 3500
+        },
+        "post_view_checks": {
+          "maximum": 154.20000000000002,
+          "p50": 0.4,
+          "p99": 1.3,
+          "p999": 11.3,
+          "samples": 3500
+        },
+        "publish_interval": {
+          "maximum": 4.6000000000000005,
+          "p50": 0.0,
+          "p99": 0.2,
+          "p999": 3.5,
+          "samples": 3500
+        },
+        "published_to_observed_lower": {
+          "maximum": 354.8,
+          "p50": 0.4,
+          "p99": 16.1,
+          "p999": 105.10000000000001,
+          "samples": 3500
+        },
+        "published_to_observed_upper": {
+          "maximum": 354.8,
+          "p50": 0.4,
+          "p99": 16.2,
+          "p999": 105.2,
+          "samples": 3500
+        },
+        "ready_to_encoded": {
+          "maximum": 56.2,
+          "p50": 0.5,
+          "p99": 5.5,
+          "p999": 11.3,
+          "samples": 3500
+        },
+        "ready_to_usable": {
+          "maximum": 371.90000000000003,
+          "p50": 2.5,
+          "p99": 31.200000000000003,
+          "p999": 132.20000000000002,
+          "samples": 3500
+        },
+        "view_validation": {
+          "maximum": 57.7,
+          "p50": 0.4,
+          "p99": 10.8,
+          "p999": 27.1,
+          "samples": 3500
+        }
+      },
+      "timing": "unbound_above_normal",
+      "tracing": true
+    }
+  ],
+  "scope": "bounded measurement and integrity only",
+  "status": "PASS",
+  "work": "C:\\Users\\94915\\Documents\\ChatGPT\\data_platform\\tail-66fd997cb4ca"
+}

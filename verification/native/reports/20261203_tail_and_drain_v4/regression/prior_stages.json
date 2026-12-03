@@ -1,0 +1,47 @@
+{
+  "LD0": {
+    "candidate_hash": "b86825ff4fa39986d6c2b7f9f4f38201724e07b01a5181f833b3e9616f4e1a6f",
+    "commit": "665cc0b16ae2108f7222eb383548c037e9c89967",
+    "evidence_sha256": "0409571787fb629dcf3a7d862bcc343cd9cf4fe917411e34e3e2d2304eb78d8d",
+    "plan_sha256": "a5cc3dc16064534e8e461714ef9d7521d8584c3653b8dbfb2d320cc3c83a295d",
+    "result_sha256": "d8b4fe382d01c96c3ac0a9939241ed58429e5eb6f02377142e72dfe73abf31aa",
+    "scope": "local_delivery_contract_and_hundred_symbol_plan",
+    "status": "PASS"
+  },
+  "LD1": {
+    "candidate_hash": "b29f2c573391b5c4d8839e1de8bb41398affcbd08caaf3904c304cdbc14371a1",
+    "commit": "12bdfaf5f1d94bca14f4de99d5a78387b70a64f7",
+    "evidence_sha256": "37f17ef15b792074ded3fc8a59f873a70aac9e1c2b02ce8d9cc430ba9ddf2a91",
+    "plan_sha256": "fafe7c97bccf59cb2e4205a716a500d1417aa6809e8798ea828bbcdc179f3008",
+    "result_sha256": "fd6e624380fa2a04b93d082912b98f69b5ad857fe99ffbe949b7a988503a0e9c",
+    "scope": "hundred_symbol_inproc_component",
+    "status": "PASS"
+  },
+  "LD2": {
+    "candidate_hash": "08d6746fde53851971b3f4b058982eaeabccabee87de9c96a8475de54184ab81",
+    "commit": "e90a11929fa4f2b64efd4200f743c9cfa8dc6755",
+    "evidence_sha256": "7a0ce435078805c26f9116d8b1c8a39a353a54a5b59cc24b423d2496a53df890",
+    "plan_sha256": "9441ded7ab6f599d0c1c2425e77a06ff87a75f490bd031a7b016c78846e50018",
+    "result_sha256": "7c62bb1c7cee1ca4cc09f9ad68bf0e19f50cc23422ee5dd0340fd192928712d6",
+    "scope": "hundred_symbol_windows_shared_component",
+    "status": "PASS"
+  },
+  "LD3": {
+    "candidate_hash": "7d1bf55e276a80b64371bb7b41139fbfaf1bb8844a6786a1cf4c7159c04002af",
+    "commit": "eb40273c48c9a6d042c0735e450c2a9f231ed084",
+    "evidence_sha256": "0245df06f1ebc910a43fe221ebaf71a14c57e091d0e9db7db08e56246748de41",
+    "plan_sha256": "9b48f713ea1525a49e895b60ac0d158975dd6f83b15c9064c19001b445bb6873",
+    "result_sha256": "7b1e1c62aa6618d9596f2f2deb7f5e6a96f1b609d4ca6d7c39864637ee9a08dd",
+    "scope": "hundred_symbol_windows_standalone_integrated_functional",
+    "status": "PASS"
+  },
+  "LD4": {
+    "candidate_hash": "430381d1867125c06f9bcab51d718c75ccc3bcf8052a6b567eb1de77da26708e",
+    "commit": "419c4a32b8bfbaabc92cb36929f461abc059398f",
+    "evidence_sha256": "2374eec3ee66217df1decd4fde5996ad774595b914ed0f8c50b926c1c684ced0",
+    "plan_sha256": "45dfc8744a7ea26c58e174a1978cab8f921c1298b9ae3393d30436e124b1dbe6",
+    "result_sha256": "d1725e0823dba7deed9022cb37c85d10054f55a0a3aa8edccf8b1408c7835781",
+    "scope": "hundred_stock_single_consumer_mock_samples_and_bounded_faults",
+    "status": "PASS"
+  }
+}

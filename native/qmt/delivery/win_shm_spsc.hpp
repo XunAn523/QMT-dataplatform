@@ -1,6 +1,7 @@
 #pragma once
 #include "contracts/book_frame.hpp"
 #include "delivery/clock.hpp"
+#include "delivery/trace.hpp"
 #include <optional>
 #include <utility>
 #include <string>
@@ -101,7 +102,7 @@ public:
     std::uint64_t peer_pid()const{return load(producer_?consumer_pid:producer_pid);}
     bool aborted()const{return load(status)==3;}
     void abort()noexcept{store(status,3);}
-    bool try_push(std::span<const std::byte> frame,bool control=false){
+    bool try_push(std::span<const std::byte> frame,bool control=false,QueueTrace* trace=nullptr){
         own();if(!producer_)throw std::logic_error("shared consumer cannot write");
         auto state=load(status);if(state==3)throw std::runtime_error("shared stream revoked");if(state!=1)return false;
         if(frame.size()<fixed_bytes||frame.size()>max_frame_bytes)throw std::length_error("shared frame size");
@@ -114,12 +115,14 @@ public:
         if(end-read>arena_size_)return false;
         auto begin=(written_bytes_+pad)%arena_size_;
         std::memcpy(memory_+arena_at_+begin,frame.data(),frame.size());
+        if(trace)trace->copied=ticks();
         if(fault_hook_)fault_hook_("payload_written");
         auto desc=header+(written_%count_)*descriptor_bytes;
         put(bytes(),desc,begin);put(bytes(),desc+8,end);put(bytes(),desc+16,std::uint64_t(frame.size()));
-        written_bytes_=end;store(write_count,++written_);if(fault_hook_)fault_hook_("published");return true;
+        written_bytes_=end;if(trace)trace->commit_begin=ticks();store(write_count,++written_);
+        if(trace)trace->commit_end=ticks();if(fault_hook_)fault_hook_("published");return true;
     }
-    std::optional<Lease> try_acquire(){
+    std::optional<Lease> try_acquire(std::uint64_t* observed=nullptr){
         own();if(producer_)throw std::logic_error("shared producer cannot read");
         if(leased_)throw std::logic_error("nested shared lease");
         auto state=load(status);if(state==3)throw std::runtime_error("shared stream revoked");
@@ -127,6 +130,7 @@ public:
         auto read=load(read_count),write=load(write_count);
         if(write<read||write-read>count_)throw std::runtime_error("shared descriptor cursor invalid");
         if(read==write)return std::nullopt;
+        if(observed)*observed=ticks();
         auto desc=header+(read%count_)*descriptor_bytes;
         auto begin=get<std::uint64_t>(bytes(),desc),end=get<std::uint64_t>(bytes(),desc+8),size=get<std::uint64_t>(bytes(),desc+16);
         auto prior=load(read_bytes);

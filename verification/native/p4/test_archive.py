@@ -151,7 +151,9 @@ def test_t07_acknowledged_middle_crc_damage_is_not_truncated(local):
 
 
 def test_t07_disk_budget_and_sync_error_hold_receipt(local):
-    beyond_disk = shutil.disk_usage(local.root).free + 1
+    # Other processes may free space between measurement and append. A reserve
+    # above the volume's total capacity stays impossible without filling it.
+    beyond_disk = shutil.disk_usage(local.root).total + 1
     no_space = LocalArchive(local.root, reserve_bytes=beyond_disk)
     with pytest.raises(OSError, match="free-space"):
         no_space.append([fact(1)])

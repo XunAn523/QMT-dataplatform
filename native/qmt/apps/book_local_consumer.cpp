@@ -13,17 +13,20 @@ namespace wire=qmt::l2::wire;
 int main(int argc,char** argv){
  try{
     if(argc==2&&std::string(argv[1])=="--version"){std::cout<<wire::json{{"source_hash",QMT_SOURCE_HASH},{"mode","local_book_consumer"}}.dump()<<'\n';return 0;}
-    std::string channel,gate_name,output,timing_name="normal",ready_file;unsigned hold_ms=0;bool samples_only=false,copy=false;
+    std::string channel,gate_name,output,timing_name="normal",ready_file,trace_path;unsigned hold_ms=0;bool samples_only=false,copy=false;
     for(int i=1;i<argc;i+=2){if(i+1==argc)throw std::invalid_argument("consumer option");std::string key=argv[i],value=argv[i+1];
         if(key=="--channel")channel=value;else if(key=="--gate")gate_name=value;else if(key=="--output")output=value;
         else if(key=="--hold-ms")hold_ms=static_cast<unsigned>(std::stoul(value));
         else if(key=="--timing")timing_name=value;
         else if(key=="--ready-file")ready_file=value;
+        else if(key=="--trace")trace_path=value;
         else if(key=="--samples-only"||key=="--copy"){
             if(value!="true"&&value!="false")throw std::invalid_argument("consumer boolean");
             (key=="--copy"?copy:samples_only)=value=="true";
         }else throw std::invalid_argument("unknown consumer option");}
     if(output.empty()||hold_ms>2000)throw std::invalid_argument("consumer configuration");
+    if(copy&&!trace_path.empty())throw std::invalid_argument("trace requires borrowed view");
+    TraceBuffer<ReceiverSample> receiver_trace(trace_path.empty()?"":trace_path+".receiver.csv");
     SourceGate gate(gate_name,false);std::unique_ptr<WinShmSpsc> queue;
     TimingProfile timing(timing_name);timing.apply(1);
     struct Sample{std::uint64_t sequence,formed,ready,received,input;};
@@ -44,13 +47,16 @@ int main(int argc,char** argv){
         if(gate.state()==2||!gate.owner_alive())throw std::runtime_error("source revoked or owner exited");
         if(WaitForSingleObject(peer,0)!=WAIT_TIMEOUT)throw std::runtime_error("producer exited");
         std::optional<WinShmSpsc::Lease> lease;std::optional<BookView> acquired;
+        std::uint64_t observed=0;
         if(copy){std::size_t size=0;if(queue->try_copy(copied,size))acquired.emplace(std::span<const std::byte>(copied).first(size));}
-        else {auto candidate=queue->try_acquire();if(candidate){lease.emplace(std::move(*candidate));acquired.emplace(lease->view());}}
+        else {auto candidate=queue->try_acquire(receiver_trace.enabled()?&observed:nullptr);if(candidate){lease.emplace(std::move(*candidate));acquired.emplace(lease->view());}}
         if(!acquired){if(queue->drained())break;if(WaitForSingleObject(peer,0)==WAIT_OBJECT_0)throw std::runtime_error("producer exited");pause();continue;}
         auto received=ticks();const auto& view=*acquired;
         if(gate.state()==2||!gate.owner_alive())throw std::runtime_error("source revoked during acquisition");
         if(view.kind()!=Kind::End&&WaitForSingleObject(peer,0)!=WAIT_TIMEOUT)throw std::runtime_error("producer exited during acquisition");
         if(view.sequence()!=expected++)throw std::runtime_error("delivery sequence gap");
+        if(view.kind()==Kind::Book&&gate.state()!=1)throw std::runtime_error("book before source readiness");
+        if(receiver_trace.enabled())receiver_trace.add({view.sequence(),observed,received,ticks()});
         if(view.kind()==Kind::Book&&samples_only){
             if(gate.state()!=1||books==samples.size())throw std::runtime_error("consumer source or sample bound");
             samples[books++]={view.sequence(),view.formed(),view.ready(),received,get<std::uint64_t>(view.bytes(),24)};
@@ -72,6 +78,7 @@ int main(int argc,char** argv){
         for(std::uint64_t i=0;i<books;++i){auto& s=samples[i];rows<<s.sequence<<','<<s.formed<<','<<s.ready<<','<<s.received<<','<<s.input<<'\n';}
     }
     rows.close();if(!rows||!ended)throw std::runtime_error("consumer incomplete end");
+    save_receiver(receiver_trace);
     wire::json placement=wire::json::array();for(auto cpu:timing.cpus())placement.push_back({{"group",cpu.group},{"cpu",cpu.index},{"efficiency",cpu.efficiency}});
     std::cout<<wire::json{{"status","PASS"},{"records",expected-1},{"books",books},{"pid",GetCurrentProcessId()},
         {"mapping_address",queue->address()},{"cpu_roles",placement},{"timing_profile",timing_name},{"copy",copy},

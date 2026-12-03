@@ -6,9 +6,10 @@ namespace qmt::delivery {
 class TimingProfile {
     std::vector<Cpu> cpus_;
     bool pinned_{};
+    bool elevated_{};
 public:
-    explicit TimingProfile(const std::string& name):pinned_(name=="pinned_above_normal") {
-        if(name!="normal"&&!pinned_)throw std::invalid_argument("timing profile");
+    explicit TimingProfile(const std::string& name):pinned_(name=="pinned_above_normal"),elevated_(name!="normal") {
+        if(name!="normal"&&name!="unbound_above_normal"&&!pinned_)throw std::invalid_argument("timing profile");
         if(pinned_){
             cpus_=physical_cpus();
             if(cpus_.empty())throw std::runtime_error("CPU topology unavailable");
@@ -22,8 +23,8 @@ public:
     const auto& cpus()const{return cpus_;}
     bool pinned()const{return pinned_;}
     void apply(unsigned role)const {
-        if(!pinned_)return;
-        pin(cpus_.at(role));
+        if(!elevated_)return;
+        if(pinned_)pin(cpus_.at(role));
 #ifdef _WIN32
         if(!SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_ABOVE_NORMAL))throw std::runtime_error("thread priority failed");
 #endif

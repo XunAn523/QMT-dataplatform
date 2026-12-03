@@ -1,0 +1,943 @@
+{
+  "state": {
+    "mode": "replay",
+    "profile": "b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c",
+    "scope": {
+      "run": "d005dddb941442aeb050b4b5382ca820",
+      "shard": "0",
+      "day": "2026-11-10",
+      "profile": "b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c",
+      "engine": "b294bbe85bf566966544a65d97ebc765c8508e64cc5be61c1b589a70f8c15a64"
+    },
+    "source_ready": false,
+    "replay_complete": false,
+    "failure": "source:RuntimeError",
+    "archive_error": "OperationalError",
+    "l1": {
+      "day": null,
+      "ready": false,
+      "housekeeping": null,
+      "sampled_mono_ns": 1877718703000000,
+      "cleaned": false,
+      "source_timeline": null,
+      "source_time_policy": "l1-source-time-only.v1",
+      "epoch": null,
+      "persistence_healthy": true,
+      "auction_policy": "legacy",
+      "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+      "preopen_reset": {
+        "enabled": false,
+        "scope": "l1-worker",
+        "policy": "0850-v1",
+        "phase": "WAITING",
+        "stale_inputs": 0
+      },
+      "cleanup_recovery": {},
+      "pending_minutes": {
+        "items": 0,
+        "bytes": 0
+      },
+      "ingest_max_ns": 0,
+      "tick_max_ns": 0,
+      "history": {},
+      "closing": {},
+      "minute_evidence": {},
+      "lunch_resume": {},
+      "state_writes": {},
+      "ch_write_work": {},
+      "wal_work": {},
+      "wal_projection_cache": {},
+      "failed": false,
+      "unadmitted_total": 0,
+      "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+      "aborted_accepted_total": 0,
+      "close_fence": null,
+      "accepted_serial": 2,
+      "midday_fence": null,
+      "processed_serial": 0,
+      "after_close_inputs": 0,
+      "stop_checkpoint": {},
+      "preopen_resetting": false,
+      "preopen_unadmitted": 0
+    },
+    "l2_queue": {
+      "items": 0,
+      "bytes": 0,
+      "peak_items": 5,
+      "peak_bytes": 6446,
+      "rejected_total": 0,
+      "wait_max_ns": 0,
+      "discarded_total": 0,
+      "oldest_age_ns": 0
+    },
+    "archive": {
+      "generated": 6,
+      "local_durable": 6,
+      "dropped": 0,
+      "archive_health": "OK",
+      "error": null
+    },
+    "local_delivery": {
+      "enabled": false,
+      "sequence": 0,
+      "gate_state": null
+    },
+    "timings": {
+      "replay_lateness": {
+        "count": 0,
+        "max_ns": 0,
+        "p50_upper_ns": null,
+        "p99_upper_ns": null,
+        "p999_upper_ns": null
+      },
+      "l2_rpc": {
+        "count": 2,
+        "max_ns": 1434000,
+        "p50_upper_ns": 1048575,
+        "p99_upper_ns": 1434000,
+        "p999_upper_ns": 1434000
+      },
+      "l2_queue_to_effect": {
+        "count": 5,
+        "max_ns": 4644300,
+        "p50_upper_ns": 4644300,
+        "p99_upper_ns": 4644300,
+        "p999_upper_ns": 4644300
+      }
+    },
+    "counters": {
+      "l2_accepted": 5,
+      "l2_native_calls": 2,
+      "l2_processed": 5,
+      "REPLAY_DRAIN_DEADLINE": 1,
+      "source_FAILED": 1
+    },
+    "incidents": [
+      [
+        "REPLAY_DRAIN_DEADLINE",
+        "",
+        "RuntimeError"
+      ],
+      [
+        "source_FAILED",
+        "",
+        "RuntimeError"
+      ]
+    ],
+    "runtime_diagnostics": {
+      "last_drain": {
+        "blocked": [
+          "L1_INPUT_PENDING",
+          "L1_VIEW_NOT_REFRESHED"
+        ],
+        "elapsed_seconds": 11.984,
+        "deadline_seconds": 12,
+        "durable_required": true,
+        "l1_accepted": 2,
+        "l1_processed": 0,
+        "l2_accepted": 5,
+        "l2_processed": 5,
+        "l2_queue_items": 0,
+        "l1_output_items": 0,
+        "l1_pending_minutes": 0,
+        "l1_failed": false,
+        "l1_stopped": false,
+        "l1_view_age_seconds": 12.031,
+        "workers_alive": {
+          "l2_thread": true,
+          "import_thread": true,
+          "output_thread": true
+        },
+        "journal": {
+          "generated": 6,
+          "local_durable": 6,
+          "dropped": 0,
+          "healthy": true
+        },
+        "threads": {
+          "input_thread": {
+            "alive": true,
+            "stack": [
+              {
+                "file": "threading.py",
+                "function": "_bootstrap",
+                "line": 1032
+              },
+              {
+                "file": "threading.py",
+                "function": "_bootstrap_inner",
+                "line": 1075
+              },
+              {
+                "file": "threading.py",
+                "function": "run",
+                "line": 1012
+              },
+              {
+                "file": "runtime.py",
+                "function": "run",
+                "line": 123
+              },
+              {
+                "file": "runtime.py",
+                "function": "_source_loop",
+                "line": 279
+              },
+              {
+                "file": "test_rollback.py",
+                "function": "observed",
+                "line": 22
+              },
+              {
+                "file": "runtime.py",
+                "function": "_day_barrier",
+                "line": 252
+              },
+              {
+                "file": "diagnostics.py",
+                "function": "thread_locations",
+                "line": 37
+              }
+            ]
+          },
+          "l2_thread": {
+            "alive": true,
+            "stack": [
+              {
+                "file": "threading.py",
+                "function": "_bootstrap",
+                "line": 1032
+              },
+              {
+                "file": "threading.py",
+                "function": "_bootstrap_inner",
+                "line": 1075
+              },
+              {
+                "file": "threading.py",
+                "function": "run",
+                "line": 1012
+              },
+              {
+                "file": "runtime.py",
+                "function": "run",
+                "line": 123
+              },
+              {
+                "file": "runtime.py",
+                "function": "_l2_loop",
+                "line": 403
+              },
+              {
+                "file": "l1_pipeline.py",
+                "function": "take",
+                "line": 34
+              },
+              {
+                "file": "threading.py",
+                "function": "wait",
+                "line": 359
+              }
+            ]
+          },
+          "import_thread": {
+            "alive": true,
+            "stack": [
+              {
+                "file": "poolmanager.py",
+                "function": "urlopen",
+                "line": 459
+              },
+              {
+                "file": "connectionpool.py",
+                "function": "urlopen",
+                "line": 793
+              },
+              {
+                "file": "connectionpool.py",
+                "function": "_make_request",
+                "line": 540
+              },
+              {
+                "file": "connection.py",
+                "function": "getresponse",
+                "line": 638
+              },
+              {
+                "file": "client.py",
+                "function": "getresponse",
+                "line": 1428
+              },
+              {
+                "file": "client.py",
+                "function": "begin",
+                "line": 331
+              },
+              {
+                "file": "client.py",
+                "function": "_read_status",
+                "line": 292
+              },
+              {
+                "file": "socket.py",
+                "function": "readinto",
+                "line": 720
+              }
+            ]
+          },
+          "output_thread": {
+            "alive": true,
+            "stack": [
+              {
+                "file": "threading.py",
+                "function": "_bootstrap",
+                "line": 1032
+              },
+              {
+                "file": "threading.py",
+                "function": "_bootstrap_inner",
+                "line": 1075
+              },
+              {
+                "file": "threading.py",
+                "function": "run",
+                "line": 1012
+              },
+              {
+                "file": "runtime.py",
+                "function": "run",
+                "line": 123
+              },
+              {
+                "file": "runtime.py",
+                "function": "_public_loop",
+                "line": 521
+              },
+              {
+                "file": "l1_pipeline.py",
+                "function": "take",
+                "line": 32
+              },
+              {
+                "file": "threading.py",
+                "function": "wait",
+                "line": 367
+              }
+            ]
+          },
+          "l1_thread": {
+            "alive": true,
+            "stack": [
+              {
+                "file": "threading.py",
+                "function": "_bootstrap",
+                "line": 1032
+              },
+              {
+                "file": "threading.py",
+                "function": "_bootstrap_inner",
+                "line": 1075
+              },
+              {
+                "file": "threading.py",
+                "function": "run",
+                "line": 1012
+              },
+              {
+                "file": "l1_service.py",
+                "function": "_run",
+                "line": 367
+              },
+              {
+                "file": "l1_minute_wal.py",
+                "function": "__init__",
+                "line": 137
+              }
+            ]
+          }
+        }
+      },
+      "first_failure": {
+        "stage": "source",
+        "error_type": "RuntimeError",
+        "stack": [
+          {
+            "file": "runtime.py",
+            "function": "run",
+            "line": 123
+          },
+          {
+            "file": "runtime.py",
+            "function": "_source_loop",
+            "line": 279
+          },
+          {
+            "file": "test_rollback.py",
+            "function": "observed",
+            "line": 22
+          },
+          {
+            "file": "runtime.py",
+            "function": "_day_barrier",
+            "line": 256
+          }
+        ],
+        "drain": {
+          "blocked": [
+            "L1_INPUT_PENDING",
+            "L1_VIEW_NOT_REFRESHED"
+          ],
+          "elapsed_seconds": 11.984,
+          "deadline_seconds": 12,
+          "durable_required": true,
+          "l1_accepted": 2,
+          "l1_processed": 0,
+          "l2_accepted": 5,
+          "l2_processed": 5,
+          "l2_queue_items": 0,
+          "l1_output_items": 0,
+          "l1_pending_minutes": 0,
+          "l1_failed": false,
+          "l1_stopped": false,
+          "l1_view_age_seconds": 12.031,
+          "workers_alive": {
+            "l2_thread": true,
+            "import_thread": true,
+            "output_thread": true
+          },
+          "journal": {
+            "generated": 6,
+            "local_durable": 6,
+            "dropped": 0,
+            "healthy": true
+          },
+          "threads": {
+            "input_thread": {
+              "alive": true,
+              "stack": [
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap",
+                  "line": 1032
+                },
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap_inner",
+                  "line": 1075
+                },
+                {
+                  "file": "threading.py",
+                  "function": "run",
+                  "line": 1012
+                },
+                {
+                  "file": "runtime.py",
+                  "function": "run",
+                  "line": 123
+                },
+                {
+                  "file": "runtime.py",
+                  "function": "_source_loop",
+                  "line": 279
+                },
+                {
+                  "file": "test_rollback.py",
+                  "function": "observed",
+                  "line": 22
+                },
+                {
+                  "file": "runtime.py",
+                  "function": "_day_barrier",
+                  "line": 252
+                },
+                {
+                  "file": "diagnostics.py",
+                  "function": "thread_locations",
+                  "line": 37
+                }
+              ]
+            },
+            "l2_thread": {
+              "alive": true,
+              "stack": [
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap",
+                  "line": 1032
+                },
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap_inner",
+                  "line": 1075
+                },
+                {
+                  "file": "threading.py",
+                  "function": "run",
+                  "line": 1012
+                },
+                {
+                  "file": "runtime.py",
+                  "function": "run",
+                  "line": 123
+                },
+                {
+                  "file": "runtime.py",
+                  "function": "_l2_loop",
+                  "line": 403
+                },
+                {
+                  "file": "l1_pipeline.py",
+                  "function": "take",
+                  "line": 34
+                },
+                {
+                  "file": "threading.py",
+                  "function": "wait",
+                  "line": 359
+                }
+              ]
+            },
+            "import_thread": {
+              "alive": true,
+              "stack": [
+                {
+                  "file": "poolmanager.py",
+                  "function": "urlopen",
+                  "line": 459
+                },
+                {
+                  "file": "connectionpool.py",
+                  "function": "urlopen",
+                  "line": 793
+                },
+                {
+                  "file": "connectionpool.py",
+                  "function": "_make_request",
+                  "line": 540
+                },
+                {
+                  "file": "connection.py",
+                  "function": "getresponse",
+                  "line": 638
+                },
+                {
+                  "file": "client.py",
+                  "function": "getresponse",
+                  "line": 1428
+                },
+                {
+                  "file": "client.py",
+                  "function": "begin",
+                  "line": 331
+                },
+                {
+                  "file": "client.py",
+                  "function": "_read_status",
+                  "line": 292
+                },
+                {
+                  "file": "socket.py",
+                  "function": "readinto",
+                  "line": 720
+                }
+              ]
+            },
+            "output_thread": {
+              "alive": true,
+              "stack": [
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap",
+                  "line": 1032
+                },
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap_inner",
+                  "line": 1075
+                },
+                {
+                  "file": "threading.py",
+                  "function": "run",
+                  "line": 1012
+                },
+                {
+                  "file": "runtime.py",
+                  "function": "run",
+                  "line": 123
+                },
+                {
+                  "file": "runtime.py",
+                  "function": "_public_loop",
+                  "line": 521
+                },
+                {
+                  "file": "l1_pipeline.py",
+                  "function": "take",
+                  "line": 32
+                },
+                {
+                  "file": "threading.py",
+                  "function": "wait",
+                  "line": 367
+                }
+              ]
+            },
+            "l1_thread": {
+              "alive": true,
+              "stack": [
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap",
+                  "line": 1032
+                },
+                {
+                  "file": "threading.py",
+                  "function": "_bootstrap_inner",
+                  "line": 1075
+                },
+                {
+                  "file": "threading.py",
+                  "function": "run",
+                  "line": 1012
+                },
+                {
+                  "file": "l1_service.py",
+                  "function": "_run",
+                  "line": 367
+                },
+                {
+                  "file": "l1_minute_wal.py",
+                  "function": "__init__",
+                  "line": 137
+                }
+              ]
+            }
+          }
+        }
+      },
+      "failures": [
+        {
+          "stage": "source",
+          "error_type": "RuntimeError",
+          "stack": [
+            {
+              "file": "runtime.py",
+              "function": "run",
+              "line": 123
+            },
+            {
+              "file": "runtime.py",
+              "function": "_source_loop",
+              "line": 279
+            },
+            {
+              "file": "test_rollback.py",
+              "function": "observed",
+              "line": 22
+            },
+            {
+              "file": "runtime.py",
+              "function": "_day_barrier",
+              "line": 256
+            }
+          ],
+          "drain": {
+            "blocked": [
+              "L1_INPUT_PENDING",
+              "L1_VIEW_NOT_REFRESHED"
+            ],
+            "elapsed_seconds": 11.984,
+            "deadline_seconds": 12,
+            "durable_required": true,
+            "l1_accepted": 2,
+            "l1_processed": 0,
+            "l2_accepted": 5,
+            "l2_processed": 5,
+            "l2_queue_items": 0,
+            "l1_output_items": 0,
+            "l1_pending_minutes": 0,
+            "l1_failed": false,
+            "l1_stopped": false,
+            "l1_view_age_seconds": 12.031,
+            "workers_alive": {
+              "l2_thread": true,
+              "import_thread": true,
+              "output_thread": true
+            },
+            "journal": {
+              "generated": 6,
+              "local_durable": 6,
+              "dropped": 0,
+              "healthy": true
+            },
+            "threads": {
+              "input_thread": {
+                "alive": true,
+                "stack": [
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap",
+                    "line": 1032
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap_inner",
+                    "line": 1075
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "run",
+                    "line": 1012
+                  },
+                  {
+                    "file": "runtime.py",
+                    "function": "run",
+                    "line": 123
+                  },
+                  {
+                    "file": "runtime.py",
+                    "function": "_source_loop",
+                    "line": 279
+                  },
+                  {
+                    "file": "test_rollback.py",
+                    "function": "observed",
+                    "line": 22
+                  },
+                  {
+                    "file": "runtime.py",
+                    "function": "_day_barrier",
+                    "line": 252
+                  },
+                  {
+                    "file": "diagnostics.py",
+                    "function": "thread_locations",
+                    "line": 37
+                  }
+                ]
+              },
+              "l2_thread": {
+                "alive": true,
+                "stack": [
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap",
+                    "line": 1032
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap_inner",
+                    "line": 1075
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "run",
+                    "line": 1012
+                  },
+                  {
+                    "file": "runtime.py",
+                    "function": "run",
+                    "line": 123
+                  },
+                  {
+                    "file": "runtime.py",
+                    "function": "_l2_loop",
+                    "line": 403
+                  },
+                  {
+                    "file": "l1_pipeline.py",
+                    "function": "take",
+                    "line": 34
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "wait",
+                    "line": 359
+                  }
+                ]
+              },
+              "import_thread": {
+                "alive": true,
+                "stack": [
+                  {
+                    "file": "poolmanager.py",
+                    "function": "urlopen",
+                    "line": 459
+                  },
+                  {
+                    "file": "connectionpool.py",
+                    "function": "urlopen",
+                    "line": 793
+                  },
+                  {
+                    "file": "connectionpool.py",
+                    "function": "_make_request",
+                    "line": 540
+                  },
+                  {
+                    "file": "connection.py",
+                    "function": "getresponse",
+                    "line": 638
+                  },
+                  {
+                    "file": "client.py",
+                    "function": "getresponse",
+                    "line": 1428
+                  },
+                  {
+                    "file": "client.py",
+                    "function": "begin",
+                    "line": 331
+                  },
+                  {
+                    "file": "client.py",
+                    "function": "_read_status",
+                    "line": 292
+                  },
+                  {
+                    "file": "socket.py",
+                    "function": "readinto",
+                    "line": 720
+                  }
+                ]
+              },
+              "output_thread": {
+                "alive": true,
+                "stack": [
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap",
+                    "line": 1032
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap_inner",
+                    "line": 1075
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "run",
+                    "line": 1012
+                  },
+                  {
+                    "file": "runtime.py",
+                    "function": "run",
+                    "line": 123
+                  },
+                  {
+                    "file": "runtime.py",
+                    "function": "_public_loop",
+                    "line": 521
+                  },
+                  {
+                    "file": "l1_pipeline.py",
+                    "function": "take",
+                    "line": 32
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "wait",
+                    "line": 367
+                  }
+                ]
+              },
+              "l1_thread": {
+                "alive": true,
+                "stack": [
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap",
+                    "line": 1032
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "_bootstrap_inner",
+                    "line": 1075
+                  },
+                  {
+                    "file": "threading.py",
+                    "function": "run",
+                    "line": 1012
+                  },
+                  {
+                    "file": "l1_service.py",
+                    "function": "_run",
+                    "line": 367
+                  },
+                  {
+                    "file": "l1_minute_wal.py",
+                    "function": "__init__",
+                    "line": 137
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "barriers": [
+    {
+      "seconds": 12.061999999918044,
+      "error": "RuntimeError: source drain deadline exceeded",
+      "l1": {
+        "day": null,
+        "ready": false,
+        "housekeeping": null,
+        "sampled_mono_ns": 1877718703000000,
+        "cleaned": false,
+        "source_timeline": null,
+        "source_time_policy": "l1-source-time-only.v1",
+        "epoch": null,
+        "persistence_healthy": true,
+        "auction_policy": "legacy",
+        "unit_contract": "qmt-l1-pvolume-lots-cny.v2",
+        "preopen_reset": {
+          "enabled": false,
+          "scope": "l1-worker",
+          "policy": "0850-v1",
+          "phase": "WAITING",
+          "stale_inputs": 0
+        },
+        "cleanup_recovery": {},
+        "pending_minutes": {
+          "items": 0,
+          "bytes": 0
+        },
+        "ingest_max_ns": 0,
+        "tick_max_ns": 0,
+        "history": {},
+        "closing": {},
+        "minute_evidence": {},
+        "lunch_resume": {},
+        "state_writes": {},
+        "ch_write_work": {},
+        "wal_work": {},
+        "wal_projection_cache": {},
+        "failed": false,
+        "unadmitted_total": 0,
+        "empty_minute_policy": "last_l1_price_zero_quantity.v1",
+        "aborted_accepted_total": 0,
+        "close_fence": null,
+        "accepted_serial": 2,
+        "midday_fence": null,
+        "processed_serial": 0,
+        "after_close_inputs": 0,
+        "stop_checkpoint": {},
+        "preopen_resetting": false,
+        "preopen_unadmitted": 0
+      },
+      "l2_queue": {
+        "items": 0,
+        "bytes": 0,
+        "peak_items": 5,
+        "peak_bytes": 6446,
+        "rejected_total": 0,
+        "wait_max_ns": 0,
+        "discarded_total": 0,
+        "oldest_age_ns": 0
+      }
+    }
+  ]
+}

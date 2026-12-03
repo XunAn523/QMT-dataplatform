@@ -1,0 +1,18 @@
+{
+  "prior": "20261203_tail_and_drain_v5",
+  "prior_artifacts_sha256": "846d758173272a44bef385c812a9866dfaa67afc6b0d52d661ed0fbfefd2267d",
+  "prior_result_sha256": "925e148a95fb93eed1691a268b987aac35e1a47cfe74e810f5cfbe95c16a37e3",
+  "reason": "unchanged candidate; retry 2s startup test with original deadline, then finish previously unexecuted cases",
+  "required": [
+    "regression_reused",
+    "diagnostics_reused",
+    "sqlite_initialization",
+    "drain_fault",
+    "rollback_1",
+    "rollback_2",
+    "rollback_3",
+    "matrix"
+  ],
+  "runner_sha256": "d35497a8c9a374d2f85c336a9df574f9a841a646d813e6c589cdb43584331d83",
+  "scope": "100 stocks / 1 C++ consumer / Mock / no soak / latency observations only"
+}

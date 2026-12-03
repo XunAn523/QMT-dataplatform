@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "executed": 11,
+      "name": "regression",
+      "status": "PASS"
+    },
+    {
+      "executed": 13,
+      "name": "diagnostics",
+      "status": "PASS"
+    },
+    {
+      "executed": 4,
+      "name": "drain_fault",
+      "status": "PASS"
+    },
+    {
+      "executed": 1,
+      "name": "rollback_1",
+      "status": "PASS"
+    }
+  ],
+  "error": "failed tests.txt",
+  "status": "FAIL"
+}

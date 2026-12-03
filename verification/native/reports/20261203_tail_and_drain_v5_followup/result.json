@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "executed": 11,
+      "name": "regression_reused",
+      "report": "20261203_tail_and_drain_v5/regression/LD5.result.json",
+      "status": "PASS"
+    },
+    {
+      "executed": 13,
+      "name": "diagnostics_reused",
+      "report": "20261203_tail_and_drain_v5/diagnostics/tests.xml",
+      "status": "PASS"
+    },
+    {
+      "executed": 41,
+      "name": "sqlite_initialization",
+      "status": "PASS"
+    },
+    {
+      "executed": 4,
+      "name": "drain_fault",
+      "status": "PASS"
+    },
+    {
+      "executed": 1,
+      "name": "rollback_1",
+      "status": "PASS"
+    },
+    {
+      "executed": 1,
+      "name": "rollback_2",
+      "status": "PASS"
+    },
+    {
+      "executed": 1,
+      "name": "rollback_3",
+      "status": "PASS"
+    },
+    {
+      "executed": 18,
+      "name": "matrix",
+      "status": "PASS"
+    }
+  ],
+  "full_market": "UNVERIFIED",
+  "historical_failure_root_cause": "UNCONFIRMED",
+  "measured_samples": 63000,
+  "performance": "OBSERVATIONS_NOT_HARD_REALTIME_SLA",
+  "real_sdk": "UNVERIFIED",
+  "scope": "same-candidate continuation; prior failed attempt retained",
+  "soak": "DEFERRED_BY_USER",
+  "status": "PASS"
+}

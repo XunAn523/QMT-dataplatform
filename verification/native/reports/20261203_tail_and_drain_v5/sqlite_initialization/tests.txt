@@ -1,0 +1,13 @@
+...................................F.....                                [100%]
+================================== FAILURES ===================================
+________ test_postclose_worker_keeps_running_after_owned_wal_is_closed ________
+realtime\tests\runtime\test_l1_wal_batching.py:195: in test_postclose_worker_keeps_running_after_owned_wal_is_closed
+    assert worker.view().get('cleaned') and not worker.view()['failed']
+E   AssertionError: assert (None)
+E    +  where None = <built-in method get of dict object at 0x000001F406B537C0>('cleaned')
+E    +    where <built-in method get of dict object at 0x000001F406B537C0> = {'failed': False, 'unadmitted_total': 0, 'empty_minute_policy': 'last_l1_price_zero_quantity.v1', 'aborted_accepted_total': 0, ...}.get
+E    +      where {'failed': False, 'unadmitted_total': 0, 'empty_minute_policy': 'last_l1_price_zero_quantity.v1', 'aborted_accepted_total': 0, ...} = view()
+E    +        where view = <realtime.split_runtime.l1_service.L1BarWorker object at 0x000001F406AFDC40>.view
+=========================== short test summary info ===========================
+FAILED realtime/tests/runtime/test_l1_wal_batching.py::test_postclose_worker_keeps_running_after_owned_wal_is_closed
+1 failed, 40 passed in 61.22s (0:01:01)

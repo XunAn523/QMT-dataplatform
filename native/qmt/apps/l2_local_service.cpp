@@ -30,10 +30,11 @@ int main(int argc,char** argv) {
         std::cout<<wire::json{{"schema","qmt.l2.build.v1"},{"source_hash",QMT_SOURCE_HASH},{"mode","standalone_local_delivery"},
           {"baseline","9c3c6548c51f20b4a4bb97e730b0687c313955b2"}}.dump()<<'\n';return 0;
     }
-    std::string backend,channel,gate_name,samples,timing_name="normal";std::size_t capacity=1024;
+    std::string backend,channel,gate_name,samples,trace_path,timing_name="normal";std::size_t capacity=1024;
     for(int i=1;i<argc;i+=2){if(i+1==argc)throw std::invalid_argument("option value");std::string key=argv[i],value=argv[i+1];
         if(key=="--backend")backend=value;else if(key=="--channel")channel=value;else if(key=="--gate")gate_name=value;
         else if(key=="--capacity")capacity=std::stoull(value);else if(key=="--samples")samples=value;
+        else if(key=="--trace")trace_path=value;
         else if(key=="--timing")timing_name=value;else throw std::invalid_argument("local option");
     }
     if((backend!="inproc_spsc"&&backend!="win_shm_spsc")||!capacity||capacity>4096||gate_name.empty())
@@ -50,14 +51,22 @@ int main(int argc,char** argv) {
     struct Sample {std::uint64_t seq,formed,ready,received,input;};
     std::vector<Sample> measured;std::size_t sample_count=0;
     if(!samples.empty())measured.resize(1000000); // Fault/touch the bounded sample storage before ingress.
+    TraceBuffer<ProducerSample> producer_trace(trace_path.empty()?"":trace_path+".producer.csv");
+    TraceBuffer<ReceiverSample> receiver_trace(trace_path.empty()||!local?"":trace_path+".receiver.csv");
+    QueueTrace queue_trace;
     Threads threads;
     threads.values.emplace_back([&]{while(!threads.stop.load()&&!done.load()){
         if(!gate.owner_alive()){failed=true;gate.revoke();break;}Sleep(1);
     }});
     if(local)threads.values.emplace_back([&]{
-        try {timing.apply(1);while(!threads.stop.load()){
-            auto lease=local->try_acquire();if(!lease){if(local->drained())break;pause();continue;}
+        try {timing.apply(1);std::uint64_t expected=0;while(!threads.stop.load()){
+            std::uint64_t observed=0;
+            auto lease=local->try_acquire(receiver_trace.enabled()?&observed:nullptr);if(!lease){if(local->drained())break;pause();continue;}
             auto received=ticks();const auto& v=lease->view();
+            if(gate.state()==2||!gate.owner_alive())throw std::runtime_error("local source revoked");
+            if(v.sequence()!=++expected)throw std::runtime_error("local delivery sequence gap");
+            if(v.kind()==Kind::Book&&gate.state()!=1)throw std::runtime_error("local book before source readiness");
+            if(receiver_trace.enabled())receiver_trace.add({v.sequence(),observed,received,ticks()});
             if(v.kind()==Kind::Book&&gate.state()==1)++local_books;
             if(v.kind()==Kind::Book&&gate.state()==1&&!samples.empty()){
                 if(sample_count==measured.size())throw std::runtime_error("sample budget");
@@ -116,9 +125,11 @@ int main(int argc,char** argv) {
     };
     struct PeerCloser {HANDLE& handle;~PeerCloser(){if(handle)CloseHandle(handle);}} closer{peer};
     Publisher publisher({
-      {[&](auto bytes,bool control){return shared?shared->try_push(bytes,control):local->try_push(bytes,control);},alive},
+      {[&](auto bytes,bool control){auto* trace=producer_trace.enabled()?&queue_trace:nullptr;
+          return shared?shared->try_push(bytes,control,trace):local->try_push(bytes,control,trace);},alive},
       {[&](auto bytes,bool control){return gateway.try_push(bytes,control);},[&]{return !failed.load();}}
     },[&]{return gate.state();},ticks());
+    if(producer_trace.enabled())publisher.set_trace([&](PublishTrace stamp){if(stamp.target==0)producer_trace.add({stamp,queue_trace});});
     qmt::runtime::L2Service service;std::string line;std::uint64_t input_ordinal=0;bool started=false,ended=false;
     try {
         while(read_frame(line)){
@@ -164,6 +175,7 @@ int main(int argc,char** argv) {
         done=true;
         threads.join();
         if(failed.load())throw std::runtime_error("background delivery failure");
+        save_producer(producer_trace);save_receiver(receiver_trace);
         if(!samples.empty()&&local){
             std::ofstream output(samples);output<<"sequence,formed_ticks,ready_ticks,received_ticks,input_ordinal\n";
             for(std::size_t i=0;i<sample_count;++i){auto& s=measured[i];output<<s.seq<<','<<s.formed<<','<<s.ready<<','<<s.received<<','<<s.input<<'\n';}

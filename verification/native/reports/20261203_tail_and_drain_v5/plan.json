@@ -1,0 +1,24 @@
+{
+  "fault": "intentional L1 persistence stall; retain 12 second default barrier deadline",
+  "historical_failure": "root cause remains separate from injected fault",
+  "matrix": {
+    "backends": 2,
+    "rate": 350,
+    "repeats": 3,
+    "seconds": 10,
+    "timings": 3,
+    "warmup": 3
+  },
+  "performance": "observations, not hard realtime SLA",
+  "required": [
+    "regression",
+    "diagnostics",
+    "sqlite_initialization",
+    "drain_fault",
+    "rollback_1",
+    "rollback_2",
+    "rollback_3",
+    "matrix"
+  ],
+  "scope": "100 stocks and 1 C++ consumer; Mock only"
+}

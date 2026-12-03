@@ -1,0 +1,141 @@
+{
+  "candidate_hash": "fbbd8ee07da1a361a72026039a29439a8cbd30eb48ff68a7405851dc394b4a45",
+  "cases": [
+    {
+      "artifacts": [
+        {
+          "path": "prior_stages.json",
+          "sha256": "62c8f6692d0f9ff0ad0c5a7420261d725d664a6da0f1f828727b8f7a4899e706"
+        }
+      ],
+      "executed": 5,
+      "id": "prior_chain",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "native.txt",
+          "sha256": "3486874c58b307f0611a0d8c3ec2e37a1385e8a4f8b995bbc66979bb673f7103"
+        },
+        {
+          "path": "native.xml",
+          "sha256": "e497e14d32372fff88fee4bb22928ae546f819f3ace714b277e9300e0aca602b"
+        }
+      ],
+      "executed": 5,
+      "id": "native_contracts",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "lifecycle_and_service.txt",
+          "sha256": "45e0f64bc7dd5dfdaec7769fc070b3ebbcf15c29a6057250a99cbb59d8bbba9a"
+        },
+        {
+          "path": "lifecycle_and_service.xml",
+          "sha256": "b527f4a19de9512dd901ba65fe4ae92021fa090c272b8f20f01fad905bf19d6b"
+        }
+      ],
+      "executed": 51,
+      "id": "lifecycle_and_service",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "shared_faults.txt",
+          "sha256": "43cf0da6f1c50a8bd05f90e07c1cfa1a7c8d5a790de9af905d473bf099ea35c1"
+        },
+        {
+          "path": "shared_faults.xml",
+          "sha256": "373d5ad2959ed0634af4386fc26826454cdb7775fd625dfd884732f31728a9d7"
+        }
+      ],
+      "executed": 7,
+      "id": "shared_faults",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "verifiers.txt",
+          "sha256": "9e8339fe77ccb8e6d013df4b18a67c56a013d193b934fb930e336ad0b3b637a1"
+        },
+        {
+          "path": "verifiers.xml",
+          "sha256": "42ecc5ca74bcb0bf9b1ab836dfd1d858636a8c345fa4f2adca098a9b0328952e"
+        }
+      ],
+      "executed": 26,
+      "id": "verifiers",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p2.txt",
+          "sha256": "a58265e89362d1540f2f656a84b6ef2ac305eb4cb829baddc9814501f2c7371d"
+        },
+        {
+          "path": "p2/differential.json",
+          "sha256": "bb12a7127b7a79ee672bbdb24983b8b606289e306494586b3e80656bf2148164"
+        }
+      ],
+      "executed": 209,
+      "id": "p2",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "p3.txt",
+          "sha256": "3902e4136dde84c58790253244ce88aaa5050693936040ad274fdbf4234cf644"
+        },
+        {
+          "path": "p3/differential.json",
+          "sha256": "686e10739d193c83cd0106263a55346acc53ce7e0c1cc53b793834b4ad60359b"
+        }
+      ],
+      "executed": 40,
+      "id": "p3",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        {
+          "path": "integrated.txt",
+          "sha256": "063ef2f167811891f33751e97fbaa395681b8a927a8e54c21275a70c6746d015"
+        },
+        {
+          "path": "integrated.xml",
+          "sha256": "b678e0486074ac2b5f8c86b4784529f5713378c3e86f83d34d7b03aad798c090"
+        },
+        {
+          "path": "inproc_spsc-integration.json",
+          "sha256": "41e5676f9d4743f827e390d2a28d1de5935d4c5deda9cacabfb42b71edc771be"
+        },
+        {
+          "path": "inproc_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        },
+        {
+          "path": "win_shm_spsc-integration.json",
+          "sha256": "22d5f73ca8e082207feef7961c9d551e839fb544097e3ff92a5547a3551789a0"
+        },
+        {
+          "path": "win_shm_spsc-replay.jsonl",
+          "sha256": "e9b5a349256892a92db1ea50d2d04dfccf350e71a4bd9bb1811cad38dfa1da44"
+        }
+      ],
+      "executed": 3,
+      "id": "integrated",
+      "status": "PASS"
+    }
+  ],
+  "input_hash": "49c46e159af04f0c36e16789858e5c6eecb7b254fdf5c5784066e10830e1a2a0",
+  "latency": [],
+  "plan_hash": "158c2f6f7b006bd1796c2c9207eef03ef72f73eb2c5fa86161653f95441ca4c5",
+  "targets_hash": "14a6515eb06ed3b74e4e545f923626075461a490e8527f0ccccb2cded45d7f45"
+}

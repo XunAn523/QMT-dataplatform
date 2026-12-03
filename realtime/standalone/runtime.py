@@ -36,6 +36,7 @@ from .bar_ring import BarRing
 from .telemetry import Histogram
 from .local_delivery import SourceGate
 from .archive_worker import ArchiveWorker
+from .diagnostics import drain_state, failure_state, thread_locations
 
 MAX_FACT = 1024 * 1024
 
@@ -56,6 +57,9 @@ class Standalone:
         self.incidents = deque(maxlen=64)
         self.source_ready, self.l2_ready, self.drain_complete = False, False, False
         self.failure, self.archive_error = None, None
+        self.last_drain = None
+        self.first_failure_diagnostic = None
+        self.failure_diagnostics = deque(maxlen=16)
         self.archive_writer = None
         self.archive_scope = None
         self.local_options = config.get("local_delivery", {"enabled": False})
@@ -100,6 +104,8 @@ class Standalone:
     def metrics(self):
         with self.lock:
             counters, incidents = dict(self.stats), list(self.incidents)
+            diagnostics=dict(last_drain=self.last_drain,first_failure=self.first_failure_diagnostic,
+                failures=list(self.failure_diagnostics))
         return dict(mode=self.source["kind"], profile=self.profile, scope=self.archive_scope,
                     source_ready=self.source_ready, replay_complete=self.drain_complete if self.replay else None,
                     failure=self.failure, archive_error=self.archive_error,
@@ -109,7 +115,7 @@ class Standalone:
                                         gate_state=self.source_gate.state() if self.source_gate else None),
                     timings=dict(replay_lateness=self.replay_lateness.snapshot(), l2_rpc=self.l2_rpc_time.snapshot(),
                                  l2_queue_to_effect=self.l2_effect_time.snapshot()),
-                    counters=counters, incidents=incidents)
+                    counters=counters, incidents=incidents,runtime_diagnostics=diagnostics)
 
     def _thread(self, stage, callback):
         def run():
@@ -121,7 +127,13 @@ class Standalone:
                         self.source_gate.revoke()
                     self.source_ready = False
                     self.pool.clean(reason="RUNTIME_FAILED", invalidate_sources=True)
-                    self.failure = stage + ":" + type(exc).__name__
+                    # Preserve the first failure; shutdown errors must not hide it.
+                    first_failure=self.failure is None
+                    if first_failure:self.failure = stage + ":" + type(exc).__name__
+                with self.lock:
+                    detail=failure_state(stage,exc,self.last_drain)
+                    if first_failure:self.first_failure_diagnostic=detail
+                    self.failure_diagnostics.append(detail)
                 self.note(stage + "_FAILED", "", {"error_type": type(exc).__name__})
                 self.stop.set()
         thread = Thread(target=run, name="qmt-p5-" + stage, daemon=True)
@@ -221,13 +233,26 @@ class Standalone:
             with self.lock:
                 processed = self.stats["l2_processed"]
                 accepted = self.stats["l2_accepted"]
-            if (l1["processed_serial"] == l1["accepted_serial"] and processed == accepted
-                    and not l2["items"] and not self.l1.outgoing.metrics()["items"]
-                    and l1.get("sampled_mono_ns", 0) >= starting
-                    and (not durable or l1.get("pending_minutes", {}).get("items", 0) == 0)):
+            state=drain_state(l1,l2,self.l1.outgoing.metrics(),accepted,processed,starting,
+                time.monotonic_ns(),seconds,durable)
+            state['workers_alive']={name:getattr(self,name).is_alive() for name in
+                ('l2_thread','import_thread','output_thread') if hasattr(self,name)}
+            if self.archive_writer:
+                health=self.archive_writer.health(required=bool(self.source_gate))
+                state['journal']=dict(generated=health['generated'],local_durable=health['local_durable'],
+                    dropped=health['dropped'],healthy=not bool(health['error']))
+            with self.lock:self.last_drain=state
+            if not state['blocked']:
                 return
             self.stop.wait(.02)
         if not self.stop.is_set():
+            workers={name:getattr(self,name,None) for name in
+                ('input_thread','l2_thread','import_thread','output_thread')}
+            workers['l1_thread']=getattr(self.l1,'_thread',None)
+            locations=thread_locations(workers)
+            with self.lock:
+                if self.last_drain is not None:self.last_drain=dict(self.last_drain,threads=locations)
+            self.note('REPLAY_DRAIN_DEADLINE','',{'error_type':'RuntimeError'})
             raise RuntimeError("source drain deadline exceeded")
 
     def _source_loop(self):

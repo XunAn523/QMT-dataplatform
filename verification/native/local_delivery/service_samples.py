@@ -78,7 +78,7 @@ def metrics(csv_path,total,discard,freq):
     return distribution(delivery),distribution(formed)
 
 
-def trial(work,output,backend,rate=100,seconds=30,warmup=3,profile="repository_defaults",timing="pinned_above_normal",archive_group_seconds=1.0,ingress_capacity=4096,journal_capacity=4096):
+def trial(work,output,backend,rate=100,seconds=30,warmup=3,profile="repository_defaults",timing="pinned_above_normal",archive_group_seconds=1.0,ingress_capacity=4096,journal_capacity=4096,trace=False):
     if backend not in ("inproc_spsc","win_shm_spsc") or profile not in ("repository_defaults","synthetic_verified"):
         raise ValueError("sample profile")
     if not 1<=rate<=350 or not 1<=seconds<=30 or not 1<=warmup<=3 or rate*warmup<100:
@@ -96,6 +96,7 @@ def trial(work,output,backend,rate=100,seconds=30,warmup=3,profile="repository_d
                      username=os.environ["QMT_FIT_CH_USER"],password=os.environ["QMT_FIT_CH_PASSWORD"],timeout=8)
     history=History(archive,target);generation=history.initialize()
     csv_path=Path(str(output)+".csv")
+    trace_path=str(output)+".trace" if trace else ""
     events=dict(sequence=0,books=0);gateway_hash=hashlib.sha256()
     def receive(value):
         if value["sequence"]!=events["sequence"]+1:raise RuntimeError("compatibility stream sequence")
@@ -113,11 +114,11 @@ def trial(work,output,backend,rate=100,seconds=30,warmup=3,profile="repository_d
     try:
         process=NativeProcess(BIN/"qmt-l2-local-service.exe","--backend",backend,"--channel",channel,
             "--gate",gate.name,"--capacity","1024","--timing",timing,
-            "--samples",str(csv_path) if backend=="inproc_spsc" else "",on_delivery=receive)
+            "--samples",str(csv_path) if backend=="inproc_spsc" else "","--trace",trace_path,on_delivery=receive)
         if gate.build!=process.version["source_hash"]:raise RuntimeError("native build mismatch")
         if backend=="win_shm_spsc":
             consumer=subprocess.Popen([BIN/"qmt-book-local-consumer.exe","--channel",channel,"--gate",gate.name,
-                "--output",csv_path,"--samples-only","true","--timing",timing],
+                "--output",csv_path,"--samples-only","true","--timing",timing,"--trace",trace_path],
                 stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         meta=stream("ld4-"+uuid4().hex,"0",DAY,digest(config["policy"]),process.version["source_hash"])
         writer=AsyncJournal(archive,meta,capacity=journal_capacity,group_seconds=archive_group_seconds)
@@ -257,11 +258,12 @@ def main():
     parser.add_argument("--archive-group-seconds",type=float,default=1.0)
     parser.add_argument("--ingress-capacity",type=int,default=4096)
     parser.add_argument("--journal-capacity",type=int,default=4096)
+    parser.add_argument("--trace",action="store_true")
     parser.add_argument("--work",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     args=parser.parse_args()
     result=trial(args.work.resolve(),args.output.resolve(),args.backend,args.rate,args.seconds,args.warmup,args.profile,args.timing,
-        args.archive_group_seconds,args.ingress_capacity,args.journal_capacity)
+        args.archive_group_seconds,args.ingress_capacity,args.journal_capacity,args.trace)
     print(json.dumps({key:result[key] for key in ("status","backend","profile","rate","delivery_us","elapsed_seconds")}),flush=True)
 
 

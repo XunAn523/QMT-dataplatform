@@ -71,7 +71,7 @@ def load(path):
         local.setdefault("timing_profile", "normal")
         local.setdefault("archive_group_seconds", .02)
         exact(local, "enabled backend channel capacity archive_required timing_profile archive_group_seconds")
-        if local["timing_profile"] not in {"normal", "pinned_above_normal"}:
+        if local["timing_profile"] not in {"normal", "pinned_above_normal", "unbound_above_normal"}:
             raise ValueError("invalid local timing profile")
         if type(local["archive_group_seconds"]) not in (int, float) or not .001 <= local["archive_group_seconds"] <= 1:
             raise ValueError("invalid archive grouping interval")

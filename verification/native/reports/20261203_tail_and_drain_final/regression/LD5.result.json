@@ -1,0 +1,6 @@
+{
+  "candidate_hash": "fbbd8ee07da1a361a72026039a29439a8cbd30eb48ff68a7405851dc394b4a45",
+  "error": "command failed: archive_regression.txt",
+  "stage": "LD5",
+  "status": "FAIL"
+}

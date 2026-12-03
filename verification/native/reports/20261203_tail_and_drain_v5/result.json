@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "executed": 11,
+      "name": "regression",
+      "status": "PASS"
+    },
+    {
+      "executed": 13,
+      "name": "diagnostics",
+      "status": "PASS"
+    }
+  ],
+  "error": "failed tests.txt",
+  "status": "FAIL"
+}

@@ -1,0 +1,157 @@
+{
+  "measured": 3500,
+  "over_1ms": 7,
+  "publication": "bracketed commit; lower/upper bounds, not exact scheduler attribution",
+  "stages_us": {
+    "attempt_to_copied": {
+      "maximum": 22.5,
+      "p50": 0.6000000000000001,
+      "p99": 6.2,
+      "p999": 13.4,
+      "samples": 3500
+    },
+    "encoded_to_attempt": {
+      "maximum": 25.200000000000003,
+      "p50": 0.0,
+      "p99": 0.1,
+      "p999": 0.1,
+      "samples": 3500
+    },
+    "post_view_checks": {
+      "maximum": 31.3,
+      "p50": 0.4,
+      "p99": 3.6,
+      "p999": 11.9,
+      "samples": 3500
+    },
+    "publish_interval": {
+      "maximum": 3.6,
+      "p50": 0.0,
+      "p99": 0.2,
+      "p999": 3.4000000000000004,
+      "samples": 3500
+    },
+    "published_to_observed_lower": {
+      "maximum": 1275.6000000000001,
+      "p50": 0.4,
+      "p99": 37.7,
+      "p999": 1142.2,
+      "samples": 3500
+    },
+    "published_to_observed_upper": {
+      "maximum": 1275.7,
+      "p50": 0.4,
+      "p99": 37.7,
+      "p999": 1142.2,
+      "samples": 3500
+    },
+    "ready_to_encoded": {
+      "maximum": 176.70000000000002,
+      "p50": 0.5,
+      "p99": 6.800000000000001,
+      "p999": 11.4,
+      "samples": 3500
+    },
+    "ready_to_usable": {
+      "maximum": 1293.7,
+      "p50": 2.5,
+      "p99": 47.7,
+      "p999": 1146.0,
+      "samples": 3500
+    },
+    "view_validation": {
+      "maximum": 135.9,
+      "p50": 0.4,
+      "p99": 11.100000000000001,
+      "p999": 25.8,
+      "samples": 3500
+    }
+  },
+  "status": "PASS",
+  "tails": [
+    {
+      "attempt_to_copied": 3.6,
+      "encoded_to_attempt": 0.1,
+      "post_view_checks": 1.5,
+      "publish_interval": 0.1,
+      "published_to_observed_lower": 1275.6000000000001,
+      "published_to_observed_upper": 1275.7,
+      "ready_to_encoded": 3.9000000000000004,
+      "ready_to_usable": 1293.7,
+      "sequence": 3793,
+      "view_validation": 8.8
+    },
+    {
+      "attempt_to_copied": 0.6000000000000001,
+      "encoded_to_attempt": 0.1,
+      "post_view_checks": 0.4,
+      "publish_interval": 3.3000000000000003,
+      "published_to_observed_lower": 1226.8,
+      "published_to_observed_upper": 1230.1000000000001,
+      "ready_to_encoded": 0.7000000000000001,
+      "ready_to_usable": 1232.3000000000002,
+      "sequence": 3794,
+      "view_validation": 0.30000000000000004
+    },
+    {
+      "attempt_to_copied": 0.5,
+      "encoded_to_attempt": 0.0,
+      "post_view_checks": 0.4,
+      "publish_interval": 0.0,
+      "published_to_observed_lower": 1188.2,
+      "published_to_observed_upper": 1188.2,
+      "ready_to_encoded": 0.5,
+      "ready_to_usable": 1190.1000000000001,
+      "sequence": 3795,
+      "view_validation": 0.4
+    },
+    {
+      "attempt_to_copied": 2.7,
+      "encoded_to_attempt": 0.0,
+      "post_view_checks": 0.4,
+      "publish_interval": 0.0,
+      "published_to_observed_lower": 1142.2,
+      "published_to_observed_upper": 1142.2,
+      "ready_to_encoded": 0.4,
+      "ready_to_usable": 1146.0,
+      "sequence": 3796,
+      "view_validation": 0.2
+    },
+    {
+      "attempt_to_copied": 0.5,
+      "encoded_to_attempt": 0.0,
+      "post_view_checks": 0.4,
+      "publish_interval": 0.0,
+      "published_to_observed_lower": 1097.7,
+      "published_to_observed_upper": 1097.7,
+      "ready_to_encoded": 0.4,
+      "ready_to_usable": 1100.5,
+      "sequence": 3797,
+      "view_validation": 1.5
+    },
+    {
+      "attempt_to_copied": 0.4,
+      "encoded_to_attempt": 0.0,
+      "post_view_checks": 0.4,
+      "publish_interval": 0.0,
+      "published_to_observed_lower": 1053.1000000000001,
+      "published_to_observed_upper": 1053.1000000000001,
+      "ready_to_encoded": 0.5,
+      "ready_to_usable": 1054.9,
+      "sequence": 3798,
+      "view_validation": 0.5
+    },
+    {
+      "attempt_to_copied": 0.30000000000000004,
+      "encoded_to_attempt": 0.1,
+      "post_view_checks": 0.4,
+      "publish_interval": 3.6,
+      "published_to_observed_lower": 1013.1,
+      "published_to_observed_upper": 1016.7,
+      "ready_to_encoded": 0.4,
+      "ready_to_usable": 1018.2,
+      "sequence": 3799,
+      "view_validation": 0.1
+    }
+  ]
+}

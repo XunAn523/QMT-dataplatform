@@ -135,6 +135,7 @@ class L1MinuteWal:
                 if effective_pages > pages:
                     raise MinuteWalError('existing WAL exceeds its configured page budget')
                 self._db.executescript('''
+                    BEGIN IMMEDIATE;
                     CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY CHECK(id=1), watermark INTEGER);
                     INSERT OR IGNORE INTO state(id, watermark) VALUES(1, NULL);
                     CREATE TABLE IF NOT EXISTS facts (
@@ -153,6 +154,7 @@ class L1MinuteWal:
                     CREATE TABLE IF NOT EXISTS auction_consumed (
                       symbol TEXT NOT NULL, sequence INTEGER NOT NULL, payload_sha256 TEXT NOT NULL,
                       PRIMARY KEY(symbol,sequence));
+                    COMMIT;
                 ''')
                 if self._db.execute('PRAGMA quick_check(1)').fetchone()[0] != 'ok':
                     raise MinuteWalError('WAL database integrity check failed')
