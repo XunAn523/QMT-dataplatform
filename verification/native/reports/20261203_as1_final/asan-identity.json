@@ -1,0 +1,12 @@
+{
+  "asan": true,
+  "binaries": {
+    "qmt-storage-probe.exe": "9529b032dab2040862adaaa6fdeb70af583e759ed08b4a204c7f89388f66d93b",
+    "qmt-storage-tests.exe": "a69322d84bfd0921e7e9df93fd99504434242949d2d4cacfccb2e136aa60e834"
+  },
+  "build": {
+    "backend": "windows_iocp",
+    "schema": "qmt.storage.v1",
+    "source_hash": "004e1b0deafd98f4037670169b620e3d51a20adc3f5829d6dc7d0aa94e861866"
+  }
+}

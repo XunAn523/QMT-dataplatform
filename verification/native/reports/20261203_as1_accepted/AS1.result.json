@@ -1,0 +1,27 @@
+{
+  "backend": "windows_iocp_plus_flush_worker",
+  "cases": [
+    {
+      "data_bytes": 472576,
+      "mode": "release",
+      "native_groups": 9,
+      "status": "PASS",
+      "subprocess_cases": 22
+    },
+    {
+      "data_bytes": 472576,
+      "mode": "asan",
+      "native_groups": 9,
+      "status": "PASS",
+      "subprocess_cases": 22
+    }
+  ],
+  "linux": "NOT_RUN",
+  "physical_power_loss": "UNVERIFIED",
+  "real_sdk": "UNVERIFIED",
+  "scope": "native_storage_foundation_not_live_runtime_cutover",
+  "source": "mock",
+  "stage": "AS1",
+  "status": "PASS",
+  "unknown_tail_policy": "offline_read_verified_prefix; live_append_rejected_until_explicit_reconciliation"
+}
