@@ -1,0 +1,142 @@
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+______________ test_binary_append_read_and_independent_file_hash ______________
+verification\native\async_storage\test_native_bridge.py:41: in test_binary_append_read_and_independent_file_hash
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_native_bridge.py:22: in run
+    journal=NativeJournal(Library(DLL),root,SMALL)
+                          ^^^^^^^^^^^^
+realtime\async_storage\native.py:54: in __init__
+    self.dll = d = C.CDLL(str(self.path))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\ctypes\__init__.py:379: in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: Could not find module 'D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+________________ test_exact_retry_conflict_and_duplicate_owner ________________
+verification\native\async_storage\test_native_bridge.py:54: in test_exact_retry_conflict_and_duplicate_owner
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_native_bridge.py:46: in run
+    lib=Library(DLL);j=NativeJournal(lib,tmp_path/'journal',SMALL)
+        ^^^^^^^^^^^^
+realtime\async_storage\native.py:54: in __init__
+    self.dll = d = C.CDLL(str(self.path))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\ctypes\__init__.py:379: in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: Could not find module 'D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+___________________ test_capacity_controls_and_joined_close ___________________
+verification\native\async_storage\test_native_bridge.py:68: in test_capacity_controls_and_joined_close
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_native_bridge.py:59: in run
+    j=NativeJournal(Library(DLL),tmp_path/'journal',SMALL)
+                    ^^^^^^^^^^^^
+realtime\async_storage\native.py:54: in __init__
+    self.dll = d = C.CDLL(str(self.path))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\ctypes\__init__.py:379: in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: Could not find module 'D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+___________ test_cancelled_wait_does_not_release_read_buffer_early ____________
+verification\native\async_storage\test_native_bridge.py:82: in test_cancelled_wait_does_not_release_read_buffer_early
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_native_bridge.py:73: in run
+    j=NativeJournal(Library(DLL),tmp_path/'journal',SMALL)
+                    ^^^^^^^^^^^^
+realtime\async_storage\native.py:54: in __init__
+    self.dll = d = C.CDLL(str(self.path))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\ctypes\__init__.py:379: in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: Could not find module 'D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+_______________________ test_endpoint_owner_and_bounds ________________________
+verification\native\async_storage\test_native_bridge.py:100: in test_endpoint_owner_and_bounds
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_native_bridge.py:87: in run
+    j=NativeJournal(Library(DLL),tmp_path/'journal',SMALL)
+                    ^^^^^^^^^^^^
+realtime\async_storage\native.py:54: in __init__
+    self.dll = d = C.CDLL(str(self.path))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\ctypes\__init__.py:379: in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: Could not find module 'D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+____________ test_repeated_close_cancellation_retains_native_owner ____________
+verification\native\async_storage\test_native_bridge.py:127: in test_repeated_close_cancellation_retains_native_owner
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_native_bridge.py:105: in run
+    lib=Library(DLL); real_close=lib.close
+        ^^^^^^^^^^^^
+realtime\async_storage\native.py:54: in __init__
+    self.dll = d = C.CDLL(str(self.path))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\ctypes\__init__.py:379: in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: Could not find module 'D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_native_bridge.py::test_binary_append_read_and_independent_file_hash
+FAILED verification/native/async_storage/test_native_bridge.py::test_exact_retry_conflict_and_duplicate_owner
+FAILED verification/native/async_storage/test_native_bridge.py::test_capacity_controls_and_joined_close
+FAILED verification/native/async_storage/test_native_bridge.py::test_cancelled_wait_does_not_release_read_buffer_early
+FAILED verification/native/async_storage/test_native_bridge.py::test_endpoint_owner_and_bounds
+FAILED verification/native/async_storage/test_native_bridge.py::test_repeated_close_cancellation_retains_native_owner
+6 failed in 0.94s

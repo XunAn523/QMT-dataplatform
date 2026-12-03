@@ -229,8 +229,10 @@ class Metadata(Catalog):
                 async with self.pool.acquire() as db:
                     db.add_log_listener(notice)
                     tx = db.transaction()
-                    await tx.start()
+                    started = False
                     try:
+                        await tx.start()
+                        started = True
                         cfg = await db.fetchrow("SELECT current_setting('fsync') fsync, pg_is_in_recovery() recovery, "
                                                 "current_setting('synchronous_standby_names') standbys")
                         if cfg['fsync'] != 'on' or cfg['recovery']:
@@ -258,7 +260,12 @@ class Metadata(Catalog):
                         if '57014' in warnings:
                             raise CommitUnknown('synchronous COMMIT acknowledgement uncertain')
                     except BaseException:
-                        if not commit_started:
+                        if not started:
+                            # BEGIN may have reached PostgreSQL before cancellation.
+                            # Discard this connection; never return a half-started
+                            # transaction or its log listener to the pool.
+                            db.terminate()
+                        elif not commit_started:
                             try:
                                 await tx.rollback()
                             except (asyncpg.PostgresError, asyncpg.InterfaceError, ConnectionError, TimeoutError):

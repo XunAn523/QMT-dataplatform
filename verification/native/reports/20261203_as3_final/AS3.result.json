@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "name": "native_pg_parquet_ch_and_runtime",
+      "status": "PASS",
+      "tests": 42
+    },
+    {
+      "name": "l2_exact_differential",
+      "status": "PASS",
+      "steps": 7572,
+      "tests": 209
+    }
+  ],
+  "error": "RuntimeError: failed asan.txt (retained log)",
+  "stage": "AS3",
+  "status": "FAIL"
+}

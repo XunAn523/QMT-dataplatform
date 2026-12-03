@@ -1,0 +1,6 @@
+{
+  "cases": [],
+  "error": "RuntimeError: failed integration.txt (retained log)",
+  "stage": "AS3",
+  "status": "FAIL"
+}

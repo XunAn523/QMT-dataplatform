@@ -1,0 +1,2 @@
+du: cannot access '/var/lib/clickhouse/store/e14/e144e4c4-b9e0-4f76-9083-6e27b75af85a/tmp_insert_202612_10_10_0': No such file or directory
+{"stage": "AS3_integration", "status": "PASS", "source": "mock", "tests": 42, "scope": "native_pg_parquet_ch_runtime"}

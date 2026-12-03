@@ -1,0 +1,1 @@
+{"stage": "AS3_integration", "status": "PASS", "source": "mock", "tests": 43, "scope": "native_pg_parquet_ch_runtime"}

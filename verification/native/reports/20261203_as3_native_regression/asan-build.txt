@@ -1,0 +1,14 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/storage/CMakeLists.txt
+  c_api.cpp
+    正在创建库 D:/荨安/github/QMT-dataplatform/build/native-storage-windows-asan/Release/qmt-storage.lib 和对象 D:/荨安/github/QMT-dataplatform/build/native-storage-windows-asan/Release/qmt-storage.exp
+  qmt-storage.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/storage/CMakeLists.txt
+  storage_probe.cpp
+  qmt-storage-probe.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage-probe.exe
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/storage/CMakeLists.txt
+  qmt-storage-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage-tests.exe
+  Building Custom Rule D:/荨安/github/QMT-dataplatform/native/qmt/storage/CMakeLists.txt

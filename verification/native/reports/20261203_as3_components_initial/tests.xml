@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="9" time="33.138" timestamp="2026-12-03T12:39:54.356097+08:00" hostname="玄龄"><testcase classname="verification.native.async_storage.test_native_bridge" name="test_binary_append_read_and_independent_file_hash" time="0.179" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_exact_retry_conflict_and_duplicate_owner" time="0.112" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_capacity_controls_and_joined_close" time="0.078" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_cancelled_wait_does_not_release_read_buffer_early" time="0.217" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_endpoint_owner_and_bounds" time="0.077" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_real_journal_parquet_ch_exact_reference" time="9.406"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_components_initial\\test_real_journal_parquet_ch_e0\\native\\parquet\\day=2026-12-03\\kind=decision_bundle\\bucket=17\\34d90107bf4c6bb754896c438d9ea9e640a595b1c848ccabe92b331136715aa4.fb02138627b142bd8c5c8b4228c7f1c5.partial'">verification\native\async_storage\test_async_archive.py:77: in test_real_journal_parquet_ch_exact_reference
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_async_archive.py:60: in run
+    await a.seal(m,8);await a.drain_history()
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:210: in drain_history
+    await self.ingest(batch['batch_id'])
+realtime\async_storage\archive.py:186: in ingest
+    await self.archive_batch(batch_id)
+realtime\async_storage\archive.py:179: in archive_batch
+    reference=await self.work(files.write_parquet,self.root,batch,rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:66: in work
+    return await asyncio.shield(future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:64: in &lt;lambda&gt;
+    future=loop.run_in_executor(self.io,lambda:fn(*args,**kwargs))
+                                               ^^^^^^^^^^^^^^^^^^
+realtime\async_storage\files.py:123: in write_parquet
+    with temp.open('xb') as handle:
+         ^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_components_initial\\test_real_journal_parquet_ch_e0\\native\\parquet\\day=2026-12-03\\kind=decision_bundle\\bucket=17\\34d90107bf4c6bb754896c438d9ea9e640a595b1c848ccabe92b331136715aa4.fb02138627b142bd8c5c8b4228c7f1c5.partial'</failure></testcase><testcase classname="verification.native.async_storage.test_async_archive" name="test_overlap_retry_matches_old_archive" time="2.901" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_caller_mutation_does_not_change_native_bytes" time="6.562" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_file_corruption_is_not_equal_count_success" time="7.324"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_components_initial\\test_file_corruption_is_not_eq0\\archive\\parquet\\day=2026-12-03\\kind=decision_bundle\\bucket=95\\cda050fc20dc05f44cc5be01a3a414a2225fe839c991da65d6c47f5e31366191.4167c99d217741f5bc5d1c69e00c9fd4.partial'">verification\native\async_storage\test_async_archive.py:116: in test_file_corruption_is_not_equal_count_success
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_async_archive.py:111: in run
+    bid=await a.append([fact(1,m)]);await a.seal(m,1);await a.drain_history()
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:210: in drain_history
+    await self.ingest(batch['batch_id'])
+realtime\async_storage\archive.py:186: in ingest
+    await self.archive_batch(batch_id)
+realtime\async_storage\archive.py:179: in archive_batch
+    reference=await self.work(files.write_parquet,self.root,batch,rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:66: in work
+    return await asyncio.shield(future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:64: in &lt;lambda&gt;
+    future=loop.run_in_executor(self.io,lambda:fn(*args,**kwargs))
+                                               ^^^^^^^^^^^^^^^^^^
+realtime\async_storage\files.py:123: in write_parquet
+    with temp.open('xb') as handle:
+         ^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_components_initial\\test_file_corruption_is_not_eq0\\archive\\parquet\\day=2026-12-03\\kind=decision_bundle\\bucket=95\\cda050fc20dc05f44cc5be01a3a414a2225fe839c991da65d6c47f5e31366191.4167c99d217741f5bc5d1c69e00c9fd4.partial'</failure></testcase></testsuite></testsuites>

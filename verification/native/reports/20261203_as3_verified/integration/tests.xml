@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="42" time="112.034" timestamp="2026-12-03T13:03:33.158318+08:00" hostname="玄龄"><testcase classname="verification.native.async_storage.test_native_bridge" name="test_binary_append_read_and_independent_file_hash" time="0.420" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_exact_retry_conflict_and_duplicate_owner" time="0.200" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_capacity_controls_and_joined_close" time="0.310" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_cancelled_wait_does_not_release_read_buffer_early" time="0.140" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_endpoint_owner_and_bounds" time="1.693" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_repeated_close_cancellation_retains_native_owner" time="1.288" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_real_journal_parquet_ch_exact_reference" time="26.260"><failure message="realtime.async_storage.metadata.CommitUnknown: proof lease ended after operation started; reconcile original identity">realtime\async_storage\metadata.py:309: in _pin
+    yield proof
+realtime\async_storage\catalog.py:269: in finish_import
+    return await self._operation(op_id, 'import_verified', dict(generation=generation,batch=batch_id,proof=proof), apply)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:322: in _operation
+    async with self._transaction() as db:
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:232: in _transaction
+    await tx.start()
+.venv\Lib\site-packages\asyncpg\transaction.py:146: in start
+    await self._connection.execute(query)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:306: in _pin
+    async with asyncio.timeout(self.policy.timeout_seconds):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_async_archive.py:77: in test_real_journal_parquet_ch_exact_reference
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_async_archive.py:60: in run
+    await a.seal(m,8);await a.drain_history()
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:210: in drain_history
+    await self.ingest(batch['batch_id'])
+realtime\async_storage\archive.py:196: in ingest
+    await self.metadata.finish_import('import_verified:'+self.generation+':'+batch_id,self.generation,batch_id)
+realtime\async_storage\catalog.py:231: in finish_import
+    async with self._pin(self.projection, generation, batch) as proof:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:231: in __aexit__
+    await self.gen.athrow(value)
+realtime\async_storage\metadata.py:312: in _pin
+    raise CommitUnknown('proof lease ended after operation started; reconcile original identity') from exc
+E   realtime.async_storage.metadata.CommitUnknown: proof lease ended after operation started; reconcile original identity</failure></testcase><testcase classname="verification.native.async_storage.test_async_archive" name="test_overlap_retry_matches_old_archive" time="1.559" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_caller_mutation_does_not_change_native_bytes" time="0.161" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_file_corruption_is_not_equal_count_success" time="0.509" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_restart_reads_history_but_does_not_restore_live_book" time="0.559" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_process_100_records_credit_and_drain" time="1.421" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_admission_exhaustion_prevents_domain_invocation" time="0.976" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_pg_lock_does_not_hold_book_delivery[inproc_spsc]" time="8.803" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_pg_lock_does_not_hold_book_delivery[win_shm_spsc]" time="15.808" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_standalone_uses_new_l2_authority[False]" time="9.174" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_standalone_uses_new_l2_authority[True]" time="16.247" /><testcase classname="verification.native.async_storage.test_metadata" name="test_racing_publication_and_used_key_content_change" time="2.052" /><testcase classname="verification.native.async_storage.test_metadata" name="test_reservation_batch_boundaries[1]" time="0.068" /><testcase classname="verification.native.async_storage.test_metadata" name="test_reservation_batch_boundaries[2]" time="0.060" /><testcase classname="verification.native.async_storage.test_metadata" name="test_reservation_batch_boundaries[3]" time="0.082" /><testcase classname="verification.native.async_storage.test_metadata" name="test_reservation_batch_boundaries[4]" time="0.079" /><testcase classname="verification.native.async_storage.test_metadata" name="test_reservation_batch_boundaries[5]" time="0.072" /><testcase classname="verification.native.async_storage.test_metadata" name="test_state_barrier_rollback_exact_bytes_and_revisions" time="0.104" /><testcase classname="verification.native.async_storage.test_metadata" name="test_commit_response_lost_suppresses_publish" time="0.084" /><testcase classname="verification.native.async_storage.test_metadata" name="test_disconnect_before_commit_rolls_back" time="0.142" /><testcase classname="verification.native.async_storage.test_metadata" name="test_outbox_old_ack_cannot_delete_new_revision" time="0.125" /><testcase classname="verification.native.async_storage.test_metadata" name="test_unverified_old_epoch_and_conflicting_receipts_rejected" time="0.054" /><testcase classname="verification.native.async_storage.test_metadata" name="test_receipt_pin_held_until_commit" time="0.057" /><testcase classname="verification.native.async_storage.test_metadata" name="test_nonblocking_locks_timeout_and_bounded_admission" time="0.291" /><testcase classname="verification.native.async_storage.test_metadata" name="test_tasks_versioned_monotonic_and_recoverable" time="0.084" /><testcase classname="verification.native.async_storage.test_metadata" name="test_manifest_prefix_seal_and_content_conflict" time="0.180" /><testcase classname="verification.native.async_storage.test_metadata" name="test_out_of_order_import_and_snapshot_cut" time="0.229" /><testcase classname="verification.native.async_storage.test_metadata" name="test_bad_projection_quarantine_and_object_verification" time="0.142" /><testcase classname="verification.native.async_storage.test_metadata" name="test_snapshot_gc_race_and_recovery_reference" time="0.248" /><testcase classname="verification.native.async_storage.test_metadata" name="test_real_commit_wait_timeout_has_unknown_result" time="1.192" /><testcase classname="verification.native.async_storage.test_metadata" name="test_generation_switch_snapshot_keeps_old_generation" time="0.229" /><testcase classname="verification.native.async_storage.test_metadata" name="test_pg_restart_recovers_decisions_tasks_and_snapshot" time="3.845" /><testcase classname="verification.native.async_storage.test_metadata" name="test_epoch_change_rejects_late_ack" time="0.202" /><testcase classname="verification.native.async_storage.test_metadata" name="test_cluster_requires_replication_policy_and_backend_fence" time="8.860" /><testcase classname="verification.native.async_storage.test_metadata" name="test_slow_proof_admission_is_bounded_before_database" time="0.080" /><testcase classname="verification.native.async_storage.test_metadata" name="test_proof_deadline_and_request_budget_leave_no_false_receipt" time="0.507" /></testsuite></testsuites>

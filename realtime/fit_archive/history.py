@@ -9,8 +9,11 @@ from uuid import uuid4
 
 import clickhouse_connect
 
-from .local import new_generation
 from .records import ArchiveError, IntegrityError, canonical, sha
+
+
+def new_generation():
+    return 'qmt_l2_fit_' + uuid4().hex
 
 TABLES = ("fit_runs", "fit_records", "book_outputs", "input_controls", "archive_batches")
 COLUMNS = ("batch_id", "trading_day", "seq", "ordinal", "content_sha256", "payload")
@@ -98,6 +101,19 @@ class ClickHouse:
         if rows:
             self.client.insert(qualified(generation, table), rows, column_names=COLUMNS,
                                settings={"async_insert": 0})
+
+    def read_tables(self, generation, batch):
+        """One bounded round trip for the five immutable batch projections."""
+        query=' UNION ALL '.join(
+            f"SELECT DISTINCT '{table}' AS table_name,{','.join(COLUMNS)} FROM {qualified(generation,table)} "
+            'WHERE batch_id={batch:String}' for table in TABLES)
+        rows=self.client.query('SELECT * FROM ('+query+') ORDER BY table_name,seq,ordinal,content_sha256,payload',
+            parameters={'batch':batch},settings={'max_result_rows':65536,'max_result_bytes':128*1024*1024}).result_rows
+        result={table:[] for table in TABLES}
+        for row in rows:
+            values=tuple(v.decode('ascii') if isinstance(v,bytes) else v for v in row)
+            result[values[0]].append(values[1:])
+        return result
 
     def remove(self, generation, batch):
         for table in TABLES:

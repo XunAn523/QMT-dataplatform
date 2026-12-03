@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "native_pg_parquet_ch_and_runtime",
+      "status": "PASS",
+      "tests": 43
+    },
+    {
+      "name": "l2_exact_differential",
+      "status": "PASS",
+      "steps": 7572,
+      "tests": 209
+    },
+    {
+      "name": "native_c_abi_asan",
+      "status": "PASS",
+      "tests": 6
+    }
+  ],
+  "final_latency": "AS6_PENDING",
+  "independent_hosts": "UNVERIFIED",
+  "l1_async": "AS4_PENDING",
+  "physical_power_loss": "UNVERIFIED",
+  "real_sdk": "UNVERIFIED",
+  "scope": "current_host_l2_storage_branch",
+  "source": "mock",
+  "sqlite_exit": "AS5_PENDING",
+  "stage": "AS3",
+  "status": "PASS"
+}

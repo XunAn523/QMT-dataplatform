@@ -42,8 +42,12 @@ MAX_FACT = 1024 * 1024
 
 
 class Standalone:
-    def __init__(self, config, credentials):
+    def __init__(self, config, credentials, *, storage_dsn=None):
         self.cfg, self.credentials = config, credentials
+        self.async_storage=config.get('async_storage',{'enabled':False})['enabled']
+        self.storage_dsn=storage_dsn
+        if self.async_storage and (not isinstance(storage_dsn,str) or not storage_dsn):
+            raise ValueError('explicit asynchronous PostgreSQL credentials required')
         self.source = config["source"]
         self.replay = self.source["kind"] == "replay"
         self.replay_clock = timestamp(self.source["day"], 9, 15) if self.replay else None
@@ -68,7 +72,7 @@ class Standalone:
         self.delivery_timeline = None
         self.replay_lateness, self.l2_rpc_time, self.l2_effect_time = Histogram(), Histogram(), Histogram()
         self.l2_queue = BoundedFIFO(max_items=config["queue_capacity"], max_bytes=16 * 1024 * 1024)
-        self.archive = LocalArchive(config["root"] / "l2-archive")
+        self.archive = None if self.async_storage else LocalArchive(config["root"] / "l2-archive")
         settings = config["clickhouse"]
         self.backend = SplitClickHouseBackend(endpoint=settings["url"], database=settings["database"],
                                              credentials=lambda: self.credentials, timeout_seconds=6,
@@ -87,10 +91,21 @@ class Standalone:
         return self.replay_clock if self.replay else time.time_ns()
 
     def history_connection(self):
+        if self.async_storage:
+            from realtime.async_storage.history_proxy import HistoryConnection
+            store=HistoryConnection(self.archive.root,**self._async_storage_settings())
+            return store,store
         endpoint = urlsplit(self.cfg["clickhouse"]["url"])
         target = ClickHouse(host=endpoint.hostname, port=endpoint.port, secure=endpoint.scheme == "https",
                             username=self.credentials[0], password=self.credentials[1], timeout=4)
         return target, History(self.archive, target)
+
+    def _async_storage_settings(self):
+        endpoint=urlsplit(self.cfg['clickhouse']['url'])
+        return dict(dll=self.cfg['async_storage']['library'],dsn=self.storage_dsn,
+                    deployment=self.cfg['async_storage']['deployment'],profile=self.profile,
+                    clickhouse=dict(host=endpoint.hostname,port=endpoint.port,secure=endpoint.scheme=='https',
+                                    username=self.credentials[0],password=self.credentials[1],timeout=8))
 
     def note(self, code, symbol, details):
         with self.lock:
@@ -151,6 +166,11 @@ class Standalone:
     def _start(self):
         owner = ProcessOwner(self.cfg["root"] / "realtime-split", "l1")
         self.stack.callback(owner.close)
+        if self.async_storage:
+            from realtime.async_storage.process import ProcessArchive
+            self.archive=ProcessArchive(self.cfg['root']/'l2-archive',**self._async_storage_settings(),
+                                        capacity=self.cfg['queue_capacity'])
+            self.stack.callback(self.archive.abort)
         self.storage = RealtimeStorage(self.backend, owner, clock=self.clock)
         for attempt in range(3):
             try:
@@ -161,7 +181,8 @@ class Standalone:
                     raise
                 time.sleep(.25)
         try:
-            self.archive.recover()
+            if self.async_storage:self.archive.check()
+            else:self.archive.recover()
         except (ArchiveError, OSError) as exc:
             self.archive_error = type(exc).__name__
             self.note("ARCHIVE_RECOVERY_FAILED", "", {"error_type": type(exc).__name__})
@@ -413,8 +434,9 @@ class Standalone:
                     run = uuid4().hex
                     engine = self.l2_native.version["source_hash"]
                     meta = stream(run, "0", day, self.profile, engine)
-                    writer = AsyncJournal(self.archive, meta, capacity=self.cfg["queue_capacity"],
-                                          group_seconds=self.local_options.get("archive_group_seconds", .02))
+                    writer = (self.archive.writer(meta) if self.async_storage else
+                              AsyncJournal(self.archive, meta, capacity=self.cfg["queue_capacity"],
+                                           group_seconds=self.local_options.get("archive_group_seconds", .02)))
                     self.archive_writer, self.archive_scope = writer, meta
                     current_day, seq, timeline = day, 0, L2SourceClock(day)
                     trading = self.cfg["calendar"].bucket(event_time_ns=timestamp(day, 9, 31), period_seconds=60)
@@ -424,10 +446,15 @@ class Standalone:
                                    policy=self.policy, limits={"max_depth": 10, "max_symbols": len(self.l2_scope)},
                                    day=day, day_start_ns=timestamp(day, 0), book_epoch=run,
                                    quality_scope="GENERATION_ONLY_V1", accept_all=False)
-                    reply = self.l2_native.call(request)
+                    ticket=writer.reserve([request]) if self.async_storage else None
+                    try:
+                        reply = self.l2_native.call(request)
+                        if ticket:writer.submit(ticket,[fit(meta,1,request,reply)])
+                    finally:
+                        if ticket and not ticket.used:self.archive.cancel(ticket)
                     if reply["result"] is not True:
                         raise NativeFailure("native L2 configuration failed")
-                    self._archive_step(writer, meta, 1, request, reply)
+                    if not self.async_storage:self._archive_step(writer, meta, 1, request, reply)
                     seq = 1
                     prior_epoch = None
                 epoch = raw.source_session_id, raw.source_generation
@@ -443,13 +470,19 @@ class Standalone:
                         ),
                     ))
                 requests = [request_for(raw_fact, stamp) for raw_fact, stamp, _ in entries]
+                ticket=writer.reserve(requests) if self.async_storage else None
                 started = time.perf_counter_ns()
-                replies = self.l2_native.call_many(requests)
+                try:
+                    replies = self.l2_native.call_many(requests)
+                    if ticket:writer.submit(ticket,[fit(meta,seq+i+1,request,reply)
+                        for i,(request,reply) in enumerate(zip(requests,replies,strict=True))])
+                finally:
+                    if ticket and not ticket.used:self.archive.cancel(ticket)
                 self.l2_rpc_time.observe(time.perf_counter_ns() - started)
                 self._increase("l2_native_calls")
                 for (fact, _, admitted), request, reply in zip(entries, requests, replies, strict=True):
                     seq += 1
-                    self._archive_step(writer, meta, seq, request, reply)
+                    if not self.async_storage:self._archive_step(writer, meta, seq, request, reply)
                     if reply["error"]:
                         self._increase("l2_input_rejected")
                     elif not isinstance(fact, RawGap):
@@ -474,14 +507,19 @@ class Standalone:
             if writer:
                 try:
                     if self.source_gate:
-                        if self.failure or self.source_gate.state() == 2:
-                            request = dict(op="source_unavailable", reason=self.failure or "NATIVE_REVOKED")
-                            reply = dict(result=None, public=None, error=request["reason"], fitted=[], state={},
-                                         delivery=dict(last_observed=self.delivery_sequence, status="REVOKED_UNKNOWN_TAIL"))
-                        else:
-                            request = dict(op="end")
-                            reply = self.l2_native.call(request)
-                        self._archive_step(writer, meta, seq + 1, request, reply)
+                        ticket=writer.reserve([{'op':'end'}]) if self.async_storage else None
+                        try:
+                            if self.failure or self.source_gate.state() == 2:
+                                request = dict(op="source_unavailable", reason=self.failure or "NATIVE_REVOKED")
+                                reply = dict(result=None, public=None, error=request["reason"], fitted=[], state={},
+                                             delivery=dict(last_observed=self.delivery_sequence, status="REVOKED_UNKNOWN_TAIL"))
+                            else:
+                                request = dict(op="end")
+                                reply = self.l2_native.call(request)
+                            if ticket:writer.submit(ticket,[fit(meta,seq+1,request,reply)])
+                            else:self._archive_step(writer, meta, seq + 1, request, reply)
+                        finally:
+                            if ticket and not ticket.used:self.archive.cancel(ticket)
                 finally:
                     writer.close(timeout=8)
 
@@ -541,6 +579,10 @@ class Standalone:
                                  plan_verified=healthy, source_available=healthy)
 
     def _archive_loop(self):
+        if self.async_storage:
+            while not self.archive_stop.wait(.1):self.archive.check()
+            self.archive.close(timeout=12)
+            return
         if self.source_gate:
             endpoint = urlsplit(self.cfg["clickhouse"]["url"])
             worker = ArchiveWorker(self.archive.root, dict(

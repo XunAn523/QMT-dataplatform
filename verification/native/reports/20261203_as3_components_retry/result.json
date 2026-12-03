@@ -1,0 +1,7 @@
+{
+  "scope": "native_pg_parquet_ch_component_integration_not_full_AS3",
+  "source": "mock",
+  "stage": "AS3_components",
+  "status": "PASS",
+  "tests": 12
+}

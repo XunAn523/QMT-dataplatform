@@ -64,6 +64,16 @@ def load(path):
     cfg = json.loads(data, object_pairs_hook=pairs)
     if not isinstance(cfg, dict):
         raise ValueError("standalone profile must be an object")
+    storage=cfg.pop('async_storage',{'enabled':False})
+    if not isinstance(storage,dict) or type(storage.get('enabled')) is not bool:
+        raise ValueError('invalid async storage switch')
+    if storage['enabled']:
+        exact(storage,'enabled deployment library')
+        if not isinstance(storage['deployment'],str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,96}',storage['deployment']):
+            raise ValueError('invalid async storage deployment identity')
+        storage['library']=(path.parent/storage['library']).resolve()
+        if not storage['library'].is_file():raise ValueError('missing native storage library')
+    else:exact(storage,'enabled')
     local = cfg.pop("local_delivery", {"enabled": False})
     if not isinstance(local, dict) or type(local.get("enabled")) is not bool:
         raise ValueError("invalid local delivery switch")
@@ -96,6 +106,9 @@ def load(path):
     if cfg["schema"] != "qmt.standalone.v1":
         raise ValueError("unsupported standalone profile")
     cfg["tuning"] = tuning
+    cfg['async_storage']=storage
+    if storage['enabled'] and cfg['queue_capacity']<4:
+        raise ValueError('async storage needs data and control queue capacity')
     cfg["local_delivery"] = local
     cfg["l1_symbols"] = symbols(cfg["l1_symbols"])
     cfg["l2_symbols"] = symbols(cfg["l2_symbols"], 10000)

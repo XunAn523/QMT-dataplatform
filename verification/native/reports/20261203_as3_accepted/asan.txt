@@ -1,0 +1,29 @@
+EEEEE                                                                    [100%]
+=================================== ERRORS ====================================
+_____ ERROR at setup of test_binary_append_read_and_independent_file_hash _____
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_accepted\\asan'
+_______ ERROR at setup of test_exact_retry_conflict_and_duplicate_owner _______
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_accepted\\asan'
+__________ ERROR at setup of test_capacity_controls_and_joined_close __________
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_accepted\\asan'
+__ ERROR at setup of test_cancelled_wait_does_not_release_read_buffer_early ___
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_accepted\\asan'
+______________ ERROR at setup of test_endpoint_owner_and_bounds _______________
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: in mkdir
+    os.mkdir(self, mode)
+E   FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261203_as3_accepted\\asan'
+=========================== short test summary info ===========================
+ERROR verification/native/async_storage/test_native_bridge.py::test_binary_append_read_and_independent_file_hash
+ERROR verification/native/async_storage/test_native_bridge.py::test_exact_retry_conflict_and_duplicate_owner
+ERROR verification/native/async_storage/test_native_bridge.py::test_capacity_controls_and_joined_close
+ERROR verification/native/async_storage/test_native_bridge.py::test_cancelled_wait_does_not_release_read_buffer_early
+ERROR verification/native/async_storage/test_native_bridge.py::test_endpoint_owner_and_bounds
+5 errors in 0.55s

@@ -37,7 +37,8 @@ def serve(config, *, on_open=None, stop=None):
     credentials = os.environ.get("QMT_STANDALONE_CH_USER"), os.environ.get("QMT_STANDALONE_CH_PASSWORD")
     if credentials[0] is None or credentials[1] is None:
         raise ValueError("explicit standalone ClickHouse credentials required")
-    app = application(Standalone(config, credentials), os.environ.get("QMT_STANDALONE_BEARER"))
+    app = application(Standalone(config, credentials,storage_dsn=os.environ.get('QMT_STANDALONE_PG_DSN')),
+                      os.environ.get("QMT_STANDALONE_BEARER"))
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as upstream:
         if os.name == "nt":
             upstream.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)

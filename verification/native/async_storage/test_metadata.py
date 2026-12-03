@@ -535,3 +535,23 @@ def test_proof_deadline_and_request_budget_leave_no_false_receipt():
                 await s.state_batch('oversize','l1',[('large',1,b'x'*(1024*1024+1))])
             assert not await s.state_page('l1')
     asyncio.run(run())
+
+
+def test_cancellation_during_begin_discards_connection(monkeypatch,recwarn):
+    async def run():
+        async with service() as (s,p):
+            original=asyncpg.transaction.Transaction.start
+            begun=[]
+            async def held(tx):
+                await original(tx)
+                begun.append(tx._connection)
+                await asyncio.sleep(1)
+            with monkeypatch.context() as patch:
+                patch.setattr(asyncpg.transaction.Transaction,'start',held)
+                s.policy=replace(s.policy,timeout_seconds=.1)
+                with pytest.raises(Unavailable):await s.state_page('l1')
+            assert begun and begun[0].is_closed()
+            s.policy=replace(s.policy,timeout_seconds=5)
+            assert await s.state_page('l1')==[]
+            assert not [w for w in recwarn if issubclass(w.category,asyncpg.InterfaceWarning)]
+    asyncio.run(run())

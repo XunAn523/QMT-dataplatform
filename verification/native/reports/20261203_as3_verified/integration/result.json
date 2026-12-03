@@ -1,0 +1,6 @@
+{
+  "error": "RuntimeError: failed tests.txt (retained log)",
+  "source": "mock",
+  "stage": "AS3_integration",
+  "status": "FAIL"
+}

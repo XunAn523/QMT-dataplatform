@@ -8,6 +8,61 @@ from datetime import date
 
 
 class Catalog:
+    async def stream_range(self,run,shard,first,last):
+        from .metadata import name,integer,Backpressure
+        name(run);name(shard);integer(first,1);integer(last,first)
+        async with self._admission(512):
+            async with self._transaction() as db:
+                state=await db.fetchrow('SELECT * FROM qmt_storage.streams WHERE deployment=$1 AND run=$2 AND shard=$3',
+                                        self.deployment,run,shard)
+                batches=await db.fetch('SELECT * FROM qmt_storage.manifest WHERE deployment=$1 AND run=$2 AND shard=$3 '
+                    'AND last_seq>=$4 AND first_seq<=$5 ORDER BY first_seq LIMIT 1025',self.deployment,run,shard,first,last)
+                if len(batches)>1024:raise Backpressure('retry range exceeds a bounded archive group')
+                return (dict(state) if state else None),[dict(b) for b in batches]
+
+    async def active_generation(self):
+        async with self._admission(128):
+            async with self._transaction() as db:
+                return await db.fetchval('SELECT name FROM qmt_storage.generations WHERE deployment=$1 AND active',self.deployment)
+
+    async def archive_work(self, generation, *, limit=16):
+        from .metadata import name, integer
+        name(generation);integer(limit,1,128)
+        async with self._admission(512):
+            async with self._transaction() as db:
+                return [dict(r) for r in await db.fetch('SELECT m.*,i.status FROM qmt_storage.manifest m '
+                    'LEFT JOIN qmt_storage.imports i ON i.deployment=m.deployment AND i.batch_id=m.batch_id AND i.generation=$2 '
+                    "WHERE m.deployment=$1 AND NOT m.retired AND coalesce(i.status,'PENDING')<>'QUERYABLE' "
+                    'ORDER BY m.run,m.shard,m.first_seq LIMIT $3',self.deployment,generation,limit)]
+
+    async def catalog_page(self, *, after=None, limit=100, active_only=True):
+        from .metadata import integer, name
+        integer(limit, 1, 1024)
+        if after is not None:
+            if len(after) != 3:
+                raise ValueError('invalid catalog cursor')
+            name(after[0]); name(after[1]); integer(after[2], 1)
+        cursor = after or ('','',0)
+        async with self._admission(1024):
+            async with self._transaction() as db:
+                rows = await db.fetch('SELECT m.*,r.location,r.payload_sha256,r.payload_bytes,r.epoch,r.stream '
+                    'FROM qmt_storage.manifest m JOIN qmt_storage.receipts r USING(deployment,receipt_id) '
+                    'WHERE m.deployment=$1 AND (m.run,m.shard,m.first_seq)>($2,$3,$4) '
+                    'AND (NOT $5 OR NOT m.retired) ORDER BY m.run,m.shard,m.first_seq LIMIT $6',
+                    self.deployment,*cursor,active_only,limit)
+                return [dict(r) for r in rows]
+
+    async def receipt_view(self, receipt_id):
+        from .metadata import name, Conflict
+        name(receipt_id)
+        async with self._admission(512):
+            async with self._transaction() as db:
+                row = await db.fetchrow('SELECT * FROM qmt_storage.receipts WHERE deployment=$1 AND receipt_id=$2',
+                                        self.deployment, receipt_id)
+                if row is None:
+                    raise Conflict('receipt not registered')
+                return dict(row)
+
     async def manifest(self, op_id, *, batch_id, receipt_id, run, shard, first_seq,
                        last_seq, row_count, rows_sha256, metadata, gaps=()):
         from .metadata import Conflict, name, integer, digest, canonical

@@ -1,0 +1,162 @@
+{
+  "excludes": "unsampled between-sample peaks; container log files; compiler outputs",
+  "samples": [
+    {
+      "clickhouse_data_bytes": 212992,
+      "host_case_bytes": 0,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:07:16Z"
+    },
+    {
+      "clickhouse_data_bytes": 212992,
+      "host_case_bytes": 12288,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:07:18Z"
+    },
+    {
+      "clickhouse_data_bytes": 303104,
+      "host_case_bytes": 102400,
+      "postgres_data_bytes": 48562176,
+      "utc": "2026-12-03T05:07:21Z"
+    },
+    {
+      "clickhouse_data_bytes": 1466368,
+      "host_case_bytes": 2293947,
+      "postgres_data_bytes": 48693248,
+      "utc": "2026-12-03T05:07:23Z"
+    },
+    {
+      "clickhouse_data_bytes": 1515520,
+      "host_case_bytes": 10727959,
+      "postgres_data_bytes": 48726016,
+      "utc": "2026-12-03T05:07:25Z"
+    },
+    {
+      "clickhouse_data_bytes": 1802240,
+      "host_case_bytes": 12857297,
+      "postgres_data_bytes": 48758784,
+      "utc": "2026-12-03T05:07:28Z"
+    },
+    {
+      "clickhouse_data_bytes": 2732032,
+      "host_case_bytes": 12867497,
+      "postgres_data_bytes": 48758784,
+      "utc": "2026-12-03T05:07:30Z"
+    },
+    {
+      "clickhouse_data_bytes": 2826240,
+      "host_case_bytes": 12867497,
+      "postgres_data_bytes": 48758784,
+      "utc": "2026-12-03T05:07:33Z"
+    },
+    {
+      "clickhouse_data_bytes": 4124672,
+      "host_case_bytes": 17142524,
+      "postgres_data_bytes": 48824320,
+      "utc": "2026-12-03T05:07:35Z"
+    },
+    {
+      "clickhouse_data_bytes": 5316608,
+      "host_case_bytes": 19310977,
+      "postgres_data_bytes": 48898048,
+      "utc": "2026-12-03T05:07:37Z"
+    },
+    {
+      "clickhouse_data_bytes": 5738496,
+      "host_case_bytes": 19320180,
+      "postgres_data_bytes": 48726016,
+      "utc": "2026-12-03T05:07:40Z"
+    },
+    {
+      "clickhouse_data_bytes": 5820416,
+      "host_case_bytes": 19320180,
+      "postgres_data_bytes": 48766976,
+      "utc": "2026-12-03T05:07:43Z"
+    },
+    {
+      "clickhouse_data_bytes": 5918720,
+      "host_case_bytes": 19320180,
+      "postgres_data_bytes": 48766976,
+      "utc": "2026-12-03T05:07:45Z"
+    },
+    {
+      "clickhouse_data_bytes": 6496256,
+      "host_case_bytes": 52998225,
+      "postgres_data_bytes": 48766976,
+      "utc": "2026-12-03T05:07:48Z"
+    },
+    {
+      "clickhouse_data_bytes": 6549504,
+      "host_case_bytes": 52998225,
+      "postgres_data_bytes": 48775168,
+      "utc": "2026-12-03T05:07:51Z"
+    },
+    {
+      "clickhouse_data_bytes": 7446528,
+      "host_case_bytes": 52990017,
+      "postgres_data_bytes": 48783360,
+      "utc": "2026-12-03T05:07:54Z"
+    },
+    {
+      "clickhouse_data_bytes": 7495680,
+      "host_case_bytes": 52977193,
+      "postgres_data_bytes": 48979968,
+      "utc": "2026-12-03T05:07:56Z"
+    },
+    {
+      "clickhouse_data_bytes": 7618560,
+      "host_case_bytes": 52977193,
+      "postgres_data_bytes": 48979968,
+      "utc": "2026-12-03T05:07:58Z"
+    },
+    {
+      "clickhouse_data_bytes": 9265152,
+      "host_case_bytes": 52986551,
+      "postgres_data_bytes": 49012736,
+      "utc": "2026-12-03T05:08:01Z"
+    },
+    {
+      "clickhouse_data_bytes": 9265152,
+      "host_case_bytes": 86664596,
+      "postgres_data_bytes": 49012736,
+      "utc": "2026-12-03T05:08:03Z"
+    },
+    {
+      "clickhouse_data_bytes": 9953280,
+      "host_case_bytes": 86643564,
+      "postgres_data_bytes": 49086464,
+      "utc": "2026-12-03T05:08:05Z"
+    },
+    {
+      "clickhouse_data_bytes": 10579968,
+      "host_case_bytes": 86643564,
+      "postgres_data_bytes": 49168384,
+      "utc": "2026-12-03T05:08:08Z"
+    },
+    {
+      "clickhouse_data_bytes": 10579968,
+      "host_case_bytes": 86643564,
+      "postgres_data_bytes": 49176576,
+      "utc": "2026-12-03T05:08:10Z"
+    },
+    {
+      "clickhouse_data_bytes": 10633216,
+      "host_case_bytes": 86643564,
+      "postgres_data_bytes": 49278976,
+      "utc": "2026-12-03T05:08:12Z"
+    },
+    {
+      "clickhouse_data_bytes": 10633216,
+      "host_case_bytes": 86643564,
+      "postgres_data_bytes": 49410048,
+      "utc": "2026-12-03T05:08:15Z"
+    },
+    {
+      "clickhouse_data_bytes": 10633216,
+      "host_case_bytes": 86643564,
+      "postgres_data_bytes": 49410048,
+      "utc": "2026-12-03T05:08:15Z"
+    }
+  ],
+  "scope": "sampled_database_directories_and_case_artifacts"
+}

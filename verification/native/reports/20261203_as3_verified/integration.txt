@@ -1,0 +1,3 @@
+du: /var/lib/postgresql/data/global/pg_internal.init.191: No such file or directory
+Error response from daemon: container 8e87d3b2ef5286eddc780fb8ea8580e073d62c5d5fb8f1575f2c08d2572ebd5e is not running
+{"stage": "AS3_integration", "status": "FAIL", "source": "mock", "error": "RuntimeError: failed tests.txt (retained log)"}

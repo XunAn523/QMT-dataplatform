@@ -1,0 +1,16 @@
+{
+  "AS3.result.json": "ab5f60e316735452d731a9106fdd234de47c3198ef4c4d8483c392811fdc0ac4",
+  "binaries.json": "c00d2f7511029340b5c6bf1043cdb19deec1019ca685f78d559bbc01ccee4811",
+  "environment-end.json": "4dbc7d5144f1b9ee051e7876699b3c3041c0bf73b7ccc66fff454a3837d89b5e",
+  "environment-start.json": "6a3cfd4c754a0a9155833904700de3518fd1394270ec46c58f301cdee48833e5",
+  "integration.txt": "75babe1e12dff8b303fa013db4ed24deaa06640f978910bc6099d308e287f8fe",
+  "integration/environment-end.json": "9e69a25aeabdb07f2e118ca274758d4e3e28c827a533a28cf1d7b885e12472b7",
+  "integration/environment-start.json": "271d69f5d28dc64d26b19b016218c3fd3250d80db7e69f8710da581f3965ee74",
+  "integration/resources.json": "51f834e702273b6cbac8b696f5a6aa51ed705f7a08b0661e4fe9b6b13f0658d8",
+  "integration/result.json": "c7ecb438587297a290e89e32e84bcd40f2a425a1b32418012a0a9489eb45677e",
+  "integration/services.json": "2290d3c387c105bc094d0a57d8aaa4ae03311d81ced2759aa57e862a1e518764",
+  "integration/tests.txt": "020fd1de483461e24d79d70d3c6c93845f0b47ec619db25e1134fdbe7bc10434",
+  "integration/tests.xml": "ef8a51a190747461c2831d493bf90209aab9fa8f475bbfa696b6f15e04a3ea4d",
+  "packages.json": "67aff024f4b90271fc759335d052a4f60a3a5c627afdd8332d7a4b1875ce4686",
+  "sources.json": "0fb63ffe98d6a05c51621bcc56314769440f77b58e32f861710da8ca8545826b"
+}

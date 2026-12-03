@@ -1,0 +1,71 @@
+......F...................................                               [100%]
+================================== FAILURES ===================================
+________________ test_real_journal_parquet_ch_exact_reference _________________
+realtime\async_storage\metadata.py:309: in _pin
+    yield proof
+realtime\async_storage\catalog.py:269: in finish_import
+    return await self._operation(op_id, 'import_verified', dict(generation=generation,batch=batch_id,proof=proof), apply)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:322: in _operation
+    async with self._transaction() as db:
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\metadata.py:232: in _transaction
+    await tx.start()
+.venv\Lib\site-packages\asyncpg\transaction.py:146: in start
+    await self._connection.execute(query)
+.venv\Lib\site-packages\asyncpg\connection.py:377: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:341: in query
+    ???
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+realtime\async_storage\metadata.py:306: in _pin
+    async with asyncio.timeout(self.policy.timeout_seconds):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+The above exception was the direct cause of the following exception:
+verification\native\async_storage\test_async_archive.py:77: in test_real_journal_parquet_ch_exact_reference
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_async_archive.py:60: in run
+    await a.seal(m,8);await a.drain_history()
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\archive.py:210: in drain_history
+    await self.ingest(batch['batch_id'])
+realtime\async_storage\archive.py:196: in ingest
+    await self.metadata.finish_import('import_verified:'+self.generation+':'+batch_id,self.generation,batch_id)
+realtime\async_storage\catalog.py:231: in finish_import
+    async with self._pin(self.projection, generation, batch) as proof:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:231: in __aexit__
+    await self.gen.athrow(value)
+realtime\async_storage\metadata.py:312: in _pin
+    raise CommitUnknown('proof lease ended after operation started; reconcile original identity') from exc
+E   realtime.async_storage.metadata.CommitUnknown: proof lease ended after operation started; reconcile original identity
+------------------------------ Captured log call ------------------------------
+ERROR    asyncio:base_events.py:1826 Resetting connection with an active transaction <asyncpg.connection.Connection object at 0x0000020DDA847750>
+============================== warnings summary ===============================
+verification/native/async_storage/test_async_archive.py::test_real_journal_parquet_ch_exact_reference
+  D:\荨安\github\QMT-dataplatform\.venv\Lib\site-packages\asyncpg\connection.py:1810: InterfaceWarning: <asyncpg.connection.Connection object at 0x0000020DDA847750> is being released to the pool but has 1 active log listener
+    warnings.warn(w)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_async_archive.py::test_real_journal_parquet_ch_exact_reference
+1 failed, 41 passed, 1 warning in 112.48s (0:01:52)
