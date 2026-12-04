@@ -1,0 +1,1 @@
+{"stage": "AS4_development", "status": "PASS", "source": "mock", "selection": ["D:\\\u8368\u5b89\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_contracts.py"], "tests": 79, "scope": "selected_development_cases_not_full_AS4"}

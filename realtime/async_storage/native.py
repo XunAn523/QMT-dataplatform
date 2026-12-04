@@ -251,7 +251,12 @@ class NativeJournal:
         finally:
             if self.poller:
                 self.poller.cancel()
-                await asyncio.gather(self.poller,return_exceptions=True)
+                stopped=asyncio.gather(self.poller,return_exceptions=True)
+                while True:
+                    try:
+                        await asyncio.shield(stopped)
+                        break
+                    except asyncio.CancelledError:cancelled=True
             # Join completed: drain remaining completions on their owner thread.
             try:
                 if self.poller and not self.failed:

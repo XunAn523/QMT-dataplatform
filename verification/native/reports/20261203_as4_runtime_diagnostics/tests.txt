@@ -1,0 +1,22 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_________________ test_standalone_uses_new_l2_authority[True] _________________
+verification\native\async_storage\test_l2_branch.py:104: in test_standalone_uses_new_l2_authority
+    with Standalone(cfg,(os.environ['QMT_FIT_CH_USER'],os.environ['QMT_FIT_CH_PASSWORD']),
+realtime\standalone\runtime.py:252: in __exit__
+    self.stack.close()
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:478: in _exit_wrapper
+    callback(*args, **kwds)
+realtime\standalone\native.py:137: in close
+    raise NativeFailure("local delivery close failed; stream tail is unconfirmed")
+E   realtime.standalone.native.NativeFailure: local delivery close failed; stream tail is unconfirmed
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_l2_branch.py::test_standalone_uses_new_l2_authority[True]
+1 failed, 1 passed in 73.89s (0:01:13)

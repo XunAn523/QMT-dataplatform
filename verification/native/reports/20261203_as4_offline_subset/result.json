@@ -1,0 +1,38 @@
+{
+  "as4_acceptance": "PENDING",
+  "checks": [
+    {
+      "cases": 40,
+      "name": "l1_exact_differential",
+      "status": "PASS",
+      "steps": 3659
+    },
+    {
+      "cases": 209,
+      "name": "l2_exact_differential",
+      "status": "PASS",
+      "steps": 7572
+    },
+    {
+      "cases": 7,
+      "name": "native_python",
+      "status": "PASS"
+    },
+    {
+      "cases": 7,
+      "name": "native_python-asan",
+      "status": "PASS"
+    }
+  ],
+  "pending": [
+    "79 real-PG L1 contracts",
+    "4 process-crash boundaries",
+    "L1/L2 runtime drain regression",
+    "cleanup and recovery integration",
+    "final candidate freeze"
+  ],
+  "scope": "offline_subset_only",
+  "source": "mock",
+  "stage": "AS4_offline_subset",
+  "status": "PASS"
+}

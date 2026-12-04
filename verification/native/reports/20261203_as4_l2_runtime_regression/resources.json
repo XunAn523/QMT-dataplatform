@@ -1,0 +1,222 @@
+{
+  "excludes": "unsampled between-sample peaks; container log files; compiler outputs",
+  "samples": [
+    {
+      "clickhouse_data_bytes": 212992,
+      "host_case_bytes": 0,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:21:47Z"
+    },
+    {
+      "clickhouse_data_bytes": 290816,
+      "host_case_bytes": 0,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:21:49Z"
+    },
+    {
+      "clickhouse_data_bytes": 1069056,
+      "host_case_bytes": 4096,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:21:52Z"
+    },
+    {
+      "clickhouse_data_bytes": 1069056,
+      "host_case_bytes": 53248,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:21:54Z"
+    },
+    {
+      "clickhouse_data_bytes": 1122304,
+      "host_case_bytes": 69632,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:21:57Z"
+    },
+    {
+      "clickhouse_data_bytes": 1445888,
+      "host_case_bytes": 77824,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:21:59Z"
+    },
+    {
+      "clickhouse_data_bytes": 1445888,
+      "host_case_bytes": 86016,
+      "postgres_data_bytes": 47915008,
+      "utc": "2026-12-03T05:22:01Z"
+    },
+    {
+      "clickhouse_data_bytes": 1912832,
+      "host_case_bytes": 8616288,
+      "postgres_data_bytes": 48779264,
+      "utc": "2026-12-03T05:22:04Z"
+    },
+    {
+      "clickhouse_data_bytes": 2273280,
+      "host_case_bytes": 10721632,
+      "postgres_data_bytes": 48619520,
+      "utc": "2026-12-03T05:22:06Z"
+    },
+    {
+      "clickhouse_data_bytes": 2154496,
+      "host_case_bytes": 10727951,
+      "postgres_data_bytes": 48848896,
+      "utc": "2026-12-03T05:22:09Z"
+    },
+    {
+      "clickhouse_data_bytes": 2306048,
+      "host_case_bytes": 10727951,
+      "postgres_data_bytes": 48848896,
+      "utc": "2026-12-03T05:22:11Z"
+    },
+    {
+      "clickhouse_data_bytes": 2846720,
+      "host_case_bytes": 10727951,
+      "postgres_data_bytes": 48848896,
+      "utc": "2026-12-03T05:22:14Z"
+    },
+    {
+      "clickhouse_data_bytes": 2867200,
+      "host_case_bytes": 10727951,
+      "postgres_data_bytes": 48848896,
+      "utc": "2026-12-03T05:22:16Z"
+    },
+    {
+      "clickhouse_data_bytes": 3309568,
+      "host_case_bytes": 12833295,
+      "postgres_data_bytes": 48848896,
+      "utc": "2026-12-03T05:22:22Z"
+    },
+    {
+      "clickhouse_data_bytes": 3309568,
+      "host_case_bytes": 12833295,
+      "postgres_data_bytes": 48848896,
+      "utc": "2026-12-03T05:22:24Z"
+    },
+    {
+      "clickhouse_data_bytes": 3452928,
+      "host_case_bytes": 12833295,
+      "postgres_data_bytes": 49020928,
+      "utc": "2026-12-03T05:22:27Z"
+    },
+    {
+      "clickhouse_data_bytes": 4493312,
+      "host_case_bytes": 14944956,
+      "postgres_data_bytes": 48881664,
+      "utc": "2026-12-03T05:22:29Z"
+    },
+    {
+      "clickhouse_data_bytes": 5627904,
+      "host_case_bytes": 17108190,
+      "postgres_data_bytes": 48922624,
+      "utc": "2026-12-03T05:22:31Z"
+    },
+    {
+      "clickhouse_data_bytes": 5824512,
+      "host_case_bytes": 19232205,
+      "postgres_data_bytes": 48971776,
+      "utc": "2026-12-03T05:22:34Z"
+    },
+    {
+      "clickhouse_data_bytes": 6524928,
+      "host_case_bytes": 19232205,
+      "postgres_data_bytes": 48975872,
+      "utc": "2026-12-03T05:22:36Z"
+    },
+    {
+      "clickhouse_data_bytes": 6782976,
+      "host_case_bytes": 19240308,
+      "postgres_data_bytes": 48971776,
+      "utc": "2026-12-03T05:22:38Z"
+    },
+    {
+      "clickhouse_data_bytes": 6832128,
+      "host_case_bytes": 19240308,
+      "postgres_data_bytes": 48979968,
+      "utc": "2026-12-03T05:22:41Z"
+    },
+    {
+      "clickhouse_data_bytes": 7303168,
+      "host_case_bytes": 19240308,
+      "postgres_data_bytes": 48979968,
+      "utc": "2026-12-03T05:22:43Z"
+    },
+    {
+      "clickhouse_data_bytes": 7979008,
+      "host_case_bytes": 19276408,
+      "postgres_data_bytes": 49176576,
+      "utc": "2026-12-03T05:22:46Z"
+    },
+    {
+      "clickhouse_data_bytes": 8269824,
+      "host_case_bytes": 19289707,
+      "postgres_data_bytes": 49176576,
+      "utc": "2026-12-03T05:22:48Z"
+    },
+    {
+      "clickhouse_data_bytes": 8638464,
+      "host_case_bytes": 86410859,
+      "postgres_data_bytes": 49324032,
+      "utc": "2026-12-03T05:22:50Z"
+    },
+    {
+      "clickhouse_data_bytes": 9510912,
+      "host_case_bytes": 86424313,
+      "postgres_data_bytes": 49332224,
+      "utc": "2026-12-03T05:22:53Z"
+    },
+    {
+      "clickhouse_data_bytes": 9564160,
+      "host_case_bytes": 86428409,
+      "postgres_data_bytes": 49336320,
+      "utc": "2026-12-03T05:22:55Z"
+    },
+    {
+      "clickhouse_data_bytes": 9617408,
+      "host_case_bytes": 153541369,
+      "postgres_data_bytes": 49336320,
+      "utc": "2026-12-03T05:22:58Z"
+    },
+    {
+      "clickhouse_data_bytes": 10010624,
+      "host_case_bytes": 153545465,
+      "postgres_data_bytes": 49344512,
+      "utc": "2026-12-03T05:23:00Z"
+    },
+    {
+      "clickhouse_data_bytes": 10145792,
+      "host_case_bytes": 153545465,
+      "postgres_data_bytes": 49385472,
+      "utc": "2026-12-03T05:23:03Z"
+    },
+    {
+      "clickhouse_data_bytes": 10559488,
+      "host_case_bytes": 153545465,
+      "postgres_data_bytes": 49414144,
+      "utc": "2026-12-03T05:23:06Z"
+    },
+    {
+      "clickhouse_data_bytes": 11464704,
+      "host_case_bytes": 153545465,
+      "postgres_data_bytes": 49410048,
+      "utc": "2026-12-03T05:23:08Z"
+    },
+    {
+      "clickhouse_data_bytes": 11517952,
+      "host_case_bytes": 153545465,
+      "postgres_data_bytes": 49410048,
+      "utc": "2026-12-03T05:23:11Z"
+    },
+    {
+      "clickhouse_data_bytes": 11763712,
+      "host_case_bytes": 153545465,
+      "postgres_data_bytes": 49434624,
+      "utc": "2026-12-03T05:23:13Z"
+    },
+    {
+      "clickhouse_data_bytes": 12423168,
+      "host_case_bytes": 153545465,
+      "postgres_data_bytes": 49434624,
+      "utc": "2026-12-03T05:23:18Z"
+    }
+  ],
+  "scope": "sampled_database_directories_and_case_artifacts"
+}

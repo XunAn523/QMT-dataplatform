@@ -1,0 +1,6 @@
+{
+  "container_id": "e5aa42b86b1048c6a91700618aa9ae5fda732900aaa57d21a0389c5f1afa5d2c",
+  "image": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+  "name": "qmt-as3-db887ddbcd7e",
+  "version": "postgres (PostgreSQL) 16.15"
+}

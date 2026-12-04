@@ -17,18 +17,7 @@ import stat
 import time
 
 from realtime.intraday_quote_bars.l1_minute_wal import WalLoss, _sync_directory
-
-
-class LossSpoolError(RuntimeError):
-    pass
-
-
-@dataclass(frozen=True, slots=True)
-class LossIncident:
-    incident_id: str
-    recorded_at_utc_ns: int
-    loss: WalLoss
-    state: str
+from realtime.intraday_quote_bars.l1_storage_contract import LossSpoolError, LossIncident
 
 
 class L1LossSpool:

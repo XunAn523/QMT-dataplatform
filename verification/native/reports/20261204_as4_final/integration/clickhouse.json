@@ -1,0 +1,8 @@
+{
+  "image_digests": [
+    "clickhouse/clickhouse-server@sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b"
+  ],
+  "image_id": "sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b",
+  "scope": "isolated single server",
+  "version": "24.8.14.39"
+}

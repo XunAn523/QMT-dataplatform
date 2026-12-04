@@ -48,7 +48,7 @@ def main():
             assert all(s['host_case_bytes']<=256*1024*1024 for s in samples),'case artifact budget exceeded'
             assert max(sum(s[k] for k in ('host_case_bytes','postgres_data_bytes','clickhouse_data_bytes')) for s in samples)<=512*1024*1024
             cases=list(ET.parse(out/'tests.xml').getroot().iter('testcase'))
-            assert len(cases)==(43 if args.integration else 13) and not any(t.find(k) is not None for t in cases for k in ('failure','error','skipped'))
+            assert len(cases)==(44 if args.integration else 14) and not any(t.find(k) is not None for t in cases for k in ('failure','error','skipped'))
             result.update(status='PASS',tests=len(cases),scope='native_pg_parquet_ch_runtime' if args.integration else 'native_pg_parquet_ch_component_integration_not_full_AS3')
     except Exception as exc:result['error']=type(exc).__name__+': '+str(exc)
     finally:

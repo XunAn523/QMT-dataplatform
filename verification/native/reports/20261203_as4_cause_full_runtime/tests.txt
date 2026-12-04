@@ -1,0 +1,9 @@
+.............................................F                           [100%]
+================================== FAILURES ===================================
+_______ test_l1_pending_causes_source_revoke_then_secondary_tail_error ________
+verification\native\async_storage\test_cause_faults.py:71: in test_l1_pending_causes_source_revoke_then_secondary_tail_error
+    assert view['archive']['local_durable']==view['archive']['generated']
+E   assert 6 == 7
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_cause_faults.py::test_l1_pending_causes_source_revoke_then_secondary_tail_error
+1 failed, 45 passed in 72.82s (0:01:12)

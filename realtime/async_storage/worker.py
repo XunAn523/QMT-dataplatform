@@ -5,12 +5,19 @@ from hashlib import sha256
 import os
 import json
 import sys
+import traceback
 
 from realtime.fit_archive.records import canonical
 from realtime.fit_archive.history import ClickHouse
 from .archive import Archive
 from .native import Configuration
 from .transport import read_control,read_frame,write_control,PAYLOAD_BYTES
+
+
+def failure(error):
+    # No exception messages, SQL, configuration or credentials cross diagnostics.
+    return dict(kind='failed',error=type(error).__name__,frames=[dict(file=os.path.basename(f.filename),
+        line=f.lineno,function=f.name) for f in traceback.extract_tb(error.__traceback__)[-8:]])
 
 
 async def run():
@@ -41,7 +48,7 @@ async def run():
         housekeeping=asyncio.create_task(import_loop())
         def import_done(task):
             if not task.cancelled() and task.exception() is not None:
-                asyncio.create_task(emit(dict(kind='failed',error=type(task.exception()).__name__)))
+                asyncio.create_task(emit(failure(task.exception())))
         housekeeping.add_done_callback(import_done)
         inbox=asyncio.Queue(maxsize=64)
         def read_message():
@@ -99,7 +106,7 @@ async def run():
                 else:raise ValueError('unsupported private storage command')
             await emit(dict(kind='ack',id=command['id'],sha256=command['sha256'],last=command.get('last')))
     except Exception as exc:
-        await emit(dict(kind='failed',error=type(exc).__name__))
+        await emit(failure(exc))
         return 1
     finally:
         stopping.set()

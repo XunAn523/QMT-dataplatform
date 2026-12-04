@@ -1,0 +1,48 @@
+{
+  "binaries_sha256": "d9f2403b58ed7b2810b2ce36bc9e028b8d3cf77a9dce409141c8ff8aa4f43797",
+  "groups": [
+    [
+      "remaining",
+      18,
+      false,
+      [
+        "test_l1_storage.py",
+        "test_l1_crash.py",
+        "test_l1_lifecycle.py"
+      ]
+    ],
+    [
+      "contracts",
+      79,
+      false,
+      [
+        "test_l1_contracts.py"
+      ]
+    ],
+    [
+      "integration",
+      46,
+      true,
+      [
+        "test_native_bridge.py",
+        "test_async_archive.py",
+        "test_l2_branch.py",
+        "test_metadata.py",
+        "test_cause_faults.py"
+      ]
+    ]
+  ],
+  "required": [
+    "remaining",
+    "contracts",
+    "integration",
+    "diagnostics_and_wakeup",
+    "native_asan",
+    "ctest",
+    "l1_differential",
+    "l2_differential",
+    "native_sqlite_exclusion"
+  ],
+  "sources_sha256": "f13f999c9c6bc20f332e2eab276bfe379402a3ccf8e4f351cd03495f9d8b8e61",
+  "stage": "AS4"
+}

@@ -1,0 +1,9 @@
+{
+  "error": "OSError: [WinError 1455] 页面文件太小，无法完成操作。",
+  "selection": [
+    "verification/native/async_storage/test_l1_contracts.py::test_l1_scene_exact_with_real_async_storage[test_l1_midday_baseline.test_unproven_midday_baseline_remains_partial.3]"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "FAIL"
+}

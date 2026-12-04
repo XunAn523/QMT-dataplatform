@@ -1,0 +1,12 @@
+{
+  "scope": "selected_development_cases_not_full_AS4",
+  "selection": [
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_storage.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_crash.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_lifecycle.py"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "PASS",
+  "tests": 18
+}

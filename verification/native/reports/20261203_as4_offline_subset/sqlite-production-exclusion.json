@@ -1,0 +1,18 @@
+{
+  "binary_sha256": "aa481639ed4d679729830f73ca0d8a1af50e570641a0ed8139e9e84260db4bdf",
+  "links": [
+    "Release\\qmt_l1.lib;bcrypt.lib;Release\\qmt_mpdec.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib"
+  ],
+  "probe": {
+    "error": "unknown L1 operation",
+    "result": null,
+    "state": {}
+  },
+  "references": [
+    "",
+    "D:\\荨安\\github\\QMT-dataplatform\\build\\native-windows-release\\ZERO_CHECK.vcxproj",
+    "D:\\荨安\\github\\QMT-dataplatform\\build\\native-windows-release\\qmt_l1.vcxproj",
+    "D:\\荨安\\github\\QMT-dataplatform\\build\\native-windows-release\\qmt_mpdec.vcxproj"
+  ],
+  "scope": "native production target only; Python entry migration remains AS5"
+}

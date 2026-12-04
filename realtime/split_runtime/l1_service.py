@@ -191,6 +191,12 @@ class L1BarWorker:
             return (value['bar']['symbol'], value['bar']['label_ns']) not in self._publication_counts
 
     def _run(self):
+        ports=getattr(self,'storage_ports',None)
+        state_factory=ports.session if ports is not None else SessionState
+        wal_factory=ports.wal if ports is not None else L1MinuteWal
+        loss_factory=ports.loss if ports is not None else L1LossSpool
+        io_factory=ports.io if ports is not None else AsyncLatestIO
+        history_factory=ports.history if ports is not None else CachedCommittedHistory
         state = wal = loss = io = history = engine = None
         day = epoch = None
         loss_pending = {}
@@ -247,8 +253,10 @@ class L1BarWorker:
                     self._aborted+=discarded['items']
                     self._processed_serial=self._accepted_serial
                     self._publication_pending.clear();self._publication_counts.clear();self._publication_epochs.clear()
-                result=clear_lane_cache(self.owner,self.wall_clock(),writers_joined=True)
-                self.storage.clear_preopen(self.wall_clock(),io_joined=True)
+                result=(ports.clear_preopen(self.wall_clock()) if ports is not None else
+                    clear_lane_cache(self.owner,self.wall_clock(),writers_joined=True))
+                if ports is not None:ports.call_io(self.storage.clear_preopen,self.wall_clock(),io_joined=True)
+                else:self.storage.clear_preopen(self.wall_clock(),io_joined=True)
                 import gc
                 result.update(discarded_input=discarded,collected_cycles=gc.collect())
                 return result
@@ -265,11 +273,12 @@ class L1BarWorker:
                 operational_day=day_of(now)
                 if (state is None and housekeeping_day!=operational_day
                         and now>=timestamp(operational_day,15,40)
-                        and (self.owner.root/operational_day/'l1.sqlite3').is_file()):
+                        and (ports.has_session(operational_day) if ports is not None else
+                             (self.owner.root/operational_day/'l1.sqlite3').is_file())):
                     # Cleanup an already-owned namespace even without a first
                     # source event. This does not bind the waiting business day.
-                    cleanup_state=SessionState(self.owner,operational_day)
-                    cleanup_io=AsyncLatestIO(self.storage.write)
+                    cleanup_state=state_factory(self.owner,operational_day)
+                    cleanup_io=io_factory(self.storage.write)
                     try:
                         from realtime.split_runtime.cleanup import retry_l1_cleanup
                         action=lambda:self.clean_session(owner=self.owner,state=cleanup_state,now_ns=now,
@@ -328,9 +337,9 @@ class L1BarWorker:
                         close_epoch()
                         if state is not None:state.close()
                         day,epoch=source_day,None
-                        state=SessionState(self.owner,day)
+                        state=state_factory(self.owner,day)
                         engine=wal=loss=history=None
-                        io=AsyncLatestIO(self.storage.write)
+                        io=io_factory(self.storage.write)
                         midday_fence_drained=False
                     with self._lock:
                         if self._failed:
@@ -352,7 +361,7 @@ class L1BarWorker:
                                 for key in (STATE_KEY, 'l1-source-input-sequences', 'l1_close'):
                                     state.put(key, None)
                         tag = sha256(encode(identity)).hexdigest()[:24]
-                        loss = L1LossSpool(root=self.owner.root / ('l1-exception-spool-' + tag),
+                        loss = loss_factory(root=self.owner.root / ('l1-exception-spool-' + tag),
                             session_id=identity[0], generation=identity[1], fence=self.owner,
                             max_records=100000, max_payload_bytes=8 * 1024 * 1024,
                             max_disk_bytes=32 * 1024 * 1024, min_free_bytes=5 * 1024**3)
@@ -364,7 +373,7 @@ class L1BarWorker:
                         # Old binaries keep their original v1 checkpoint path.
                         # Neither upgrade nor rollback reinterprets an auction.
                         wal_root = self.owner.root / day / ('l1-minute-wal-' + wal_tag)
-                        wal = L1MinuteWal(root=wal_root, session_id=identity[0], generation=identity[1],
+                        wal = wal_factory(root=wal_root, session_id=identity[0], generation=identity[1],
                             symbols=self.config['l1_symbols'], fence=self.owner, loss_sink=loss,
                             max_items=100000, max_payload_bytes=32 * 1024 * 1024,
                             max_disk_bytes=128 * 1024 * 1024, min_free_bytes=5 * 1024**3)
@@ -372,7 +381,7 @@ class L1BarWorker:
                         if str(wal_root) not in roots:
                             roots.append(str(wal_root))
                             state.put('wal_roots', roots)
-                        history = CachedCommittedHistory(self.storage.backend, session_id=identity[0])
+                        history = history_factory(self.storage.backend, session_id=identity[0])
                         engine = L1Lane(day=day, symbols=self.config['l1_symbols'], wal=wal, state=state,
                             history=history, io=io, emit=self._emit, incident=self.incident, now_ns=now,
                             process_started_at_ns=self._started_at_ns,
@@ -452,6 +461,10 @@ class L1BarWorker:
                         preopen_reset=dict(self.morning.status),
                         cleanup_recovery=dict(self._cleanup_recovery),
                         pending_minutes=state.outbox_metrics() if state is not None else dict(items=0,bytes=0),
+                        persistence_flow=(dict(inflight=len(engine._inflight),conflicts=len(engine._conflicts),
+                            retries=len(engine._retry_after),publication_waiting=len(self._publication_pending),
+                            io_busy=io._busy,io_queued=len(io._items),io_results=len(io._results))
+                            if engine is not None and io is not None else {}),
                         ingest_max_ns=ingest_max, tick_max_ns=tick_max,
                         history=history.metrics() if history is not None else {},
                         closing=engine.close_status() if engine is not None else {},

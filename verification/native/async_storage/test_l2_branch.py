@@ -105,6 +105,7 @@ def test_standalone_uses_new_l2_authority(tmp_path,local_delivery):
                     storage_dsn=os.environ['QMT_AS2_DSN']) as runtime:
         until=time.monotonic()+25
         while not runtime.drain_complete and runtime.failure is None and time.monotonic()<until:time.sleep(.02)
+        (tmp_path/'runtime-diagnostics.json').write_bytes(canonical(runtime.metrics()))
         assert runtime.failure is None,runtime.metrics()
         assert runtime.drain_complete,runtime.metrics()
     assert runtime.archive.last['kind']=='closed'

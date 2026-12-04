@@ -1,0 +1,9 @@
+{
+  "error": "TimeoutExpired: Command '['D:\\\\荨安\\\\github\\\\QMT-dataplatform\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pytest', '-q', '-o', 'addopts=', '--tb=short', '--maxfail=3', 'verification/native/async_storage/test_l1_contracts.py', '--basetemp', 'D:\\\\荨安\\\\github\\\\QMT-dataplatform\\\\build\\\\20261203_as4_contracts_retry', '--junitxml', 'D:\\\\荨安\\\\github\\\\QMT-dataplatform\\\\verification\\\\native\\\\reports\\\\20261203_as4_contracts_retry\\\\tests.xml']' timed out after 420.0 seconds",
+  "selection": [
+    "verification/native/async_storage/test_l1_contracts.py"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "FAIL"
+}

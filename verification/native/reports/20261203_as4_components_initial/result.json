@@ -1,0 +1,7 @@
+{
+  "scope": "native_pg_l1_storage_components_runtime_pending",
+  "source": "mock",
+  "stage": "AS4_components",
+  "status": "PASS",
+  "tests": 11
+}

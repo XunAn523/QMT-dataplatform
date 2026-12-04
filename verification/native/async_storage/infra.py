@@ -24,10 +24,13 @@ def postgres(env):
             '-c','shared_buffers=16MB','-c','max_connections=20','-c','max_wal_size=32MB','-c','min_wal_size=32MB',
             '-c','checkpoint_timeout=30s','-c','fsync=on')
         started=True
-        for _ in range(100):
-            p=subprocess.run(['docker','exec',name,'pg_isready','-h','127.0.0.1','-U','qmt','-d','qmt'],
-                stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5)
-            if not p.returncode:break
+        startup=time.monotonic()+60
+        while time.monotonic()<startup:
+            try:
+                p=subprocess.run(['docker','exec',name,'pg_isready','-h','127.0.0.1','-U','qmt','-d','qmt'],
+                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5)
+                if not p.returncode:break
+            except subprocess.TimeoutExpired:pass  # Docker startup is separate from runtime deadlines.
             time.sleep(.1)
         else:raise RuntimeError('isolated PostgreSQL startup deadline')
         yield dict(env,QMT_AS2_DSN=f'postgresql://qmt:{password}@127.0.0.1:{port}/qmt',QMT_AS2_CONTAINER=name),dict(

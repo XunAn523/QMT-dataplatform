@@ -1,0 +1,9 @@
+{
+  "error": "TimeoutExpired: Command '['C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.EXE', 'stop', '-t', '2', 'qmt-p4-a344de54a0534f5b']' timed out after 30 seconds",
+  "selection": [
+    "verification/native/async_storage/test_l2_branch.py::test_standalone_uses_new_l2_authority"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "FAIL"
+}

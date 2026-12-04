@@ -49,8 +49,8 @@ def main():
         run([sys.executable,'-m','pytest','-q','-o','addopts=','--tb=short',HERE/'test_native_bridge.py',
              '--basetemp',ROOT/'build'/out.name/'asan','--junitxml',out/'asan.xml'],out/'asan.txt',env=env,timeout=120)
         native=list(ET.parse(out/'asan.xml').getroot().iter('testcase'))
-        assert len(native)==6 and not any(t.find(k) is not None for t in native for k in ('failure','error','skipped'))
-        cases.append(dict(name='native_c_abi_asan',tests=6,status='PASS'))
+        assert len(native)==7 and not any(t.find(k) is not None for t in native for k in ('failure','error','skipped'))
+        cases.append(dict(name='native_c_abi_asan',tests=7,status='PASS'))
         assert sources()==frozen,'candidate changed during AS3 acceptance'
         result=dict(stage='AS3',status='PASS',cases=cases,source='mock',scope='current_host_l2_storage_branch',
             sqlite_exit='AS5_PENDING',l1_async='AS4_PENDING',final_latency='AS6_PENDING',

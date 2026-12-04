@@ -1,0 +1,10 @@
+{
+  "error": "RuntimeError: failed tests.txt (retained log)",
+  "selection": [
+    "verification/native/async_storage/test_async_archive.py::test_process_100_records_credit_and_drain",
+    "verification/native/async_storage/test_l2_branch.py::test_standalone_uses_new_l2_authority"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "FAIL"
+}

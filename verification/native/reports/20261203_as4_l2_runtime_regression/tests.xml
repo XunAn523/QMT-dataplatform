@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="17" time="87.633" timestamp="2026-12-03T13:21:45.561730+08:00" hostname="玄龄"><testcase classname="verification.native.async_storage.test_native_bridge" name="test_binary_append_read_and_independent_file_hash" time="1.050" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_exact_retry_conflict_and_duplicate_owner" time="0.607" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_capacity_controls_and_joined_close" time="0.684" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_cancelled_wait_does_not_release_read_buffer_early" time="2.622" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_endpoint_owner_and_bounds" time="4.831" /><testcase classname="verification.native.async_storage.test_native_bridge" name="test_repeated_close_cancellation_retains_native_owner" time="0.458" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_real_journal_parquet_ch_exact_reference" time="1.040" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_overlap_retry_matches_old_archive" time="0.222" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_caller_mutation_does_not_change_native_bytes" time="0.157" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_file_corruption_is_not_equal_count_success" time="1.309" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_restart_reads_history_but_does_not_restore_live_book" time="3.950" /><testcase classname="verification.native.async_storage.test_async_archive" name="test_process_100_records_credit_and_drain" time="14.967"><failure message="realtime.fit_archive.records.ArchiveError: storage completion: ArchiveError">verification\native\async_storage\test_async_archive.py:146: in test_process_100_records_credit_and_drain
+    for future in futures:future.result(timeout=15)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+E   realtime.fit_archive.records.ArchiveError: storage completion: ArchiveError</failure></testcase><testcase classname="verification.native.async_storage.test_async_archive" name="test_admission_exhaustion_prevents_domain_invocation" time="5.068" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_pg_lock_does_not_hold_book_delivery[inproc_spsc]" time="2.494" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_pg_lock_does_not_hold_book_delivery[win_shm_spsc]" time="14.821" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_standalone_uses_new_l2_authority[False]" time="5.426" /><testcase classname="verification.native.async_storage.test_l2_branch" name="test_standalone_uses_new_l2_authority[True]" time="21.428"><failure message="realtime.standalone.native.NativeFailure: local delivery close failed; stream tail is unconfirmed">verification\native\async_storage\test_l2_branch.py:104: in test_standalone_uses_new_l2_authority
+    with Standalone(cfg,(os.environ['QMT_FIT_CH_USER'],os.environ['QMT_FIT_CH_PASSWORD']),
+realtime\standalone\runtime.py:252: in __exit__
+    self.stack.close()
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:478: in _exit_wrapper
+    callback(*args, **kwds)
+realtime\standalone\native.py:137: in close
+    raise NativeFailure("local delivery close failed; stream tail is unconfirmed")
+E   realtime.standalone.native.NativeFailure: local delivery close failed; stream tail is unconfirmed</failure></testcase></testsuite></testsuites>

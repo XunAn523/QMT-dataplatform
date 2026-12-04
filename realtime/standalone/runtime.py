@@ -207,10 +207,17 @@ class Standalone:
             max_items=128, max_bytes=1024 * 1024,
         )
         self.stack.callback(self.exception_io.close)
-        self.l1 = L1BarWorker(self.cfg, owner, self.storage, self.note, clean_session=clean_session,
+        l1_worker=L1BarWorker; l1_options={}
+        if self.async_storage:
+            from realtime.async_storage.l1_worker import AsyncL1BarWorker
+            l1_worker=AsyncL1BarWorker
+            l1_options['storage_settings']=dict(root=self.cfg['root']/'l1-store',dll=self.cfg['async_storage']['library'],
+                dsn=self.storage_dsn,deployment=self.cfg['async_storage']['deployment']+':l1',profile=self.profile)
+        self.l1 = l1_worker(self.cfg, owner, self.storage, self.note, clean_session=clean_session,
                               offer_exception=self.exception_io.offer, wall_clock=self.clock,
-                              kernel=L1Kernel(self.l1_native))
+                              kernel=L1Kernel(self.l1_native),**l1_options)
         self.stack.callback(self.l1.close)
+        if self.async_storage:self.l1.wait_ready()
         # Budget one latest projection per symbol and feed, with room for bursts.
         raw_bytes_per_feed = 2 * 1024
         raw_minimum_bytes = 8 * 1024 * 1024

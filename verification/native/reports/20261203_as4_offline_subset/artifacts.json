@@ -1,0 +1,14 @@
+{
+  "as4-ctest.txt": "ce071d22e524d0e220288dac9d187d0cf44b0ec63e41b6cedb8991633bd24206",
+  "as4-native-build.txt": "80133d82e70e3c803249a230e6952a30fc3cb4cbe9d0d6fdbfea34c7109a9487",
+  "as4-native-configure.txt": "be86215a6c06f35a7bb5271f6c2c2c5e42006a65ad942ce35584bad80498643e",
+  "as4-native-python-asan.txt": "1cfd256177331bc2904f15921aed3a70047d897eca8b3c07b9f692d372f4484f",
+  "as4-native-python-asan.xml": "3831156358b4a86cf1211a18a5ba42b7f68e68b407d690a62ff3d2e3d4b10a4c",
+  "as4-native-python.txt": "059d9f7f7f34381d2a04a0ef5350f3fd85907869efefa3b022e1f2ecf62cf8f9",
+  "as4-native-python.xml": "360c4c8c8f4839cbcf98613a552334b34a0b4e7f9fe1fb71937f53c994d1656c",
+  "environment.json": "e58bca09b7d7f89a16c7d13d24351774ac0678278c146d4a10f78161b4f7b478",
+  "l1-differential.json": "4f59c172482c93ecc7a8dc8ee0d79dc28cb430a88d7cbc333b62c8c77362790e",
+  "l2-differential.json": "e6b32fb2e46c914d18327bfbd605f83971b78255d51892da1fb956f98b00f372",
+  "result.json": "225a250e283f839321fe83815c4c16a46c8fa7acbe890052cb698c34aef91da2",
+  "sqlite-production-exclusion.json": "54d67e4cf8e15cd0becf778d3c5a19d82f698b7bffb068b7a28b29be5e594e7f"
+}

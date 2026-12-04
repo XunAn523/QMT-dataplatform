@@ -3,7 +3,9 @@
 #include "adapters/qmt/l1_public_document.hpp"
 #include "adapters/qmt/l1_publication_probe.hpp"
 #include "adapters/qmt/l1_session_json.hpp"
+#ifdef QMT_SQLITE_ORACLE
 #include "adapters/qmt/l1_sqlite.hpp"
+#endif
 #include "build_identity.hpp"
 #include <iostream>
 #include <memory>
@@ -25,7 +27,9 @@ int main(int argc, char **argv) {
         return 2;
     std::unique_ptr<Auction> auction;
     std::unique_ptr<SourceClock> clock;
+#ifdef QMT_SQLITE_ORACLE
     std::unique_ptr<wire::SqliteStore> store;
+#endif
     std::set<std::string> used;
     try {
         std::string line;
@@ -77,6 +81,7 @@ int main(int argc, char **argv) {
                 } else if (op == "project")
                     result =
                         wire::project(v.at("raw"), v.at("unit_contract"), v.value("zero_counters", false));
+#ifdef QMT_SQLITE_ORACLE
                 else if (op == "store_open") {
                     store = std::make_unique<wire::SqliteStore>(v.at("path"), v.at("identity"));
                     result = store->inspect();
@@ -134,7 +139,9 @@ int main(int argc, char **argv) {
                         result = store->inspect();
                     else
                         throw std::invalid_argument("unknown store operation");
-                } else if (op == "public_bar")
+                }
+#endif
+                else if (op == "public_bar")
                     result = wire::public_document(wire::bar(v.at("bar")), v.value("period", "1m"));
                 else if (op == "emit")
                     result = wire::publication_probe(v, used);

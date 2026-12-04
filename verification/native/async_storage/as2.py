@@ -75,7 +75,7 @@ def main():
         run([sys.executable,'-m','pytest','-q','--tb=short','--maxfail=3','-o','addopts=',Path(__file__).with_name('test_metadata.py'),
              '--junitxml',output/'tests.xml'],output/'tests.txt',env=test_env,timeout=240)
         cases=list(ET.parse(output/'tests.xml').getroot().iter('testcase'))
-        assert len(cases)==25 and not any(t.find(k) is not None for t in cases for k in ('failure','error','skipped'))
+        assert len(cases)==26 and not any(t.find(k) is not None for t in cases for k in ('failure','error','skipped'))
         sample();assert not stop.is_set(),'database growth budget exceeded'
         assert sources()==frozen,'candidate changed during acceptance'
         result.update(status='PASS',tests=len(cases),payload_proof_adapter='controlled_ledger_AS3_native_integration_pending',

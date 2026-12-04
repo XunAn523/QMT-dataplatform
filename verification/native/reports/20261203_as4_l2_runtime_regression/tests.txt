@@ -1,0 +1,34 @@
+...........F....F
+================================== FAILURES ===================================
+__________________ test_process_100_records_credit_and_drain __________________
+verification\native\async_storage\test_async_archive.py:146: in test_process_100_records_credit_and_drain
+    for future in futures:future.result(timeout=15)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+E   realtime.fit_archive.records.ArchiveError: storage completion: ArchiveError
+_________________ test_standalone_uses_new_l2_authority[True] _________________
+verification\native\async_storage\test_l2_branch.py:104: in test_standalone_uses_new_l2_authority
+    with Standalone(cfg,(os.environ['QMT_FIT_CH_USER'],os.environ['QMT_FIT_CH_PASSWORD']),
+realtime\standalone\runtime.py:252: in __exit__
+    self.stack.close()
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:478: in _exit_wrapper
+    callback(*args, **kwds)
+realtime\standalone\native.py:137: in close
+    raise NativeFailure("local delivery close failed; stream tail is unconfirmed")
+E   realtime.standalone.native.NativeFailure: local delivery close failed; stream tail is unconfirmed
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_async_archive.py::test_process_100_records_credit_and_drain
+FAILED verification/native/async_storage/test_l2_branch.py::test_standalone_uses_new_l2_authority[True]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 2 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+2 failed, 15 passed in 87.91s (0:01:27)

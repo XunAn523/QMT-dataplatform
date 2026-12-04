@@ -1,0 +1,6 @@
+适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  Checking File Globs
+  qmt-storage-probe.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage-probe.exe
+  qmt-storage.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage.dll
+  qmt-storage-tests.vcxproj -> D:\荨安\github\QMT-dataplatform\build\native-storage-windows-asan\Release\qmt-storage-tests.exe

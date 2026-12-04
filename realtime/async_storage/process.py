@@ -87,7 +87,13 @@ class ProcessArchive:
                 if message.get('pid')!=self.child.pid:raise Conflict('storage child PID differs')
                 if message.get('epoch')!=self.epoch or message.get('deployment')!=self.deployment:
                     raise Conflict('storage completion deployment/epoch differs')
-                if message['kind']=='failed':raise ArchiveError(message.get('error','storage failure'))
+                if message['kind']=='failed':
+                    self.last=message
+                    # Do not raise and then replace the child cause with the
+                    # wrapper's ArchiveError in the generic exception handler.
+                    self._failure('storage completion: '+message.get('error','storage failure')+' '+
+                        json.dumps(message.get('frames',[])[:8],separators=(',',':')))
+                    return
                 if message['kind']=='ready':
                     self.last=message;self.ready.set();continue
                 with self.lock:

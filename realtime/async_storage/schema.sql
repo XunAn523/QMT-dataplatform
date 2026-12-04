@@ -115,3 +115,16 @@ CREATE TABLE IF NOT EXISTS qmt_storage.outbox_heads (
     PRIMARY KEY(deployment,namespace,key),
     FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts
 );
+-- Immutable L1 fact/loss/control deltas. Payloads live in the native Journal.
+CREATE TABLE IF NOT EXISTS qmt_storage.event_heads (
+    deployment text NOT NULL REFERENCES qmt_storage.deployments, namespace text NOT NULL,
+    revision bigint NOT NULL CHECK(revision>=0), checksum bytea NOT NULL CHECK(octet_length(checksum)=32),
+    PRIMARY KEY(deployment,namespace)
+);
+CREATE TABLE IF NOT EXISTS qmt_storage.event_log (
+    deployment text NOT NULL, namespace text NOT NULL, revision bigint NOT NULL CHECK(revision>0),
+    receipt_id text NOT NULL, previous bytea NOT NULL CHECK(octet_length(previous)=32),
+    checksum bytea NOT NULL CHECK(octet_length(checksum)=32),
+    PRIMARY KEY(deployment,namespace,revision),
+    FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts
+);

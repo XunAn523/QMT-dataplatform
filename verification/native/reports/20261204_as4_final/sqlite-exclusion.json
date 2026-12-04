@@ -1,0 +1,12 @@
+{
+  "links": [
+    "Release\\qmt_l1.lib;bcrypt.lib;Release\\qmt_mpdec.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib"
+  ],
+  "references": [
+    "",
+    "D:\\荨安\\github\\QMT-dataplatform\\build\\native-windows-release\\ZERO_CHECK.vcxproj",
+    "D:\\荨安\\github\\QMT-dataplatform\\build\\native-windows-release\\qmt_l1.vcxproj",
+    "D:\\荨安\\github\\QMT-dataplatform\\build\\native-windows-release\\qmt_mpdec.vcxproj"
+  ],
+  "scope": "native target only; full exit AS5"
+}

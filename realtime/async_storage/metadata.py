@@ -18,6 +18,7 @@ from typing import Any, AsyncContextManager, Awaitable, Callable, Protocol
 
 import asyncpg
 from .catalog import Catalog
+from .l1_catalog import L1Catalog
 
 
 class StorageError(RuntimeError):
@@ -147,7 +148,7 @@ class Result:
     replayed: bool
 
 
-class Metadata(Catalog):
+class Metadata(Catalog,L1Catalog):
     def __init__(self, pool, deployment, epoch, profile_sha256, policy, receipts,
                  *, fence=None, fault=None, objects=None, projection=None):
         self.pool = pool

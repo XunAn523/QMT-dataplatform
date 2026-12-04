@@ -1,0 +1,16 @@
+{
+  "clickhouse": {
+    "image_digests": [
+      "clickhouse/clickhouse-server@sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b"
+    ],
+    "image_id": "sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b",
+    "scope": "isolated single server",
+    "version": "24.8.14.39"
+  },
+  "postgres": {
+    "container_id": "1c4e15c5955823feed94650c489f04509a76994cd412a6491a818e4c3265152b",
+    "image": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+    "name": "qmt-as3-67caa23d6ca9",
+    "version": "postgres (PostgreSQL) 16.15"
+  }
+}

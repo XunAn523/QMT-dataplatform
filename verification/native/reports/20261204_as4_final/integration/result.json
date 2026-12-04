@@ -1,0 +1,14 @@
+{
+  "scope": "selected_development_cases_not_full_AS4",
+  "selection": [
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_native_bridge.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_async_archive.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l2_branch.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_metadata.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_cause_faults.py"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "PASS",
+  "tests": 46
+}

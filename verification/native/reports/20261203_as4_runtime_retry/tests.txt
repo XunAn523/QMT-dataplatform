@@ -1,0 +1,11 @@
+.F.                                                                      [100%]
+================================== FAILURES ===================================
+________________ test_standalone_uses_new_l2_authority[False] _________________
+verification\native\async_storage\test_l2_branch.py:108: in test_standalone_uses_new_l2_authority
+    assert runtime.failure is None,runtime.metrics()
+E   AssertionError: {'mode': 'replay', 'profile': 'b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c', 'scope': {'run': '53...1-10', 'profile': 'b98551a71934910750cdec627f192bff133a1f75c31f4c3f910d149b9ebc941c', ...}, 'source_ready': False, ...}
+E   assert 'source:RuntimeError' is None
+E    +  where 'source:RuntimeError' = <realtime.standalone.runtime.Standalone object at 0x0000010A77D135C0>.failure
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_l2_branch.py::test_standalone_uses_new_l2_authority[False]
+1 failed, 2 passed in 38.07s

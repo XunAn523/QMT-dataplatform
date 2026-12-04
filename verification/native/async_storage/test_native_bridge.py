@@ -127,3 +127,30 @@ def test_repeated_close_cancellation_retains_native_owner(tmp_path):
         try:assert reopened.inspect('1'*32)['sequence']==1
         finally:await reopened.close()
     asyncio.run(run())
+
+
+def test_close_cancellation_while_poller_unwinds_still_destroys(tmp_path):
+    async def run():
+        j=NativeJournal(Library(DLL),tmp_path/'journal',SMALL)
+        await j.append('1'*32,b'durable')
+        j.poller.cancel();await asyncio.gather(j.poller,return_exceptions=True)
+        entered=asyncio.Event();unwinding=asyncio.Event();release=asyncio.Event()
+        async def poller():
+            entered.set()
+            try:await asyncio.Event().wait()
+            finally:
+                unwinding.set();await release.wait()
+        j.poller=asyncio.create_task(poller());await entered.wait()
+        closing=asyncio.create_task(j.close())
+        await unwinding.wait()
+        try:
+            for _ in range(3):
+                closing.cancel();await asyncio.sleep(.005)
+                assert not closing.done() and j.handle is not None
+        finally:release.set()
+        with pytest.raises(asyncio.CancelledError):await closing
+        assert j.handle is None and not j.pending
+        reopened=NativeJournal(Library(DLL),tmp_path/'journal',SMALL)
+        try:assert (await reopened.read('1'*32,7))['payload']==b'durable'
+        finally:await reopened.close()
+    asyncio.run(run())

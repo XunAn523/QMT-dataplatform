@@ -1,0 +1,7 @@
+{
+  "exit": 0,
+  "out": "OLD_DOCKER_STATES\ninactive\ninactive\ninactive\nTEST_DOCKER_STATE\ninactive\nDAEMON_PROCESSES\n",
+  "err": "",
+  "cache_retained": "/var/lib/qmt-as4-20261204/data",
+  "old_project_containers_restored": false
+}

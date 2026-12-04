@@ -20,16 +20,7 @@ import time
 
 from realtime.intraday_quote_bars.l1_input_stage import decode_buffered_l1
 from realtime.intraday_quote_bars.two_minute_buffer import L1Fact, _fact_minute
-
-
-class MinuteWalError(RuntimeError):
-    pass
-
-
-class MinuteWalBatchError(MinuteWalError):
-    def __init__(self, committed_prefix):
-        super().__init__('WAL ready batch stopped after a durable prefix')
-        self.committed_prefix = tuple(committed_prefix)
+from realtime.intraday_quote_bars.l1_storage_contract import MinuteWalError, MinuteWalBatchError, WalLoss
 
 
 def _sync_directory(root: Path) -> None:
@@ -39,17 +30,6 @@ def _sync_directory(root: Path) -> None:
             os.fsync(descriptor)
         finally:
             os.close(descriptor)
-
-
-@dataclass(frozen=True, slots=True)
-class WalLoss:
-    symbol: str
-    minute: int
-    first_sequence: int
-    last_sequence: int
-    count: int
-    reason: str
-    phase: str = 'PLANNED'
 
 
 class L1MinuteWal:

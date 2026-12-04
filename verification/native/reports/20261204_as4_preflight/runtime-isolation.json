@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "output": "inactive\ninactive\ninactive\nactive\n/var/lib/qmt-as4-20261204/data 29.4.0\n# This is a transient unit file, created programmatically via the systemd API. Do not edit.\n[Unit]\nDescription=/usr/bin/dockerd --config-file=/var/lib/qmt-as4-20261204/daemon.json --data-root=/var/lib/qmt-as4-20261204/data --exec-root=/run/qmt-as4-20261204 --pidfile=/run/qmt-as4-20261204.pid --host=tcp://127.0.0.1:25475 --host=unix:///run/qmt-as4-20261204.sock --bridge=qmt-as4-br0 --default-address-pool=base=172.31.0.0/16,size=24 --log-level=warn\n\n[Service]\nRestart=no\nTimeoutStopSec=30s\nEnvironment=\"HTTP_PROXY=http://127.0.0.1:7890\" \"HTTPS_PROXY=http://127.0.0.1:7890\" \"NO_PROXY=127.0.0.1,localhost\"\nExecStart=\nExecStart=\"/usr/bin/dockerd\" \"--config-file=/var/lib/qmt-as4-20261204/daemon.json\" \"--data-root=/var/lib/qmt-as4-20261204/data\" \"--exec-root=/run/qmt-as4-20261204\" \"--pidfile=/run/qmt-as4-20261204.pid\" \"--host=tcp://127.0.0.1:25475\" \"--host=unix:///run/qmt-as4-20261204.sock\" \"--bridge=qmt-as4-br0\" \"--default-address-pool=base=172.31.0.0/16,size=24\" \"--log-level=warn\"\n",
+  "stderr": ""
+}

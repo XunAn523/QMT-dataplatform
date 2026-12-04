@@ -1,0 +1,40 @@
+{
+  "scope": "AS4_failure_investigation_not_full_stage_acceptance",
+  "current_checks": [
+    {
+      "report": "20261203_as4_cause_epoch",
+      "status": "PASS",
+      "tests": 1
+    },
+    {
+      "report": "20261203_as4_cause_runtime",
+      "status": "PASS",
+      "tests": 3
+    },
+    {
+      "report": "20261203_as4_cause_contracts",
+      "status": "PASS",
+      "tests": 79
+    },
+    {
+      "report": "20261203_as4_cause_full_runtime_verified",
+      "status": "PASS",
+      "tests": 46
+    }
+  ],
+  "diagnostic_regressions": 2,
+  "confirmed": [
+    "Windows commit-memory exhaustion in prior setup",
+    "Original 420-second suite deadline and missing immediate failure trace",
+    "L1 pending drain -> source revoke -> secondary unconfirmed tail",
+    "Parent discarded child exception cause",
+    "Injected test must compare the original frozen drain cut"
+  ],
+  "unresolved": [
+    "Original single L1 comparison failure cause (old trace absent)",
+    "Original L1 storage delay origin",
+    "Original L2 storage child exception type (old wrapper discarded it)"
+  ],
+  "as4_acceptance": "PENDING",
+  "push": false
+}
