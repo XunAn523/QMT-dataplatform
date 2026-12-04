@@ -1,0 +1,11 @@
+{
+  "scope": "selected_development_cases_not_full_AS5",
+  "selection": [
+    "verification/native/async_storage/test_lifecycle.py",
+    "verification/native/async_storage/test_archive_migration.py"
+  ],
+  "source": "mock",
+  "stage": "AS5_development",
+  "status": "PASS",
+  "tests": 16
+}

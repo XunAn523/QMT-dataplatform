@@ -16,7 +16,11 @@ from .transport import read_control,read_frame,write_control,PAYLOAD_BYTES
 
 def failure(error):
     # No exception messages, SQL, configuration or credentials cross diagnostics.
-    return dict(kind='failed',error=type(error).__name__,frames=[dict(file=os.path.basename(f.filename),
+    causes=[];current=error
+    while current is not None and len(causes)<8:
+        causes.append(dict(type=type(current).__name__,sqlstate=getattr(current,'sqlstate',None),errno=getattr(current,'errno',None)))
+        current=current.__cause__
+    return dict(kind='failed',error=type(error).__name__,causes=causes,frames=[dict(file=os.path.basename(f.filename),
         line=f.lineno,function=f.name) for f in traceback.extract_tb(error.__traceback__)[-8:]])
 
 
@@ -43,6 +47,7 @@ async def run():
                 async with import_lock:
                     batches=await archive.metadata.archive_work(archive.generation,limit=4)
                     for batch in batches:await archive.ingest(batch['batch_id'])
+                    await archive.collect_journals(limit=4)
                 try:await asyncio.wait_for(stopping.wait(),.05)
                 except TimeoutError:pass
         housekeeping=asyncio.create_task(import_loop())
@@ -96,7 +101,7 @@ async def run():
             else:
                 expected=sha256(canonical({k:v for k,v in command.items() if k!='sha256'})).hexdigest()
                 if expected!=command['sha256']:raise ValueError('storage control checksum differs')
-                if kind=='open':archive.start_stream(command['meta'])
+                if kind=='open':await archive.start_stream(command['meta'])
                 elif kind=='seal':await archive.seal(command['meta'],command['prefix'])
                 elif kind=='close':
                     stopping.set();await housekeeping

@@ -5,10 +5,12 @@ from contextlib import asynccontextmanager
 from hashlib import sha256
 from pathlib import Path
 import time
+from uuid import uuid4
 
 from .metadata import Metadata,Receipt,Policy,canonical,Conflict,Backpressure,Unavailable
 from .native import Library,NativeJournal,Configuration
 from .files import native_payload
+from .rotation import RotatingJournal
 
 
 class EventStore:
@@ -22,11 +24,18 @@ class EventStore:
         self.timings=[]
 
     @classmethod
-    async def open(cls,root,dll,dsn,deployment,profile,*,config=Configuration(),policy=Policy(),fault=None):
+    async def open(cls,root,dll,dsn,deployment,profile,*,config=Configuration(),policy=Policy(),fault=None,
+                   journal_key='l1',journal_directory='data',receipt_stream='l1-journal',read_only=False,migration_token=None):
         self=cls(root,config)
+        self.receipt_stream=receipt_stream
         try:
-            self.journal=NativeJournal(Library(dll),self.root/'data',config)
+            if (self.root/'.qmt-restore-incomplete').exists():raise Unavailable('restore is incomplete; writer startup forbidden')
+            marker=self.root/'.qmt-migration-incomplete'
+            if marker.exists() and (migration_token is None or marker.read_text('ascii')!=migration_token):
+                raise Unavailable('offline migration is incomplete; writer startup forbidden')
             self.metadata=await Metadata.open(dsn,deployment,config.epoch,profile,receipts=self,policy=policy,fault=fault)
+            if not read_only:
+                self.journal=await RotatingJournal.open(self.root,Library(dll),config,self.metadata,journal_key,journal_directory)
             return self
         except BaseException:
             await self.close()
@@ -46,23 +55,28 @@ class EventStore:
         if namespace not in self.heads:self.heads[namespace]=await self.metadata.event_head(namespace)
         return dict(self.heads[namespace])
 
-    async def append(self,namespace,payload,*,control=False):
+    async def append(self,namespace,payload,*,control=False,recovery=True):
         self.check()
+        if self.journal is None:raise Unavailable('read-only store cannot append')
         if not isinstance(payload,bytes):raise ValueError('immutable encoded event required')
-        head=await self.head(namespace)
+        head=await self.head(namespace) if recovery else dict(revision=0,checksum=bytes(32))
         revision=head['revision']+1
         request=sha256(canonical([namespace,revision,head['checksum'].hex(),sha256(payload).hexdigest()])).hexdigest()
+        if not recovery:request=sha256(canonical([request,uuid4().hex])).hexdigest()
         started=time.perf_counter_ns()
         try:
             position=await self.journal.append(request[:32],payload,control=control)
             if len(self.timings)<65536:self.timings.append((time.perf_counter_ns()-started)/1000)
-            receipt=Receipt(request,'l1-journal',self.config.epoch,position['sequence'],position['sequence'],
-                sha256(payload).hexdigest(),len(payload),dict(format='qmt.journal.v1',directory='data',position=position),'local_durable')
+            directory=self.journal.directory
+            stream=self.receipt_stream if self.journal.row['generation']==0 else self.receipt_stream+':'+str(self.journal.row['generation'])
+            receipt=Receipt(request,stream,self.config.epoch,position['sequence'],position['sequence'],
+                sha256(payload).hexdigest(),len(payload),dict(format='qmt.journal.v1',directory=directory,position=position),'local_durable')
             self.proofs[request]=receipt
             await self.metadata.register_receipt('receipt:'+request,request)
-            result=await self.metadata.append_event('event:'+request,namespace,revision,head['checksum'].hex(),request)
-            self.heads[namespace]=dict(revision=revision,checksum=bytes.fromhex(result.value['checksum']))
-            self.dependencies[namespace]=dict(revision=revision,receipt=request,checksum=result.value['checksum'])
+            if recovery:
+                result=await self.metadata.append_event('event:'+request,namespace,revision,head['checksum'].hex(),request)
+                self.heads[namespace]=dict(revision=revision,checksum=bytes.fromhex(result.value['checksum']))
+                self.dependencies[namespace]=dict(revision=revision,receipt=request,checksum=result.value['checksum'])
             return receipt
         except BaseException as error:
             self.failed=error
@@ -90,6 +104,10 @@ class EventStore:
     async def restore(self,namespace,apply):
         """Freeze a PG head and replay a bounded page at a time, never all history."""
         expected=await self.head(namespace);revision=0;checksum=bytes(32)
+        base=await self.metadata.event_base(namespace)
+        if base:
+            apply(await self.read_snapshot(base))
+            revision,checksum=base['revision'],base['checksum']
         while revision<expected['revision']:
             page=await self.metadata.event_page(namespace,after=revision)
             if not page:raise Conflict('L1 recovery history has a hole')
@@ -105,6 +123,37 @@ class EventStore:
         if checksum!=expected['checksum'] or await self.metadata.event_head(namespace)!=expected:
             raise Conflict('L1 recovery cut changed')
         return expected
+
+    async def read_snapshot(self,base):
+        if not base.get('parts'):return await self.read_receipt(base)
+        if len(base['parts'])>256:raise Conflict('snapshot part quota')
+        bodies=[];total=0
+        for ordinal,part in enumerate(base['parts']):
+            if part['ordinal']!=ordinal:raise Conflict('snapshot part order differs')
+            body=await self.read_receipt(part);total+=len(body)
+            if total>128*1024*1024:raise Conflict('snapshot logical byte quota')
+            bodies.append(body)
+        payload=b''.join(bodies)
+        if sha256(payload).digest()!=base['snapshot_sha256']:raise Conflict('snapshot content differs')
+        return payload
+
+    async def compact(self,namespace,payload):
+        head=await self.head(namespace)
+        if not payload or len(payload)>128*1024*1024:raise Backpressure('snapshot logical byte quota')
+        size=self.config.max_payload
+        parts=[payload[i:i+size] for i in range(0,len(payload),size)]
+        if len(parts)>256:raise Backpressure('snapshot part quota')
+        await self.journal.reserve_capacity([len(p) for p in parts])
+        receipts=[]
+        try:
+            for part in parts:
+                receipt=await self.append(namespace,part,control=True,recovery=False)
+                receipts.append(receipt.receipt_id)
+            await self.metadata.compact_event_parts(namespace,head['revision'],head['checksum'].hex(),receipts,sha256(payload).hexdigest())
+        except BaseException as error:
+            self.failed=error
+            raise
+        return head
 
     async def close(self):
         if self.closed:return

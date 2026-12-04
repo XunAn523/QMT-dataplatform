@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import re
 import socket
-import sqlite3
 import subprocess
 import time
 import urllib.parse
@@ -141,18 +140,8 @@ class FileJournal:
 
 class LinuxBackend:
     def __init__(self,policy,release):
-        self.policy=policy;self.release=Path(release)
-        spec=importlib.util.spec_from_file_location('daily_memory_retained_snapshot',self.release/'scripts/verify/acceptance_snapshot.py')
-        self.retained=importlib.util.module_from_spec(spec);spec.loader.exec_module(self.retained)
-        self.guard_ok=False
-        self._old_pids=[]
-        previous=ROOT/'last-success.json'
-        self.previous=json.loads(read(previous)) if previous.exists() else dict(states=policy['initial_generation'])
-        self.previous_boot=self.previous.get('boot_id',policy['initial_boot_id'])
-        self.initial_checked=False
-        self.sdk_port=policy['sdk_port']
-        require(type(self.sdk_port) is int and self.sdk_port==58620,'approved_sdk_port')
-        self.sdk_host=policy['sdk_host'];require(self.sdk_host in ('127.0.0.1','::1'),'loopback_sdk_required')
+        from realtime.async_storage.legacy_boundary import RetiredStorage
+        raise RetiredStorage('legacy Linux daily recycle is disabled; AS7 Linux qualification and new maintenance manifest required')
 
     def guard(self):
         require(set(self.policy.get('guard_bindings',{}))==set(GUARD_FILES),'guard_bindings_required')
@@ -162,69 +151,11 @@ class LinuxBackend:
         self.guard_ok=True
 
     def _cleanup(self):
-        day=datetime.now(TZ).date().isoformat();result={};facts=0
-        for lane in ('l1','l2'):
-            status=json.loads(read(RUNTIME/('status-'+lane+'.json'),128*1024))
-            matched=status.get('day')==day
-            basis='legacy_source_day' if matched else 'UNVERIFIED'
-            if not matched and status.get('cleaned') is True:
-                current=self.retained.process_state('data-platform-realtime-split@'+lane+'.service')
-                fresh=type(status.get('sampled_at_utc_ns')) is int and 0<=time.time_ns()-status['sampled_at_utc_ns']<=15_000_000_000
-                identity=status.get('pid')==int(current['MainPID']) and status.get('release')==release_of(current)
-                if fresh and identity:
-                    if status.get('housekeeping') is not None:
-                        from realtime.split_runtime.housekeeping import validate_cleanup_receipt
-                        try:
-                            matched=validate_cleanup_receipt(status['housekeeping'],day=day,now_ns=time.time_ns(),
-                                pid=int(current['MainPID']),release=release_of(current),
-                                boot_id=read('/proc/sys/kernel/random/boot_id',256).decode().strip(),namespace=str(RUNTIME/day))
-                            basis='housekeeping'
-                        except ValueError as error:basis=str(error)
-                    elif lane=='l2' and status.get('namespace_day')==day and status.get('source_day_bound') is False:
-                        matched=True;basis='owned_l2_namespace'
-            result[lane+'_cleanup_date_source']=basis
-            result[lane]=matched and status.get('cleaned') is True
-            result[lane+'_healthy']=(matched and status.get('persistence_healthy') is True
-                and status.get('evidence_failed') is False and status.get('bar_worker',{}).get('failed') is not True)
-            result[lane+'_persistence_safe']=(matched and status.get('persistence_healthy') is True
-                and status.get('bar_worker',{}).get('failed') is not True)
-            result[lane+'_evidence_failed']=status.get('evidence_failed')
-            path=safe_path(RUNTIME/day/(lane+'.sqlite3'))
-            with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=.5) as db:
-                db.execute('PRAGMA query_only=ON')
-                row=db.execute("SELECT v,h FROM meta WHERE k='cleaned'").fetchone()
-                result[lane]=result[lane] and row is not None and sha256(row[0]).hexdigest()==row[1] and json.loads(row[0]) is True
-                result[lane+'_outbox']=db.execute('SELECT count() FROM outbox').fetchone()[0]
-        directories=list((RUNTIME/day).glob('l1-minute-wal-*'))
-        require(len(directories)<=64,'wal_inventory_budget')
-        for directory in directories:
-            path=safe_path(directory/'l1-minute.sqlite3')
-            ownership=json.loads(read(directory/'ownership.json',65536))
-            require(ownership.get('schema')=='l1-minute-wal.v4','wal_ownership')
-            with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=.5) as db:
-                db.execute('PRAGMA query_only=ON');facts+=db.execute('SELECT count() FROM facts').fetchone()[0]
-        result['wal_facts']=facts
-        credentials=json.loads(read('/etc/data-platform/hikyuu/clickhouse.json',65536))
-        endpoint=urllib.parse.urlsplit(credentials['url'])
-        require(endpoint.scheme=='http' and endpoint.hostname in ('127.0.0.1','::1')
-                and endpoint.username is None and endpoint.password is None,'loopback_clickhouse_required')
-        sql='SELECT count() FROM data_platform_realtime.l1_bars WHERE trading_date={day:Date} FORMAT TabSeparated'
-        params=urllib.parse.urlencode(dict(param_day=day,max_execution_time=1,wait_end_of_query=1))
-        request=urllib.request.Request(credentials['url'].rstrip('/')+'/?'+params,data=sql.encode(),
-            headers={'X-ClickHouse-User':credentials['usr'],'X-ClickHouse-Key':credentials['pwd']},method='POST')
-        class NoRedirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self,*args,**kwargs):return None
-        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
-        with opener.open(request,timeout=2) as response:
-            body=response.read(65);require(len(body)<=64,'cleanup_response_budget')
-            result['clickhouse_bars']=int(body.strip())
-        self.last_cleanup=result
-        return result
+        from realtime.async_storage.legacy_boundary import RetiredStorage
+        raise RetiredStorage('legacy Linux daily recycle is disabled; AS7 Linux qualification and new maintenance manifest required')
 
     def cleanup_ready(self):
-        try:value=self._cleanup()
-        except (FileNotFoundError,sqlite3.OperationalError,OSError):return False
-        return value['l1'] is True and value['l2'] is True and all(value[k]==0 for k in ('wal_facts','clickhouse_bars','l1_outbox','l2_outbox'))
+        return False  # No legacy cache proof can authorize an AS5 recycle.
 
     def snapshot(self):
         r=self.retained
@@ -287,46 +218,8 @@ class LinuxBackend:
 
 
 def main(argv=None):
-    import argparse
-    from realtime.maintenance.daily_qmt_memory import recycle
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--execute',action='store_true')
-    parser.add_argument('--midday-once',action='store_true',help='Requires separately approved date-bound midday policy; never used by timer')
-    parser.add_argument('--policy',type=Path,default=POLICY)
-    args=parser.parse_args(argv)
-    require(args.policy==(MIDDAY_POLICY if args.midday_once else POLICY),'fixed_policy_path')
-    require(os.geteuid()==0,'root_required')
-    policy=json.loads(read(args.policy,128*1024));release=Path(__file__).resolve().parents[2]
-    require(policy.get('mode','postclose')==('midday-preserve' if args.midday_once else 'postclose'),'maintenance_mode')
-    require(release.parent==Path('/opt/data-platform/releases') and re.fullmatch('[0-9a-f]{40}',release.name)
-            and read(release/'.data-platform-release-commit',128).decode().strip()==release.name,'immutable_release_required')
-    calendar_body=read('/etc/data-platform/realtime/cn_a_2026.json',65536)
-    calendar=json.loads(calendar_body);today=datetime.now(TZ).date().isoformat()
-    require(sha256(calendar_body).hexdigest()==policy['calendar_sha256'] and calendar.get('approval_ref')
-            and calendar['valid_from']<=today<=calendar['valid_through'],'trading_calendar')
-    if today in calendar['closed_dates'] or datetime.now(TZ).weekday()>4:
-        print(json.dumps(dict(status='SKIPPED_NON_TRADING_DAY',day=today)));return 0
-    backend=LinuxBackend(policy,release)
-    if not args.execute:
-        backend.guard();value=backend.snapshot()
-        print(json.dumps(dict(mode='READ_ONLY',snapshot=value)));return 0
-    import fcntl
-    with ExitStack() as stack:
-        for path in LOCKS:
-            path=safe_path(path)
-            fd=os.open(path,os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
-            stream=stack.enter_context(os.fdopen(fd,'r+b'))
-            try:fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB)
-            except OSError:raise DailyRecycleBlocked('deployment_lock_busy') from None
-        journal=FileJournal(ROOT/'midday',common_root=ROOT) if args.midday_once else FileJournal()
-        try:result=recycle(backend,policy,journal)
-        except Exception as error:
-            if journal.path is None:
-                journal.preflight_failure(today,str(error) if isinstance(error,DailyRecycleBlocked) else type(error).__name__,
-                    getattr(backend,'last_cleanup',None))
-            raise
-    print(json.dumps(dict(status=result['status'],day=result['day'],released_bytes=result['released_bytes'],source_gap_planned=True)))
-    return 0
+    from realtime.async_storage.legacy_boundary import RetiredStorage
+    raise RetiredStorage('legacy daily recycle disabled; use native/PG administration and the qualified runtime')
 
 
 if __name__=='__main__':

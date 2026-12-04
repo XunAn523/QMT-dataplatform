@@ -11,7 +11,8 @@ from botocore.exceptions import BotoCoreError, ClientError
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from realtime.fit_archive.local import LocalArchive, PARQUET_SCHEMA
+from realtime.fit_archive.local import PARQUET_SCHEMA
+from realtime.async_storage.files import arrow_rows
 from realtime.fit_archive.records import batch_identity, encode, identifier, sha
 from .coordination import Unavailable
 from .wire import Conflict, hash_id
@@ -139,7 +140,7 @@ class SharedArchive:
             return existing
 
         output = BytesIO()
-        pq.write_table(pa.Table.from_pylist(LocalArchive._arrow_rows(rows), schema=PARQUET_SCHEMA),
+        pq.write_table(pa.Table.from_pylist(arrow_rows(rows), schema=PARQUET_SCHEMA),
                        output, compression="zstd")
         content = output.getvalue()
         key, version = self.objects.publish(batch_id, content)
@@ -184,7 +185,7 @@ class SharedArchive:
                 columns = parquet.read().to_pylist()
             rows = [json.loads(row["payload"]) for row in columns]
             meta = rows[0]["stream"]
-            if (LocalArchive._arrow_rows(rows) != columns or sha(encode(rows)) != manifest.rows_sha256
+            if (arrow_rows(rows) != columns or sha(encode(rows)) != manifest.rows_sha256
                     or (rows[0]["seq"], rows[-1]["end"]) != (manifest.first_seq, manifest.last_seq)
                     or batch_identity(meta, manifest.first_seq, manifest.last_seq) != manifest.batch_id
                     or (meta["run"], meta["shard"], meta["day"], meta["profile"], meta["engine"])

@@ -1,0 +1,9 @@
+{
+  "error": "RuntimeError: failed tests.txt (retained log)",
+  "selection": [
+    "verification/native/async_storage/test_lifecycle.py"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "FAIL"
+}

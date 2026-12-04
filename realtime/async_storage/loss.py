@@ -23,7 +23,7 @@ class L1LossSpool(DeltaView):
         self._max_records,self._max_payload_bytes=max_records,max_payload_bytes
         self.fence=fence
         identity=dict(schema='qmt.l1.loss.v1',session=session_id,generation=generation)
-        super().__init__(store,continuation,'loss:'+root.name,identity,('incidents',))
+        super().__init__(store,continuation,'loss:'+root.name,identity,('incidents','cleared'))
 
     @contextmanager
     def transaction(self):
@@ -42,16 +42,25 @@ class L1LossSpool(DeltaView):
 
     def validate(self):
         rows=self.tables['incidents']
-        if len(rows)>self._max_records or sum(len(v['payload'].encode()) for v in rows.values())>self._max_payload_bytes:
+        from .metadata import canonical
+        if (len(rows)+len(self.tables['cleared'])>self._max_records or sum(len(v['payload'].encode()) for v in rows.values())
+            +sum(len(canonical(v)) for v in self.tables['cleared'].values())>self._max_payload_bytes):
             raise LossSpoolError('exception spool capacity exhausted')
         for (key,),row in rows.items():
             if sha256(row['payload'].encode()).hexdigest()!=key or row['state'] not in {'PLANNED','APPLIED'}:
                 raise LossSpoolError('loss record checksum/state differs')
             value=json.loads(row['payload'])
             if (value['session_id'],value['generation'])!=self.source_identity:raise LossSpoolError('loss source identity differs')
+        from .audit import hashed
+        for (key,),value in self.tables['cleared'].items():
+            proof=value['review'];details=json.loads(proof['details'])
+            if (proof['incident_id']!=key or proof['reviewed']!=1 or not proof['reviewer'] or hashed(proof)!=proof
+                or (details['session_id'],details['generation'])!=self.source_identity
+                or self.id_for(WalLoss(**details['loss']))!=key):raise LossSpoolError('cleared loss review differs')
 
     def record(self,loss):
         payload=self._encode(loss);key=self.id_for(loss)
+        if (key,) in self.tables['cleared']:return True
         with self.transaction():
             previous=self.tables['incidents'].get((key,))
             if previous:
@@ -66,11 +75,13 @@ class L1LossSpool(DeltaView):
         return row
 
     def mark_applied(self,key):
+        if (key,) in self.tables['cleared']:return True
         with self.transaction():self.set('incidents',(key,),dict(self._item(key),state='APPLIED'))
         return True
 
     def mark_synced(self,key,*,expected_state):
         if expected_state not in {'PLANNED','APPLIED'}:raise LossSpoolError('invalid incident sync acknowledgement')
+        if (key,) in self.tables['cleared']:return True
         with self.transaction():
             row=self._item(key)
             if row['state']!=expected_state:return False
@@ -86,3 +97,20 @@ class L1LossSpool(DeltaView):
 
     def pending(self,*,limit):return self._read(limit,False)
     def unsynced(self,*,limit):return self._read(limit,True)
+
+    def clear_reviewed(self,key,proof):
+        """Retain proof so replayed loss planning/ACK cannot resurrect a cleared row."""
+        from .audit import hashed
+        details=json.loads(proof['details'])
+        if (proof.get('incident_id')!=key or proof.get('reviewed')!=1 or not proof.get('reviewer') or hashed(proof)!=proof
+            or (details.get('session_id'),details.get('generation'))!=self.source_identity):
+            raise LossSpoolError('exact durable review proof required')
+        loss=WalLoss(**details['loss'])
+        if self.id_for(loss)!=key:raise LossSpoolError('review belongs to another loss')
+        if (key,) in self.tables['cleared']:return
+        row=self.tables['incidents'].get((key,))
+        if row and json.loads(row['payload'])!=details:raise LossSpoolError('reviewed loss content differs')
+        with self.transaction():
+            self.set('incidents',(key,))
+            self.set('cleared',(key,),dict(original=row,review=proof))
+        self.compact()

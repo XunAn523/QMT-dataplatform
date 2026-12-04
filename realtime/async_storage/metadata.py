@@ -17,8 +17,12 @@ import re
 from typing import Any, AsyncContextManager, Awaitable, Callable, Protocol
 
 import asyncpg
+from contextvars import ContextVar
 from .catalog import Catalog
 from .l1_catalog import L1Catalog
+from .lifecycle import Lifecycle
+
+_PIN_COMMITS=ContextVar('qmt_pin_commit_boundaries',default=())
 
 
 class StorageError(RuntimeError):
@@ -148,7 +152,7 @@ class Result:
     replayed: bool
 
 
-class Metadata(Catalog,L1Catalog):
+class Metadata(Catalog,L1Catalog,Lifecycle):
     def __init__(self, pool, deployment, epoch, profile_sha256, policy, receipts,
                  *, fence=None, fault=None, objects=None, projection=None):
         self.pool = pool
@@ -196,11 +200,12 @@ class Metadata(Catalog,L1Catalog):
             async with self._transaction(startup=True) as db:
                 await db.execute("SELECT pg_advisory_xact_lock(290014236)")
                 await db.execute(schema, timeout=policy.startup_timeout_seconds)
-                await db.execute('INSERT INTO qmt_storage.deployments VALUES($1,1,$2,$3) ON CONFLICT DO NOTHING',
+                await db.execute('INSERT INTO qmt_storage.deployments(deployment,format_version,profile_sha256,epoch) VALUES($1,1,$2,$3) ON CONFLICT DO NOTHING',
                                  deployment, self.profile, epoch)
                 row = await db.fetchrow('SELECT * FROM qmt_storage.deployments WHERE deployment=$1 FOR UPDATE', deployment)
                 if row['epoch'] != epoch or row['profile_sha256'] != self.profile:
                     raise Conflict('deployment epoch/profile differs; explicit fenced migration required')
+                if row['maintenance']:raise Unavailable('deployment is fenced for maintenance')
                 await db.execute('INSERT INTO qmt_storage.publication_clock VALUES($1,0) ON CONFLICT DO NOTHING', deployment)
             return self
         except BaseException:
@@ -248,14 +253,16 @@ class Metadata(Catalog,L1Catalog):
                             # One short metadata transaction per deployment at a time. This
                             # serializes decisions, exact-version ACK, snapshots and GC. No
                             # Journal/Parquet/CH I/O is allowed inside this lock.
-                            row = await db.fetchrow('SELECT epoch,profile_sha256 FROM qmt_storage.deployments '
+                            row = await db.fetchrow('SELECT epoch,profile_sha256,maintenance FROM qmt_storage.deployments '
                                                     'WHERE deployment=$1 FOR UPDATE', self.deployment)
                             if row is None or row['epoch'] != self.epoch or row['profile_sha256'] != self.profile:
                                 raise Conflict('stale metadata owner epoch/profile')
+                            if row['maintenance']:raise Unavailable('deployment is fenced for maintenance')
                         if self.fence is not None:
                             await self.fence(db)
                         yield db
                         commit_started = True
+                        for tracker in _PIN_COMMITS.get():tracker['started']=True
                         await tx.commit()
                         await asyncio.sleep(0)  # Deliver queued PostgreSQL log notices before accepting COMMIT.
                         if '57014' in warnings:
@@ -309,18 +316,19 @@ class Metadata(Catalog,L1Catalog):
         # Reserve capacity before a slow Journal/object/replica verifier. Nested
         # metadata work shares the same caller's item ticket, but accounts bytes.
         async with self._admission(16384):
-            yielded = False
+            tracker={'started':False}
+            token=_PIN_COMMITS.set(_PIN_COMMITS.get()+(tracker,))
             try:
                 async with asyncio.timeout(self.policy.timeout_seconds):
                     async with verifier.pin(*args) as proof:
-                        yielded = True
                         yield proof
             except (TimeoutError, asyncio.CancelledError) as exc:
-                if yielded:
+                if tracker['started']:
                     raise CommitUnknown('proof lease ended after operation started; reconcile original identity') from exc
                 if isinstance(exc, asyncio.CancelledError):
                     raise
-                raise Unavailable('payload verification lease deadline') from exc
+                raise Unavailable('payload verification or pre-COMMIT lease deadline') from exc
+            finally:_PIN_COMMITS.reset(token)
 
     async def _operation(self, op_id, kind, body, apply):
         name(op_id)
@@ -374,11 +382,12 @@ class Metadata(Catalog,L1Catalog):
                 raise Conflict('cluster reference requires failover-accessible durable payload')
 
             async def apply(db):
+                await self.guard_receipt_location(db,receipt.location)
                 old = await db.fetchrow('SELECT * FROM qmt_storage.receipts WHERE deployment=$1 AND receipt_id=$2',
                                         self.deployment, receipt.receipt_id)
                 body = asdict(receipt)
                 if old:
-                    actual = dict(old); actual.pop('deployment'); actual['payload_sha256'] = actual['payload_sha256'].hex()
+                    actual = dict(old); actual.pop('deployment'); actual.pop('released',None); actual['payload_sha256'] = actual['payload_sha256'].hex()
                     if actual != body:
                         raise Conflict('receipt identity content differs')
                 else:
@@ -395,6 +404,8 @@ class Metadata(Catalog,L1Catalog):
                                 self.deployment, name(receipt_id))
         if row is None:
             raise Conflict('verified durable receipt required')
+        if row['released']:raise Conflict('released payload cannot acquire new references')
+        await self.guard_receipt_location(db,row['location'])
         retired = await db.fetchval('SELECT 1 FROM qmt_storage.manifest WHERE deployment=$1 AND receipt_id=$2 AND retired LIMIT 1',
                                     self.deployment, receipt_id)
         if retired:
@@ -413,6 +424,9 @@ class Metadata(Catalog,L1Catalog):
 
         async def apply(db):
             await self._receipt(db, receipt_id)
+            await db.execute('SELECT pg_advisory_xact_lock(hashtextextended($1,30))',self.deployment+':'+keys[0].trading_date)
+            limit=await db.fetchrow('SELECT * FROM qmt_storage.publication_limits WHERE deployment=$1 AND trading_date=$2 FOR UPDATE',
+                                   self.deployment,date.fromisoformat(keys[0].trading_date))
             won = []
             for key in keys:
                 row = await db.fetchval('INSERT INTO qmt_storage.decisions VALUES($1,$2,$3,$4,$5,$6,$7,$8) '
@@ -420,6 +434,11 @@ class Metadata(Catalog,L1Catalog):
                                         date.fromisoformat(key.trading_date), key.symbol, key.period, key.label_ns,
                                         op_id, receipt_id, hashed)
                 won.append(bool(row))
+            if limit:
+                if limit['used']+sum(won)>limit['max_entries']:raise Backpressure('publication key capacity')
+                await db.execute('UPDATE qmt_storage.publication_limits SET used=used+$3 WHERE deployment=$1 AND trading_date=$2',
+                                 self.deployment,date.fromisoformat(keys[0].trading_date),sum(won))
+            await self.release_payloads(db,[receipt_id])
             return {'won': won}
         result = await self._operation(op_id, 'reserve', {'keys': [asdict(k) for k in keys],
                                        'receipt': receipt_id, 'sha256': payload_sha256}, apply)

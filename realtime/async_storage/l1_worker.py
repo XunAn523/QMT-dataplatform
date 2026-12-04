@@ -131,13 +131,15 @@ class Ports:
 
     def clear_wal(self,namespace):
         page=self.c.wait(self.store.metadata.event_page(namespace,limit=1),'WAIT_CLEANUP_INVENTORY')
-        if not page:return
-        payload=self.c.wait(self.store.read_receipt(page[0]),'WAIT_CLEANUP_READ')
+        base=self.c.wait(self.store.metadata.event_base(namespace),'WAIT_CLEANUP_SNAPSHOT')
+        if not page and base is None:return
+        payload=self.c.wait(self.store.read_snapshot(base) if base else self.store.read_receipt(page[0]),'WAIT_CLEANUP_READ')
         identity=json.loads(payload)['identity']
         view=DeltaView(self.store,self.c,namespace,identity,('state','facts','commits','receipts','auction','consumed'))
         with view.transaction():
             for table,rows in view.tables.items():
                 for key in tuple(rows):view.set(table,key)
+        view.compact()
         view.close()
 
     def clean_session(self,*,owner,state,now_ns,io,storage=None,wals=(),close_wal=None,incident):

@@ -62,6 +62,8 @@ def snapshot(root, lane, value):
 
 
 def run_lane(config, lane, stop):
+    from realtime.async_storage.legacy_boundary import RetiredStorage
+    raise RetiredStorage('legacy lane launcher retired; use Standalone with asynchronous storage ports')
     if lane == 'l1':
         import sys
         from realtime.split_runtime.l1_service import run_l1
@@ -631,31 +633,10 @@ def run_lane(config, lane, stop):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', required=True)
-    parser.add_argument('--role', required=True, choices=('l1', 'l2', 'gateway', 'preflight', 'provision'))
-    args = parser.parse_args(argv)
-    config = load_config(args.config)
-    if args.role == 'preflight':
-        print(json.dumps(dict(valid=True, manifest_sha256=config['manifest_sha256'],
-                              l1=len(config['l1_symbols']), l2=len(config['l2_symbols']),
-                              unit_contract=config['unit_contract'])))
-        return
-    if args.role == 'provision':
-        owner = ProcessOwner(Path(config['root']), 'l1')
-        try:
-            RealtimeStorage(backend(config), owner).provision()
-        finally:
-            owner.close()
-        return
-    if args.role == 'gateway':
-        from realtime.split_runtime.gateway_service import run_gateway
-        run_gateway(config)
-        return
-    stop = Event()
-    signal.signal(signal.SIGTERM, lambda *_: stop.set())
-    signal.signal(signal.SIGINT, lambda *_: stop.set())
-    run_lane(config, args.role, stop)
+    from realtime.async_storage.legacy_boundary import RetiredStorage
+    raise RetiredStorage('split-runtime.v1 launcher retired; use qmt.standalone.v1 or qmt.cluster.v1 with native/PG storage')
+
+
 
 
 if __name__ == '__main__':

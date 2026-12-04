@@ -1,0 +1,726 @@
+{
+  "entry_policy": {
+    "groups": [
+      {
+        "evidence": "test_l1_contracts.py",
+        "id": "L1_STATE",
+        "implementation": "realtime/async_storage/session.py",
+        "status": "MIGRATED"
+      },
+      {
+        "evidence": "test_l1_crash.py",
+        "id": "L1_FACTS",
+        "implementation": "realtime/async_storage/wal.py",
+        "status": "MIGRATED"
+      },
+      {
+        "evidence": "test_cluster_l1.py",
+        "id": "NATIVE_L1",
+        "implementation": "realtime/cluster/l1_replay_view.py",
+        "status": "MIGRATED"
+      },
+      {
+        "evidence": "test_archive_migration.py",
+        "id": "L2_ARCHIVE",
+        "implementation": "realtime/async_storage/archive.py",
+        "status": "MIGRATED"
+      },
+      {
+        "evidence": "test_gate.py",
+        "id": "PUBLICATION_GATE",
+        "implementation": "realtime/async_storage/gate.py",
+        "status": "MIGRATED"
+      },
+      {
+        "evidence": "test_audit_admin.py",
+        "id": "AUDIT",
+        "implementation": "realtime/async_storage/audit.py",
+        "status": "MIGRATED"
+      },
+      {
+        "evidence": "test_ipc.py",
+        "id": "IPC",
+        "implementation": "realtime/async_storage/ipc.py",
+        "status": "MIGRATED"
+      },
+      {
+        "evidence": "test_backup.py",
+        "id": "MAINTENANCE",
+        "implementation": "realtime/async_storage/__main__.py",
+        "status": "REPLACED_AND_LEGACY_RETIRED"
+      },
+      {
+        "evidence": "test_entry_boundaries.py",
+        "id": "BUILD_CLUSTER",
+        "implementation": "realtime/cluster/worker.py",
+        "status": "MIGRATED"
+      }
+    ],
+    "ipc_policy": "durable generic IPC uses native Journal + PG cursors; immediate Book delivery keeps existing inproc/SHM SPSC; no new SHM durable ACK claim",
+    "migration_tools": [
+      "verification.native.async_storage.migrate_legacy",
+      "verification.native.async_storage.migrate_archive"
+    ],
+    "oracle_policy": "verification package excluded from wheel; production has no environment toggle or automatic SQLite fallback",
+    "retired": [
+      {
+        "entry": "realtime.split_runtime.service",
+        "replacement": "realtime.standalone / realtime.cluster"
+      },
+      {
+        "entry": "realtime.runtime.role_service",
+        "replacement": "qualified native/PG profiles; real SDK and Linux roles remain AS7"
+      },
+      {
+        "entry": "realtime.standalone.archive_worker",
+        "replacement": "realtime.async_storage.ProcessArchive"
+      },
+      {
+        "entry": "realtime.fit_archive.cli",
+        "replacement": "native/PG history API and realtime.async_storage administration"
+      },
+      {
+        "entry": "realtime.maintenance.daily_qmt_backend",
+        "replacement": "joined native/PG preopen/day cleanup; Linux daily host recycle remains AS7"
+      },
+      {
+        "entry": "realtime.maintenance.reset_realtime_state",
+        "replacement": "explicit backup/restore and joined native/PG cleanup; no file reset"
+      },
+      {
+        "entry": "scripts.verify.split_acceptance_snapshot",
+        "replacement": "native runtime metrics and immutable AS5 acceptance artifacts"
+      }
+    ],
+    "schema": "qmt.as5.entrypoints.v1",
+    "scope": "Windows Mock production profiles and common cluster engine; external distributed qualification remains AS7",
+    "supported": [
+      {
+        "entry": "realtime.standalone",
+        "profile": "qmt.standalone.v1 with async_storage.enabled=true",
+        "storage": "native Journal + PostgreSQL + Parquet + ClickHouse"
+      },
+      {
+        "entry": "realtime.cluster",
+        "profile": "existing P7/P8 server fence and common native engine",
+        "qualification": "real multi-service deployment AS7; no SQLite derived L1 cache"
+      },
+      {
+        "entry": "realtime.async_storage",
+        "operations": [
+          "backup",
+          "restore",
+          "verify-backup",
+          "resume-source",
+          "repair-history"
+        ]
+      },
+      {
+        "entry": "realtime.split_runtime.exception_admin",
+        "operations": [
+          "review",
+          "clear-reviewed"
+        ],
+        "profile": "qmt.async-audit-admin.v1"
+      }
+    ]
+  },
+  "new_storage_workers": [
+    "realtime/async_storage/archive.py",
+    "realtime/async_storage/audit.py",
+    "realtime/async_storage/audit_thread.py",
+    "realtime/async_storage/backup.py",
+    "realtime/async_storage/catalog.py",
+    "realtime/async_storage/continuation.py",
+    "realtime/async_storage/delta.py",
+    "realtime/async_storage/events.py",
+    "realtime/async_storage/fence.py",
+    "realtime/async_storage/files.py",
+    "realtime/async_storage/gate.py",
+    "realtime/async_storage/history_proxy.py",
+    "realtime/async_storage/ipc.py",
+    "realtime/async_storage/l1_catalog.py",
+    "realtime/async_storage/l1_worker.py",
+    "realtime/async_storage/legacy_boundary.py",
+    "realtime/async_storage/lifecycle.py",
+    "realtime/async_storage/loss.py",
+    "realtime/async_storage/metadata.py",
+    "realtime/async_storage/native.py",
+    "realtime/async_storage/process.py",
+    "realtime/async_storage/rotation.py",
+    "realtime/async_storage/session.py",
+    "realtime/async_storage/settings.py",
+    "realtime/async_storage/transport.py",
+    "realtime/async_storage/wal.py",
+    "realtime/async_storage/worker.py",
+    "realtime/async_storage/__init__.py",
+    "realtime/async_storage/__main__.py"
+  ],
+  "original_candidates": [
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/benchmarks/long_run_acceptance.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "225a619c9f053324e73fd7254510a3609d3c2345d9814f1e682a59779fd7fb24"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/__main__.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "7177258cb7d0737bce19e9045d0e46717eb8a3bd04c2b861b09b49b5edfafa5e"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/archive.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "32670ecfae9d49d813e7fd7bed4893b52b42022b32a79e7b48a599a6f4282485"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/execution.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "0bf9007c5796e7373da59ea26e2fa62707f6af781e753730463766304abdd666"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/history.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "50055be34da0f1a7adb631dac75b04c2b1b80ba5f3cf52f72ae9336774bdbd1b"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/offline.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "b4ff02c87c30e72942da77b0197bfa96f89a624f6cd1da90b2370a379758071b"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/offline_cli.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "eecb0565b9cf2032cccd1f90c48aa9de97d694eeab1ed936964d618a451693df"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/postgres.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "dfe74788e2df70b5b0c0bee2ca925a80a35935c7a6e02909cf85b1106a5e90dc"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/cluster/worker.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "bcb4116541aef87be5d5abbeae27e4fd6933bfb4ee81127ced590db905feaec1"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/consumer/auth.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "4a2f85489a6743a8b53ed8165947e700ff372796e5d4ee39777cc71fda7bd0e8"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/consumer/session.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "b945f9673fbfb315a15fe4aa28e08bec380d55bab22f00f5f1ce8bd3c51fd22e"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/control_plane/owner_probe.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "55de8a6fde857b012a0ec1666186fcf116dcf62e3a6e1a75766c87aafc224713"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/control_plane/postgres.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "df7e995678e2afe71e8dbf8b8f691634c50592c2e357f62225c4acf33e17d818"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/deployment/blue_green.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "fda501bcd4fbf46a99cb0c52ce562a28d29255ae16c5dde7ff2e28446af464d2"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/deployment/cold_retirement.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "de4dfe960ac6b4aad91bc38d554adeb4cdf0be1ca3b0ecd252fe7f36c1fd321b"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/deployment/scoped_release.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "c6335ab6715f597375c010723da27a53e604e1020ee1c0b29c3867e522dade50"
+    },
+    {
+      "ownership": "pure immutable encoding/DDL; old SQLite catalog constructor and CLI disabled",
+      "path": "realtime/fit_archive/cli.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "77e777dabd2318b26180793b0d1f0bfa586676bb01387ef27f7580a7613234d6"
+    },
+    {
+      "ownership": "pure immutable encoding/DDL; old SQLite catalog constructor and CLI disabled",
+      "path": "realtime/fit_archive/history.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "9f03bfda61777217193a40f804b6e4089fc5dd4a70e118522a492d1786cda3af"
+    },
+    {
+      "ownership": "pure immutable encoding/DDL; old SQLite catalog constructor and CLI disabled",
+      "path": "realtime/fit_archive/local.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "d9dc11569f1520d56c723790b55b4fec6901156759f86f42da0880b2fd294c6f"
+    },
+    {
+      "ownership": "gateway administration/monitoring I/O, outside native Book/L1 computation",
+      "path": "realtime/function_public_gateway.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "f05991a81b5a671504f95686f46f72cc1765573cb01ea3a5ede570f3eb1361d6"
+    },
+    {
+      "ownership": "gateway administration/monitoring I/O, outside native Book/L1 computation",
+      "path": "realtime/gateway_layout.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "652045bc1ba7b9885a8bdb0ba57aafcb3d7bd33959c8fb7fd8996169cf591346"
+    },
+    {
+      "ownership": "domain pure functions plus CH I/O worker; old SQLite constructors disabled",
+      "path": "realtime/intraday_quote_bars/clickhouse_minute_backend.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "1e0caea7f1bdeadf71adbd08f29064d901e61ff9bf3ed96d581d3f7564baa2d0"
+    },
+    {
+      "ownership": "domain pure functions plus CH I/O worker; old SQLite constructors disabled",
+      "path": "realtime/intraday_quote_bars/l1_loss_spool.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "22f1a8e3b908bc2739b107a12ac90c5398b70e8d998b4b90dcb060fc984e2ef9"
+    },
+    {
+      "ownership": "domain pure functions plus CH I/O worker; old SQLite constructors disabled",
+      "path": "realtime/intraday_quote_bars/l1_minute_wal.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "f52694422073c4f36187c8562caa8ffa22808274f5bb033ba66c4b88be02396c"
+    },
+    {
+      "ownership": "domain pure functions plus CH I/O worker; old SQLite constructors disabled",
+      "path": "realtime/intraday_quote_bars/l1_wal_minute_build.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "d7cbeb59f5bfaac3f0582b143700d678af6efd0c58c9edebc990f72cc0cc161a"
+    },
+    {
+      "ownership": "domain pure functions plus CH I/O worker; old SQLite constructors disabled",
+      "path": "realtime/intraday_quote_bars/one_shot_gate.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "1bff522159397f112753d20ef1c8795c4b6d97182a58b20306d620a2ee261d21"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/legacy_compat/app.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "f72d3d2a6ce2708fb2689e95324c5d9d70a371a55c0c01861888c9018297a2d9"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/legacy_compat/http_latest.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "2e91ca7c6eb003553a9ae75e88febdd6abe9e39ba5a99f681ef9c0030cda69b6"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/legacy_compat/quote_selection.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "8f128458d1fa94933e75d5501177c789c457373fc7306221e5518fc5c61981ef"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/legacy_compat/subscription_scope.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "6dfe3becec593898be92c0eea03c58c679563c2691d3ca30632b9d18ca436e00"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/maintenance/daily_qmt_backend.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "29618dfd64c0ae6c84b9e57828bd574d3e3907f5b508e02b1a7d3510d8e935f4"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/maintenance/daily_qmt_memory.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "a0aeec1cb80053a6ac049ae2dd991c87e8d32c90e0b77e6997790bfe6cbba683"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/maintenance/hot_only_recovery.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "e81da33faa6e42ccd5af0957e2ba5054c6681f91ac917185f08d15f0f4876a66"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/maintenance/preopen_cache.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "3e4726edf9c571321ddb141d492644101f1c480f0ccd1d96293c8d48a886dbe8"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/maintenance/preopen_reset.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "92b385f1070eedfdf20344ee9e00b937a7cd46ed5edf9ef4ad01b2a169d38ace"
+    },
+    {
+      "ownership": "explicit management; old file reset and Linux recycle entries retired",
+      "path": "realtime/maintenance/reset_realtime_state.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "861cb4fd5e4df1f3a5b31b6b02c691c6dc065c39593018bdbcd8ff3e68e2e93d"
+    },
+    {
+      "ownership": "gateway administration/monitoring I/O, outside native Book/L1 computation",
+      "path": "realtime/original_public_gateway.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "40de1a2944a003a6f2f3e1690f66429a05a11364cfe74cc28ec4087a27ddb243"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/poller_owner/owner_observer.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "e7fa2cca4e2c3973881b044e31b47c98b78762284fd7f5803983d6e71d266701"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/poller_owner/replay_callback_adapter.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "a322117be50a7aafbbc5a3ff186b8632c94570bac205b13c347f4c8afc3ec6b2"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/providers/qmt/real_binding.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "e3bdc2e127ce01b33d38cb01e487ade804820f7bb36851cb8f16599a3a34de9f"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/providers/qmt/sdk_owner.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "e5761071d6a0d616c71ed8f6becdfd4699ba26556f445bbe9fc76a1bbd447d13"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/providers/qmt/vendor_identity.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "a6fd9b2776d45e46e3bb40165b05f16a43f7a675753e95334720e4750f6cc0c8"
+    },
+    {
+      "ownership": "gateway administration/monitoring I/O, outside native Book/L1 computation",
+      "path": "realtime/public_gateway_monitor.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "85115e3bd1f4148f0ca4f3c5a8168926ca95cb3a63844c068907e27b465e225d"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/async_persistence.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "58474a9b57e3ac5f9426ed1bb2eb01737090c8717168173c2697c55e88130d3e"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/book_ownership.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "35713c3061b3353c0a1a6c76a6405afc7635d013c743ba33db85f8dd60b22b2b"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/book_recovery.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "c0d9e30e174f50ec82b860a65e0bd91c016870c72f9b1801cd2c4f8b74f01172"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/derived_offset.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "cd1e424c14c02ceaa4d1c988197e7d1feadcf985b1f3f7e38cf486a2e9d758f9"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/hotpath_runtime.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "ede0634b94d558193b6db6027e137a470eee670ffdb88e40719e904303218759"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/hotpath_timing_ring.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "d610aa5a727228f4697fe1ed836139d06d3324aa7f1c0e5ce1ab73ef364d3c2c"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/ipc.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "522981e6fe3db770d3ea5398664eb8a5d09384fd8bc53380368991e5eac52c40"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/latency_attribution.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "70b6d58b80647589fe50d98a9bcb34890e55038a73e0b987de002828e4b6c12f"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/linux_l2_datacenter.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "ac1a5737de9baa8b503827fa885ddd2f9467d47f764d81cf8691c88e3c8946f0"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/linux_l2_source.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "5bcabd2958a0e1ad7b9ab9409f4950e2ed5e098641f761d6468d9b8ee4254a83"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/live_metrics.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "7f236dd00f1da2715ea9ce000383cf66d73c1b67d80e04ff8eadf650f6223df5"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/private_source_timing.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "825013d77ac9848b2a02390d5f0e82bd77500197719f588cec68d5caee0477f2"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/qmt_pipeline.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "1dd7d749fe420556fba7a8e28d287b86184240e2ad7f2e2f2bbb1dbd3e2e792c"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/role_service.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "0495c604b4338776f080fdeb3887cd71946610955094e51daa21e2211ecde667"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/windows_qmt_source.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "9ea932bdcc093cbd4fbefd4c348b379c8f963f3530915b1ee1944ad22a69d8c6"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/worker_latency.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "8295c29f0ac9bee6506836e1ce3707cb18e990feb5a0d0ae2e6d65cd64878527"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/ws_test_source_service.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "b5943f7d10c6037a46ec2102049d1ca28d9813fa86ed21b0cd2c50e340501004"
+    },
+    {
+      "ownership": "source/transport/control; old role launcher retired; real SDK and Linux runtime remain UNVERIFIED",
+      "path": "realtime/runtime/zmq_live_bus.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "a02f99454a23cd44e3ec18f8a0f535aa11d706f7de321bd468c5a6a95f54c951"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/auxiliary_io.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "355e99636659dc44dfafb435a94bd2d9520e99d5ef0c84c448a83ef32ac633ad"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/auxiliary_worker.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "01113cce4011b6b32ebbfd2a18f790639be6b4d5e7866fe1a2bc4de2ae7b6a16"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/book_slot_transport.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "eafae0f216ad1aba601053c9ad906715a83ea124dd026492df3cfc4acf4b7638"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/cleanup.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "0e432627224afb2b1b5367ba27152481e89942389f381dc3ab7fd3d5923cf665"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/config.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "fce85ec6f3d3322cd14869733323ae37a17f0b0f4a1a3d106e52fd40256f7d7b"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/exception_admin.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "cfc91a914ecf19c521228e3a5339e780beda9b62a7cd6cb7b9c449f50d47cb44"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/gap_attribution.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "4ac9fc7962167ac1b4356d1a8a774cb59acad62cdd4b705798221ea6d1b831c2"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/gateway_health.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "b86c1c16ae19e4066418f54f98e99924a17512ebf405c5cdbd3599f19bdf6f9a"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/hotpath.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "4072041c556ddd44348ac491cb9c8b006a4c32c4f61472b61e8089914bc3336a"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/infra.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "f501f6e8003f4847884ff91de75b5b08b1e5ca356f32f425a32f1841b84acb7b"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/l2_audit_delivery.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "1cc6ea9f0d9709dbc39ab5afab44cbc436a461760e77dfc56f929659ba506b6f"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/l2_audit_store.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "849a7143d8ca2add2c018bf303cc608205eec16413a8a1ab5e95c24e98fe066d"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/l2_book_policy.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "0d71512c458a53c45012adc3693dd021ab02a74e5a4266c13f823a83b0203c80"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/l2_increment_contract.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "a9b06ab3a33e0bf8d7e628537acaa4897810c63a9fdf8930888ccbeb56595fba"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/latest_book_slots.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "f080094f0f70c7dfaf645735be85e1b8fed12b2d48e4cdcff84b6f82ad2e1881"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/monitor.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "36d7cb28eb3a38600f3b42beb2409aaf13002edaa1e93b4221018303c9e4c442"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/owner_latest_io.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "15eeb821bb0cc9099fee02162e0ca43f98a22caaa60180f08849fcd910e5d004"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/protocol.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "5d539ce3694933c7e415f52753be27e95e6382368c122d2f67ca040a8b4dc8e1"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/release.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "c2f5d3a929321c7b5858562dc4404877aab97ece7aecc979965e0fd85e92d0cb"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/reliable_exception_io.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "890cceefd5f24c090764cc847234f740f8bf11729007f133781c44d69f3881d8"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/service.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "85aa10fcf354b849a150c573c866fa83bb2e58dac3fbf4e2d1c771d9615cb78c"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/slow_audit_budget.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "741d4599eeb018560cc60117c50fe777f2c964a470fe6b25dfb213744ce73728"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/split_runtime/storage.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "b2d74f499be9dc23146b712be405aa1d521a5f86e9d5ac4d06ea66069b32846b"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/standalone/archive_worker.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "37e056c458e3cc621fe2a60dba75a4777d381a1a696ef559d91248ea9dd2e171"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/standalone/config.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "fdf1e24f0a53c6ef13d22e22962b50fc795406981af4eae25a7e46df1e440ab8"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/standalone/native.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "46a11d2e665b12a9232cd4e3ef9634e5869e0662ad2f3c9d21436cf744246d88"
+    },
+    {
+      "ownership": "config/ownership before SourceReady, dedicated I/O threads/processes, or retired legacy launcher",
+      "path": "realtime/standalone/runtime.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "5ac7638e4781355f5725db74581fe2a1d2cc0910ea8f87d67f7f085178b74282"
+    },
+    {
+      "ownership": "source/legacy checkpoint helpers; outside qualified Mock native Book/L1 compute loops",
+      "path": "realtime/streaming/bar_checkpoint.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "5bded80620c29338a5952825b4d3f5ae4c9d7fa1c972f55545c725cbd4ea2499"
+    },
+    {
+      "ownership": "source/legacy checkpoint helpers; outside qualified Mock native Book/L1 compute loops",
+      "path": "realtime/streaming/l2_checkpoint.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "903db08c941bc1cf05f600282d6593c87dcc9e315039c7ee0da9956139432e3c"
+    },
+    {
+      "ownership": "source/legacy checkpoint helpers; outside qualified Mock native Book/L1 compute loops",
+      "path": "realtime/streaming/raw_journal.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "29a33bffd524d42d0550013f8497cd30ae36714a83111045d61c4410c46d995b"
+    },
+    {
+      "ownership": "source/legacy checkpoint helpers; outside qualified Mock native Book/L1 compute loops",
+      "path": "realtime/streaming/trading_calendar.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "09337c3a5d92a5e4a78e4fb2bf9b8c7735b62865ef080470fe5c9a8e83c29da5"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/ws_gateway/audit.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "e086b9eb5579f1b94b8d83916ed5356f7b35ab6e5da93bc8cd47a8084f462b05"
+    },
+    {
+      "ownership": "host control/auth/archive I/O outside native computation; external services qualification remains AS7",
+      "path": "realtime/ws_gateway/token_renewal.py",
+      "review": "static reachability and owner classification",
+      "source_sha256": "bffecd75285d008acf34f270ecaba87c84ac7e62bd3c367b7cf85be8ba9dc899"
+    }
+  ],
+  "runtime_probe": "test_io_ownership.py: Python open/remove/mkdir/rename events and direct CH calls; not kernel ETW or real SDK qualification"
+}

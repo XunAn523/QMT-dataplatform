@@ -1,0 +1,20 @@
+....                                                                     [100%]
+============================== warnings summary ===============================
+verification\native\async_storage\test_audit.py:1
+  D:\荨安\github\QMT-dataplatform\verification\native\async_storage\test_audit.py:1: PytestWarning: usefixtures() in verification/native/async_storage/test_audit.py::test_exact_aggregate_review_and_ack_boundary_against_oracle without arguments has no effect
+    """Audit business behavior against the old oracle and actual new persistence."""
+
+verification\native\async_storage\test_audit.py:1
+  D:\荨安\github\QMT-dataplatform\verification\native\async_storage\test_audit.py:1: PytestWarning: usefixtures() in verification/native/async_storage/test_audit.py::test_delivery_versions_restart_and_old_ack_do_not_remove_new without arguments has no effect
+    """Audit business behavior against the old oracle and actual new persistence."""
+
+verification\native\async_storage\test_audit.py:1
+  D:\荨安\github\QMT-dataplatform\verification\native\async_storage\test_audit.py:1: PytestWarning: usefixtures() in verification/native/async_storage/test_audit.py::test_audit_full_preserves_original_and_review_required without arguments has no effect
+    """Audit business behavior against the old oracle and actual new persistence."""
+
+verification\native\async_storage\test_audit.py:1
+  D:\荨安\github\QMT-dataplatform\verification\native\async_storage\test_audit.py:1: PytestWarning: usefixtures() in verification/native/async_storage/test_audit.py::test_delivery_capacity_and_idempotent_stage without arguments has no effect
+    """Audit business behavior against the old oracle and actual new persistence."""
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 4 warnings in 1.64s

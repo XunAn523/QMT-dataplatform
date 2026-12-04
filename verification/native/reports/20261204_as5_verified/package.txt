@@ -1,0 +1,1 @@
+{"stage": "AS5_package_boundary", "status": "PASS", "wheel_sha256": "de30aa2ee1a29e1e2a8784f395899c7d726c12ca1213b4c7cba16f2cd71e66ad", "files": 1386, "sqlite_imports": [], "scope": "Python wheel plus native target links; complete native installation bundle is AS7"}

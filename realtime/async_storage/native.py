@@ -100,14 +100,14 @@ class Pending:
 
 
 class NativeJournal:
-    def __init__(self, library, root, config=Configuration()):
+    def __init__(self, library, root, config=Configuration(), *, _handle=None):
         self.library = library
         self.config = config
-        self.root = Path(root).resolve()
+        self.root = Path(root).resolve() if _handle is None else Path(root)
         if '\0' in str(self.root):
             raise ValueError('invalid Journal root')
         wire = config.wire()
-        self.handle = library.open(str(self.root).encode('utf8'),C.byref(wire))
+        self.handle = library.open(str(self.root).encode('utf8'),C.byref(wire)) if _handle is None else _handle
         if not self.handle:
             raise Unavailable('native storage open: '+library.last_error().decode('utf8',errors='replace'))
         self.owner = threading.get_ident()

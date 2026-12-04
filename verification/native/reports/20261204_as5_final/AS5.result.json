@@ -1,0 +1,8 @@
+{
+  "checks": [],
+  "error": "RuntimeError: failed ports.txt (retained log)",
+  "scope": "windows_current_host_development",
+  "source": "mock",
+  "stage": "AS5",
+  "status": "FAIL"
+}

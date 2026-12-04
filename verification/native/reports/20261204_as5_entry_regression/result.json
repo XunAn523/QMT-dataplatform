@@ -1,0 +1,20 @@
+{
+  "scope": "selected_development_cases_not_full_AS4",
+  "selection": [
+    "verification/native/async_storage/test_lifecycle.py",
+    "verification/native/async_storage/test_audit.py",
+    "verification/native/async_storage/test_l1_storage.py",
+    "verification/native/async_storage/test_l1_crash.py",
+    "verification/native/async_storage/test_l1_lifecycle.py",
+    "verification/native/async_storage/test_l1_contracts.py",
+    "verification/native/async_storage/test_native_bridge.py",
+    "verification/native/async_storage/test_async_archive.py",
+    "verification/native/async_storage/test_l2_branch.py",
+    "verification/native/async_storage/test_metadata.py",
+    "verification/native/async_storage/test_cause_faults.py"
+  ],
+  "source": "mock",
+  "stage": "AS4_development",
+  "status": "PASS",
+  "tests": 154
+}

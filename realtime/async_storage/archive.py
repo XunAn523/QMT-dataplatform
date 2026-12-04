@@ -19,6 +19,7 @@ from realtime.fit_archive.history import TABLES, table_rows, table_page_rows, ne
 from .metadata import Metadata, Receipt, Policy, Conflict, CommitUnknown, Backpressure
 from .native import Library, Configuration, NativeJournal
 from . import files
+from .rotation import RotatingJournal,SetLock,joined
 
 
 def legacy_batch(batch):
@@ -39,21 +40,31 @@ class Archive:
         self.stream_cursors={}
         self.proofs={}
         self.metadata=None
+        self.ownership=None;self.read_only=False
         self.generation=None
+        self.gc_cursor=None
         self.closed=False
         self.metrics=dict(journal_groups=0,journal_rows=0,parquet_groups=0,queryable_groups=0)
         self.timings=dict(local_durable_us=[],history_queryable_ms=[])
 
     @classmethod
     async def open(cls, root, dll, dsn, deployment, profile_sha256, *, target=None,
-                   config=Configuration(), policy=Policy()):
+                   config=Configuration(), policy=Policy(),migration_token=None,read_only=False):
         self=cls(root,Library(dll),target,config)
+        self.read_only=read_only
         try:
+            if (self.root/'.qmt-restore-incomplete').exists():raise ArchiveError('restore incomplete; writer startup forbidden')
+            marker=self.root/'.qmt-migration-incomplete'
+            if marker.exists() and (migration_token is None or marker.read_text('ascii')!=migration_token):
+                raise ArchiveError('offline migration incomplete; writer startup forbidden')
+            if not read_only:
+                self.ownership,cancelled=await joined(asyncio.to_thread(SetLock,self.root/'.archive-owner'))
+                if cancelled:raise asyncio.CancelledError
             self.metadata=await Metadata.open(dsn,deployment,config.epoch,profile_sha256,receipts=self,
                 objects=ObjectProof(self),projection=ProjectionProof(self),policy=policy)
             return self
         except BaseException:
-            self.io.shutdown(wait=True,cancel_futures=True)
+            await self.close()
             raise
 
     async def work(self, fn, *args, **kwargs):
@@ -77,15 +88,20 @@ class Archive:
             raise Conflict('unknown native durable completion handle')
         yield self.proofs[handle]
 
-    def start_stream(self, meta):
+    async def start_stream(self, meta):
+        if self.read_only:raise ArchiveError('history connection cannot create a native writer')
         key=identifier(meta['run']),identifier(meta['shard'])
         if key in self.writers:return
         if len(self.writers)>=8:
             raise Backpressure('active Journal writer bound')
+        state=await self.metadata.register_stream(meta)
+        if state['sealed']:raise Conflict('archive stream is sealed')
         stream=int.from_bytes(sha256(canonical(key)).digest()[:8],'big')&((1<<63)-1) or 1
         directory='journal/'+key[0]+'/'+key[1]
-        writer=NativeJournal(self.library,files.safe_path(self.root,directory),replace(self.config,stream=stream))
+        writer=await RotatingJournal.open(self.root,self.library,replace(self.config,stream=stream),
+                                          self.metadata,'.'.join(key),directory)
         self.writers[key]=(writer,directory)
+        self.stream_cursors[key]=state
 
     async def append(self, rows):
         return await self.append_payload(validate_group(rows))
@@ -126,7 +142,7 @@ class Archive:
         if len(self.timings['local_durable_us'])<65536:
             self.timings['local_durable_us'].append((time.perf_counter_ns()-started)/1000)
         receipt=Receipt(batch_id,'.'.join(key),self.config.epoch,first,last,sha(payload),len(payload),
-                        dict(format='qmt.journal.v1',directory=directory,position=pos),'local_durable')
+                        dict(format='qmt.journal.v1',directory=writer.directory,position=pos),'local_durable')
         if len(self.proofs)>=64 and batch_id not in self.proofs:
             raise Backpressure('unregistered native receipt bound; reconcile pending operations')
         self.proofs[batch_id]=receipt
@@ -143,14 +159,21 @@ class Archive:
     async def seal(self, meta, expected_prefix):
         key=meta['run'],meta['shard']
         writer,_=self.writers[key]
-        await writer.close()
+        await writer.seal()
         await self.metadata.seal_stream('seal:'+'.'.join(key)+':'+str(expected_prefix),*key,expected_prefix)
         del self.writers[key]
-        self.stream_cursors[key]['sealed']=True
+        self.stream_cursors.pop(key,None)
 
     async def read_native(self, batch):
+        if batch.get('object_reference'):return await self.read_parquet(batch)
         receipt=await self.metadata.receipt_view(batch['receipt_id'])
-        payload=await self.work(files.native_payload,self.root,receipt['location'])
+        try:payload=await self.work(files.native_payload,self.root,receipt['location'])
+        except FileNotFoundError:
+            # A caller may hold the catalog cut from before immutable Parquet
+            # took over. GC never authorizes missing data without that handoff.
+            current=await self.metadata.batch(batch['batch_id'])
+            if current['object_reference'] and not current['retired']:return await self.read_parquet(current)
+            raise
         if sha(payload)!=receipt['payload_sha256'].hex() or len(payload)!=receipt['payload_bytes']:
             raise IntegrityError('registered native receipt content differs')
         return files.archive_rows(payload,batch)
@@ -163,6 +186,7 @@ class Archive:
     async def initialize_history(self):
         if self.target is None:raise ArchiveError('ClickHouse target required')
         active=await self.metadata.active_generation()
+        if self.read_only and active is None:raise ArchiveError('read-only history has no active generation')
         generation=active or new_generation()
         await self.work(self.target.create,generation)
         if active is None:
@@ -171,6 +195,7 @@ class Archive:
         return generation
 
     async def archive_batch(self, batch_id):
+        if self.read_only:raise ArchiveError('read-only history cannot archive')
         batch=await self.metadata.batch(batch_id)
         if batch['object_reference'] is not None:
             await self.read_parquet(batch)
@@ -182,6 +207,7 @@ class Archive:
         return reference
 
     async def ingest(self, batch_id):
+        if self.read_only:raise ArchiveError('read-only history cannot ingest')
         if self.generation is None:raise ArchiveError('history initialization required')
         await self.archive_batch(batch_id)
         await self.metadata.begin_import('import_begin:'+uuid4().hex,self.generation,batch_id)
@@ -208,6 +234,63 @@ class Archive:
             for batch in batches:
                 if batch['status']=='QUARANTINED':raise IntegrityError('archive contains quarantined range')
                 await self.ingest(batch['batch_id'])
+
+    async def repair_history(self):
+        """Recreate missing CH projections at their original publication cuts."""
+        if self.read_only or self.target is None:raise ArchiveError('exclusive history repair owner required')
+        async with self.metadata._admission(256):
+            async with self.metadata._transaction() as db:
+                rows=await db.fetch("SELECT i.generation,m.* FROM qmt_storage.imports i JOIN qmt_storage.manifest m "
+                    "USING(deployment,batch_id) WHERE i.deployment=$1 AND i.status='QUERYABLE' AND NOT m.retired "
+                    "ORDER BY i.generation,m.run,m.shard,m.first_seq LIMIT 100001",self.metadata.deployment)
+        if len(rows)>100000:raise Backpressure('history repair range quota')
+        generations=set()
+        for source in rows:
+            batch=dict(source);generation=batch.pop('generation')
+            if generation not in generations:
+                await self.work(self.target.create,generation);generations.add(generation)
+            records=await self.read_parquet(batch)
+            for table,wanted in table_rows(legacy_batch(batch),records).items():
+                observed=set(await self.work(self.target.read,generation,table,batch['batch_id']))
+                if observed-set(wanted):raise IntegrityError('history repair found conflicting projection')
+                await self.work(self.target.write,generation,table,[r for r in wanted if r not in observed])
+                if set(await self.work(self.target.read,generation,table,batch['batch_id']))!=set(wanted):
+                    raise IntegrityError('history repair did not pass exact readback')
+        return dict(repaired_batches=len(rows),generations=sorted(generations),publication_cut='unchanged')
+
+    async def collect_objects(self):
+        if self.read_only:raise ArchiveError('read-only history cannot collect objects')
+        collected=[]
+        for row in await self.metadata.object_gc_page():
+            await self.work(files.delete_parquet,self.root,row['reference'])
+            await self.metadata.confirm_gc('object-gc-ack:'+row['batch_id'],row['batch_id'],row['reference'])
+            collected.append(row['batch_id'])
+        return collected
+
+    async def collect_journals(self,*,limit=16):
+        if self.read_only:raise ArchiveError('read-only history cannot collect Journals')
+        from .metadata import integer
+        integer(limit,1,128)
+        from .rotation import delete_journal
+        cursor=self.gc_cursor or ('',-1)
+        async with self.metadata._admission(256):
+            async with self.metadata._transaction() as db:
+                rows=await db.fetch("SELECT journal,generation FROM qmt_storage.journals WHERE deployment=$1 "
+                    "AND status IN ('SEALED','PLANNED') AND (journal,generation)>($3,$4) ORDER BY journal,generation LIMIT $2",
+                    self.metadata.deployment,limit,*cursor)
+                if not rows and self.gc_cursor is not None:
+                    rows=await db.fetch("SELECT journal,generation FROM qmt_storage.journals WHERE deployment=$1 "
+                        "AND status IN ('SEALED','PLANNED') ORDER BY journal,generation LIMIT $2",self.metadata.deployment,limit)
+        if not rows:self.gc_cursor=None
+        collected=[]
+        for row in rows:
+            self.gc_cursor=(row['journal'],row['generation'])
+            try:plan=await self.metadata.plan_journal_gc(row['journal'],row['generation'])
+            except Conflict:continue
+            await self.work(delete_journal,self.root,plan['directory'])
+            await self.metadata.confirm_journal_gc(row['journal'],row['generation'],plan['directory'])
+            collected.append(plan['directory'])
+        return collected
 
     async def page(self, token, *, table='book_outputs', after=None, limit=100):
         if table not in {'book_outputs','fit_records','input_controls'} or type(limit) is not int or not 1<=limit<=1000:
@@ -248,9 +331,13 @@ class Archive:
             try:await writer.close()
             except Exception as exc:error=exc
         self.writers.clear()
-        if self.metadata:await self.metadata.close()
-        self.closed=True
-        await asyncio.to_thread(self.io.shutdown,wait=True,cancel_futures=False)
+        try:
+            if self.metadata:await self.metadata.close()
+        finally:
+            self.closed=True
+            try:await asyncio.to_thread(self.io.shutdown,wait=True,cancel_futures=False)
+            finally:
+                if self.ownership:self.ownership.close()
         if error:raise error
 
 

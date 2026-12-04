@@ -1,6 +1,7 @@
 """QMT raw, fit, persistence, and gateway stages over the live transport."""
 
 from __future__ import annotations
+from realtime.runtime.raw_transport import LiveStageError,_transport_gap,_decode_raw_live_message
 
 import hashlib
 from collections import deque
@@ -38,8 +39,6 @@ from realtime.streaming.raw_journal import (
 )
 
 
-class LiveStageError(RuntimeError):
-    """A live stage received an invalid source fact or publication failed."""
 
 
 RAW_TOPIC_PREFIX = "raw.qmt."
@@ -1095,42 +1094,8 @@ class _LatencyHistogram:
             "histogram_version": self.VERSION,
         }
 
-def _transport_gap(message: LiveMessage, current: RawInput | RawGap) -> RawGap | None:
-    if message.gap_start is None or message.gap_end is None:
-        return None
-    if isinstance(current, RawGap):
-        source_sequence = current.source_sequence_start
-        session = current.source_session_id
-        generation = current.source_generation
-        feed = current.feed_kind
-    else:
-        source_sequence = current.source_sequence
-        session = current.source_session_id
-        generation = current.source_generation
-        feed = current.feed_kind
-    lost = message.gap_end - message.gap_start + 1
-    return RawGap(
-        source_id="qmt",
-        source_session_id=session,
-        source_generation=generation,
-        feed_kind=feed,
-        symbol=None,
-        source_sequence_start=max(1, source_sequence - lost),
-        source_sequence_end=max(1, source_sequence - 1),
-        sequence_start=message.gap_start,
-        sequence_end=message.gap_end,
-        reason="live_transport_gap",
-        detected_at_utc_ns=time_ns(),
-        transport_topic=message.topic,
-        producer_replica_id=message.producer_replica_id,
-        producer_boot_epoch=message.producer_boot_epoch,
-    )
 
 
-def _decode_raw_live_message(message: LiveMessage) -> RawInput | RawGap:
-    if message.binary_header is None or message.binary_payload is None:
-        raise LiveStageError("raw live message is not binary multipart")
-    return decode_live_fact(message.binary_header, message.binary_payload)
 
 
 def _decode_public_live_message(message: LiveMessage) -> Mapping[str, object]:

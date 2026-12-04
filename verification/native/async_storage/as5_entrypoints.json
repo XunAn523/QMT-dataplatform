@@ -1,0 +1,33 @@
+{
+  "schema": "qmt.as5.entrypoints.v1",
+  "scope": "Windows Mock production profiles and common cluster engine; external distributed qualification remains AS7",
+  "groups": [
+    {"id":"L1_STATE","status":"MIGRATED","implementation":"realtime/async_storage/session.py","evidence":"test_l1_contracts.py"},
+    {"id":"L1_FACTS","status":"MIGRATED","implementation":"realtime/async_storage/wal.py","evidence":"test_l1_crash.py"},
+    {"id":"NATIVE_L1","status":"MIGRATED","implementation":"realtime/cluster/l1_replay_view.py","evidence":"test_cluster_l1.py"},
+    {"id":"L2_ARCHIVE","status":"MIGRATED","implementation":"realtime/async_storage/archive.py","evidence":"test_archive_migration.py"},
+    {"id":"PUBLICATION_GATE","status":"MIGRATED","implementation":"realtime/async_storage/gate.py","evidence":"test_gate.py"},
+    {"id":"AUDIT","status":"MIGRATED","implementation":"realtime/async_storage/audit.py","evidence":"test_audit_admin.py"},
+    {"id":"IPC","status":"MIGRATED","implementation":"realtime/async_storage/ipc.py","evidence":"test_ipc.py"},
+    {"id":"MAINTENANCE","status":"REPLACED_AND_LEGACY_RETIRED","implementation":"realtime/async_storage/__main__.py","evidence":"test_backup.py"},
+    {"id":"BUILD_CLUSTER","status":"MIGRATED","implementation":"realtime/cluster/worker.py","evidence":"test_entry_boundaries.py"}
+  ],
+  "supported": [
+    {"entry":"realtime.standalone","profile":"qmt.standalone.v1 with async_storage.enabled=true","storage":"native Journal + PostgreSQL + Parquet + ClickHouse"},
+    {"entry":"realtime.cluster","profile":"existing P7/P8 server fence and common native engine","qualification":"real multi-service deployment AS7; no SQLite derived L1 cache"},
+    {"entry":"realtime.async_storage","operations":["backup","restore","verify-backup","resume-source","repair-history"]},
+    {"entry":"realtime.split_runtime.exception_admin","profile":"qmt.async-audit-admin.v1","operations":["review","clear-reviewed"]}
+  ],
+  "retired": [
+    {"entry":"realtime.split_runtime.service","replacement":"realtime.standalone / realtime.cluster"},
+    {"entry":"realtime.runtime.role_service","replacement":"qualified native/PG profiles; real SDK and Linux roles remain AS7"},
+    {"entry":"realtime.standalone.archive_worker","replacement":"realtime.async_storage.ProcessArchive"},
+    {"entry":"realtime.fit_archive.cli","replacement":"native/PG history API and realtime.async_storage administration"},
+    {"entry":"realtime.maintenance.daily_qmt_backend","replacement":"joined native/PG preopen/day cleanup; Linux daily host recycle remains AS7"},
+    {"entry":"realtime.maintenance.reset_realtime_state","replacement":"explicit backup/restore and joined native/PG cleanup; no file reset"},
+    {"entry":"scripts.verify.split_acceptance_snapshot","replacement":"native runtime metrics and immutable AS5 acceptance artifacts"}
+  ],
+  "migration_tools": ["verification.native.async_storage.migrate_legacy","verification.native.async_storage.migrate_archive"],
+  "oracle_policy":"verification package excluded from wheel; production has no environment toggle or automatic SQLite fallback",
+  "ipc_policy":"durable generic IPC uses native Journal + PG cursors; immediate Book delivery keeps existing inproc/SHM SPSC; no new SHM durable ACK claim"
+}

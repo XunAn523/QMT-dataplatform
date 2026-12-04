@@ -140,7 +140,7 @@ class SessionState:
     async def _flush(self):
         puts=[];receipts={}
         for key,(revision,body) in self.puts.items():
-            receipt=await self.store.append('outbox:'+self.day,body)
+            receipt=await self.store.append('outbox:'+self.day,body,recovery=False)
             puts.append((key,revision,receipt.receipt_id,{}));receipts[key]=receipt
         await self.store.metadata.session_commit('session:'+uuid4().hex,self.namespace,
             [(k,*v) for k,v in self.dirty.items()],puts,list(self.acks))
@@ -173,7 +173,7 @@ class SessionState:
         self.flush_updates()
         async def reserve():
             payload=encode(dict(keys=keys,dependencies=self.store.dependencies))
-            receipt=await self.store.append('decisions:'+self.day,payload,control=True)
+            receipt=await self.store.append('decisions:'+self.day,payload,control=True,recovery=False)
             result=await self.store.metadata.reserve('reserve:'+receipt.receipt_id,values,receipt.receipt_id,receipt.payload_sha256)
             return tuple(result.value['won'])
         try:return self.wait(reserve(),'WAIT_PUBLICATION_DECISION')

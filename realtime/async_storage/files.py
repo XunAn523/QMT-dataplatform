@@ -3,6 +3,7 @@ import ctypes
 from hashlib import file_digest, sha256
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import struct
@@ -20,7 +21,10 @@ PARQUET_SCHEMA=pa.schema([
 
 
 def safe_path(root, relative):
-    root=Path(root).resolve()
+    supplied=Path(root).absolute()
+    if any(p.is_symlink() or (hasattr(p,'is_junction') and p.is_junction()) for p in (supplied,*supplied.parents)):
+        raise IntegrityError('archive root reparse point rejected')
+    root=supplied.resolve()
     if not isinstance(relative,str) or not relative or Path(relative).is_absolute() or '\0' in relative:
         raise IntegrityError('invalid relative archive reference')
     path=root/relative
@@ -92,6 +96,22 @@ def durable_move(source,target):
 
 def file_sha(path):
     with path.open('rb') as source:return file_digest(source,'sha256').hexdigest()
+
+
+def delete_parquet(root,reference):
+    # The current writer owns one immutable row group per file.
+    if reference.get('group')!=0 or set(reference)!={'path','sha256','group'}:
+        raise IntegrityError('unsupported GC object reference')
+    if not re.fullmatch(r'parquet/day=\d{4}-\d{2}-\d{2}/kind=decision_bundle/bucket=[0-9a-f]{2}/[0-9a-f]{64}\.parquet',reference['path']):
+        raise IntegrityError('unowned GC object path')
+    path=safe_path(root,reference['path'])
+    if path.exists():
+        if file_sha(path)!=reference['sha256']:raise IntegrityError('GC object identity changed')
+        path.unlink()
+    if os.name!='nt':
+        descriptor=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(descriptor)
+        finally:os.close(descriptor)
 
 
 def read_parquet(root, reference, batch):

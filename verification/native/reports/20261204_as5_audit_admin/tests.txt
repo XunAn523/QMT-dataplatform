@@ -1,0 +1,15 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+________ test_stopped_audit_review_and_clear_has_exact_ch_confirmation ________
+verification\native\async_storage\test_audit_admin.py:53: in test_stopped_audit_review_and_clear_has_exact_ch_confirmation
+    backend=SplitClickHouseBackend(endpoint='http://127.0.0.1:'+os.environ['QMT_FIT_CH_PORT'],database=database,
+realtime\split_runtime\storage.py:24: in __init__
+    super().__init__(**options)
+realtime\intraday_quote_bars\clickhouse_minute_backend.py:70: in __init__
+    validate_database(database)
+realtime\intraday_quote_bars\clickhouse_schema.py:17: in validate_database
+    raise RealtimeSchemaError('database must be the dedicated realtime or isolated test namespace')
+E   realtime.intraday_quote_bars.clickhouse_schema.RealtimeSchemaError: database must be the dedicated realtime or isolated test namespace
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_audit_admin.py::test_stopped_audit_review_and_clear_has_exact_ch_confirmation
+1 failed, 1 passed in 1.24s

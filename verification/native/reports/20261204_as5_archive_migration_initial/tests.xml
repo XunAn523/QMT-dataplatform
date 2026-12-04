@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.711" timestamp="2026-12-04T11:23:11.754834+08:00" hostname="玄龄"><testcase classname="verification.native.async_storage.test_archive_migration" name="test_archive_migration_preserves_generation_publication_and_query_cut" time="0.121"><failure message="AttributeError: 'History' object has no attribute 'drain'">verification\native\async_storage\test_archive_migration.py:45: in test_archive_migration_preserves_generation_publication_and_query_cut
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_archive_migration.py:29: in run
+    owner,old,target,history,m,generation,snap,config=prepared(tmp_path)
+                                                      ^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_archive_migration.py:20: in prepared
+    m=meta();first=local.append([fact(1,m)]);local.archive_pending();generation=history.initialize();history.drain()
+                                                                                                     ^^^^^^^^^^^^^
+E   AttributeError: 'History' object has no attribute 'drain'</failure></testcase><testcase classname="verification.native.async_storage.test_archive_migration" name="test_archive_migration_interruption_blocks_start_and_resumes" time="0.092"><failure message="AttributeError: 'History' object has no attribute 'drain'">verification\native\async_storage\test_archive_migration.py:58: in test_archive_migration_interruption_blocks_start_and_resumes
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_archive_migration.py:50: in run
+    owner,old,target,history,m,generation,snap,config=prepared(tmp_path)
+                                                      ^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_archive_migration.py:20: in prepared
+    m=meta();first=local.append([fact(1,m)]);local.archive_pending();generation=history.initialize();history.drain()
+                                                                                                     ^^^^^^^^^^^^^
+E   AttributeError: 'History' object has no attribute 'drain'</failure></testcase><testcase classname="verification.native.async_storage.test_archive_migration" name="test_archive_input_quota_rejects_before_new_root" time="0.095"><failure message="AttributeError: 'History' object has no attribute 'drain'">verification\native\async_storage\test_archive_migration.py:69: in test_archive_input_quota_rejects_before_new_root
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_archive_migration.py:63: in run
+    owner,old,target,history,m,generation,snap,config=prepared(tmp_path)
+                                                      ^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_archive_migration.py:20: in prepared
+    m=meta();first=local.append([fact(1,m)]);local.archive_pending();generation=history.initialize();history.drain()
+                                                                                                     ^^^^^^^^^^^^^
+E   AttributeError: 'History' object has no attribute 'drain'</failure></testcase></testsuite></testsuites>

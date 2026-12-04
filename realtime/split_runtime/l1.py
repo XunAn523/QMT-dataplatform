@@ -27,6 +27,7 @@ from realtime.split_runtime.minute_diagnostics import MinuteDiagnostics
 from hashlib import sha256
 from realtime.split_runtime.l1_source_clock import L1SourceClock, raw_source_time_ns, STATE_KEY
 from realtime.intraday_quote_bars.qmt_l1_units import QMT_L1_UNIT_CONTRACTS,QMT_L1_PRECISE_UNITS
+from realtime.split_runtime.l1_lunch_resume import PREFIX,recover,digest,checkpoint
 
 
 def pack_fact(fact):
@@ -121,7 +122,6 @@ class L1Lane:
                 else:self._close=dict(self._close,phase='CLOSING')
         resume_updates = []
         missing_auctions = []
-        from realtime.split_runtime.l1_lunch_resume import PREFIX, recover, digest
         expected_pm_cursor = self.ends.index(timestamp(day, 13, 1)) if self.ends else None
         for symbol in symbols:
             previous_baseline = state.get('baseline:' + symbol)
@@ -187,7 +187,6 @@ class L1Lane:
 
     def prepare_stop(self, now_ns, *, drained):
         """Retain lifecycle evidence; certify only a fully drained lunch stop."""
-        from realtime.split_runtime.l1_lunch_resume import PREFIX, checkpoint, digest
         if type(drained) is not bool:
             raise ValueError('explicit drained stop required')
         expected = self.ends.index(timestamp(self.day, 13, 1)) if self.ends else None

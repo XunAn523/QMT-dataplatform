@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from realtime.fit_archive.records import canonical, digest, record, stream
@@ -18,22 +17,45 @@ L1_OPERATIONS = {"clock_observe", "store_append", "store_build", "auction_config
                  "store_checkpoint", "store_lunch_recover", "emit"}
 
 
+def normalized_append(response):
+    result=dict(response['result'])
+    if set(result)=={'durable_prefix','error'}:
+        result['accepted_prefix']=result.pop('durable_prefix')
+    elif set(result)=={'accepted_prefix','error','storage'} and result['storage']=='reconstructible_ram':
+        result.pop('storage')
+    else:raise Conflict('unknown L1 append acknowledgement format')
+    return dict(response,result=result)
+
+
 class L1Replay:
-    """Rebuild derived SQLite and source state from the confirmed ordered WAL."""
+    """Rebuild the bounded RAM view from confirmed WAL under the backend fence."""
 
     def __init__(self, process, path, identity):
         self.process, self.identity = process, identity
         self.last_bar = None
         self.progress = None
         self.gaps = set()
-        self._call({"op": "store_open", "path": str(path), "identity": identity})
+        from .l1_replay_view import ReplayView
+        self.view=ReplayView(identity,self.process.call)
+        self.native_state={}
         self._call({"op": "clock_config", "day": identity["day"], "symbols": identity["symbols"],
                     "source_identity": [identity["session"], identity["generation"]]})
 
     def _call(self, request):
+        op=request['op']
+        if op=='store_append':return dict(result=self.view.append(request),error=None,state=dict(self.native_state))
+        if op=='store_checkpoint':
+            self.view.checkpoint(request['key'],request['value'])
+            return dict(result=True,error=None,state=dict(self.native_state))
+        if op=='store_build':request=dict(op='minute',window=self.view.window(request['window']))
+        if op=='store_lunch_recover':
+            request=dict(request,op='lunch_recover',value=self.view.meta.get(request['key']))
         response = self.process.call(request)
         if response["error"] is not None:
             raise Conflict(f"native L1 step rejected: {response['error']}")
+        self.native_state=response['state']
+        if op=='store_lunch_recover' and response['result'][0] is not None:
+            self.view.checkpoint(request['key'],dict(response['result'][0],consumed_at_ns=request['now_ns']))
         return response
 
     def execute(self, request):
@@ -71,7 +93,7 @@ class L1Replay:
             request = {key: request[key] for key in ("op", "current", "history")}
         response = self._call(request)
         if op == "store_append" and (response["result"]["error"] or
-                                     not all(response["result"]["durable_prefix"])):
+                                     not all(response["result"]["accepted_prefix"])):
             raise Conflict("L1 local WAL did not accept the full source step")
         if op == "store_build":
             self.last_bar = response["result"]["bar"]
@@ -141,7 +163,13 @@ class Worker:
 
     def _restore_l1(self, head):
         for event, expected in self.log.replay(self.term, head):
-            if self._executed(event) != expected:
+            actual=self._executed(event)
+            if unpack(event)['op']=='store_append':
+                # Only this private cache-acceptance acknowledgement changed.
+                # Kafka/PG confirmed WAL, never this RAM prefix, grants durability.
+                expected=normalized_append(expected)
+                actual=normalized_append(actual)
+            if actual != expected:
                 raise Conflict("native L1 rebuild diverged from the confirmed WAL")
 
     def consume(self, start_offset, *, limit=None, idle_seconds=1, stay=False, on_step=None, on_ready=None):
@@ -215,6 +243,5 @@ def open_engine(stack, config, route, partition, *, l1):
     native = NativeProcess(Path(config["native"]), *args)
     stack.callback(native.close)
     if l1:
-        tmp = stack.enter_context(TemporaryDirectory(prefix="qmt-l1-cluster-"))
-        return L1Replay(native, Path(tmp) / "derived.sqlite", config["identity"])
+        return L1Replay(native, None, config["identity"])
     return L2Shard(native, route, config["l2"], partition, run=uuid4().hex)

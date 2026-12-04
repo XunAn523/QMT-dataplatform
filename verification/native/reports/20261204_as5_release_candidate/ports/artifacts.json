@@ -1,0 +1,9 @@
+{
+  "clickhouse.json": "2dbc7ed5ca4b0596c1ed69625f1b7ef3530b9a410e01840f3afcf72997a3a9e5",
+  "environment-end.json": "f8794167532ec51796ec8bd7486acc79c89d76565d979bd2c3441b865c830423",
+  "environment-start.json": "87e0caf157cf1dee52ee2ba13788a8641cdf7bda97447e31a2f39c8414399365",
+  "postgres.json": "96f058c9336c08c54aec3fe862edf228a0a3c3c9bf683a2aaa864886c49459c2",
+  "result.json": "1c3f95f251af6cfbf3e5384b113a8e434d441f07a42c3443ee9cfd0866d58123",
+  "tests.txt": "0fb47ca5de84cef1173aa83fa322603f6d717855a13caab226ea4ff1c008d55b",
+  "tests.xml": "71f571ace4c6d14c783e49b83a65e503fcca9c2576ee12ac1982d4a014785245"
+}

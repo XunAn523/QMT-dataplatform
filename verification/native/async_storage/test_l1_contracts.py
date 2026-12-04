@@ -49,7 +49,7 @@ def capture(fixture):
         loss=[asdict(v) for v in loss.rows])
 
 
-def execute(fn,values,path):
+def _execute(fn,values,path):
     from types import SimpleNamespace
     path.mkdir()
     finalizers=[]
@@ -64,6 +64,11 @@ def execute(fn,values,path):
     finally:
         for finalizer in reversed(finalizers):finalizer()
         generator.close()
+
+
+def execute(fn,values,path):
+    from verification.native.sqlite_oracle.context import enabled
+    with enabled():return _execute(fn,values,path)
 
 
 @pytest.mark.parametrize('fn,values',scenes())

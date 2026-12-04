@@ -1,0 +1,67 @@
+F.F.                                                                     [100%]
+================================== FAILURES ===================================
+______________ test_many_rotations_recover_exact_compacted_view _______________
+verification\native\async_storage\test_lifecycle.py:45: in test_many_rotations_recover_exact_compacted_view
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_lifecycle.py:35: in run
+    expected=await c.run(domain)
+             ^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\continuation.py:53: in run
+    value=child.throw(error)
+          ^^^^^^^^^^^^^^^^^^
+realtime\async_storage\continuation.py:41: in <lambda>
+    child=self.child=greenlet(lambda:function(*args,**kwargs))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+verification\native\async_storage\test_lifecycle.py:32: in domain
+    with view.transaction():view.set('values',('symbol',),{'decimal':str(i)+'.0000000000000000001'})
+         ^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+realtime\async_storage\delta.py:66: in transaction
+    self.continuation.wait(self.store.append(self.namespace,payload),'WAIT_FACTS_DURABLE')
+realtime\async_storage\continuation.py:35: in wait
+    return self.child.parent.switch(Wait(operation,phase))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: '\\\\?\\D:\\荨安\\github\\QMT-dataplatform\\build\\20261204_as5_lifecycle_initial\\test_many_rotations_recover_ex0\\data\\checkpoint-a.bin' is not in the subpath of 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261204_as5_lifecycle_initial\\test_many_rotations_recover_ex0'
+____________ test_gc_delete_failure_keeps_planned_task_and_retries ____________
+verification\native\async_storage\test_lifecycle.py:82: in test_gc_delete_failure_keeps_planned_task_and_retries
+    asyncio.run(run())
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:686: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+verification\native\async_storage\test_lifecycle.py:77: in run
+    assert await store.journal.collect_unpinned()==[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\rotation.py:122: in collect_unpinned
+    await asyncio.to_thread(delete_journal,self.root,plan['directory'])
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\asyncio\threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+realtime\async_storage\rotation.py:51: in delete_journal
+    safe_path(root,path.relative_to(root).as_posix())
+                   ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\94915\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:682: in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+E   ValueError: '\\\\?\\D:\\荨安\\github\\QMT-dataplatform\\build\\20261204_as5_lifecycle_initial\\test_gc_delete_failure_keeps_p0\\data\\checkpoint-a.bin' is not in the subpath of 'D:\\荨安\\github\\QMT-dataplatform\\build\\20261204_as5_lifecycle_initial\\test_gc_delete_failure_keeps_p0'
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_lifecycle.py::test_many_rotations_recover_exact_compacted_view
+FAILED verification/native/async_storage/test_lifecycle.py::test_gc_delete_failure_keeps_planned_task_and_retries
+2 failed, 2 passed in 2.05s

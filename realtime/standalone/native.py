@@ -1,6 +1,7 @@
 """Bounded native engine RPC and lossless adapters for the SDK fact boundary."""
 
 import json
+import os
 import struct
 import subprocess
 from concurrent.futures import Future, TimeoutError
@@ -35,8 +36,9 @@ class NativeProcess:
         self.close_error = None
         self.closed = False
         self.last_delivery_kind = None
-        self.version = json.loads(subprocess.check_output([str(executable), "--version"], timeout=10))
-        self.child = subprocess.Popen([str(executable), *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        flags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
+        self.version = json.loads(subprocess.check_output([str(executable), "--version"], timeout=10,creationflags=flags))
+        self.child = subprocess.Popen([str(executable), *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE,creationflags=flags)
         self.queue = Queue(maxsize=1)
         self.thread = Thread(target=self._run, name="qmt-native-pipe", daemon=True)
         self.thread.start()

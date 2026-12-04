@@ -12,8 +12,9 @@ import time
 
 from realtime.intraday_quote_bars.l1_loss_spool import L1LossSpool
 from realtime.intraday_quote_bars.l1_minute_wal import L1MinuteWal
-from realtime.runtime.business_source_relay import lane_topics
-from realtime.runtime.live_stages import _decode_raw_live_message, _transport_gap
+from realtime.intraday_quote_bars.l1_exception_sync import exception_row
+from realtime.runtime.raw_transport import lane_topics
+from realtime.runtime.raw_transport import _decode_raw_live_message, _transport_gap
 from realtime.runtime.shared_source_control import SharedSourceControlConsumer, TOPIC
 from realtime.runtime.source_epoch_fence import SourceEpochFence
 from realtime.split_runtime.infra import AsyncLatestIO, ProcessOwner, SessionState, encode
@@ -234,7 +235,8 @@ class L1BarWorker:
         def reset_preopen(cutoff):
             nonlocal state,wal,loss,io,history,engine,day,epoch,deferred_gap_ns,midday_fence_drained
             nonlocal housekeeping_day,housekeeping_receipt
-            from realtime.maintenance.preopen_cache import clear_lane_cache
+            if ports is None:
+                from realtime.maintenance.preopen_cache import clear_lane_cache
             with self._lock:self._resetting=True
             try:
                 if state is not None and state.outbox_metrics()['items']:
@@ -423,7 +425,6 @@ class L1BarWorker:
                         midday_fence_drained = True
                     tick_max = max(tick_max, time.monotonic_ns() - started)
                 if loss is not None and time.monotonic() - last_loss_sync >= 1:
-                    from realtime.intraday_quote_bars.l1_exception_sync import exception_row
                     for record in loss.unsynced(limit=8):
                         key = f'loss:{record.incident_id}:{record.state}'
                         if (key not in loss_pending and len(loss_pending) < 128 and self.offer_exception(key,

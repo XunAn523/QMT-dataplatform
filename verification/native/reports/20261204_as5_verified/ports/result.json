@@ -1,0 +1,30 @@
+{
+  "scope": "selected_development_cases_not_full_AS5",
+  "selection": [
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_storage.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_crash.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_lifecycle.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l1_contracts.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_native_bridge.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_async_archive.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_l2_branch.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_metadata.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_cause_faults.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_lifecycle.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_backup.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_audit.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_ipc.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_gate.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_migration.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_cluster_l1.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_entry_boundaries.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_archive_migration.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_audit_admin.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_io_ownership.py",
+    "D:\\荨安\\github\\QMT-dataplatform\\verification\\native\\async_storage\\test_pin_deadlines.py"
+  ],
+  "source": "mock",
+  "stage": "AS5_development",
+  "status": "PASS",
+  "tests": 208
+}

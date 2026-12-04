@@ -1,7 +1,6 @@
 """15:40 cleanup of explicitly owned realtime session objects only."""
 import json
 from pathlib import Path
-import sqlite3
 import time
 
 from realtime.split_runtime.protocol import day_of, timestamp
@@ -39,47 +38,11 @@ def retry_l1_cleanup(action, *, stop, observe, clock=time.monotonic):
         return result
 
 
-def clean_owned_wals(owner, day, roots):
-    for root in roots:
-        root = Path(root)
-        if root.parent != owner.root / day or not root.name.startswith('l1-minute-wal-'):
-            raise ValueError('cleanup WAL outside session ownership')
-        if root.is_symlink() or any(p.is_symlink() for p in root.parents):
-            raise ValueError('cleanup symlink rejected')
-        manifest = json.loads((root / 'ownership.json').read_text())
-        if manifest.get('schema') != 'l1-minute-wal.v4':
-            raise ValueError('unknown WAL schema; do not clean')
-        allowed = {'ownership.json', 'l1-minute.sqlite3', 'l1-minute.sqlite3-journal'}
-        if any(item.name not in allowed or item.is_symlink() for item in root.iterdir()):
-            raise ValueError('unrelated object in owned WAL')
-        with sqlite3.connect(root / 'l1-minute.sqlite3', isolation_level=None) as db:
-            db.execute('BEGIN IMMEDIATE')
-            for table in ('facts', 'commits', 'loss_receipts', 'auction_checkpoint', 'auction_consumed'):
-                db.execute('DELETE FROM ' + table)
-            db.execute('UPDATE state SET watermark=NULL WHERE id=1')
-            db.execute('COMMIT')
-            db.execute('VACUUM')
+def clean_owned_wals(*args,**kwargs):
+    from realtime.async_storage.legacy_boundary import legacy
+    return legacy('clean_owned_wals',*args,**kwargs)
 
 
-def clean_session(*, owner, state, now_ns, io, storage=None, wals=(), close_wal=None, incident):
-    day = state.day
-    if day_of(now_ns) != day or now_ns < timestamp(day, 15, 40):
-        raise ValueError('cleanup must belong to current session after 15:40')
-    if state.get('cleaned', False):
-        return False
-    # No deletion while a timed-out HTTP request or checkpoint operation is in flight.
-    io.close()
-    cursor = ''
-    while True:
-        batch = state.pending_after(cursor, limit=64)
-        if not batch: break
-        for key, value, digest in batch:
-            incident('DAY_END_UNCONFIRMED_WRITE', value.get('bar', {}).get('symbol', ''), {'key': key})
-        cursor = batch[-1][0]
-    if close_wal is not None:
-        close_wal()
-    if storage is not None:
-        storage.clean_day(day, io_joined=True)
-    clean_owned_wals(owner, day, wals)
-    state.clean()
-    return True
+def clean_session(*args,**kwargs):
+    from realtime.async_storage.legacy_boundary import legacy
+    return legacy('clean_session',*args,**kwargs)

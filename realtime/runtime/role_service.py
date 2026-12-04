@@ -103,40 +103,12 @@ class _LiveWatermarkPump(_LivePump, Protocol):
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--role", required=True, choices=[role.value for role in RealtimeRole])
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args(argv)
-    role = RealtimeRole(args.role)
-    if role not in {RealtimeRole.QMT_SOURCE, RealtimeRole.LEGACY_GATEWAY, RealtimeRole.METRICS_WORKER}:
-        print("role retired with cold persistence: " + role.value, file=sys.stderr)
-        return 2
-    try:
-        config = _Config.from_environment()
-        if args.check:
-            _validate_role_config(role, config)
-            return 0
-    except RoleServiceError as error:
-        print(f"realtime role configuration failed: {error}", file=sys.stderr)
-        return 1
-    stop_event = Event()
-    signal.signal(signal.SIGTERM, lambda *_: stop_event.set())
-    signal.signal(signal.SIGINT, lambda *_: stop_event.set())
-    _notify("STATUS=starting")
-    try:
-        _run_role(role, config, stop_event)
-    except (
-        RoleServiceError,
-        IpcBackpressure,
-        FactCodecError,
-        LiveStageError,
-        ZmqLiveBusError,
-        ControlPlaneError,
-    ) as error:
-        _notify("STATUS=failed")
-        print(f"realtime role failed: {error}", file=sys.stderr)
-        return 1
-    return 0
+    parser = argparse.ArgumentParser(description='Legacy role launcher retired; use native/PG standalone or cluster profiles')
+    parser.add_argument('--role', required=True, choices=[role.value for role in RealtimeRole])
+    parser.add_argument('--check', action='store_true')
+    parser.parse_args(argv)
+    print('AS5 legacy role launcher retired; use qmt.standalone.v1 or qmt.cluster.v1', file=sys.stderr)
+    return 2
 
 
 class _Config:

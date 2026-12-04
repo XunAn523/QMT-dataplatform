@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "old_containers_restored": false,
+  "isolated_container_count": 0,
+  "isolated_endpoint_closed": true,
+  "windows_docker_processes": [],
+  "checks": [
+    {
+      "name": "isolated_containers",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "stop_isolated_engine",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "remove_owned_bridge",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "original_and_isolated_services",
+      "exit_code": 3,
+      "stdout": "inactive\ninactive\ninactive\ninactive",
+      "stderr": ""
+    },
+    {
+      "name": "dockerd_processes",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

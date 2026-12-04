@@ -47,7 +47,8 @@ class ProcessArchive:
         if os.name=='nt' and sys.prefix!=sys.base_prefix:
             executable=sys._base_executable;environment=dict(os.environ,__PYVENV_LAUNCHER__=sys.executable)
         self.child=subprocess.Popen([executable,'-m','realtime.async_storage.worker'],env=environment,
-            cwd=Path(__file__).resolve().parents[2],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,bufsize=0)
+            cwd=Path(__file__).resolve().parents[2],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,bufsize=0,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         self.reader=Thread(target=self._read,name='qmt-storage-acks',daemon=True)
         self.sender=Thread(target=self._send,name='qmt-storage-send',daemon=True)
         self.reader.start();self.sender.start()
@@ -92,7 +93,7 @@ class ProcessArchive:
                     # Do not raise and then replace the child cause with the
                     # wrapper's ArchiveError in the generic exception handler.
                     self._failure('storage completion: '+message.get('error','storage failure')+' '+
-                        json.dumps(message.get('frames',[])[:8],separators=(',',':')))
+                        json.dumps(dict(causes=message.get('causes',[])[:8],frames=message.get('frames',[])[:8]),separators=(',',':')))
                     return
                 if message['kind']=='ready':
                     self.last=message;self.ready.set();continue

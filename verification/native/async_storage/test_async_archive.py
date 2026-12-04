@@ -15,7 +15,7 @@ from realtime.async_storage.process import ProcessArchive
 from realtime.async_storage.metadata import Backpressure,Conflict
 from realtime.async_storage import files
 from realtime.fit_archive.history import ClickHouse,table_rows,History
-from realtime.fit_archive.local import LocalArchive
+from verification.native.sqlite_oracle.local import LocalArchive
 from realtime.fit_archive.records import canonical,IntegrityError,ArchiveError,stream
 from verification.native.p4.test_archive import fact
 
@@ -51,7 +51,7 @@ def meta():return stream(uuid4().hex,'0','2026-12-03',PROFILE,'test-engine')
 def test_real_journal_parquet_ch_exact_reference(tmp_path):
     async def run():
         async with service(tmp_path/'native') as a:
-            m=meta();a.start_stream(m);await a.initialize_history()
+            m=meta();await a.start_stream(m);await a.initialize_history()
             rows=[fact(i,m,output=i%3!=0) for i in range(1,9)]
             old=LocalArchive(tmp_path/'oracle');old_id=old.append(rows)
             bid=await a.append(rows);assert bid==old_id
@@ -80,7 +80,7 @@ def test_real_journal_parquet_ch_exact_reference(tmp_path):
 def test_overlap_retry_matches_old_archive(tmp_path):
     async def run():
         async with service(tmp_path/'archive') as a:
-            m=meta();a.start_stream(m)
+            m=meta();await a.start_stream(m)
             one,two,three=(fact(i,m) for i in (1,2,3))
             first=await a.append([one,two])
             assert await a.append([two])==first
@@ -94,7 +94,7 @@ def test_overlap_retry_matches_old_archive(tmp_path):
 def test_caller_mutation_does_not_change_native_bytes(tmp_path):
     async def run():
         async with service(tmp_path/'archive') as a:
-            m=meta();a.start_stream(m);row=fact(1,m);expected=canonical([row])
+            m=meta();await a.start_stream(m);row=fact(1,m);expected=canonical([row])
             pending=asyncio.create_task(a.append([row]))
             await asyncio.sleep(0)  # admission took its immutable byte copy
             row['body']['origin_id']='caller-overwrote-data'
@@ -107,7 +107,7 @@ def test_caller_mutation_does_not_change_native_bytes(tmp_path):
 def test_file_corruption_is_not_equal_count_success(tmp_path):
     async def run():
         async with service(tmp_path/'archive') as a:
-            m=meta();a.start_stream(m);await a.initialize_history()
+            m=meta();await a.start_stream(m);await a.initialize_history()
             bid=await a.append([fact(1,m)]);await a.seal(m,1);await a.drain_history()
             batch=await a.metadata.batch(bid)
             path=files.safe_path(a.root,batch['object_reference']['path'])
@@ -120,7 +120,7 @@ def test_restart_reads_history_but_does_not_restore_live_book(tmp_path):
     async def run():
         root=tmp_path/'archive';dep='restart_'+uuid4().hex;target=ClickHouse(**settings());m=meta()
         first=await Archive.open(root,DLL,os.environ['QMT_AS2_DSN'],dep,PROFILE,target=target,config=CONFIG)
-        first.start_stream(m);bid=await first.append([fact(1,m)]);await first.seal(m,1)
+        await first.start_stream(m);bid=await first.append([fact(1,m)]);await first.seal(m,1)
         await first.initialize_history();await first.drain_history();generation=first.generation
         await first.close()
         second=await Archive.open(root,DLL,os.environ['QMT_AS2_DSN'],dep,PROFILE,target=target,config=CONFIG)

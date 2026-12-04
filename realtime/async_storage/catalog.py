@@ -8,6 +8,21 @@ from datetime import date
 
 
 class Catalog:
+    async def register_stream(self,meta):
+        from uuid import uuid4
+        from .metadata import Conflict,canonical
+        from realtime.fit_archive.records import stream
+        if stream(meta['run'],meta['shard'],meta['day'],meta['profile'],meta['engine'])!=meta:
+            raise ValueError('canonical archive stream required')
+        async def apply(db):
+            await db.execute('INSERT INTO qmt_storage.streams VALUES($1,$2,$3,$4,0,false) ON CONFLICT DO NOTHING',
+                self.deployment,meta['run'],meta['shard'],meta)
+            row=await db.fetchrow('SELECT * FROM qmt_storage.streams WHERE deployment=$1 AND run=$2 AND shard=$3',
+                self.deployment,meta['run'],meta['shard'])
+            if row['metadata']!=meta:raise Conflict('stream metadata changed')
+            return dict(row)
+        return (await self._operation('stream-open:'+uuid4().hex,'stream_open',meta,apply)).value
+
     async def stream_range(self,run,shard,first,last):
         from .metadata import name,integer,Backpressure
         name(run);name(shard);integer(first,1);integer(last,first)

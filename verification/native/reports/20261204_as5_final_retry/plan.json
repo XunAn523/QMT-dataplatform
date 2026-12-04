@@ -1,0 +1,37 @@
+{
+  "port_tests": 206,
+  "required": [
+    "ports",
+    "diagnostics",
+    "native_storage_asan",
+    "l1_exact_rules",
+    "l2_exact_rules",
+    "native_ctest",
+    "production_package",
+    "entry_and_io_inventory"
+  ],
+  "scope": "current Windows host, Mock, bounded cases up to 100 concurrent stocks; no long/full-market acceptance",
+  "selection": [
+    "test_l1_storage.py",
+    "test_l1_crash.py",
+    "test_l1_lifecycle.py",
+    "test_l1_contracts.py",
+    "test_native_bridge.py",
+    "test_async_archive.py",
+    "test_l2_branch.py",
+    "test_metadata.py",
+    "test_cause_faults.py",
+    "test_lifecycle.py",
+    "test_backup.py",
+    "test_audit.py",
+    "test_ipc.py",
+    "test_gate.py",
+    "test_migration.py",
+    "test_cluster_l1.py",
+    "test_entry_boundaries.py",
+    "test_archive_migration.py",
+    "test_audit_admin.py",
+    "test_io_ownership.py"
+  ],
+  "stage": "AS5"
+}

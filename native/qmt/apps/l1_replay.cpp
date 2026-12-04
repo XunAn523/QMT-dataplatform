@@ -51,7 +51,11 @@ int main(int argc, char **argv) {
             json result = nullptr, error = nullptr;
             auto op = v.at("op").get<std::string>();
             try {
-                if (op == "decimal") {
+                if (op == "fact_wire") {
+                    auto f=wire::fact(v.at("fact"));
+                    if(v.value("validate",false)) validate_fact(f,f.symbol);
+                    result=wire::fact(f,v.value("plain",false));
+                } else if (op == "decimal") {
                     auto a = wire::decimal(v.at("a"));
                     auto operation = v.at("operation").get<std::string>();
                     auto p = v.value("precision", 28);

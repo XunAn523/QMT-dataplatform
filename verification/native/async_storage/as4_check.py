@@ -15,10 +15,14 @@ from verification.native.local_delivery.verify import save,digest
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--stage',choices=['AS4','AS5'],default='AS4')
     p.add_argument('--clickhouse',action='store_true');p.add_argument('--expected',type=int,required=True)
     p.add_argument('--select',nargs='+',required=True);args=p.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
-    save(out/'environment-start.json',environment());result=dict(stage='AS4_development',status='FAIL',source='mock',selection=args.select)
+    temporary=ROOT/'build'/((out.parent.name+'-'+out.name) if args.stage=='AS5' else out.name)
+    if temporary.resolve().parent!=(ROOT/'build').resolve():raise ValueError('test scratch escaped workspace')
+    if args.stage=='AS5' and temporary.exists():raise FileExistsError('preserve previous test scratch; select a fresh report directory')
+    save(out/'environment-start.json',environment());result=dict(stage=args.stage+'_development',status='FAIL',source='mock',selection=args.select)
     try:
         with ExitStack() as stack:
             env,service=stack.enter_context(postgres(dict(os.environ,PYTHONUTF8='1')))
@@ -28,10 +32,10 @@ def main():
                 env,ch=stack.enter_context(clickhouse(IMAGE,env));save(out/'clickhouse.json',ch)
             run([sys.executable,'-m','pytest','-q','-o','addopts=','--tb=short','--maxfail=3',
                 '-p','verification.native.async_storage.failure_evidence','--as4-failures',out/'failures.jsonl',*args.select,
-                '--basetemp',ROOT/'build'/out.name,'--junitxml',out/'tests.xml'],out/'tests.txt',env=env,timeout=1200)
+                '--basetemp',temporary,'--junitxml',out/'tests.xml'],out/'tests.txt',env=env,timeout=1200)
             cases=list(ET.parse(out/'tests.xml').getroot().iter('testcase'))
             assert len(cases)==args.expected and not any(t.find(k) is not None for t in cases for k in ('failure','error','skipped'))
-            result.update(status='PASS',tests=len(cases),scope='selected_development_cases_not_full_AS4')
+            result.update(status='PASS',tests=len(cases),scope='selected_development_cases_not_full_'+args.stage)
     except Exception as error:result['error']=type(error).__name__+': '+str(error)
     save(out/'result.json',result);save(out/'environment-end.json',environment())
     save(out/'artifacts.json',{p.relative_to(out).as_posix():digest(p) for p in out.rglob('*') if p.is_file() and p.name!='artifacts.json'})

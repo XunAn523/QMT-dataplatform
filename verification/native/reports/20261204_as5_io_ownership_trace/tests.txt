@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_mock_compute_owners_do_not_open_files_or_issue_database_calls ______
+verification\native\async_storage\test_io_ownership.py:55: in test_mock_compute_owners_do_not_open_files_or_issue_database_calls
+    assert observed and violations==[],dict(violations=violations,database_threads=observed)
+E   AssertionError: {'violations': [('split-l1-bars', 'open', 'D:\\荨安\\github\\QMT-dataplatform\\realtime\\split_runtime\\__pycache__\\l1_...k.py', '_extract_from_extended_frame_gen', 438), ...])], 'database_threads': {'MainThread': 7, 'split-bounded-io': 11}}
+E   assert ({'MainThread': 7, 'split-bounded-io': 11} and [('split-l1-b..., 438), ...])] == []
+E     
+E     Left contains 5 more items, first extra item: ('split-l1-bars', 'open', 'D:\\荨安\\github\\QMT-dataplatform\\realtime\\split_runtime\\__pycache__\\l1_lunch_resume.cpy...ortlib._bootstrap>', '_find_and_load_unlocked', 1331), ('<frozen importlib._bootstrap>', '_find_and_load', 1360), ...])
+E     Use -v to get more diff)
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_io_ownership.py::test_mock_compute_owners_do_not_open_files_or_issue_database_calls
+1 failed in 6.03s

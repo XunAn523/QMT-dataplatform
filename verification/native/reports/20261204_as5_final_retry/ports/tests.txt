@@ -1,0 +1,14 @@
+........................................................................ [ 34%]
+......................................................................F. [ 69%]
+..............................................................           [100%]
+================================== FAILURES ===================================
+_____________ test_real_pg_lock_error_keeps_original_child_cause ______________
+verification\native\async_storage\test_cause_faults.py:33: in test_real_pg_lock_error_keeps_original_child_cause
+    with pytest.raises(ArchiveError,match='Unavailable') as error:future.result(timeout=12)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'Unavailable'
+E     Actual message: 'storage completion: CommitUnknown {"causes":[{"errno":null,"sqlstate":null,"type":"CommitUnknown"},{"errno":null,"sqlstate":null,"type":"TimeoutError"},{"errno":null,"sqlstate":null,"type":"CancelledError"}],"frames":[{"file":"worker.py","function":"run","line":97},{"file":"archive.py","function":"append_payload","line":149},{"file":"metadata.py","function":"register_receipt","line":372},{"file":"contextlib.py","function":"__aexit__","line":231},{"file":"metadata.py","function":"_pin","line":323}]}'
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_cause_faults.py::test_real_pg_lock_error_keeps_original_child_cause
+1 failed, 205 passed in 179.22s (0:02:59)

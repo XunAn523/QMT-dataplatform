@@ -1,0 +1,5 @@
+{
+  "build/native-storage-windows-release/Release/qmt-storage.dll": "b544d5f7acfcd509df916f2b55e822a1a205e4692a31d807d9dc7af53f97f9ba",
+  "build/native-windows-release/Release/qmt-l1-replay.exe": "b98dd9b7a8270d62fe2302559a54db8cbcd488fdd5d91c698b7b8045025494e5",
+  "build/native-windows-release/Release/qmt-l2-replay.exe": "1970a6b944020553edc5aab4c0197d3fcac7f24f2fb374da861ee02ab55ca0cd"
+}

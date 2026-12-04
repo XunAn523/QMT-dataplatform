@@ -35,11 +35,12 @@ class AuxiliaryOperation:
         self.calls=self.confirmed=self.uncertain=0;self.last_failure=None;self.last_reply={}
         self.fenced=False
         self.process=subprocess.Popen([sys.executable,'-m','realtime.split_runtime.auxiliary_worker'],
-            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,bufsize=0)
+            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,bufsize=0,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         self.responses=queue.Queue(maxsize=1)
         self.reader=Thread(target=self._read,name='l2-aux-response',daemon=True)
         self.reader.start()
-        settings={key:config[key] for key in ('root','database','clickhouse_config') if key in config}
+        settings={key:config[key] for key in ('root','database','clickhouse_config','async_storage') if key in config}
         settings.update(kind=kind,day=day,parent_pid=os.getpid(),reply_format='bounded-json-v1')
         try:
             if self('__init__',json.dumps(settings).encode())!='CONFIRMED':

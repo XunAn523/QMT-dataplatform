@@ -61,7 +61,11 @@ realtime-cluster = [
 
 [tool.setuptools.packages.find]
 include = ["contracts*", "historical*", "quant*", "realtime*", "scripts*", "shared*"]
+exclude = ["verification*", "realtime.tests*", "tests*", "*.tests", "*.tests.*"]
 namespaces = true
+
+[tool.setuptools.exclude-package-data]
+"*" = ["tests/*", "tests/**/*", "**/tests/*", "**/tests/**/*"]
 
 [tool.setuptools.package-data]
 "contracts.realtime" = ["*.json", "README.md"]

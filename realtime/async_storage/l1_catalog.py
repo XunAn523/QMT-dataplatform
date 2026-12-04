@@ -8,14 +8,19 @@ class L1Catalog:
         name(namespace)
         if namespace!='session:l1:'+day or type(cleaned) is not bool:raise ValueError('explicit L1 session cleanup required')
         async def apply(db):
+            released=[]
             await db.execute("DELETE FROM qmt_storage.session_state WHERE deployment=$1 AND namespace=$2 AND key<>'identity'",
                 self.deployment,namespace)
-            await db.execute('DELETE FROM qmt_storage.outbox WHERE deployment=$1 AND namespace=$2',self.deployment,namespace)
+            released+=await db.fetch('DELETE FROM qmt_storage.outbox WHERE deployment=$1 AND namespace=$2 RETURNING receipt_id',self.deployment,namespace)
             await db.execute('DELETE FROM qmt_storage.outbox_heads WHERE deployment=$1 AND namespace=$2',self.deployment,namespace)
             # A joined, explicit day/preopen cleanup is the reference gate's
             # retirement boundary. Live publication never invokes this API.
             from datetime import date
-            await db.execute('DELETE FROM qmt_storage.decisions WHERE deployment=$1 AND trading_date=$2',self.deployment,date.fromisoformat(day))
+            released+=await db.fetch('DELETE FROM qmt_storage.decisions WHERE deployment=$1 AND trading_date=$2 RETURNING receipt_id',self.deployment,date.fromisoformat(day))
+            await db.execute('UPDATE qmt_storage.publication_limits SET used=0 WHERE deployment=$1 AND trading_date=$2',self.deployment,date.fromisoformat(day))
+            released+=await db.fetch('DELETE FROM qmt_storage.event_log WHERE deployment=$1 AND namespace=ANY($2) RETURNING receipt_id',
+                self.deployment,['outbox:'+day,'decisions:'+day])
+            await self.release_payloads(db,[r['receipt_id'] for r in released])
             if cleaned:
                 payload=canonical(True)
                 await db.execute('INSERT INTO qmt_storage.session_state VALUES($1,$2,$3,$4,$5,$6)',
@@ -87,6 +92,7 @@ class L1Catalog:
             if len(canonical(meta))>16384:raise ValueError('outbox metadata bound')
         for key,rev,checksum in acks:name(key);integer(rev,1);digest(checksum)
         async def apply(db):
+            released=[]
             for key,rev,payload in entries:
                 hashed=sha256(payload).digest()
                 old=await db.fetchrow('SELECT revision,payload_sha256 FROM qmt_storage.session_state '
@@ -104,6 +110,7 @@ class L1Catalog:
                 if head and (rev<head['revision'] or rev==head['revision'] and (rid!=head['receipt_id'] or meta!=head['metadata'])):
                     raise Conflict('outbox head regression/conflict')
                 if head and rev==head['revision']:continue # includes previously acknowledged version
+                if head:released.append(head['receipt_id'])
                 await db.execute('INSERT INTO qmt_storage.outbox_heads VALUES($1,$2,$3,$4,$5,$6) '
                     'ON CONFLICT(deployment,namespace,key) DO UPDATE SET revision=excluded.revision,'
                     'receipt_id=excluded.receipt_id,metadata=excluded.metadata',self.deployment,namespace,key,rev,rid,meta)
@@ -112,8 +119,10 @@ class L1Catalog:
                     'receipt_id=excluded.receipt_id,payload_sha256=excluded.payload_sha256,metadata=excluded.metadata',
                     self.deployment,namespace,key,rev,rid,receipt['payload_sha256'],meta)
             for key,rev,checksum in acks:
-                await db.execute('DELETE FROM qmt_storage.outbox WHERE deployment=$1 AND namespace=$2 AND key=$3 '
-                    'AND revision=$4 AND payload_sha256=$5',self.deployment,namespace,key,rev,digest(checksum))
+                removed=await db.fetch('DELETE FROM qmt_storage.outbox WHERE deployment=$1 AND namespace=$2 AND key=$3 '
+                    'AND revision=$4 AND payload_sha256=$5 RETURNING receipt_id',self.deployment,namespace,key,rev,digest(checksum))
+                released.extend(r['receipt_id'] for r in removed)
+            await self.release_payloads(db,released)
             size=await db.fetchrow('SELECT count(*) n,coalesce(sum(r.payload_bytes),0) bytes FROM qmt_storage.outbox o '
                 'JOIN qmt_storage.receipts r USING(deployment,receipt_id) WHERE o.deployment=$1 AND o.namespace=$2',self.deployment,namespace)
             if size['n']>8192 or size['bytes']>32*1024*1024:raise Backpressure('session outbox budget')

@@ -67,6 +67,8 @@ def load(path):
     storage=cfg.pop('async_storage',{'enabled':False})
     if not isinstance(storage,dict) or type(storage.get('enabled')) is not bool:
         raise ValueError('invalid async storage switch')
+    if storage['enabled'] is not True:
+        raise ValueError('AS5 production profiles require async_storage.enabled=true and explicit PostgreSQL settings')
     if storage['enabled']:
         exact(storage,'enabled deployment library')
         if not isinstance(storage['deployment'],str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,96}',storage['deployment']):

@@ -4,7 +4,6 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
-import sqlite3
 import struct
 import sys
 
@@ -16,6 +15,9 @@ class DelegatedOwner:
         if self.root.name!=expected or any(p.is_symlink() for p in (self.root,*self.root.parents)):
             raise ValueError('private split root required')
         self.guard()
+        if settings['kind']=='exceptions':
+            from realtime.async_storage.settings import audit_settings
+            self.async_storage_settings=audit_settings(settings,self.root,'l2',component='aux-audit')
 
     def guard(self):
         if os.name=='nt':
@@ -78,9 +80,8 @@ def main():
                 value.update(error_type=type(error).__name__,
                     error_code=getattr(error,'sqlite_errorname',None),
                     sqlite_errorcode=getattr(error,'sqlite_errorcode',None))
-                code=getattr(error,'sqlite_errorcode',0)&255
-                value['retryable']=bool(getattr(error,'retryable',False) or code in (
-                    sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED,sqlite3.SQLITE_IOERR,sqlite3.SQLITE_FULL))
+                from realtime.async_storage.metadata import Unavailable,Backpressure
+                value['retryable']=bool(getattr(error,'retryable',False) or isinstance(error,(Unavailable,Backpressure)))
             else:value['retryable']=stage in ('audit_pending','clickhouse_exception_batch')
             if log is not None:value['audit_store']=log.metrics()
             print(json.dumps(value,ensure_ascii=True,separators=(',',':')),flush=True)
@@ -102,7 +103,7 @@ def main():
                     if settings['kind'] not in ('status','exceptions','gateway-health'):raise ValueError('kind')
                 else:
                     owner.guard();kind=settings['kind']
-                    stage={'status':'status_snapshot','gateway-health':'gateway_health','exceptions':'sqlite_record'}[kind]
+                    stage={'status':'status_snapshot','gateway-health':'gateway_health','exceptions':'journal_record'}[kind]
                     from realtime.split_runtime.aux_snapshot import render
                     body=render(body)
                     if kind=='status':
@@ -138,7 +139,7 @@ def main():
                             identity=sha256(key.encode()).hexdigest()[:32]
                             exists=log.contains(identity)
                             if log.is_cleared(identity):reply();continue
-                            if not exists and not reserve_once(owner.root,value['day'],len(body),identity):
+                            if not exists and not reserve_once(owner.root,value['day'],len(body),identity,log=log):
                                 reply('UNCERTAIN',stage='slow_audit_budget');continue
                             aggregate=value.get('aggregate',{})
                             if aggregate.get('first_details')==aggregate.get('last_details'):

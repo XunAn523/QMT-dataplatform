@@ -11,7 +11,7 @@ class HistoryConnection:
         self.target=ClickHouse(**clickhouse)
         self.closed=False
         try:
-            self.archive=self.runner.run(Archive.open(root,dll,dsn,deployment,profile,target=self.target))
+            self.archive=self.runner.run(Archive.open(root,dll,dsn,deployment,profile,target=self.target,read_only=True))
         except BaseException:
             self.target.close();self.runner.close();raise
 

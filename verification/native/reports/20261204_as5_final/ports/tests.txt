@@ -1,0 +1,17 @@
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+...................................................F..........           [100%]
+================================== FAILURES ===================================
+________ test_legacy_operational_entries_reject_before_reading_config _________
+D:\荨安\github\QMT-dataplatform\verification\native\async_storage\test_entry_boundaries.py:50: in test_legacy_operational_entries_reject_before_reading_config
+    with pytest.raises(RetiredStorage):call()
+                                       ^^^^^^
+D:\荨安\github\QMT-dataplatform\verification\native\async_storage\test_entry_boundaries.py:49: in <lambda>
+    lambda:collect(tmp_path),archive_worker,archive_cli):
+           ^^^^^^^^^^^^^^^^^
+D:\荨安\github\QMT-dataplatform\build\reference\9c3c6548c51f20b4a4bb97e730b0687c313955b2\scripts\verify\split_acceptance_snapshot.py:20: in collect
+    raise ValueError('snapshot release identity')
+E   ValueError: snapshot release identity
+=========================== short test summary info ===========================
+FAILED verification/native/async_storage/test_entry_boundaries.py::test_legacy_operational_entries_reject_before_reading_config
+1 failed, 205 passed in 179.24s (0:02:59)

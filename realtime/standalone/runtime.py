@@ -13,9 +13,9 @@ from realtime.fit_archive.local import LocalArchive
 from realtime.fit_archive.records import ArchiveError, digest, fit, stream
 from realtime.fit_archive.writer import AsyncJournal
 from realtime.intraday_quote_bars.clickhouse_minute_backend import ClickHouseBackendError
-from realtime.runtime.business_source_relay import lane_topics
+from realtime.runtime.raw_transport import lane_topics
 from realtime.runtime.fact_codec import decode_fact, encode_fact
-from realtime.runtime.live_stages import _decode_raw_live_message, _transport_gap
+from realtime.runtime.raw_transport import _decode_raw_live_message, _transport_gap
 from realtime.runtime.shared_source_control import SharedSourceControlConsumer, TOPIC
 from realtime.runtime.source_epoch_fence import SourceEpochFence
 from realtime.runtime.zmq_live_bus import ZmqLiveSubscriber
@@ -45,9 +45,13 @@ class Standalone:
     def __init__(self, config, credentials, *, storage_dsn=None):
         self.cfg, self.credentials = config, credentials
         self.async_storage=config.get('async_storage',{'enabled':False})['enabled']
+        if self.async_storage is not True:
+            raise ValueError('AS5 requires asynchronous storage; migrate the legacy profile before starting')
         self.storage_dsn=storage_dsn
         if self.async_storage and (not isinstance(storage_dsn,str) or not storage_dsn):
             raise ValueError('explicit asynchronous PostgreSQL credentials required')
+        from realtime.async_storage.legacy_boundary import require_native_runtime_root
+        require_native_runtime_root(config['root'])
         self.source = config["source"]
         self.replay = self.source["kind"] == "replay"
         self.replay_clock = timestamp(self.source["day"], 9, 15) if self.replay else None
@@ -202,9 +206,12 @@ class Standalone:
             self.stack.callback(process.close)
             if self.source_gate and self.source_gate.build != process.version["source_hash"]:
                 raise NativeFailure("source gate and native engine build differ")
-        self.exception_io = AsyncLatestIO(
+        from realtime.split_runtime.reliable_exception_io import ReliableExceptionIO
+        owner.async_storage_settings=dict(root=self.cfg['root']/'audit-store',dll=self.cfg['async_storage']['library'],
+            dsn=self.storage_dsn,deployment=self.cfg['async_storage']['deployment']+':audit-l1',profile=self.profile)
+        self.exception_io = ReliableExceptionIO(
             lambda key, value: self.storage.write("exception:" + key, dict(lane="l1", **value)),
-            max_items=128, max_bytes=1024 * 1024,
+            owner=owner,max_items=128, max_bytes=1024 * 1024,
         )
         self.stack.callback(self.exception_io.close)
         l1_worker=L1BarWorker; l1_options={}

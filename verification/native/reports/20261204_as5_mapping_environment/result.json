@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "old_services_restored": false,
+  "checks": [
+    {
+      "args": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "-u",
+        "root",
+        "--",
+        "systemctl",
+        "is-active",
+        "docker.service",
+        "docker.socket",
+        "containerd.service"
+      ],
+      "exit_code": 3,
+      "stdout": "inactive\ninactive\ninactive",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "-u",
+        "root",
+        "--",
+        "pgrep",
+        "-x",
+        "dockerd"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "-u",
+        "root",
+        "--",
+        "ip",
+        "link",
+        "add",
+        "qmt-as4-br0",
+        "type",
+        "bridge"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "-u",
+        "root",
+        "--",
+        "ip",
+        "addr",
+        "add",
+        "172.31.0.1/24",
+        "dev",
+        "qmt-as4-br0"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "-u",
+        "root",
+        "--",
+        "ip",
+        "link",
+        "set",
+        "qmt-as4-br0",
+        "up"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "-u",
+        "root",
+        "--",
+        "systemd-run",
+        "--unit=qmt-as5-final-docker-20261204",
+        "--property=Restart=no",
+        "--property=KillMode=control-group",
+        "--setenv=HTTP_PROXY=http://127.0.0.1:7890",
+        "--setenv=HTTPS_PROXY=http://127.0.0.1:7890",
+        "--setenv=NO_PROXY=localhost,127.0.0.1",
+        "/usr/bin/dockerd",
+        "--config-file=/var/lib/qmt-as4-20261204/daemon.json",
+        "--data-root=/var/lib/qmt-as4-20261204/data",
+        "--exec-root=/run/qmt-as5-final-20261204",
+        "--pidfile=/run/qmt-as5-final-20261204.pid",
+        "--host=tcp://127.0.0.1:25475",
+        "--host=unix:///run/qmt-as5-final-20261204.sock",
+        "--bridge=qmt-as4-br0",
+        "--default-address-pool=base=172.31.0.0/16,size=24",
+        "--log-level=warn"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Running as unit: qmt-as5-final-docker-20261204.service; invocation ID: eca4412e89a14174a1fb14e0154323cb"
+    },
+    {
+      "args": [
+        "docker",
+        "--host",
+        "tcp://127.0.0.1:25475",
+        "ps",
+        "-a",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

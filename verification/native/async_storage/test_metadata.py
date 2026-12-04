@@ -73,6 +73,21 @@ async def receipt(store, proofs, key='r1', seq=1, payload=PAYLOAD, **kw):
     return key
 
 
+def test_deployment_fence_has_no_shared_lock_upgrade_and_rejects_maintenance():
+    async def run():
+        async with service() as (store,proofs):
+            for round_ in range(4):
+                await asyncio.gather(*(store.state_batch('parallel:'+str(round_)+':'+str(i),'fence-test',
+                    [('key'+str(i),round_+1,str(round_).encode())]) for i in range(4)))
+            assert len(await store.state_page('fence-test'))==4
+            async with store.pool.acquire() as db:
+                await db.execute('UPDATE qmt_storage.deployments SET maintenance=true WHERE deployment=$1',store.deployment)
+            with pytest.raises(Unavailable):await store.state_batch('after-maintenance','fence-test',[('late',1,b'blocked')])
+            async with store.pool.acquire() as db:
+                assert not await db.fetchval("SELECT 1 FROM qmt_storage.session_state WHERE deployment=$1 AND key='late'",store.deployment)
+    asyncio.run(run())
+
+
 async def archived(store, proofs, n, *, gap=False):
     rid = await receipt(store,proofs,'r'+str(n),n)
     bid = 'batch'+str(n)

@@ -4,7 +4,6 @@ from datetime import date
 from decimal import Decimal
 from hashlib import sha256
 import json
-import sqlite3
 import time
 from uuid import uuid4
 
@@ -179,117 +178,7 @@ class RealtimeStorage:
 
 
 class ExceptionLog:
-    """Bounded retained exceptions, separate from normal per-session state."""
-    def __init__(self, owner, *, max_bytes=64 * 1024 * 1024, aggregate=False):
-        self.owner = owner
-        # Keep pre-upgrade audit originals intact; new bounded aggregate records
-        # use their own journal. Both remain available to exact-ID review.
-        self.path = owner.root / (owner.lane + ('-exception-aggregates.sqlite3' if aggregate else '-exceptions.sqlite3'))
-        if self.path.is_symlink():
-            raise ValueError('exception symlink rejected')
-        self.db = sqlite3.connect(self.path, isolation_level=None)
-        self.db.execute('PRAGMA journal_mode=DELETE')
-        self.db.execute('PRAGMA synchronous=FULL')
-        pages = max_bytes // self.db.execute('PRAGMA page_size').fetchone()[0]
-        self.db.execute(f'PRAGMA max_page_count={pages}')
-        self.db.execute('CREATE TABLE IF NOT EXISTS incidents(id TEXT PRIMARY KEY, v BLOB, reviewed INTEGER DEFAULT 0, synced INTEGER DEFAULT 0)')
-        self.db.execute('CREATE TABLE IF NOT EXISTS reviews(id TEXT, reviewer TEXT, action TEXT, at_ns INTEGER, content_sha256 TEXT)')
-        if aggregate:
-            self.db.execute('CREATE INDEX IF NOT EXISTS incidents_unsynced ON incidents(synced)')
-        self.max_bytes = max_bytes
-
-    def record(self, day, code, *, symbol='', details=None):
-        self.owner.guard()
-        body = encode(details or {}).decode()
-        if len(body.encode()) > 65536:
-            raise ValueError('exception details too large')
-        row = dict(incident_id=uuid4().hex, trading_date=day, recorded_at_utc_ns=time.time_ns(),
-                   incident_state='APPLIED', symbol=symbol, code=code, details=body,
-                   reviewed=0, reviewer='', reviewed_at_utc_ns=None)
-        row['content_sha256'] = sha256(encode(row)).hexdigest()
-        self.db.execute('INSERT INTO incidents(id,v) VALUES(?,?)', (row['incident_id'], encode(row)))
-        return row
-
-    def record_aggregate(self, key, value, *, allow_covered=False):
-        """Idempotently advance one cumulative cause bucket, never undo review."""
-        self.owner.guard()
-        aggregate = value['aggregate']
-        row = dict(incident_id=sha256(key.encode()).hexdigest()[:32], trading_date=value['day'],
-            recorded_at_utc_ns=aggregate['first_at_utc_ns'], incident_state='APPLIED', symbol=value['symbol'],
-            code=value['code'], details=encode(aggregate).decode(), reviewed=0, reviewer='', reviewed_at_utc_ns=None)
-        row['content_sha256'] = sha256(encode(row)).hexdigest()
-        old = self.db.execute('SELECT v,reviewed FROM incidents WHERE id=?', (row['incident_id'],)).fetchone()
-        if old and old[1]:
-            raise RuntimeError('reviewed incident cannot be overwritten')
-        if old:
-            previous=json.loads(old[0]);before=json.loads(previous['details'])
-            if before['occurrences']>aggregate['occurrences']:
-                if (allow_covered and all(previous[k]==row[k] for k in ('trading_date','symbol','code'))
-                        and before['first_at_utc_ns']==aggregate['first_at_utc_ns']
-                        and before['first_details']==aggregate['first_details']
-                        and before['last_at_utc_ns']>=aggregate['last_at_utc_ns']):
-                    # A durable newer cumulative version contains this older
-                    # occurrence prefix. It must still receive exact CH readback.
-                    return previous
-                raise RuntimeError('aggregate occurrence regression')
-        self.db.execute('INSERT INTO incidents(id,v) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET v=excluded.v,synced=0',
-                        (row['incident_id'], encode(row)))
-        return row
-
-    def review(self, incident_id, reviewer):
-        if not isinstance(reviewer, str) or not 1 <= len(reviewer.strip()) <= 128:
-            raise ValueError('reviewer required')
-        row = self.db.execute('SELECT v FROM incidents WHERE id=?', (incident_id,)).fetchone()
-        if row is None:
-            raise ValueError('unknown incident')
-        value = json.loads(row[0])
-        value.update(reviewed=1, reviewer=reviewer, reviewed_at_utc_ns=time.time_ns())
-        value.pop('content_sha256')
-        value['content_sha256'] = sha256(encode(value)).hexdigest()
-        self.db.execute('BEGIN IMMEDIATE')
-        try:
-            self.db.execute('UPDATE incidents SET reviewed=1,synced=0,v=? WHERE id=?', (encode(value), incident_id))
-            self.db.execute('INSERT INTO reviews VALUES(?,?,?,?,?)',
-                (incident_id, reviewer, 'REVIEW', time.time_ns(), value['content_sha256']))
-            self.db.execute('COMMIT')
-        except Exception:
-            self.db.execute('ROLLBACK')
-            raise
-        return value
-
-    def clear_reviewed(self, incident_id):
-        row = self.db.execute('SELECT v FROM incidents WHERE id=? AND reviewed=1', (incident_id,)).fetchone()
-        if row is None:
-            raise ValueError('review required before clearing exception')
-        value = json.loads(row[0])
-        self.db.execute('BEGIN IMMEDIATE')
-        try:
-            self.db.execute('INSERT INTO reviews VALUES(?,?,?,?,?)',
-                (incident_id, value['reviewer'], 'CLEAR', time.time_ns(), value['content_sha256']))
-            self.db.execute('DELETE FROM incidents WHERE id=? AND reviewed=1', (incident_id,))
-            self.db.execute('COMMIT')
-        except Exception:
-            self.db.execute('ROLLBACK')
-            raise
-
-    def pending(self, limit=8):
-        return [json.loads(row[0]) for row in self.db.execute('SELECT v FROM incidents WHERE synced=0 ORDER BY rowid LIMIT ?', (limit,))]
-
-    def is_cleared(self, incident_id):
-        if self.db.execute("SELECT 1 FROM reviews WHERE id=? AND action='CLEAR' LIMIT 1", (incident_id,)).fetchone() is not None:
-            return True
-        legacy = self.owner.root / (self.owner.lane + '-exceptions.sqlite3')
-        if legacy != self.path and legacy.is_file() and not legacy.is_symlink():
-            with sqlite3.connect(legacy.as_uri() + '?mode=ro', uri=True, timeout=.1) as connection:
-                return connection.execute("SELECT 1 FROM reviews WHERE id=? AND action='CLEAR' LIMIT 1", (incident_id,)).fetchone() is not None
-        return False
-
-    def import_row(self, row):
-        self.db.execute('INSERT OR IGNORE INTO incidents(id,v,reviewed) VALUES(?,?,?)',
-                        (row['incident_id'], encode(row), row['reviewed']))
-
-    def confirm(self, row):
-        self.db.execute('UPDATE incidents SET synced=1 WHERE id=? AND v=?', (row['incident_id'], encode(row)))
-
-    def close(self):
-        self.db.close()
+    """Compatibility name; production owners must use the async storage port."""
+    def __new__(cls,*args,**kwargs):
+        from realtime.async_storage.legacy_boundary import legacy
+        return legacy('ExceptionLog',*args,**kwargs)

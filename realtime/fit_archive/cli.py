@@ -88,6 +88,8 @@ def parser():
 
 
 def main():
+    from realtime.async_storage.legacy_boundary import RetiredStorage
+    raise RetiredStorage('legacy archive CLI retired; use native/PG history API and realtime.async_storage administration')
     args = parser().parse_args()
     local = LocalArchive(args.root)
     if args.command == "capture":

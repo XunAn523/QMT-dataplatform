@@ -7,6 +7,12 @@ CREATE TABLE IF NOT EXISTS qmt_storage.deployments (
     profile_sha256 bytea NOT NULL CHECK(octet_length(profile_sha256)=32),
     epoch bigint NOT NULL CHECK(epoch>0)
 );
+ALTER TABLE qmt_storage.deployments ADD COLUMN IF NOT EXISTS maintenance boolean NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS qmt_storage.restore_handoffs (
+    deployment text PRIMARY KEY REFERENCES qmt_storage.deployments,
+    backup_sha256 bytea NOT NULL CHECK(octet_length(backup_sha256)=32), target_identity text NOT NULL,
+    status text NOT NULL CHECK(status IN ('PREPARING','ACTIVE'))
+);
 CREATE TABLE IF NOT EXISTS qmt_storage.receipts (
     deployment text NOT NULL REFERENCES qmt_storage.deployments,
     receipt_id text NOT NULL, stream text NOT NULL, epoch bigint NOT NULL CHECK(epoch>0),
@@ -127,4 +133,48 @@ CREATE TABLE IF NOT EXISTS qmt_storage.event_log (
     checksum bytea NOT NULL CHECK(octet_length(checksum)=32),
     PRIMARY KEY(deployment,namespace,revision),
     FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts
+);
+CREATE TABLE IF NOT EXISTS qmt_storage.journals (
+    deployment text NOT NULL REFERENCES qmt_storage.deployments, journal text NOT NULL,
+    generation bigint NOT NULL CHECK(generation>=0), directory text NOT NULL,
+    status text NOT NULL CHECK(status IN ('ACTIVE','SEALED','PLANNED','COLLECTED')),
+    PRIMARY KEY(deployment,journal,generation), UNIQUE(deployment,directory)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS journal_one_active ON qmt_storage.journals(deployment,journal) WHERE status='ACTIVE';
+ALTER TABLE qmt_storage.journals ADD COLUMN IF NOT EXISTS record_count bigint;
+ALTER TABLE qmt_storage.receipts ADD COLUMN IF NOT EXISTS released boolean NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS qmt_storage.event_bases (
+    deployment text NOT NULL, namespace text NOT NULL, revision bigint NOT NULL,
+    checksum bytea NOT NULL CHECK(octet_length(checksum)=32), receipt_id text NOT NULL,
+    PRIMARY KEY(deployment,namespace), FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts
+);
+ALTER TABLE qmt_storage.event_bases ADD COLUMN IF NOT EXISTS payload_sha256 bytea;
+CREATE TABLE IF NOT EXISTS qmt_storage.event_base_parts (
+    deployment text NOT NULL, namespace text NOT NULL, ordinal integer NOT NULL CHECK(ordinal>=0),
+    receipt_id text NOT NULL, PRIMARY KEY(deployment,namespace,ordinal),
+    FOREIGN KEY(deployment,namespace) REFERENCES qmt_storage.event_bases ON DELETE CASCADE,
+    FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts
+);
+CREATE TABLE IF NOT EXISTS qmt_storage.ipc_topics (
+    deployment text NOT NULL REFERENCES qmt_storage.deployments, topic text NOT NULL,
+    config jsonb NOT NULL, next_sequence bigint NOT NULL DEFAULT 1,
+    PRIMARY KEY(deployment,topic)
+);
+CREATE TABLE IF NOT EXISTS qmt_storage.ipc_topology (
+    deployment text PRIMARY KEY REFERENCES qmt_storage.deployments, config jsonb NOT NULL
+);
+CREATE TABLE IF NOT EXISTS qmt_storage.publication_limits (
+    deployment text NOT NULL REFERENCES qmt_storage.deployments, trading_date date NOT NULL,
+    max_entries bigint NOT NULL CHECK(max_entries>0), used bigint NOT NULL CHECK(used>=0),
+    PRIMARY KEY(deployment,trading_date)
+);
+CREATE TABLE IF NOT EXISTS qmt_storage.ipc_messages (
+    deployment text NOT NULL, topic text NOT NULL, sequence bigint NOT NULL, key text NOT NULL,
+    receipt_id text NOT NULL, checksum text NOT NULL, payload_sha256 text NOT NULL,
+    PRIMARY KEY(deployment,topic,sequence), UNIQUE(deployment,topic,key),
+    FOREIGN KEY(deployment,receipt_id) REFERENCES qmt_storage.receipts
+);
+CREATE TABLE IF NOT EXISTS qmt_storage.ipc_cursors (
+    deployment text NOT NULL, topic text NOT NULL, consumer text NOT NULL, acked bigint NOT NULL DEFAULT 0,
+    PRIMARY KEY(deployment,topic,consumer), FOREIGN KEY(deployment,topic) REFERENCES qmt_storage.ipc_topics
 );

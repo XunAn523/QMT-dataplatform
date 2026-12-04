@@ -1,6 +1,5 @@
 """Bounded runtime diagnostics: counters and stack locations, never raw payloads."""
 from pathlib import Path
-import traceback
 import sys
 
 
@@ -21,9 +20,13 @@ def drain_state(l1,l2,outgoing,accepted,processed,starting,now,seconds,durable):
 
 
 def failure_state(stage,exc,drain):
-    frames=traceback.extract_tb(exc.__traceback__)[-8:]
+    frames=[];trace=exc.__traceback__
+    while trace is not None:
+        frame=trace.tb_frame
+        frames.append(dict(file=Path(frame.f_code.co_filename).name,function=frame.f_code.co_name,line=trace.tb_lineno))
+        trace=trace.tb_next
     return dict(stage=stage,error_type=type(exc).__name__,
-        stack=[dict(file=Path(f.filename).name,function=f.name,line=f.lineno) for f in frames],
+        stack=frames[-8:],
         drain=drain)
 
 
@@ -33,6 +36,9 @@ def thread_locations(workers):
     for name,worker in list(workers.items())[:8]:
         if worker is None:continue
         frame=frames.get(worker.ident)
-        result[name]=dict(alive=worker.is_alive(),stack=[dict(file=Path(f.filename).name,
-            function=f.name,line=f.lineno) for f in traceback.extract_stack(frame,limit=8)] if frame else [])
+        stack=[]
+        while frame is not None and len(stack)<8:
+            stack.append(dict(file=Path(frame.f_code.co_filename).name,function=frame.f_code.co_name,line=frame.f_lineno))
+            frame=frame.f_back
+        result[name]=dict(alive=worker.is_alive(),stack=list(reversed(stack)))
     return result

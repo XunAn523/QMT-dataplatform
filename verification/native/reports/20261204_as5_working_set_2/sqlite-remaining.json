@@ -1,0 +1,22 @@
+[
+  {
+    "line": 12,
+    "path": "realtime/maintenance/daily_qmt_backend.py"
+  },
+  {
+    "line": 6,
+    "path": "realtime/maintenance/preopen_cache.py"
+  },
+  {
+    "line": 12,
+    "path": "realtime/maintenance/reset_realtime_state.py"
+  },
+  {
+    "line": 10,
+    "path": "realtime/split_runtime/exception_admin.py"
+  },
+  {
+    "line": 8,
+    "path": "scripts/verify/split_acceptance_snapshot.py"
+  }
+]
