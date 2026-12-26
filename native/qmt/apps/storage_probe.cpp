@@ -12,7 +12,7 @@ static json completion(const Completion& c){
 }
 int main(int argc,char** argv){
     if(argc==2&&std::string_view(argv[1])=="--version"){
-        std::cout<<json{{"schema","qmt.storage.v1"},{"source_hash",QMT_SOURCE_HASH},{"backend","windows_iocp"}}.dump()<<'\n';return 0;
+        std::cout<<json{{"schema","qmt.storage.v1"},{"source_hash",QMT_SOURCE_HASH},{"backend",storage_backend}}.dump()<<'\n';return 0;
     }
     std::unique_ptr<Journal> journal;std::string line;
     for(;;){

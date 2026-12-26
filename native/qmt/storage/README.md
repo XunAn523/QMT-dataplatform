@@ -1,54 +1,104 @@
-# Native asynchronous storage (AS1)
+# Native asynchronous storage
 
-Windows C++20 foundation: bounded per-producer SPSC requests/completions,
-preallocated payload storage, immutable records, overlapped writes with IOCP,
-and a dedicated durability worker. The existing live runtime is not switched
-to this component until AS3/AS4. Linux is an AS7 adapter, currently unavailable.
+The C++20 `Journal` shares admission, framing, replay and acknowledgement
+rules across both platforms. `platform_io.hpp` selects Windows overlapped I/O
+with IOCP or Linux io_uring. `qmt-storage-probe --version` reports the build
+identity and selected backend. A live journal must also pass runtime checks.
+
+## Standalone verification from the repository root
+
+Use CMake 3.24 or newer. The independent build verifies its pinned rigtorp and
+JSON sources and licenses. It requires neither SQLite, Boost nor mpdecimal.
+The full application build retains its separate dependency checks.
+
+### Windows
+
+Run from an x64 Visual Studio development shell with Ninja and use a fresh directory.
 
 ```powershell
-cmake -S native/qmt/storage -B build/native-storage-windows-release -G "Visual Studio 17 2022" -A x64
-cmake --build build/native-storage-windows-release --config Release --parallel 1
-.venv/Scripts/python.exe verification/native/async_storage/as1.py --output verification/native/reports/<fresh-attempt>
+$run = Join-Path $env:TEMP ("qmt-" + [guid]::NewGuid().ToString("N"))
+cmake -S native/qmt/storage -B "$run/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build "$run/build"
+& "$run/build/qmt-storage-probe.exe" --version
+& "$run/build/qmt-storage-tests.exe" "$run/shared"
 ```
 
-The independent build verifies its pinned rigtorp and JSON sources/licenses.
-It has no SQLite, Boost or mpdecimal dependency. The full application build
-continues to verify its own dependencies. `qmt-storage-probe` is an admin/test
-JSONL tool; its line protocol is not the business hot-path interface.
+### Linux
 
-`Journal` initialization and shutdown belong to a management/storage thread.
-Initialize and pre-touch all memory before source readiness. Each `Endpoint`
-has exactly one caller thread owning both `try_append` and `try_poll`; multiple
-callers get distinct endpoints. Supported producer counts are 1, 2, 4 or 8.
-The total item/byte/pool budgets are divided between them. Reject configurations
-whose maximum data request cannot fit after reserving control capacity.
+Use a local filesystem with native preallocation, file locking, file and
+directory fsync. For WSL, choose the distribution's Linux filesystem for both
+build and test output. Install OpenSSL development files and Linux UAPI
+headers with io_uring support. This implementation uses the kernel ABI directly
+via `io_uring_setup`, `io_uring_register`, `io_uring_enter` and mapped queues.
+It requires no liburing library. Live initialization probes support for
+WRITE, FSYNC and ASYNC_CANCEL on each ring. A denial or missing capability
+prevents that live open. The implementation never silently switches to
+synchronous endpoint I/O.
 
-`Admission::Accepted` only confirms volatile memory admission. Durable results
-arrive later as `Completion`; no endpoint call waits for filesystem I/O.
-Payloads are copied into owned preallocated memory before admission succeeds.
-`try_read` requires the caller's destination buffer to remain alive until its
-completion or until failed service shutdown has joined all I/O.
+```sh
+set -eu
+run=$(mktemp -d)
+cmake -S native/qmt/storage -B "$run/build" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$run/build" --parallel 2
+"$run/build/qmt-storage-probe" --version
+"$run/build/qmt-linux-storage-tests" "$run"
+"$run/build/qmt-storage-tests" "$run/shared"
+ctest --test-dir "$run/build" --output-on-failure
+```
 
-Records have explicit little-endian fields, SHA-256 payload/frame checksums,
-and versioned headers/trailers. A commit group completes data writes, flushes
-the data file, writes/flushed the alternate checkpoint slot, then acknowledges.
-Short writes are completed before flushing. IOCP packets, including packets for
-synchronous successes, are consumed once; cancellation drains outstanding I/O
-before releasing the buffers. Identical committed request identities reconcile
-to the existing position; conflicting content is rejected. An identical pending
-retry returns unknown until the original operation is committed.
+`qmt-linux-storage-tests` creates an isolated subdirectory, prints the
+kernel release, filesystem magic and test path, and leaves evidence there.
+The same executable is registered with CTest as `linux-storage-contracts`.
+Exit code 77 indicates unavailable io_uring support and leaves Linux
+qualification incomplete. A live I/O failure also fails the tests.
+Linux cases exercise offline integrity checks, bounded write chunks,
+cancellation, a blocked checkpoint path, write completions on a read-only
+file, and process exits at nine points from before the data write to before
+the ACK. Each exit test starts with an acknowledged prefix. Recovery verifies
+it and safely resolves a lost response or rejects a live open with an
+unconfirmed tail.
 
-The process owns an exclusive file lock. Reopen checks the complete acknowledged
-prefix, sequence, identities and checksums, then re-confirms data/checkpoint
-barriers. A valid checkpoint can include an operation whose ACK was lost.
-Nonzero tails beyond the checkpoint are retained: live append refuses to start.
-`Options::recovery_only` exposes the verified prefix for offline reconciliation,
-without promoting that tail or accepting new requests. Corrupt checkpoints or
-acknowledged records fail closed. Automatic repair/truncation is not provided.
+## Execution and durability
 
-Default retained-file and in-memory index bounds are 256 MiB and 65,536 records;
-explicit options can change the file quota and configure up to 1,000,000 index
-entries. Exhaustion is reported, never silently evicted. Retention and archive
-handoff must be implemented before a sustained production cutover; these bounds
-are storage quotas, not a stock-count limit. Physical power-loss durability is
-not qualified by the current process-crash tests.
+The JSONL probe is for administration and tests. Business callers use
+`Endpoint` directly. Create and close the journal on a management or storage
+thread. Initialize and pre-touch memory before source readiness. One thread
+owns both submission and polling for each endpoint. Supported producer counts
+are 1, 2, 4 and 8. Total item, byte and pool budgets are divided between
+endpoints. A valid configuration must fit the largest payload after reserving
+control capacity.
+
+`Admission::Accepted` confirms a copy into bounded, volatile storage.
+`Completion` carries the eventual result. Endpoint calls never wait on
+filesystem I/O. With `try_read`, keep the destination alive until completion
+or until failed shutdown joins all I/O. Recovery, preallocation, reads and
+directory synchronization run on management or storage workers.
+
+Records use explicit little-endian fields, SHA-256 payload and frame checksums,
+and versioned headers and trailers. Each commit group finishes all writes,
+including short-write retries, before the flush worker starts. On Windows the
+worker flushes the segment, writes the alternate checkpoint and flushes that
+file. On Linux a separate ring issues the data fsync, checkpoint write and
+checkpoint fsync. The worker also fsyncs the containing directory after each
+file fsync. Only then can the journal issue a durable ACK. Cancellation
+drains submitted I/O before buffers can be reused. A retry with the same
+committed ID and content returns its original position. Conflicting content
+is rejected. A retry while the identical operation is pending may return
+`Unknown`.
+
+The process holds an exclusive file lock. Reopening validates the complete
+committed prefix, sequence, identities and checksums, then repeats the
+data and checkpoint barriers. A valid checkpoint may contain a lost-ACK
+operation. Nonzero tails beyond it block live writes. `Options::recovery_only`
+provides exclusive inspection of the verified prefix without opening live
+rings or accepting requests. This mode may create lock and initialization
+files and re-flush existing files. It does not repair corrupt checkpoints,
+truncate tails or promote unconfirmed data.
+
+Default bounds are 256 MiB of retained segment files and 65,536 indexed records.
+Options may adjust file quota and configure up to 1,000,000 index entries.
+These limits apply to storage. They do not limit the number of stocks.
+The journal reports exhaustion and never silently evicts records. Sustained
+operation requires an explicit retention and archive handoff policy.
+A local durable ACK covers one journal. Process-exit tests alone cannot
+establish power-loss durability, target SSD performance or cross-host recovery.

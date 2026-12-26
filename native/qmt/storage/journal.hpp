@@ -1,5 +1,5 @@
 #pragma once
-#include "storage/windows_io.hpp"
+#include "storage/platform_io.hpp"
 #include <rigtorp/SPSCQueue.h>
 #include <atomic>
 #include <chrono>
@@ -9,7 +9,6 @@
 #include <limits>
 #include <cstdio>
 
-#ifdef _WIN32
 namespace qmt::storage {
 struct Options {
     std::uint64_t epoch{1},stream{1};
@@ -21,6 +20,11 @@ struct Options {
     bool recovery_only{false}; // Administrative inspection, never a live writer.
     bool cancel_writes{false}; // Verification-only cancellation; never reports durable.
     std::function<void(const char*)> fault=[](const char*){};
+#ifdef QMT_STORAGE_TEST_HOOKS
+    // Native test executable only. Pause between scanning the queues and
+    // deciding whether shutdown may finish, with the next lane identified.
+    std::function<void(std::size_t,const std::atomic<bool>&)> after_empty_scan;
+#endif
 };
 enum class Operation:std::uint8_t { Append,Read };
 struct Request {
@@ -36,11 +40,11 @@ class Endpoint {
     rigtorp::SPSCQueue<Request> requests_;
     rigtorp::SPSCQueue<Completion> completions_;
     std::size_t items_,reserve_,byte_limit_,max_payload_,outstanding_{},bytes_{};
-    std::atomic<DWORD> owner_{0};
+    std::atomic<std::uint64_t> owner_{0};
     std::atomic<bool>& accepting_;
     std::atomic<unsigned>& admissions_;
     std::condition_variable& wake_;
-    void own(){auto id=GetCurrentThreadId(),old=DWORD{};owner_.compare_exchange_strong(old,id);
+    void own(){auto id=endpoint_owner_token(),old=std::uint64_t{};owner_.compare_exchange_strong(old,id);
         if(owner_.load()!=id)throw std::logic_error("storage endpoint requires one producer/poller thread");}
     std::optional<std::size_t> allocate(std::size_t pages,bool control){
         const auto limit=used_.size()-(control?0:std::min(reserve_,used_.size()/4));
@@ -50,9 +54,11 @@ class Endpoint {
     }
     std::span<std::byte> frame(const Request& r){return {arena_.data()+r.allocation*page,header_bytes+r.size+trailer_bytes};}
     Admission offer(Request request,Bytes payload,bool control){
-        own();admissions_.fetch_add(1,std::memory_order_acq_rel);
-        struct Guard{std::atomic<unsigned>& count;~Guard(){count.fetch_sub(1,std::memory_order_release);}} guard{admissions_};
-        if(!accepting_.load(std::memory_order_acquire))return Admission::Rejected;
+        // Keep registration, gate checks and close in a single total order.
+        // A closing thread must see each offer that observed an open gate.
+        own();admissions_.fetch_add(1);
+        struct Guard{std::atomic<unsigned>& count;~Guard(){count.fetch_sub(1);}} guard{admissions_};
+        if(!accepting_.load())return Admission::Rejected;
         if((!request.id.hi&&!request.id.lo)||request.size>max_payload_)return Admission::Rejected;
         const auto budget=byte_limit_-(control?0:std::min(std::size_t(65536),byte_limit_/4));
         if(outstanding_>=(control?items_:items_-reserve_)||bytes_>budget||request.size>budget-bytes_)return Admission::Backpressure;
@@ -97,8 +103,8 @@ class Journal {
     struct Pending{Endpoint* endpoint{};Request request{};Position position{};};
     Options options_;std::filesystem::path root_;
     Handle owner_,data_;
-    WindowsIo io_;
-    Flusher flusher_;
+    std::optional<JournalIo> io_;
+    std::optional<Flusher> flusher_;
     Checkpoint checkpoint_{};
     std::unordered_map<RequestId,Position,RequestHash> index_;
     std::vector<std::unique_ptr<Endpoint>> endpoints_;
@@ -111,15 +117,6 @@ class Journal {
     std::size_t allocated_bytes_{};
     std::uint64_t active_segment_{};
     std::uint64_t active_offset_{};
-    static std::filesystem::path safe_root(std::filesystem::path root){
-        root=std::filesystem::absolute(root).lexically_normal();
-        for(auto p=root;!p.empty();){
-            auto attrs=GetFileAttributesW(p.c_str());
-            if(attrs!=INVALID_FILE_ATTRIBUTES&&(attrs&FILE_ATTRIBUTE_REPARSE_POINT))throw std::invalid_argument("storage reparse path rejected");
-            auto parent=p.parent_path();if(parent==p)break;p=parent;
-        }
-        std::filesystem::create_directories(root);return root;
-    }
     std::filesystem::path segment(std::uint64_t n)const{char name[48];std::snprintf(name,sizeof(name),"segment-%020llu.qjl",static_cast<unsigned long long>(n));return root_/name;}
     std::filesystem::path slot(std::uint64_t n)const{return root_/(n%2?"checkpoint-b.bin":"checkpoint-a.bin");}
     static std::optional<std::uint64_t> segment_number(const std::filesystem::path& p){
@@ -127,9 +124,6 @@ class Journal {
         if(s.size()!=32||s.substr(0,8)!="segment-"||s.substr(28)!=".qjl")return std::nullopt;
         if(!std::all_of(s.begin()+8,s.begin()+28,[](char c){return c>='0'&&c<='9';}))return std::nullopt;
         try{return std::stoull(s.substr(8,20));}catch(...){return std::nullopt;}
-    }
-    void open_owner(){
-        owner_=Handle(CreateFileW((root_/"owner.lock").c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr));
     }
     void recover(){
         std::vector<Checkpoint> slots;
@@ -147,7 +141,8 @@ class Journal {
         if(slots.empty()){
             if(!segments.empty())throw std::runtime_error("journal has no checkpoint");
             checkpoint_.epoch=options_.epoch;checkpoint_.stream=options_.stream;
-            auto h=open_sync(slot(0),CREATE_NEW);sync_write(h.get(),encode(checkpoint_));flush(h.get());
+            auto h=create_slot(slot(0));sync_write(h.get(),encode(checkpoint_));flush(h.get());
+            sync_entries(root_);
         }else checkpoint_=*std::max_element(slots.begin(),slots.end(),[](auto a,auto b){return a.generation<b.generation;});
         if(checkpoint_.offset>options_.segment_bytes||(!checkpoint_.sequence&&(checkpoint_.segment||checkpoint_.offset||!zero(checkpoint_.record_hash))))
             throw std::runtime_error("checkpoint extent");
@@ -190,16 +185,19 @@ class Journal {
         // Re-confirm its data-before-checkpoint barriers before reporting it as
         // durable after reopen. A valid cut can include a lost-ACK operation.
         for(auto seg:segments)if(seg<=checkpoint_.segment){auto h=open_sync(segment(seg));flush(h.get());}
+        sync_entries(root_);
         {auto h=open_sync(slot(checkpoint_.generation));flush(h.get());}
+        sync_entries(root_);
         durable_.store(sequence);active_segment_=checkpoint_.segment;active_offset_=checkpoint_.offset;
     }
     void open_segment(){
         auto path=segment(active_segment_);
-        if(!std::filesystem::exists(path)){
-            if(options_.segment_bytes>options_.max_log_bytes-allocated_bytes_)throw std::runtime_error("journal disk quota");
-            allocated_bytes_+=options_.segment_bytes;
-        }
-        data_=io_.open(path,options_.segment_bytes);
+        const auto size=std::filesystem::exists(path)?std::filesystem::file_size(path):0;
+        // A reopened active segment can be smaller than the new reservation.
+        const auto growth=options_.segment_bytes>size?options_.segment_bytes-size:0;
+        if(growth>options_.max_log_bytes-allocated_bytes_)throw std::runtime_error("journal disk quota");
+        data_=io_->open(path,options_.segment_bytes);
+        allocated_bytes_+=growth;
     }
     void complete(Endpoint& endpoint,const Request& request,Position p,Outcome outcome,Error error){
         Completion c{request.id,p,options_.epoch,options_.stream,outcome,error,request.allocation,request.pages,request.size};
@@ -207,8 +205,15 @@ class Journal {
     }
     void process(std::vector<Pending>& batch){
         if(batch.empty())return;
+        // A read can discover corruption while earlier appends are waiting
+        // for this group. Never extend a prefix that has just failed validation.
+        if(failed_.load()){
+            for(auto& item:batch)complete(*item.endpoint,item.request,{},Outcome::Failed,Error::Io);
+            batch.clear();
+            return;
+        }
         try{
-            if(data_.get()==INVALID_HANDLE_VALUE)open_segment();
+            if(unopened(data_))open_segment();
             std::vector<IoWrite> writes;writes.reserve(batch.size());
             auto sequence=checkpoint_.sequence;
             for(auto& item:batch){
@@ -216,10 +221,10 @@ class Journal {
                 item.position.segment=active_segment_;item.position.offset=active_offset_;
                 IoWrite w;w.bytes=item.endpoint->frame(item.request);w.offset=active_offset_;writes.push_back(w);active_offset_+=item.position.size;
             }
-            options_.fault("before_write");io_.write_all(data_.get(),writes);options_.fault("after_write");
+            options_.fault("before_write");io_->write_all(data_.get(),writes);options_.fault("after_write");
             auto next=checkpoint_;++next.generation;next.segment=active_segment_;next.offset=active_offset_;
             next.sequence=sequence;next.record_hash=batch.back().position.record_hash;
-            flusher_.commit(data_.get(),slot(next.generation),encode(next));
+            flusher_->commit(data_.get(),slot(next.generation),encode(next));
             checkpoint_=next;durable_.store(sequence,std::memory_order_release);
             for(auto& item:batch)index_.emplace(item.request.id,item.position);
             options_.fault("before_ack");
@@ -235,6 +240,9 @@ class Journal {
         auto deadline=std::chrono::steady_clock::now()+options_.group_window;
         std::size_t round=0;
         for(;;){
+            // Only an empty scan started after close finished draining offers
+            // can prove there is no final accepted request left to process.
+            const bool final_scan=stop_.load(std::memory_order_acquire);
             bool seen=false;
             for(std::size_t n=0;n<endpoints_.size();++n){
                 auto& ep=*endpoints_[(n+round)%endpoints_.size()];auto* front=ep.requests_.front();if(!front)continue;
@@ -274,17 +282,20 @@ class Journal {
                 if(batch.size()==64)process(batch);
             }
             round=(round+1)%endpoints_.size();
+#ifdef QMT_STORAGE_TEST_HOOKS
+            if(!seen&&options_.after_empty_scan)options_.after_empty_scan(round,stop_);
+#endif
             if(!batch.empty()&&(std::chrono::steady_clock::now()>=deadline||stop_.load()))process(batch);
-            if(stop_.load()&&!seen){process(batch);return;}
+            if(final_scan&&!seen){process(batch);return;}
+            if(stop_.load())continue;
             if(!seen){std::unique_lock lock(wake_mutex_);wake_.wait_for(lock,std::chrono::microseconds(100));}
         }
     }
 public:
-    Journal(std::filesystem::path root,Options options={}):options_(std::move(options)),root_(safe_root(std::move(root))),
-        io_(options_.write_chunk,options_.cancel_writes),flusher_(options_.fault){
+    Journal(std::filesystem::path root,Options options={}):options_(std::move(options)){
         if(!options_.epoch||!options_.stream||options_.epoch>INT64_MAX||options_.stream>INT64_MAX||
            !options_.producers||options_.producers>8||(options_.producers&(options_.producers-1))||!options_.max_payload||options_.max_payload>16*1024*1024||
-           options_.segment_bytes<options_.max_payload+header_bytes+trailer_bytes||options_.segment_bytes>ULONG_MAX||
+           options_.segment_bytes<options_.max_payload+header_bytes+trailer_bytes||options_.segment_bytes>std::numeric_limits<std::uint32_t>::max()||
            options_.queue_items>4096||options_.queue_items<=options_.control_reserve||options_.control_reserve<options_.producers||
            options_.queue_items%options_.producers||options_.control_reserve%options_.producers||options_.pool_bytes>64*1024*1024||
            options_.queue_bytes>options_.pool_bytes||options_.queue_bytes/options_.producers<options_.max_payload||
@@ -293,7 +304,15 @@ public:
         const auto per_endpoint=options_.queue_bytes/options_.producers;
         if(options_.max_payload>per_endpoint-std::min(std::size_t(65536),per_endpoint/4))
             throw std::invalid_argument("largest data request cannot fit after control reserve");
-        open_owner();recover();
+        // Offline inspection never opens a live I/O queue. A missing backend
+        // must reject a live open before creating the journal directory.
+        if(!options_.recovery_only){
+            io_.emplace(options_.write_chunk,options_.cancel_writes);
+            flusher_.emplace(options_.fault);
+        }
+        root_=journal_directory(std::move(root));
+        owner_=journal_owner(root_/"owner.lock");
+        recover();
         if(options_.recovery_only)return;
         if(unknown_tail_)throw std::runtime_error("unconfirmed tail retained; explicit offline reconciliation required");
         for(std::size_t i=0;i<options_.producers;++i)endpoints_.push_back(std::make_unique<Endpoint>(options_,accepting_,admissions_,wake_));
@@ -315,10 +334,9 @@ public:
         if(hash(value)!=p->payload_hash)throw std::runtime_error("read checksum");return value;
     }
     bool close(){
-        accepting_.store(false,std::memory_order_release);
-        while(admissions_.load(std::memory_order_acquire))std::this_thread::yield();
+        accepting_.store(false);
+        while(admissions_.load())std::this_thread::yield();
         stop_.store(true);wake_.notify_all();if(worker_.joinable())worker_.join();return !failed_.load();
     }
 };
 } // namespace qmt::storage
-#endif
