@@ -2,6 +2,7 @@
 #include "platform/replay.hpp"
 #include "platform/raw_l2_adapter.hpp"
 #include "delivery/inproc_spsc.hpp"
+#include "delivery/opt_timing.hpp"
 #include "delivery/win_shm_spsc.hpp"
 #include "delivery/publisher.hpp"
 #include "delivery/source_gate.hpp"
@@ -124,6 +125,7 @@ struct Output {
     size_t max_lag{},max_unmerged{};
     std::unique_ptr<InputTiming[]> timing;
     std::unique_ptr<delivery::ProducerSample[]> publication;
+    std::unique_ptr<delivery::opt::Scheduling> scheduling;
 };
 struct Failure {
     std::atomic<bool> stop{};
@@ -155,6 +157,18 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     const auto n=tape.l2_count;
     require(n&&n<=16384,"bounded archive reservation exhausted");
     Output out{std::make_unique<Work[]>(n),n,std::vector<std::size_t>(shards),0};
+    if(external&&attach){
+        const auto mode=opt::requested();
+        if(mode!="normal"){
+            require(shards==4&&shared&&rate==350&&n==4550,"OPT3 requires 4 shards and one independent paced reader");
+            out.scheduling=std::make_unique<opt::Scheduling>(mode,n);
+        }
+    }
+    auto* diagnostics=out.scheduling.get();
+    auto bind_role=[&](unsigned slot){
+        return opt::Binding(diagnostics?&diagnostics->plan:nullptr,
+                            diagnostics?&diagnostics->roles.at(slot):nullptr,slot);
+    };
     std::optional<RawL2Adapter> adapter;
     if(raw){
         require(external&&shared&&rate==350,"raw trace requires the paced peer profile");
@@ -197,6 +211,7 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     try{
         if(journal)workers.emplace_back(failure.guard([&]{journal(out,failure.stop,archived);}));
         for(unsigned s=0;s<shards;++s)workers.emplace_back(failure.guard([&,s]{
+            auto role=bind_role(s);
             l2::Lane lane(policy,limits,tape.start,epoch,true,false);
             BookClock clock; clock.detailed=raw;
             lane.set_observer(&clock);
@@ -209,6 +224,10 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                 }
                 auto& w=**item;
                 w.dequeued=ticks();
+                if(diagnostics){
+                    auto& observed=diagnostics->workers[&w-out.items.get()];
+                    observed.cpu=opt::cpu_id();observed.shard=s;
+                }
                 const auto& input=*w.input;
                 for(const auto& g:w.plan.gaps){
                     auto extra=lane.gap(g.symbol,g.reason,g.now,g.publish);
@@ -222,8 +241,10 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                 }
                 w.ready=ticks();++out.per_worker[s];
                 w.done.store(true,std::memory_order_release);
+                if(diagnostics)diagnostics->workers[&w-out.items.get()].after=opt::cpu_id();
                 queues[s]->pop();
             }
+            role.finish();
         }));
         if(!external)workers.emplace_back(failure.guard([&]{
             uint64_t expected=0;
@@ -249,6 +270,7 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
             require(expected==out.books+3,"missing control or Book");
         }));
         workers.emplace_back(failure.guard([&]{
+            auto role=bind_role(opt::publisher);
             QueueTrace qtrace{};
             Publisher publisher({{[&](auto frame,bool control){
                 return tx?tx->try_push(frame,control,raw?&qtrace:nullptr):local->try_push(frame,control);
@@ -263,17 +285,21 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
             for(size_t i=0;i<n;++i){
                 auto& w=out.items[i];
                 while(!w.done.load(std::memory_order_acquire))wait();
+                const auto before=diagnostics?publisher.waits():0;
                 w.released=ticks();
                 for(size_t j=0;j<w.result.outputs.size();++j)
                     require(publisher.publish(w.result.outputs[j],i+2,j,w.ready),"publish rejected");
+                if(diagnostics)diagnostics->publications[i]={opt::cpu_id(),publisher.waits()-before};
                 merged.store(i+1,std::memory_order_release);
             }
             publisher.control(Kind::End,n+2);
             out.backoffs=publisher.waits();
             if(tx)tx->close();else local->close();
             if(external)while(!tx->drained())wait();
+            role.finish();
         }));
         // A single admission owner determines global source progress before fan-out.
+        auto owner_role=bind_role(opt::admission);
         l2::Lane planner(policy,limits,tape.start,epoch,true,false);
         // The publisher owns its encoder and control frames. Waiting here
         // keeps cold allocations out of the first admitted burst, while
@@ -303,7 +329,9 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                 w.result=planner.ingest(*input,input->received,"ok",nullptr,&w.plan);
                 for(const auto& gap:w.plan.gaps)
                     require(gap.symbol.has_value()||i==0,"mid-stream global fence requires a new run");
-                auto& queue=*queues[routing.at(input->symbol)];
+                const auto shard=routing.at(input->symbol);
+                auto& queue=*queues[shard];
+                if(diagnostics)diagnostics->ingress[i]={opt::cpu_id(),shard,queue.size(),0};
                 if(raw){
                     auto& m=out.timing[i];
                     m.routed=ticks();
@@ -313,12 +341,17 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                         ++m.retries;wait();
                     }while(true);
                     m.enqueue_end=ticks();
-                }else while(!queue.try_push(&w))wait();
+                    if(diagnostics)diagnostics->ingress[i].retries=m.retries;
+                }else while(!queue.try_push(&w)){
+                    if(diagnostics)++diagnostics->ingress[i].retries;
+                    wait();
+                }
                 ++i;
             }
         }
         require(i==n,"incomplete admission");
         finished.store(true,std::memory_order_release);
+        owner_role.finish();
         workers.clear();
         if(failure.error)std::rethrow_exception(failure.error);
     }catch(...){

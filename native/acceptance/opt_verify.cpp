@@ -266,6 +266,124 @@ struct Matrix {
         if(resource.contains("peer_pid")) expect(resource,"peer_pid",reader);
     }
 
+    // OPT3 alone requires equivalent observation on both sides. Other stages
+    // retain their prior contracts and validate the sidecars whenever present.
+    J topology;
+    void schedule(const fs::path& dir,const string& name,const J& report,const J& peer,
+                  const std::vector<Stamps>& stamps,J& round) {
+        const bool enabled=report.contains("opt_timing");
+        if(!enabled){
+            need(stage!="OPT3" && !peer.contains("opt_plan") && !fs::exists(dir/"schedule.csv") &&
+                 !fs::exists(dir/"peer"/"schedule.csv"),"absent or orphaned OPT3 evidence");
+            return;
+        }
+        need(stage>="OPT3","placement was not registered for this stage");
+        auto meta=report.at("opt_timing");
+        const auto threads=meta.at("threads");
+        meta.erase("threads");
+        const auto profile=meta.at("profile").get<string>();
+        need(meta.at("supported")==true&&meta.at("requested")==profile&&
+             peer.at("timing_profile")==profile&&peer.at("opt_plan")==meta&&
+             peer.at("cpu_roles")==meta.at("cpu_roles"),"unsupported, fallback or mismatched CPU plan");
+        if(stage=="OPT3")need((name[0]=='A'?profile=="observe":profile=="pin7"||profile=="above"),"expected observe A and a registered OPT3 B");
+        else need(profile=="above"||profile=="observe","diagnostic placement cannot qualify");
+        if(stage=="OPT4")need(profile==profiles.at("A"),"unexpected OPT4 CPU change");
+        if(stage=="OPT3"&&builds.contains("B"))need(builds.at("A")==builds.at("B"),"OPT3 must vary placement alone");
+        need(count(meta,"fastest_available")>=7&&count(meta,"physical_available")>7&&
+             count(meta,"physical_available")>=count(meta,"fastest_available"),"not enough distinct physical cores");
+        auto cpus=meta.at("cpu_roles");
+        need(cpus.is_array()&&threads.is_array()&&cpus.size()==7&&threads.size()==7,"expected seven roles");
+        constexpr const char* roles[]={"shard0","shard1","shard2","shard3","publisher","reader","admission"};
+        std::array<U,7> target{},last{},changes{},seen{};
+        std::set<U> ids,tids;
+        auto sample=[&](size_t slot,U cpu){
+            need(cpu<65536u*64u && (profile!="pin7"||cpu==target.at(slot)),"actual CPU mismatch for "+string(roles[slot]));
+            if(seen.at(slot)&&last[slot]!=cpu)++changes[slot];
+            last[slot]=cpu;
+            ++seen[slot];
+        };
+        for(size_t i=0;i<7;++i){
+            auto& c=cpus.at(i); const auto& t=threads.at(i);
+            const auto group=count(c,"group"),index=count(c,"cpu");
+            need(c.at("role")==roles[i]&&t.at("role")==roles[i]&&c.at("pinned")==(profile=="pin7")&&
+                 group==count(cpus.at(0),"group")&&group<65536&&index<64&&
+                 count(c,"efficiency")==count(cpus.at(0),"efficiency"),"invalid physical role assignment");
+            target[i]=group*64+index;
+            need(ids.insert(target[i]).second&&count(t,"tid")&&tids.insert(count(t,"tid")).second,
+                 "duplicate core or thread");
+            expect(t,"priority_class",32); // NORMAL_PRIORITY_CLASS
+            expect(t,"thread_priority",profile=="above"?1:0); // thread-local, never real-time
+            sample(i,count(t,"first_cpu"));
+            c.erase("pinned");
+        }
+        if(topology.is_null())topology=cpus;
+        need(topology==cpus&&threads.at(5)==peer.at("opt_reader"),"CPU inventory or peer changed");
+        CSV sender(dir/"schedule.csv","index,sequence,source_sequence,shard,admission_cpu,queue_before,enqueue_retries,worker_cpu,after_fit_cpu,publisher_cpu,publish_retries,predecessor");
+        CSV receiver(dir/"peer"/"schedule.csv","sequence,reader_cpu");
+        auto read_cpu=[&](U seq){
+            auto r=receiver.next();
+            contract(r.at("sequence")==seq,"reader CPU sidecar sequence");
+            sample(5,r.at("reader_cpu"));
+            return r.at("reader_cpu");
+        };
+        read_cpu(1); read_cpu(2);
+        std::vector<Stamps> evidence;
+        evidence.reserve(books);
+        U predecessor=0,latest=0,publication_retries=0,blocked=0;
+        std::array<U,4> inputs{},depths{},retries{};
+        for(size_t i=0;i<books;++i){
+            auto x=sender.next();
+            const size_t shard=((i%100+50)%100)%4; // sorted policy order is Shenzhen, Shanghai
+            const auto ready=stamps[i].at("ready");
+            const auto earlier=latest>ready?predecessor:0;
+            contract(x.at("index")==i&&x.at("sequence")==i+3&&x.at("source_sequence")==source_seq(i)&&
+                     x.at("shard")==shard&&x.at("predecessor")==earlier,"CPU sidecar input or ordering mismatch at "+to_string(i));
+            if(earlier)++blocked;
+            x["prior_ready_delay_ticks"]=latest>ready?latest-ready:0;
+            if(ready>latest){latest=ready;predecessor=i+3;}
+            sample(6,x.at("admission_cpu"));
+            sample(shard,x.at("worker_cpu"));
+            sample(shard,x.at("after_fit_cpu"));
+            sample(4,x.at("publisher_cpu"));
+            x["reader_cpu"]=read_cpu(i+3);
+            contract(x.at("queue_before")<=1024,"input queue exceeded bounded depth");
+            ++inputs[shard];
+            depths[shard]=std::max(depths[shard],x.at("queue_before"));
+            need(x.at("enqueue_retries")<=std::numeric_limits<U>::max()-retries[shard]&&
+                 x.at("publish_retries")<=std::numeric_limits<U>::max()-publication_retries,"retry counter overflow");
+            retries[shard]+=x.at("enqueue_retries");
+            publication_retries+=x.at("publish_retries");
+            evidence.push_back(std::move(x));
+        }
+        read_cpu(frames);
+        sender.end();receiver.end();
+        for(size_t i=0;i<7;++i)sample(i,count(threads.at(i),"last_cpu"));
+        for(size_t i=0;i<4;++i)contract(inputs[i]==report.at("workers").at(i),"worker projection differs");
+        contract(publication_retries==count(report.at("pipeline"),"publish_retries"),"publisher retries differ");
+        round["schedule"]={{"plan",meta},{"threads",threads},{"sampled_cpu_changes_by_role",changes},
+                           {"worker_inputs",inputs},{"max_sampled_queue_before",depths},
+                           {"enqueue_retries",retries},{"publish_retries",publication_retries},
+                           {"preceding_later_ready_count",blocked}};
+        auto detail=[&](U seq){
+            const auto& event=evidence.at(seq-3);
+            J row=event;
+            row["symbol"]=symbol(seq-3);
+            if(event.at("predecessor")){
+                const auto ix=event.at("predecessor")-3;
+                row["blocking_symbol"]=symbol(ix);
+                row["blocking_shard"]=evidence.at(ix).at("shard");
+            }
+            return row;
+        };
+        for(auto window:{"warmup","steady","all"}){
+            for(auto key:{primary,string("ready_view")})
+                for(auto& item:round.at("groups").at(window).at(key).at("slowest"))
+                    item["schedule"]=detail(count(item,"sequence"));
+        }
+        if(round.contains("tail_alerts"))
+            for(auto& event:round.at("tail_alerts"))event["schedule"]=detail(count(event,"peak_sequence"));
+    }
+
     J analyse(const fs::path& dir,const string& name) {
         const auto report=document(dir/"report.json"), peer=document(dir/"peer"/"summary.json"),
                    resources=document(dir/"resource.json");
@@ -435,6 +553,7 @@ struct Matrix {
             i=j;
         }
         if(round.contains("tail_alerts")) review(name,"inspect thread evidence for >5 ms event or consecutive >1 ms events (including warmup)");
+        schedule(dir,name,report,peer,clocks,round);
         previous_end=std::max(last,verified);
         return round;
     }
@@ -514,7 +633,7 @@ struct Matrix {
         } else if(stage=="OPT3"){
             gate(primary,"p999",.85,true);
             gate("planned_view","p99",1.,true);
-            result["external_checks"].push_back("OPT3 thread evidence, CPU placement and retries for slowest messages");
+            result["external_checks"].push_back("ETW diagnostics for causal attribution, separate from the measured series");
         } else if(stage=="OPT4"){
             gate("ready_durable_ack","p99",.70,true);
             gate("journal_admit_durable_ack","p99",.80,true);

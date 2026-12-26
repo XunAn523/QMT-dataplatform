@@ -36,6 +36,8 @@ class Peer {
         std::wstring name(channel_.begin(),channel_.end());
         std::wstring command=L"\""+exe.wstring()+L"\" --channel "+name+L" --gate "+name+
             L".gate --output books.csv --samples-only true --trace trace --ready-file ready.json --timing normal";
+        const auto requested=delivery::opt::requested();
+        if(requested!="normal")command+=L" --opt-profile "+std::wstring(requested.begin(),requested.end());
         SECURITY_ATTRIBUTES sa{sizeof(SECURITY_ATTRIBUTES),nullptr,TRUE};
         Handle input(CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,
             OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr));
@@ -145,9 +147,10 @@ public:
                 GetExitCodeProcess(process_.value,&code)&&code==0,
                 "consumer failed or timed out, see peer/stderr.log");
         auto report=read_json(dir_/"summary.json");
+        const auto expected=out.scheduling?out.scheduling->plan.profile:"normal";
         require(report.at("status")=="PASS"&&report.at("pid")==pid_&&report.at("copy")==false&&
                 report.at("clock_frequency")==delivery::frequency()&&report.at("source_hash")==QMT_SOURCE_HASH&&
-                report.at("timing_profile")=="normal"&&report.at("records")==out.count+3&&
+                report.at("timing_profile")==expected&&report.at("records")==out.count+3&&
                 report.at("books")==out.count,"consumer process, build, clock or coverage mismatch");
 
         std::ifstream samples(dir_/"books.csv"),trace(dir_/"trace.receiver.csv");
@@ -179,6 +182,7 @@ public:
             out.items[i].view=times[i].first;
             out.items[i].usable=times[i].second;
         }
+        if(out.scheduling)out.scheduling->save(dir_.parent_path(),out,report);
         out.books=out.count;
         collected_=true;
     }

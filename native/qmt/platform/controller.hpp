@@ -107,6 +107,7 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
     auto a=assemble(tape,output,one,!channel.empty(),rate!=0);
     if(peer){
         a.report["external"]=true;
+        if(output.scheduling) a.report["opt_timing"]=output.scheduling->summary();
         a.report["peer_pid"]=peer->pid();a.report["owner_pid"]=GetCurrentProcessId();
     }
     if(!golden.empty())compare(a,golden);
