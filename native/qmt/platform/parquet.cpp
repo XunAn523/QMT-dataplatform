@@ -19,7 +19,7 @@ ColumnSink column_sink(const std::filesystem::path& path){
     auto output=take(arrow::io::FileOutputStream::Open(path.string()));
     std::shared_ptr<parquet::arrow::FileWriter> writer=take(parquet::arrow::FileWriter::Open(
         *schema(),arrow::default_memory_pool(),output));
-    return [writer,output](const Rows& rows){
+    return [writer,output](std::span<const Row> rows){
     if(rows.empty()){checked(writer->Close());checked(output->Close());return;}
     arrow::StringBuilder part,body;
     arrow::UInt64Builder idx;

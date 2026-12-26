@@ -1,0 +1,543 @@
+{
+  "OPT4a": {
+    "A1": {
+      "id": "0a4468e36b5d7338c8d84ce5b6bcc22f",
+      "archive_lag_peak": 64,
+      "storage": {
+        "chunks": 28,
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 407,
+        "pg_elapsed_ms": 13676.1011,
+        "physical_rows": 4577,
+        "queryable_elapsed_ms": 14702.2226,
+        "rows": 14052,
+        "stream_ms": 13137.8181
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 9181.6,
+        "queryable": 1699898.0,
+        "verified": 4624935.1
+      }
+    },
+    "B1": {
+      "id": "6e4b8a2d850052fca983c6e1a72fb836",
+      "archive_lag_peak": 1,
+      "storage": {
+        "chunks": 28,
+        "diagnostics": {
+          "before_ack_to_poll_max_us": 1147.0,
+          "clock_frequency": 10000000,
+          "column_backpressure_us": 445.7,
+          "column_pending_bytes_peak": 2256626,
+          "column_pending_rows_peak": 740,
+          "first_ack": 7036576534493,
+          "first_attempt_to_poll_max_us": 12403.5,
+          "groups": 3890,
+          "last_ack": 7036706510097,
+          "pack_ready": false,
+          "payload_bytes_peak": 196625,
+          "physical_peak": 27,
+          "projection_blocked_us": 0.0,
+          "projection_pending_bytes_peak": 170462,
+          "projection_pending_rows_peak": 288,
+          "retained_row_bytes": 60051231,
+          "retries": 0
+        },
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 404,
+        "pg_elapsed_ms": 13620.4736,
+        "physical_rows": 4577,
+        "pipeline_mode": "split",
+        "queryable_elapsed_ms": 14194.3939,
+        "rows": 14052,
+        "stream_ms": 13121.2816
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 8418.1,
+        "queryable": 1195227.5,
+        "verified": 3388365.4
+      },
+      "physical_p99_us": {
+        "pending": 4508.9,
+        "io": 1384.6,
+        "poll": 525.2
+      },
+      "first_column": {
+        "chunk": "1",
+        "logical_first": "1",
+        "logical_last": "512",
+        "body_bytes": "2173866",
+        "queued": "7036581347428",
+        "started": "7036581347622",
+        "parquet_return": "7036581789438",
+        "ch_return": "7036582398821"
+      },
+      "last_column": {
+        "chunk": "28",
+        "logical_first": "13825",
+        "logical_last": "14052",
+        "body_bytes": "72275",
+        "queued": "7036706514573",
+        "started": "7036707160462",
+        "parquet_return": "7036707163361",
+        "ch_return": "7036707638211"
+      }
+    },
+    "B2": {
+      "id": "01242ee8059f8938be630aebac834a07",
+      "archive_lag_peak": 10,
+      "storage": {
+        "chunks": 28,
+        "diagnostics": {
+          "before_ack_to_poll_max_us": 22743.6,
+          "clock_frequency": 10000000,
+          "column_backpressure_us": 0.0,
+          "column_pending_bytes_peak": 2256626,
+          "column_pending_rows_peak": 740,
+          "first_ack": 7036829287903,
+          "first_attempt_to_poll_max_us": 33780.1,
+          "groups": 3914,
+          "last_ack": 7036959286064,
+          "pack_ready": false,
+          "payload_bytes_peak": 196625,
+          "physical_peak": 27,
+          "projection_blocked_us": 0.0,
+          "projection_pending_bytes_peak": 104895,
+          "projection_pending_rows_peak": 192,
+          "retained_row_bytes": 60051231,
+          "retries": 0
+        },
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 404,
+        "pg_elapsed_ms": 13647.1355,
+        "physical_rows": 4577,
+        "pipeline_mode": "split",
+        "queryable_elapsed_ms": 14339.6866,
+        "rows": 14052,
+        "stream_ms": 13118.8117
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 7813.6,
+        "queryable": 1340326.3,
+        "verified": 3988746.5
+      },
+      "physical_p99_us": {
+        "pending": 4521.3,
+        "io": 1761.4,
+        "poll": 505.9
+      },
+      "first_column": {
+        "chunk": "1",
+        "logical_first": "1",
+        "logical_last": "512",
+        "body_bytes": "2173866",
+        "queued": "7036834112389",
+        "started": "7036834117327",
+        "parquet_return": "7036834458559",
+        "ch_return": "7036835081907"
+      },
+      "last_column": {
+        "chunk": "28",
+        "logical_first": "13825",
+        "logical_last": "14052",
+        "body_bytes": "72275",
+        "queued": "7036959286075",
+        "started": "7036959888741",
+        "parquet_return": "7036959892382",
+        "ch_return": "7036960370593"
+      }
+    },
+    "A2": {
+      "id": "ba6f608b840f496b1b0fbde434053510",
+      "archive_lag_peak": 2,
+      "storage": {
+        "chunks": 28,
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 407,
+        "pg_elapsed_ms": 13533.9777,
+        "physical_rows": 4577,
+        "queryable_elapsed_ms": 14066.4827,
+        "rows": 14052,
+        "stream_ms": 13068.3713
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 8531.7,
+        "queryable": 1066735.7,
+        "verified": 3178926.2
+      }
+    },
+    "A3": {
+      "id": "9a3073b8c6f0ec54daaccc820494ca6e",
+      "archive_lag_peak": 2,
+      "storage": {
+        "chunks": 28,
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 407,
+        "pg_elapsed_ms": 13574.7433,
+        "physical_rows": 4577,
+        "queryable_elapsed_ms": 14178.8464,
+        "rows": 14052,
+        "stream_ms": 13110.9198
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 7223.2,
+        "queryable": 1178927.1,
+        "verified": 3297935.9
+      }
+    },
+    "B3": {
+      "id": "7cdcbddcc9b3efab5d585dc9f1b8e4ad",
+      "archive_lag_peak": 8,
+      "storage": {
+        "chunks": 28,
+        "diagnostics": {
+          "before_ack_to_poll_max_us": 1040.7,
+          "clock_frequency": 10000000,
+          "column_backpressure_us": 473.4,
+          "column_pending_bytes_peak": 2256626,
+          "column_pending_rows_peak": 740,
+          "first_ack": 7037582530209,
+          "first_attempt_to_poll_max_us": 32957.2,
+          "groups": 3917,
+          "last_ack": 7037712506768,
+          "pack_ready": false,
+          "payload_bytes_peak": 196625,
+          "physical_peak": 27,
+          "projection_blocked_us": 0.0,
+          "projection_pending_bytes_peak": 196625,
+          "projection_pending_rows_peak": 404,
+          "retained_row_bytes": 60051231,
+          "retries": 0
+        },
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 404,
+        "pg_elapsed_ms": 13543.1531,
+        "physical_rows": 4577,
+        "pipeline_mode": "split",
+        "queryable_elapsed_ms": 14183.6953,
+        "rows": 14052,
+        "stream_ms": 13065.4049
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 8335.9,
+        "queryable": 1184796.6,
+        "verified": 3300319.1
+      },
+      "physical_p99_us": {
+        "pending": 4505.2,
+        "io": 1337.6,
+        "poll": 512.1
+      },
+      "first_column": {
+        "chunk": "1",
+        "logical_first": "1",
+        "logical_last": "512",
+        "body_bytes": "2173866",
+        "queued": "7037587348019",
+        "started": "7037587352789",
+        "parquet_return": "7037587912610",
+        "ch_return": "7037588500343"
+      },
+      "last_column": {
+        "chunk": "28",
+        "logical_first": "13825",
+        "logical_last": "14052",
+        "body_bytes": "72275",
+        "queued": "7037712511520",
+        "started": "7037713047395",
+        "parquet_return": "7037713050598",
+        "ch_return": "7037713078645"
+      }
+    }
+  },
+  "OPT4b": {
+    "A1": {
+      "id": "fd9781a2abae1a3b1283d473f2cd4c4c",
+      "archive_lag_peak": 2,
+      "storage": {
+        "chunks": 28,
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 407,
+        "pg_elapsed_ms": 13574.7213,
+        "physical_rows": 4577,
+        "queryable_elapsed_ms": 14172.4285,
+        "rows": 14052,
+        "stream_ms": 13114.0118
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 7799.6,
+        "queryable": 1172610.8,
+        "verified": 3417760.0
+      }
+    },
+    "B1": {
+      "id": "87b3b432ae76078b8166f33fa1ae6925",
+      "archive_lag_peak": 2,
+      "storage": {
+        "chunks": 28,
+        "diagnostics": {
+          "before_ack_to_poll_max_us": 2327.1,
+          "clock_frequency": 10000000,
+          "column_backpressure_us": 973.1,
+          "column_pending_bytes_peak": 2256626,
+          "column_pending_rows_peak": 740,
+          "first_ack": 7039140025999,
+          "first_attempt_to_poll_max_us": 9936.5,
+          "groups": 4491,
+          "last_ack": 7039269975437,
+          "pack_ready": false,
+          "payload_bytes_peak": 196625,
+          "physical_peak": 27,
+          "poll_active_batch": true,
+          "projection_blocked_us": 0.0,
+          "projection_pending_bytes_peak": 104711,
+          "projection_pending_rows_peak": 260,
+          "retained_row_bytes": 60051231,
+          "retries": 0
+        },
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 404,
+        "pg_elapsed_ms": 13560.8422,
+        "physical_rows": 4577,
+        "pipeline_mode": "split",
+        "queryable_elapsed_ms": 14125.9837,
+        "rows": 14052,
+        "stream_ms": 13065.0096
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 6323.6,
+        "queryable": 1127040.8,
+        "verified": 3325681.1
+      },
+      "physical_p99_us": {
+        "pending": 3003.1,
+        "io": 1316.6,
+        "poll": 516.9
+      },
+      "first_column": {
+        "chunk": "1",
+        "logical_first": "1",
+        "logical_last": "512",
+        "body_bytes": "2173866",
+        "queued": "7039144828105",
+        "started": "7039144832920",
+        "parquet_return": "7039145399308",
+        "ch_return": "7039146000392"
+      },
+      "last_column": {
+        "chunk": "28",
+        "logical_first": "13825",
+        "logical_last": "14052",
+        "body_bytes": "72275",
+        "queued": "7039269985184",
+        "started": "7039270520763",
+        "parquet_return": "7039270524157",
+        "ch_return": "7039270564509"
+      }
+    },
+    "B2": {
+      "id": "cb69f57893c846c03f76e3ff8782cfcd",
+      "archive_lag_peak": 1,
+      "storage": {
+        "chunks": 28,
+        "diagnostics": {
+          "before_ack_to_poll_max_us": 1026.6,
+          "clock_frequency": 10000000,
+          "column_backpressure_us": 496.5,
+          "column_pending_bytes_peak": 2256626,
+          "column_pending_rows_peak": 740,
+          "first_ack": 7039392755663,
+          "first_attempt_to_poll_max_us": 10784.0,
+          "groups": 4482,
+          "last_ack": 7039522751451,
+          "pack_ready": false,
+          "payload_bytes_peak": 196625,
+          "physical_peak": 27,
+          "poll_active_batch": true,
+          "projection_blocked_us": 0.0,
+          "projection_pending_bytes_peak": 100651,
+          "projection_pending_rows_peak": 228,
+          "retained_row_bytes": 60051231,
+          "retries": 0
+        },
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 404,
+        "pg_elapsed_ms": 13591.7061,
+        "physical_rows": 4577,
+        "pipeline_mode": "split",
+        "queryable_elapsed_ms": 14171.7943,
+        "rows": 14052,
+        "stream_ms": 13067.5326
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 7587.9,
+        "queryable": 1172328.1,
+        "verified": 3364008.7
+      },
+      "physical_p99_us": {
+        "pending": 3013.1,
+        "io": 1359.9,
+        "poll": 518.0
+      },
+      "first_column": {
+        "chunk": "1",
+        "logical_first": "1",
+        "logical_last": "512",
+        "body_bytes": "2173866",
+        "queued": "7039397595216",
+        "started": "7039397600248",
+        "parquet_return": "7039398472218",
+        "ch_return": "7039399096387"
+      },
+      "last_column": {
+        "chunk": "28",
+        "logical_first": "13825",
+        "logical_last": "14052",
+        "body_bytes": "72275",
+        "queued": "7039522756428",
+        "started": "7039523299382",
+        "parquet_return": "7039523302415",
+        "ch_return": "7039523348353"
+      }
+    },
+    "A2": {
+      "id": "c2b5400a538ba7c0a08491e2cc7dc560",
+      "archive_lag_peak": 2,
+      "storage": {
+        "chunks": 28,
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 410,
+        "pg_elapsed_ms": 13574.4092,
+        "physical_rows": 4577,
+        "queryable_elapsed_ms": 14136.5997,
+        "rows": 14052,
+        "stream_ms": 13115.2242
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 7008.8,
+        "queryable": 1136686.5,
+        "verified": 3370722.1
+      }
+    },
+    "A3": {
+      "id": "24d65e9aa67f90021d70f2aa8c77916a",
+      "archive_lag_peak": 2,
+      "storage": {
+        "chunks": 28,
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 410,
+        "pg_elapsed_ms": 13525.7092,
+        "physical_rows": 4577,
+        "queryable_elapsed_ms": 14080.8895,
+        "rows": 14052,
+        "stream_ms": 13069.0191
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 8332.4,
+        "queryable": 1080871.4,
+        "verified": 3284249.3
+      }
+    },
+    "B3": {
+      "id": "5e18d0586ad826d85e4f54ded4f44678",
+      "archive_lag_peak": 2,
+      "storage": {
+        "chunks": 28,
+        "diagnostics": {
+          "before_ack_to_poll_max_us": 1090.6,
+          "clock_frequency": 10000000,
+          "column_backpressure_us": 462.5,
+          "column_pending_bytes_peak": 2256626,
+          "column_pending_rows_peak": 740,
+          "first_ack": 7040146471069,
+          "first_attempt_to_poll_max_us": 8402.1,
+          "groups": 4498,
+          "last_ack": 7040276433825,
+          "pack_ready": false,
+          "payload_bytes_peak": 196625,
+          "physical_peak": 27,
+          "poll_active_batch": true,
+          "projection_blocked_us": 0.0,
+          "projection_pending_bytes_peak": 131058,
+          "projection_pending_rows_peak": 240,
+          "retained_row_bytes": 60051231,
+          "retries": 0
+        },
+        "digest": "a89325381d014e88d875385aa4daaf4d0578efe2f9f663aaca78806cac1547a1",
+        "first_chunk_before_last_admission": true,
+        "group_us": 1000,
+        "live_result_ack": true,
+        "peak_inflight": 404,
+        "pg_elapsed_ms": 13557.255,
+        "physical_rows": 4577,
+        "pipeline_mode": "split",
+        "queryable_elapsed_ms": 14079.9271,
+        "rows": 14052,
+        "stream_ms": 13066.7834
+      },
+      "last_fit_after_admission_us": {
+        "durable_ack": 7538.5,
+        "queryable": 1080990.3,
+        "verified": 3141975.8
+      },
+      "physical_p99_us": {
+        "pending": 2996.2,
+        "io": 1268.7,
+        "poll": 515.6
+      },
+      "first_column": {
+        "chunk": "1",
+        "logical_first": "1",
+        "logical_last": "512",
+        "body_bytes": "2173866",
+        "queued": "7040151278381",
+        "started": "7040151283136",
+        "parquet_return": "7040151620297",
+        "ch_return": "7040152388690"
+      },
+      "last_column": {
+        "chunk": "28",
+        "logical_first": "13825",
+        "logical_last": "14052",
+        "body_bytes": "72275",
+        "queued": "7040276438462",
+        "started": "7040276990276",
+        "parquet_return": "7040276994009",
+        "ch_return": "7040277027873"
+      }
+    }
+  }
+}

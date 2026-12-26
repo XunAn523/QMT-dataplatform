@@ -2,6 +2,7 @@
 #include <nlohmann/json.hpp>
 #include <filesystem>
 #include <functional>
+#include <span>
 #include <vector>
 #include <string>
 namespace qmt::platform {
@@ -17,11 +18,13 @@ struct Receipt {
 };
 struct Stream {
     Rows rows;
+    nlohmann::json diagnostics=nlohmann::json::object();
+    bool split{};
     std::vector<Receipt> receipts;
     std::uint64_t started{},finished{},first_chunk{},pg_confirmed{},minute_send{},queryable{},verified{};
     size_t peak{},chunks{},physical{};
 };
-using ColumnSink=std::function<void(const Rows&)>;
+using ColumnSink=std::function<void(std::span<const Row>)>;
 ColumnSink column_sink(const std::filesystem::path& path);
 using Prepare=std::function<void(const Rows&,const std::string&)>;
 struct Store {
@@ -36,6 +39,8 @@ struct Store {
     nlohmann::json commit(Stream& data,const Prepare& prepare)const;
     void retire(const std::string& expected_digest)const;
     Rows recover(const std::string& expected_digest,bool reconcile=false)const;
+private:
+    void legacy(Stream& data,const std::function<bool(Rows&)>& next)const;
 };
 bool matching_columnar(const std::filesystem::path& path,const Rows& expected);
 }

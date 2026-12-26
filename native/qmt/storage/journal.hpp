@@ -17,6 +17,9 @@ struct Options {
     std::size_t producers{1},max_records{65536},max_log_bytes{256*1024*1024};
     std::chrono::microseconds group_window{1000};
     std::size_t write_chunk{ULONG_MAX}; // Test short completions without altering the file protocol.
+    // Only the split Windows result writer opts in. The deadline and maximum
+    // group size remain authoritative. An idle journal still sleeps.
+    bool poll_active_batch{false};
     bool recovery_only{false}; // Administrative inspection, never a live writer.
     bool cancel_writes{false}; // Verification-only cancellation; never reports durable.
     std::function<void(const char*)> fault=[](const char*){};
@@ -288,6 +291,14 @@ class Journal {
             if(!batch.empty()&&(std::chrono::steady_clock::now()>=deadline||stop_.load()))process(batch);
             if(final_scan&&!seen){process(batch);return;}
             if(stop_.load())continue;
+#ifdef _WIN32
+            if(!seen&&options_.poll_active_batch&&!batch.empty()){
+                // A condition-variable timeout can overshoot a sub-ms window.
+                // Re-scan offers and stop on every pass until the existing deadline.
+                YieldProcessor();
+                continue;
+            }
+#endif
             if(!seen){std::unique_lock lock(wake_mutex_);wake_.wait_for(lock,std::chrono::microseconds(100));}
         }
     }

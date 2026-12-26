@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "case": "short-write",
+      "digest": "00043437f4ef292655a36dd33b9ee1bafb7906129dd8c665d55c14a8cc95a3a1",
+      "exit": 0,
+      "expected": "success",
+      "run": "42d6897f9d3856c17d34f1ff614d77fc"
+    },
+    {
+      "case": "ack-order",
+      "digest": "00043437f4ef292655a36dd33b9ee1bafb7906129dd8c665d55c14a8cc95a3a1",
+      "exit": 0,
+      "expected": "success",
+      "run": "a84dcd6d04842a0c3a351bd655a4d623"
+    },
+    {
+      "case": "delay-column",
+      "digest": "00043437f4ef292655a36dd33b9ee1bafb7906129dd8c665d55c14a8cc95a3a1",
+      "exit": 0,
+      "expected": "success",
+      "run": "99fffe193778b163513616fd5c17c9f9"
+    },
+    {
+      "case": "fail-project",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "3a0b6cf420de5177a743f2b79c361cdb"
+    },
+    {
+      "case": "fail-column",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "24fe3fcb7f7aeca7e641d3b87dffdd70"
+    },
+    {
+      "case": "ack-duplicate",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "a6c3cda5c1aa140e05d1bc9290e94af8"
+    },
+    {
+      "case": "ack-hole",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "93ea0249539ab6295d61a0e705252526"
+    },
+    {
+      "case": "ack-corrupt",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "2714083ad5a6ed371a428ef0dd689131"
+    },
+    {
+      "case": "quota",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "90bf471fbb5404eb7167e54db4496dfd"
+    },
+    {
+      "case": "cancel",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "908684eb6580305b292c4821b7bd143b"
+    },
+    {
+      "case": "checkpoint",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "ccb23b96af760751db437b5117e63967"
+    },
+    {
+      "case": "pg-lock",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "d59b54f17f8d544e65be29258a805b2c"
+    },
+    {
+      "case": "pg-unknown",
+      "exit": 1,
+      "expected": "rejection",
+      "run": "c1d0f48bbe65092af41f6131945a943a"
+    },
+    {
+      "case": "ch-unknown",
+      "digest": "00043437f4ef292655a36dd33b9ee1bafb7906129dd8c665d55c14a8cc95a3a1",
+      "exit": 1,
+      "expected": "recovery",
+      "run": "ff8dcd5a862c5999102ffc9476c5b095"
+    },
+    {
+      "case": "commit-unknown",
+      "digest": "00043437f4ef292655a36dd33b9ee1bafb7906129dd8c665d55c14a8cc95a3a1",
+      "exit": 1,
+      "expected": "recovery",
+      "run": "38732f1c269372d931e8010a3f0b3d19"
+    },
+    {
+      "case": "interrupt",
+      "digest": "00043437f4ef292655a36dd33b9ee1bafb7906129dd8c665d55c14a8cc95a3a1",
+      "exit": 86,
+      "expected": "recovery",
+      "run": "888cb15d8ba54ea2a7f5eb055ae5f53b"
+    }
+  ],
+  "count": 16,
+  "status": "PASS"
+}
