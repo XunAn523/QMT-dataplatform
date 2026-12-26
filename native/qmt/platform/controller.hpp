@@ -1,0 +1,112 @@
+#pragma once
+#include "platform/store.hpp"
+#include "platform/records.hpp"
+#include "build_identity.hpp"
+#include <bcrypt.h>
+namespace qmt::platform {
+inline std::string unique_id(){
+    unsigned char b[16];
+    require(BCryptGenRandom(nullptr,b,sizeof(b),BCRYPT_USE_SYSTEM_PREFERRED_RNG)>=0,"random identity unavailable");
+    const char* d="0123456789abcdef";std::string id;
+    for(auto x:b){id.push_back(d[x>>4]);id.push_back(d[x&15]);}
+    return id;
+}
+inline Rows rows_for(const Archive& a){
+    Rows rows;
+    auto add=[&](const std::string& part,const J& list){
+        size_t i=0;
+        for(auto& item:list)rows.push_back({part,++i,item.dump()});
+    };
+    add("bars",a.bars);add("book_outputs",a.books);add("fit_records",a.records);add("quotes",a.quotes);
+    return rows;
+}
+// Finalize a coherent view only after required receipts, verified reads and a closed source prefix.
+inline J fence(const Archive& a,const Tape& tape,const Rows& restored){
+    require(a.report.at("l1_processed")==tape.l1_count&&a.report.at("l2_processed")==tape.l2_count&&
+        a.records.size()==tape.l2_count+2&&a.records.back().at("body").at("request").at("op")=="end"&&
+        rows_for(a)==restored,"cannot confirm terminal prefix");
+    std::set<std::pair<std::string,Time>> keys;
+    for(auto& bar:a.bars){
+        require(bar.at("quality")=="COMPLETE"&&keys.emplace(bar.at("symbol").get<std::string>(),bar.at("label_ns").get<Time>()).second,
+            "bad or duplicate L1 minute");
+    }
+    return {{"accepted",tape.l1_count},{"processed",tape.l1_count},{"committed_minutes",keys.size()},
+            {"pending_minutes",0},{"queryable_prefix",a.records.size()},{"verified_rows",restored.size()}};
+}
+inline Store settings(const fs::path& root,const std::string& run,const J& secret){
+    require(run.size()==32&&run.find_first_not_of("0123456789abcdef")==std::string::npos,"invalid run identity");
+    Store store;
+    store.run=run;store.root=root/run;
+    store.pg_password=secret.at("pg");store.ch_password=secret.at("ch");
+    return store;
+}
+inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared,unsigned rate=0,const fs::path& golden={},const std::string& channel={}){
+    require(fs::create_directory(store.root),"fresh run required");
+    const auto start=std::chrono::steady_clock::now();
+    auto archive_input=std::async(std::launch::async,[&]{
+        Rows rows;
+        for(auto& line:tape.raw)rows.push_back({"facts",rows.size()+1,line});
+        store.ingest(rows);
+    });
+    auto [one,output]=run_lanes(tape,shards,shared,channel.empty()?"qmt.cpp."+store.run:channel,rate,!channel.empty());
+    archive_input.get();
+    auto a=assemble(tape,output,one,!channel.empty());
+    if(!golden.empty())compare(a,golden);
+    // This is the immutable archive projection. It can become visible only
+    // through the queryable catalog entry and a verified terminal receipt.
+    for(auto& bar:a.bars)bar["committed"]=true;
+    auto result=std::async(std::launch::async,[&]{
+        auto rows=rows_for(a);
+        auto receipt=store.commit(rows);
+        auto progress=fence(a,tape,store.recover(receipt.at("digest")));
+        return std::make_pair(receipt,progress);
+    }).get();
+    if(rate){
+        const size_t warmup=3*rate;
+        require(output.count==13*rate&&output.books==output.count,"missing benchmark messages");
+        a.report["latency_us"]=latency(output,warmup);
+        a.report["warmup"]=warmup;
+        a.report["rate"]=rate;
+        a.report["qpc_frequency"]=delivery::frequency();
+        std::ofstream csv(store.root/"ticks.csv");
+        csv<<"index,planned,admitted,dequeued,ready,view,usable\n";
+        for(size_t i=0;i<output.count;++i){
+            const auto& w=output.items[i];
+            require(w.usable&&w.result.outputs.size()==1,"expected one Book per update");
+            csv<<i<<','<<w.planned<<','<<w.accepted<<','<<w.dequeued<<','<<w.ready<<','<<w.view<<','<<w.usable<<'\n';
+        }
+        csv.close();require(bool(csv),"clock trace failed");
+    }
+    a.report["run"]=store.run;
+    a.report["source_hash"]=QMT_SOURCE_HASH;
+    a.report["storage"]=result.first;
+    a.report["prefix"]=result.second;
+    a.report["elapsed_ms"]=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
+    a.report["replay_complete"]=true;
+    a.report["backend"]=shared?"win_shm_spsc":"inproc_spsc";
+    a.report["archive_error"]=nullptr;a.report["failure"]=nullptr;
+    std::ofstream f(store.root/"report.json");f<<a.report.dump(2);f.close();
+    require(bool(f),"report write failed");
+    return a;
+}
+inline Archive reopen(const Store& store){
+    Archive a;
+    a.report=read_json(store.root/"report.json");
+    auto rows=store.recover(a.report.at("storage").at("digest"));
+    for(auto& r:rows){
+        auto v=J::parse(r.body);
+        if(r.part=="bars")a.bars.push_back(v);
+        else if(r.part=="fit_records")a.records.push_back(v);
+        else if(r.part=="book_outputs")a.books.push_back(v);
+        else if(r.part=="quotes")a.quotes[v.at("symbol").get<std::string>()]=v;
+        else throw std::runtime_error("invalid archive category");
+    }
+    require(a.report.at("failure").is_null()&&a.report.at("archive_error").is_null()&&
+            a.report.at("prefix").at("verified_rows")==rows.size()&&a.report.at("storage").at("rows")==rows.size()&&
+            a.report.at("bars")==a.bars.size()&&a.report.at("symbols")==a.quotes.size()&&
+            a.report.at("records")==a.records.size()&&a.report.at("l2_processed").get<size_t>()+2==a.records.size()&&
+            a.report.at("run").get<std::string>()==store.run&&a.report.at("replay_complete")==true&&
+            a.report.at("prefix").at("queryable_prefix")==a.records.size()&&rows==rows_for(a),"invalid archive report");
+    return a;
+}
+}
