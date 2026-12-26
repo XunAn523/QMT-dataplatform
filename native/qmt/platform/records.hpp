@@ -45,19 +45,29 @@ inline void project_l1(Archive& a,const Tape& tape,const L1Result& one){
         a.quotes[symbol]={{"symbol",symbol},{"feed_kind","l1_tick"},{"last_price",std::stod(f.price.str())},
             {"exact_decimal",f.price.str()},{"source_time_ns",f.time},{"source_generation",f.generation}};
 }
-inline Archive assemble(const Tape& tape,const Output& out,const L1Result& one,bool external=false){
+inline Archive assemble(const Tape& tape,const Output& out,const L1Result& one,bool external=false,bool summary=false){
     Archive a;
     project_l1(a,tape,one);
+    // In paced evidence runs the immutable rows already exist in the
+    // journal stream. Preserve counts and the terminal fence without a
+    // second DOM for tens of thousands of book levels.
     Projection projected{tape};
     auto save=[&](bool fit,size_t,J&& record){(fit?a.records:a.books).push_back(std::move(record));};
-    projected.add(tape.configuration,J::array(),save);
-    for(size_t i=0;i<out.count;++i)projected.ingest(out.items[i],save);
+    if(summary){
+        for(size_t i=0;i<out.count;++i){
+            projected.n+=out.items[i].internal.size();
+            projected.published+=out.items[i].result.outputs.size();
+        }
+    }else{
+        projected.add(tape.configuration,J::array(),save);
+        for(size_t i=0;i<out.count;++i)projected.ingest(out.items[i],save);
+        projected.add({{"op","end"}},J::array(),save);
+    }
     auto n=projected.n,published=projected.published;
     require(external||out.books==published,"consumer count mismatch");
-    projected.add({{"op","end"}},J::array(),save);
     a.report={{"mode","native_mock"},{"tape_sha256",tape.digest},{"barriers",tape.barriers},
         {"l1_processed",one.processed},{"symbols",a.quotes.size()},{"bars",a.bars.size()},
-        {"l2_processed",out.count},{"internal",n},{"public",published},{"records",a.records.size()},
+        {"l2_processed",out.count},{"internal",n},{"public",published},{"records",out.count+2},
         {"workers",out.per_worker},{"latency_us",latency(out)},{"external",external}};
     return a;
 }

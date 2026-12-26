@@ -50,7 +50,7 @@ struct Http {
     explicit Http(HINTERNET p):handle(p){check(bool(handle),"CH connection failed");}
     ~Http(){WinHttpCloseHandle(handle);}
 };
-std::string ch_sql(const Store& s,std::string query){
+std::string ch_sql(const Store& s,std::string query,const std::function<void(const std::string&)>& line={}){
     Http session(WinHttpOpen(L"qmt-native",WINHTTP_ACCESS_TYPE_NO_PROXY,nullptr,nullptr,0));
     WinHttpSetTimeouts(session.handle,5000,5000,15000,30000);
     Http conn(WinHttpConnect(session.handle,L"127.0.0.1",static_cast<INTERNET_PORT>(s.ch),0));
@@ -68,7 +68,16 @@ std::string ch_sql(const Store& s,std::string query){
     do{
         check(WinHttpReadData(req.handle,buf,sizeof(buf),&n)&&reply.size()+n<=128*1024*1024,"CH read error");
         reply.append(buf,n);
+        if(line){
+            size_t start=0,end;
+            while((end=reply.find('\n',start))!=std::string::npos){
+                line(reply.substr(start,end-start));start=end+1;
+            }
+            if(start)reply.erase(0,start);
+            check(reply.size()<=4*1024*1024,"CH row too large");
+        }
     }while(n);
+    check(!line||reply.empty(),"truncated CH row");
     check(!reply.starts_with("Code: "),"CH query error");
     return reply;
 }
@@ -76,20 +85,21 @@ void validate(const Store& s){
     check(s.run.size()==32&&s.run.find_first_not_of("0123456789abcdef")==std::string::npos,"invalid run");
     check(s.pg_password.size()==64&&s.ch_password.size()==64,"expected isolated credentials");
 }
-Rows ch_rows(const Store& s){
-    auto data=ch_sql(s,"SELECT part,idx,body FROM qmt_cpp_mock.events WHERE run='"+s.run+
-        "' ORDER BY part,idx FORMAT JSONEachRow");
-    std::istringstream stream(data);
-    Rows rows;std::string line;
-    while(std::getline(stream,line)){
-        auto j=Json::parse(line);
-        rows.push_back({j.at("part").get<std::string>(),j.at("idx").get<uint64_t>(),j.at("body").get<std::string>()});
-    }
-    return rows;
+bool matching_ch(const Store& s,const Rows& rows){
+    size_t index=0;
+    ch_sql(s,"SELECT part,idx,body FROM qmt_cpp_mock.events WHERE run='"+s.run+
+        "' ORDER BY part,idx FORMAT JSONEachRow",[&](const std::string& line){
+        const auto j=Json::parse(line);
+        const auto& expected=rows.at(index++);
+        check(j.at("part")==expected.part&&j.at("idx")==expected.idx&&j.at("body")==expected.body,"CH data mismatch");
+    });
+    return index==rows.size();
 }
 storage::Options options(const Store& s){
     storage::Options o;
     o.max_payload=1024*1024;o.segment_bytes=4*1024*1024;
+    o.pool_bytes=8*1024*1024;o.queue_bytes=4*1024*1024;
+    o.queue_items=128;o.control_reserve=8;
     o.group_window=std::chrono::microseconds(s.group_us);
     return o;
 }
@@ -119,14 +129,23 @@ Rows restore(const Store& s,const char* name,size_t count){
     auto o=options(s);o.recovery_only=true;
     storage::Journal journal(s.root/name,o);
     Rows result;
-    check(count<=65536,"invalid catalog size");
-    for(size_t i=1;i<=count;++i){
+    const auto physical=journal.durable_sequence();
+    check(count<=65536&&physical&&physical<=count,"invalid catalog size");
+    auto unpack=[&](const Json& row){
+        check(result.size()<count&&row.is_array()&&row.size()==3,"invalid journal row");
+        result.push_back({row.at(0),row.at(1),row.at(2)});
+    };
+    for(size_t i=1;i<=physical;++i){
         auto bytes=journal.read_verified({1,i});
         auto row=Json::parse(reinterpret_cast<const char*>(bytes.data()),reinterpret_cast<const char*>(bytes.data())+bytes.size());
-        result.push_back({row.at(0),row.at(1),row.at(2)});
+        if(row.is_object()&&std::string_view(name)=="results"){
+            const auto& group=row.at("qmt_rows_v1");
+            check(group.is_array()&&group.size()>=2&&group.size()<=16,"invalid batch size");
+            for(auto& item:group)unpack(item);
+        }else unpack(row);
     }
-    check(!journal.unknown_tail()&&journal.durable_sequence()==count&&
-        !journal.inspect({1,count+1})&&journal.close(),"unregistered journal tail");
+    check(!journal.unknown_tail()&&result.size()==count&&
+        !journal.inspect({1,physical+1})&&journal.close(),"unregistered journal tail");
     if(std::string_view(name)=="results")
         std::sort(result.begin(),result.end(),[](const Row& x,const Row& y){
             return std::tie(x.part,x.idx)<std::tie(y.part,y.idx);
@@ -160,26 +179,43 @@ void Store::stream(Stream& data,const std::function<bool(Rows&)>& next)const{
     const auto deadline=ticks()+delivery::frequency()*110;
     auto& rows=data.rows;
     auto& receipts=data.receipts;
+    struct Batch{size_t begin,end;std::string digest;};
+    std::vector<Batch> batches;
     while(!end||confirmed<rows.size()||shipped<confirmed){
         check(ticks()<deadline,"unconfirmed IOCP/column tail");
         if(!end&&rows.size()-sent<512)end=next(rows);
         check(rows.size()<=65536,"stream capacity exceeded");
         while(sent<rows.size()&&sent-confirmed<512){
-            auto bytes=pack(rows[sent]);
+            // Co-locate an input and its outputs when already available.
+            // No timer or partial confirmation is added. Recovery accepts both
+            // the original row encoding and this versioned physical envelope.
+            size_t end_ix=sent+1,bytes_hint=rows[sent].body.size();
+            while(end_ix<rows.size()&&end_ix-sent<16&&end_ix-confirmed<512&&
+                  rows[end_ix].part!="fit_records"&&bytes_hint+rows[end_ix].body.size()<=128*1024){
+                bytes_hint+=rows[end_ix++].body.size();
+            }
+            std::string bytes;
+            if(end_ix==sent+1)bytes=pack(rows[sent]);
+            else{
+                Json group=Json::array();
+                for(auto i=sent;i<end_ix;++i)group.push_back(Json::array({rows[i].part,rows[i].idx,rows[i].body}));
+                bytes=Json{{"qmt_rows_v1",std::move(group)}}.dump();
+            }
             auto before=ticks();
-            auto status=ep.try_append({1,sent+1},std::as_bytes(std::span(bytes.data(),bytes.size())));
+            auto status=ep.try_append({1,batches.size()+1},std::as_bytes(std::span(bytes.data(),bytes.size())));
             if(status==Admission::Backpressure)break;
             check(status==Admission::Accepted,"result rejected");
-            receipts.push_back({before,0});++sent;
+            batches.push_back({sent,end_ix,sha256(bytes)});
+            receipts.insert(receipts.end(),end_ix-sent,Receipt{before,0});sent=end_ix;
             data.peak=std::max(data.peak,sent-confirmed);
         }
         Completion c{};
         while(ep.try_poll(c)){
             auto stamp=ticks();
-            check(c.outcome==Outcome::Durable&&c.id.hi==1&&c.id.lo&&c.id.lo<=sent,"invalid durable result");
-            auto i=c.id.lo-1;
-            check(!receipts[i].ack&&hex(c.position.payload_hash)==sha256(pack(rows[i])),"duplicate or corrupt receipt");
-            receipts[i].ack=stamp;
+            check(c.outcome==Outcome::Durable&&c.id.hi==1&&c.id.lo&&c.id.lo<=batches.size(),"invalid durable result");
+            const auto& batch=batches[c.id.lo-1];
+            check(!receipts[batch.begin].ack&&hex(c.position.payload_hash)==batch.digest,"duplicate or corrupt receipt");
+            for(size_t i=batch.begin;i<batch.end;++i)receipts[i].ack=stamp;
             while(confirmed<sent&&receipts[confirmed].ack)++confirmed;
         }
         if(confirmed-shipped>=512||(end&&confirmed==rows.size()&&confirmed>shipped)){
@@ -203,11 +239,11 @@ void Store::stream(Stream& data,const std::function<bool(Rows&)>& next)const{
         if(!end&&sent==confirmed&&sent==rows.size())Sleep(1);
         else std::this_thread::yield();
     }
-    check(journal.close()&&journal.durable_sequence()==rows.size(),"incomplete stream");
+    check(journal.close()&&journal.durable_sequence()==batches.size(),"incomplete stream");
     if(writer.valid())writer.get();
     sink({});
     check(shipped==sent&&sent==confirmed&&sent==rows.size(),"unconfirmed columnar tail");
-    data.finished=ticks();
+    data.physical=batches.size();data.finished=ticks();
 }
 Json Store::commit(Stream& data)const{
     validate(*this);
@@ -221,14 +257,14 @@ Json Store::commit(Stream& data)const{
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='DURABLE',event_count=$2,event_sha=$3 WHERE run=$1 AND state='RAW' RETURNING run",
         {run,std::to_string(rows.size()),sha})==run,"unknown result receipt");
     data.pg_confirmed=delivery::ticks();
-    check(read_columnar(root/"events.parquet")==rows,"Parquet readback mismatch");
-    check(ch_rows(*this)==rows,"CH content differs");
+    check(matching_columnar(root/"events.parquet",rows),"Parquet readback mismatch");
+    check(matching_ch(*this,rows),"CH content differs");
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='QUERYABLE' WHERE run=$1 AND state='DURABLE' AND event_sha=$2 RETURNING run",
         {run,sha})==run,"unknown catalog commit");
     data.queryable=delivery::ticks();
     return {{"stream_ms",elapsed(data.finished)},{"pg_elapsed_ms",elapsed(data.pg_confirmed)},
             {"queryable_elapsed_ms",elapsed(data.queryable)},{"rows",rows.size()},{"digest",sha},
-            {"peak_inflight",data.peak},{"chunks",data.chunks},{"group_us",group_us}};
+            {"physical_rows",data.physical},{"peak_inflight",data.peak},{"chunks",data.chunks},{"group_us",group_us}};
 }
 // Retire only verified scratch cases. Production and legacy runs have no marker.
 void Store::retire(const std::string& expected_digest)const{
@@ -251,8 +287,8 @@ Rows Store::recover(const std::string& expected_digest)const{
     auto source=restore(*this,"source",info.at("raw_count"));
     check(digest(source)==info.at("raw_sha").get<std::string>(),"source digest changed");
     auto rows=restore(*this,"results",info.at("event_count"));
-    check(digest(rows)==info.at("event_sha").get<std::string>()&&read_columnar(root/"events.parquet")==rows&&
-        ch_rows(*this)==rows,"readback conflict");
+    check(digest(rows)==info.at("event_sha").get<std::string>()&&matching_columnar(root/"events.parquet",rows)&&
+        matching_ch(*this,rows),"readback conflict");
     return rows;
 }
 }

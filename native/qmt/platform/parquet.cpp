@@ -30,11 +30,15 @@ ColumnSink column_sink(const std::filesystem::path& path){
     checked(writer->WriteTable(*table,1024));
     };
 }
-Rows read_columnar(const std::filesystem::path& path){
+bool matching_columnar(const std::filesystem::path& path,const Rows& expected){
     auto in=take(arrow::io::ReadableFile::Open(path.string()));
     auto reader=take(parquet::arrow::OpenFile(in,arrow::default_memory_pool()));
+    if(reader->num_row_groups()<=0||reader->num_row_groups()>1024)return false;
+    std::vector<bool> seen(expected.size());
+    size_t count=0;
+    for(int group=0;group<reader->num_row_groups();++group){
     std::shared_ptr<arrow::Table> table;
-    checked(reader->ReadTable(&table));
+    checked(reader->ReadRowGroup(group,&table));
     table=take(table->CombineChunks());
     checked(table->ValidateFull());
     if(!table->schema()->Equals(*schema())||!table->num_rows()||table->num_rows()>100000)
@@ -43,11 +47,17 @@ Rows read_columnar(const std::filesystem::path& path){
     auto a=std::static_pointer_cast<arrow::StringArray>(table->column(0)->chunk(0));
     auto b=std::static_pointer_cast<arrow::UInt64Array>(table->column(1)->chunk(0));
     auto c=std::static_pointer_cast<arrow::StringArray>(table->column(2)->chunk(0));
-    Rows rows;
-    for(int64_t i=0;i<table->num_rows();++i)rows.push_back({a->GetString(i),b->Value(i),c->GetString(i)});
-    std::sort(rows.begin(),rows.end(),[](const Row& x,const Row& y){
-        return std::tie(x.part,x.idx)<std::tie(y.part,y.idx);
-    });
-    return rows;
+    for(int64_t i=0;i<table->num_rows();++i){
+        const auto key=std::make_pair(a->GetString(i),b->Value(i));
+        const auto pos=std::lower_bound(expected.begin(),expected.end(),key,[](const Row& r,const auto& k){
+            return std::tie(r.part,r.idx)<std::tie(k.first,k.second);
+        });
+        if(pos==expected.end()||pos->part!=key.first||pos->idx!=key.second||
+           pos->body!=c->GetView(i)||seen[pos-expected.begin()])return false;
+        seen[pos-expected.begin()]=true;
+        ++count;
+    }
+    }
+    return count==expected.size();
 }
 }

@@ -22,16 +22,28 @@ inline Rows rows_for(const Archive& a){
 }
 // Finalize a coherent view only after required receipts, verified reads and a closed source prefix.
 inline J fence(const Archive& a,const Tape& tape,const Rows& restored){
+    size_t records=0,books=0,bars=0,quotes=0;
+    for(auto& r:restored){
+        if(r.part=="fit_records"){
+            require(r.idx==++records,"fit sequence");
+            if(records==tape.l2_count+2)
+                require(J::parse(r.body).at("body").at("request").at("op")=="end","missing End");
+        }else if(r.part=="book_outputs")require(r.idx==++books,"book sequence");
+        else if(r.part=="bars")require(r.idx==++bars&&a.bars.at(bars-1).dump()==r.body,"minute mismatch");
+        else if(r.part=="quotes")require(r.idx==++quotes&&a.quotes.at(J::parse(r.body).at("symbol").get<std::string>()).dump()==r.body,"quote mismatch");
+        else throw std::runtime_error("unknown row kind");
+    }
     require(a.report.at("l1_processed")==tape.l1_count&&a.report.at("l2_processed")==tape.l2_count&&
-        a.records.size()==tape.l2_count+2&&a.records.back().at("body").at("request").at("op")=="end"&&
-        rows_for(a)==restored,"cannot confirm terminal prefix");
+        records==tape.l2_count+2&&bars==a.bars.size()&&quotes==a.quotes.size()&&
+        books==a.report.at("internal").get<size_t>()+a.report.at("public").get<size_t>()&&
+        (a.records.empty()||rows_for(a)==restored),"cannot confirm terminal prefix");
     std::set<std::pair<std::string,Time>> keys;
     for(auto& bar:a.bars){
         require(bar.at("quality")=="COMPLETE"&&keys.emplace(bar.at("symbol").get<std::string>(),bar.at("label_ns").get<Time>()).second,
             "bad or duplicate L1 minute");
     }
     return {{"accepted",tape.l1_count},{"processed",tape.l1_count},{"committed_minutes",keys.size()},
-            {"pending_minutes",0},{"queryable_prefix",a.records.size()},{"verified_rows",restored.size()}};
+            {"pending_minutes",0},{"queryable_prefix",records},{"verified_rows",restored.size()}};
 }
 inline Store settings(const fs::path& root,const std::string& run,const J& secret){
     require(run.size()==32&&run.find_first_not_of("0123456789abcdef")==std::string::npos,"invalid run identity");
@@ -79,7 +91,7 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
     auto [one,output]=run_lanes(tape,shards,shared,channel.empty()?"qmt.cpp."+store.run:channel,rate,!channel.empty(),
         sink,[&](const auto& result){minutes_done.set_value(result);});
     archive_input.get();
-    auto a=assemble(tape,output,one,!channel.empty());
+    auto a=assemble(tape,output,one,!channel.empty(),rate!=0);
     if(!golden.empty())compare(a,golden);
     // This is the immutable archive projection. It can become visible only
     // through the queryable catalog entry and a verified terminal receipt.
@@ -88,6 +100,7 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         auto receipt=store.commit(stream);
         receipt["first_chunk_before_last_admission"]=stream.first_chunk<output.items[output.count-1].accepted;
         receipt["live_result_ack"]=stream.receipts.at(1).ack<output.items[output.count-1].accepted;
+        Rows{}.swap(stream.rows);
         auto progress=fence(a,tape,store.recover(receipt.at("digest")));
         return std::make_pair(receipt,progress);
     }).get();

@@ -19,7 +19,7 @@ struct Stream {
     Rows rows;
     std::vector<Receipt> receipts;
     std::uint64_t started{},finished{},first_chunk{},pg_confirmed{},queryable{};
-    size_t peak{},chunks{};
+    size_t peak{},chunks{},physical{};
 };
 using ColumnSink=std::function<void(const Rows&)>;
 ColumnSink column_sink(const std::filesystem::path& path);
@@ -35,5 +35,5 @@ struct Store {
     void retire(const std::string& expected_digest)const;
     Rows recover(const std::string& expected_digest)const;
 };
-Rows read_columnar(const std::filesystem::path& path);
+bool matching_columnar(const std::filesystem::path& path,const Rows& expected);
 }
