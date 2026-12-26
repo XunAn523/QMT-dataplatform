@@ -10,6 +10,7 @@
 #include <thread>
 #include <mutex>
 #include <future>
+#include <functional>
 #include <condition_variable>
 #include <cmath>
 
@@ -131,8 +132,9 @@ struct Failure {
         };
     }
 };
+using JournalTask=std::function<void(const Output&,const std::atomic<bool>&,std::atomic<size_t>&)>;
 inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::string& channel,
-                      PrefixBarrier& prefix,unsigned rate=0,bool external=false) {
+                      PrefixBarrier& prefix,unsigned rate=0,bool external=false,const JournalTask& journal={}) {
     using namespace delivery;
     require(shards==1||shards==2||shards==4||shards==8,"invalid shard count");
     const auto& config=tape.configuration;
@@ -158,7 +160,7 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     require(!external||shared,"external consumer requires SHM");
     const auto deadline=ticks()+frequency()*(60+(rate?n/rate:0));
     Failure failure;
-    std::atomic<size_t> merged{0};
+    std::atomic<size_t> merged{0},archived{0};
     std::atomic<bool> finished{false};
     auto wait=[&]{
         if(failure.stop.load()||ticks()>deadline)throw std::runtime_error("pipeline cancelled or timed out");
@@ -170,8 +172,9 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
         while(!tx->consumer_attached()){wait();Sleep(1);}
     }
     std::vector<std::jthread> workers;
-    workers.reserve(shards+2);
+    workers.reserve(shards+3);
     try{
+        if(journal)workers.emplace_back(failure.guard([&]{journal(out,failure.stop,archived);}));
         for(unsigned s=0;s<shards;++s)workers.emplace_back(failure.guard([&,s]{
             l2::Lane lane(policy,limits,tape.start,epoch,true,false);
             BookClock clock;
@@ -247,6 +250,8 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
             if(auto input=std::get_if<l2::Input>(&event)){
                 auto& w=out.items[i];
                 if(rate){w.planned=start+i*frequency()/rate;while(ticks()<w.planned)wait();}
+                // Reserve space before admission, including the item being fitted.
+                while(journal&&i>=archived.load(std::memory_order_acquire)+1024)wait();
                 w.accepted=ticks();w.input=input;
                 w.result=planner.ingest(*input,input->received,"ok",nullptr,&w.plan);
                 for(const auto& gap:w.plan.gaps)
@@ -268,13 +273,14 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     return out;
 }
 inline std::pair<L1Result,Output> run_lanes(const Tape& tape,unsigned shards,bool shared,
-         const std::string& channel,unsigned rate=0,bool external=false){
+         const std::string& channel,unsigned rate=0,bool external=false,const JournalTask& journal={},
+         std::function<void(const L1Result&)> minute_sink={}){
     PrefixBarrier prefix;
     auto task=std::async(std::launch::async,[&]{
-        try{return minutes(tape,prefix);}catch(...){prefix.cancel();throw;}
+        try{auto result=minutes(tape,prefix);if(minute_sink)minute_sink(result);return result;}catch(...){prefix.cancel();throw;}
     });
     try{
-        auto books=compute(tape,shards,shared,channel,prefix,rate,external);
+        auto books=compute(tape,shards,shared,channel,prefix,rate,external,journal);
         return {task.get(),std::move(books)};
     }catch(...){prefix.cancel();throw;}
 }

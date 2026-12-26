@@ -1,4 +1,7 @@
 #include "platform/store.hpp"
+#include "delivery/clock.hpp"
+#include <future>
+#include <fstream>
 #include "storage/journal.hpp"
 #include "adapters/qmt/sha256.hpp"
 #include <winhttp.h>
@@ -122,7 +125,12 @@ Rows restore(const Store& s,const char* name,size_t count){
         auto row=Json::parse(reinterpret_cast<const char*>(bytes.data()),reinterpret_cast<const char*>(bytes.data())+bytes.size());
         result.push_back({row.at(0),row.at(1),row.at(2)});
     }
-    check(!journal.inspect({1,count+1})&&journal.close(),"unregistered journal tail");
+    check(!journal.unknown_tail()&&journal.durable_sequence()==count&&
+        !journal.inspect({1,count+1})&&journal.close(),"unregistered journal tail");
+    if(std::string_view(name)=="results")
+        std::sort(result.begin(),result.end(),[](const Row& x,const Row& y){
+            return std::tie(x.part,x.idx)<std::tie(y.part,y.idx);
+        });
     return result;
 }
 }
@@ -136,31 +144,102 @@ void Store::ingest(const Rows& raw)const{
     check(metadata.exec("INSERT INTO qmt_cpp_mock.runs(run,raw_count,raw_sha,state) VALUES($1,$2,$3,'RAW') ON CONFLICT DO NOTHING RETURNING run",
         {run,std::to_string(raw.size()),digest(raw)})==run,"duplicate run identity");
 }
-Json Store::commit(const Rows& rows)const{
+// A single owner submits and polls Journal. Only contiguous durable rows
+// may enter the columnar writer. One bounded chunk is in flight at a time.
+void Store::stream(Stream& data,const std::function<bool(Rows&)>& next)const{
+    using namespace storage;
+    using delivery::ticks;
     validate(*this);
-    const auto started=std::chrono::steady_clock::now();
-    auto elapsed=[&]{return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-started).count();};
-    append(*this,"results",rows);
-    auto durable=elapsed();
+    data.started=ticks();
+    Journal journal(root/"results",options(*this));
+    auto& ep=journal.endpoint();
+    auto sink=column_sink(root/"events.parquet");
+    std::future<void> writer;
+    size_t sent=0,confirmed=0,shipped=0;
+    bool end=false;
+    const auto deadline=ticks()+delivery::frequency()*110;
+    auto& rows=data.rows;
+    auto& receipts=data.receipts;
+    while(!end||confirmed<rows.size()||shipped<confirmed){
+        check(ticks()<deadline,"unconfirmed IOCP/column tail");
+        if(!end&&rows.size()-sent<512)end=next(rows);
+        check(rows.size()<=65536,"stream capacity exceeded");
+        while(sent<rows.size()&&sent-confirmed<512){
+            auto bytes=pack(rows[sent]);
+            auto before=ticks();
+            auto status=ep.try_append({1,sent+1},std::as_bytes(std::span(bytes.data(),bytes.size())));
+            if(status==Admission::Backpressure)break;
+            check(status==Admission::Accepted,"result rejected");
+            receipts.push_back({before,0});++sent;
+            data.peak=std::max(data.peak,sent-confirmed);
+        }
+        Completion c{};
+        while(ep.try_poll(c)){
+            auto stamp=ticks();
+            check(c.outcome==Outcome::Durable&&c.id.hi==1&&c.id.lo&&c.id.lo<=sent,"invalid durable result");
+            auto i=c.id.lo-1;
+            check(!receipts[i].ack&&hex(c.position.payload_hash)==sha256(pack(rows[i])),"duplicate or corrupt receipt");
+            receipts[i].ack=stamp;
+            while(confirmed<sent&&receipts[confirmed].ack)++confirmed;
+        }
+        if(confirmed-shipped>=512||(end&&confirmed==rows.size()&&confirmed>shipped)){
+            if(writer.valid())writer.get();
+            auto finish=std::min(shipped+512,confirmed);
+            Rows chunk(rows.begin()+shipped,rows.begin()+finish);
+            auto first=shipped==0;
+            writer=std::async(std::launch::async,[&,first,chunk=std::move(chunk)]{
+                if(first){
+                    ch_sql(*this,"CREATE DATABASE IF NOT EXISTS qmt_cpp_mock");
+                    ch_sql(*this,"CREATE TABLE IF NOT EXISTS qmt_cpp_mock.events (run String,part String,idx UInt32,body String) ENGINE=MergeTree ORDER BY (run,part,idx)");
+                }
+                sink(chunk);
+                std::string insert="INSERT INTO qmt_cpp_mock.events FORMAT JSONEachRow\n";
+                for(auto& row:chunk)insert+=Json{{"run",run},{"part",row.part},{"idx",row.idx},{"body",row.body}}.dump()+"\n";
+                ch_sql(*this,std::move(insert));
+                if(first)data.first_chunk=ticks();
+            });
+            shipped=finish;++data.chunks;
+        }
+        if(!end&&sent==confirmed&&sent==rows.size())Sleep(1);
+        else std::this_thread::yield();
+    }
+    check(journal.close()&&journal.durable_sequence()==rows.size(),"incomplete stream");
+    if(writer.valid())writer.get();
+    sink({});
+    check(shipped==sent&&sent==confirmed&&sent==rows.size(),"unconfirmed columnar tail");
+    data.finished=ticks();
+}
+Json Store::commit(Stream& data)const{
+    validate(*this);
+    auto& rows=data.rows;
+    std::sort(rows.begin(),rows.end(),[](const Row& x,const Row& y){
+        return std::tie(x.part,x.idx)<std::tie(y.part,y.idx);
+    });
+    auto elapsed=[&](uint64_t stamp){return (stamp-data.started)*1000.0/delivery::frequency();};
     Pg metadata(*this);
     auto sha=digest(rows);
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='DURABLE',event_count=$2,event_sha=$3 WHERE run=$1 AND state='RAW' RETURNING run",
         {run,std::to_string(rows.size()),sha})==run,"unknown result receipt");
-    auto catalog=elapsed();
-    const auto path=root/"events.parquet";
-    write_columnar(path,rows);
-    check(read_columnar(path)==rows,"Parquet readback mismatch");
-    auto parquet=elapsed();
-    ch_sql(*this,"CREATE DATABASE IF NOT EXISTS qmt_cpp_mock");
-    ch_sql(*this,"CREATE TABLE IF NOT EXISTS qmt_cpp_mock.events (run String,part String,idx UInt32,body String) ENGINE=MergeTree ORDER BY (run,part,idx)");
-    std::string insert="INSERT INTO qmt_cpp_mock.events FORMAT JSONEachRow\n";
-    for(auto& row:rows)insert+=Json{{"run",run},{"part",row.part},{"idx",row.idx},{"body",row.body}}.dump()+"\n";
-    ch_sql(*this,std::move(insert));
+    data.pg_confirmed=delivery::ticks();
+    check(read_columnar(root/"events.parquet")==rows,"Parquet readback mismatch");
     check(ch_rows(*this)==rows,"CH content differs");
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='QUERYABLE' WHERE run=$1 AND state='DURABLE' AND event_sha=$2 RETURNING run",
         {run,sha})==run,"unknown catalog commit");
-    return {{"journal_ms",durable},{"pg_elapsed_ms",catalog},{"parquet_elapsed_ms",parquet},
-            {"queryable_elapsed_ms",elapsed()},{"rows",rows.size()},{"digest",sha}};
+    data.queryable=delivery::ticks();
+    return {{"stream_ms",elapsed(data.finished)},{"pg_elapsed_ms",elapsed(data.pg_confirmed)},
+            {"queryable_elapsed_ms",elapsed(data.queryable)},{"rows",rows.size()},{"digest",sha},
+            {"peak_inflight",data.peak},{"chunks",data.chunks},{"group_us",group_us}};
+}
+// Retire only verified scratch cases. Production and legacy runs have no marker.
+void Store::retire(const std::string& expected_digest)const{
+    validate(*this);
+    check(root.parent_path().filename()=="cases","scratch cases only");
+    std::ifstream marker(root/"as6-scratch");
+    std::string id;marker>>id;
+    check(id==run,"scratch id mismatch");
+    Pg metadata(*this);
+    check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='RETIRED' WHERE run=$1 AND state='QUERYABLE' AND event_sha=$2 RETURNING run",
+        {run,expected_digest})==run,"retirement failed");
 }
 Rows Store::recover(const std::string& expected_digest)const{
     validate(*this);

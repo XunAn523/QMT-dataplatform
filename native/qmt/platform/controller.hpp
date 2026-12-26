@@ -48,7 +48,36 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         for(auto& line:tape.raw)rows.push_back({"facts",rows.size()+1,line});
         store.ingest(rows);
     });
-    auto [one,output]=run_lanes(tape,shards,shared,channel.empty()?"qmt.cpp."+store.run:channel,rate,!channel.empty());
+    Stream stream;
+    std::promise<L1Result> minutes_done;
+    auto minutes_ready=minutes_done.get_future();
+    JournalTask sink=[&](const Output& out,const std::atomic<bool>& cancel,std::atomic<size_t>& archived){
+        Projection projection{tape};
+        size_t i=0;
+        bool l1_saved=false;
+        store.stream(stream,[&](Rows& rows){
+            require(!cancel.load(),"archive cancelled");
+            auto emit=[&](bool fit,size_t idx,J&& record){
+                rows.push_back({fit?"fit_records":"book_outputs",idx,record.dump()});
+            };
+            if(!projection.seq)projection.add(tape.configuration,J::array(),emit);
+            if(i<out.count&&out.items[i].done.load(std::memory_order_acquire)){
+                projection.ingest(out.items[i],emit);
+                archived.store(++i,std::memory_order_release);
+            }
+            if(!l1_saved&&minutes_ready.wait_for(std::chrono::seconds(0))==std::future_status::ready){
+                Archive l1;project_l1(l1,tape,minutes_ready.get());
+                for(auto& bar:l1.bars)bar["committed"]=true;
+                for(auto& row:rows_for(l1))rows.push_back(std::move(row));
+                l1_saved=true;
+            }
+            if(i!=out.count||!l1_saved)return false;
+            projection.add({{"op","end"}},J::array(),emit);
+            return true;
+        });
+    };
+    auto [one,output]=run_lanes(tape,shards,shared,channel.empty()?"qmt.cpp."+store.run:channel,rate,!channel.empty(),
+        sink,[&](const auto& result){minutes_done.set_value(result);});
     archive_input.get();
     auto a=assemble(tape,output,one,!channel.empty());
     if(!golden.empty())compare(a,golden);
@@ -56,8 +85,9 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
     // through the queryable catalog entry and a verified terminal receipt.
     for(auto& bar:a.bars)bar["committed"]=true;
     auto result=std::async(std::launch::async,[&]{
-        auto rows=rows_for(a);
-        auto receipt=store.commit(rows);
+        auto receipt=store.commit(stream);
+        receipt["first_chunk_before_last_admission"]=stream.first_chunk<output.items[output.count-1].accepted;
+        receipt["live_result_ack"]=stream.receipts.at(1).ack<output.items[output.count-1].accepted;
         auto progress=fence(a,tape,store.recover(receipt.at("digest")));
         return std::make_pair(receipt,progress);
     }).get();
@@ -87,6 +117,7 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
     a.report["archive_error"]=nullptr;a.report["failure"]=nullptr;
     std::ofstream f(store.root/"report.json");f<<a.report.dump(2);f.close();
     require(bool(f),"report write failed");
+    if(store.root.parent_path().filename()=="cases")std::ofstream(store.root/"as6-scratch")<<store.run;
     return a;
 }
 inline Archive reopen(const Store& store){

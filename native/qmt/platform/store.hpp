@@ -1,6 +1,7 @@
 #pragma once
 #include <nlohmann/json.hpp>
 #include <filesystem>
+#include <functional>
 #include <vector>
 #include <string>
 namespace qmt::platform {
@@ -11,6 +12,17 @@ struct Row {
     bool operator==(const Row&) const=default;
 };
 using Rows=std::vector<Row>;
+struct Receipt {
+    std::uint64_t admitted{},ack{};
+};
+struct Stream {
+    Rows rows;
+    std::vector<Receipt> receipts;
+    std::uint64_t started{},finished{},first_chunk{},pg_confirmed{},queryable{};
+    size_t peak{},chunks{};
+};
+using ColumnSink=std::function<void(const Rows&)>;
+ColumnSink column_sink(const std::filesystem::path& path);
 struct Store {
     std::filesystem::path root;
     std::string run;
@@ -18,9 +30,10 @@ struct Store {
     std::string pg_password,ch_password;
     unsigned group_us=1000;
     void ingest(const Rows& raw)const;
-    nlohmann::json commit(const Rows& rows)const;
+    void stream(Stream& data,const std::function<bool(Rows&)>& next)const;
+    nlohmann::json commit(Stream& data)const;
+    void retire(const std::string& expected_digest)const;
     Rows recover(const std::string& expected_digest)const;
 };
-void write_columnar(const std::filesystem::path& path,const Rows& rows);
 Rows read_columnar(const std::filesystem::path& path);
 }

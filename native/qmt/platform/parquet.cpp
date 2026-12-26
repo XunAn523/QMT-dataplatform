@@ -15,16 +15,20 @@ static std::shared_ptr<arrow::Schema> schema(){
     return arrow::schema({arrow::field("part",arrow::utf8(),false),
         arrow::field("idx",arrow::uint64(),false),arrow::field("body",arrow::utf8(),false)});
 }
-void write_columnar(const std::filesystem::path& path,const Rows& rows){
+ColumnSink column_sink(const std::filesystem::path& path){
+    auto output=take(arrow::io::FileOutputStream::Open(path.string()));
+    std::shared_ptr<parquet::arrow::FileWriter> writer=take(parquet::arrow::FileWriter::Open(
+        *schema(),arrow::default_memory_pool(),output));
+    return [writer,output](const Rows& rows){
+    if(rows.empty()){checked(writer->Close());checked(output->Close());return;}
     arrow::StringBuilder part,body;
     arrow::UInt64Builder idx;
     for(const auto& r:rows){
         checked(part.Append(r.part));checked(idx.Append(r.idx));checked(body.Append(r.body));
     }
     auto table=arrow::Table::Make(schema(),{take(part.Finish()),take(idx.Finish()),take(body.Finish())});
-    auto output=take(arrow::io::FileOutputStream::Open(path.string()));
-    checked(parquet::arrow::WriteTable(*table,arrow::default_memory_pool(),output,1024));
-    checked(output->Close());
+    checked(writer->WriteTable(*table,1024));
+    };
 }
 Rows read_columnar(const std::filesystem::path& path){
     auto in=take(arrow::io::ReadableFile::Open(path.string()));
@@ -41,6 +45,9 @@ Rows read_columnar(const std::filesystem::path& path){
     auto c=std::static_pointer_cast<arrow::StringArray>(table->column(2)->chunk(0));
     Rows rows;
     for(int64_t i=0;i<table->num_rows();++i)rows.push_back({a->GetString(i),b->Value(i),c->GetString(i)});
+    std::sort(rows.begin(),rows.end(),[](const Row& x,const Row& y){
+        return std::tie(x.part,x.idx)<std::tie(y.part,y.idx);
+    });
     return rows;
 }
 }

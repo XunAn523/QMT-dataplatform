@@ -6,8 +6,31 @@ struct Archive {
     J records=J::array(), books=J::array(), bars=J::array(), quotes=J::object();
     J report=J::object();
 };
-inline Archive assemble(const Tape& tape,const Output& out,const L1Result& one,bool external=false){
-    Archive a;
+struct Projection {
+    const Tape& tape;
+    size_t seq{},books{},n{},published{};
+    template<class Emit> void add(const J& request,const J& outputs,Emit emit){
+        ++seq;
+        J body={{"request",request},{"outputs",outputs}};
+        const auto id=sha256(tape.digest+"|"+std::to_string(seq)+"|"+body.dump());
+        emit(true,seq,J{{"seq",seq},{"record_id",id},{"body",std::move(body)}});
+        size_t ordinal=0;
+        for(auto x:outputs){
+            x["record_id"]=id;x["output_ordinal"]=ordinal++;
+            emit(false,++books,std::move(x));
+        }
+    }
+    template<class Emit> void ingest(const Work& w,Emit emit){
+        const auto& in=*w.input;
+        J row=J::array();
+        for(auto& x:w.internal){row.push_back({{"stage","internal"},{"book",l2::wire::snapshot(x)}});++n;}
+        for(auto& x:w.result.outputs){row.push_back({{"stage","public"},{"book",l2::wire::public_book(x,true)}});++published;}
+        add({{"op","ingest"},{"input",{{"symbol",in.symbol},{"feed_kind",l2::feed_name(in.feed)},
+            {"event_id",in.event_id},{"source_sequence",in.sequence},{"payload_hash",in.payload_hash},
+            {"original",J::parse(tape.raw.at(in.sequence.convert_to<size_t>()-1)).at("fact")}}}},row,emit);
+    }
+};
+inline void project_l1(Archive& a,const Tape& tape,const L1Result& one){
     size_t seen=0;
     for(const auto& batch:one.pending){
         require(batch.through>seen&&batch.through<=one.processed,"invalid L1 pending prefix");
@@ -21,30 +44,17 @@ inline Archive assemble(const Tape& tape,const Output& out,const L1Result& one,b
     for(const auto& [symbol,f]:one.latest)
         a.quotes[symbol]={{"symbol",symbol},{"feed_kind","l1_tick"},{"last_price",std::stod(f.price.str())},
             {"exact_decimal",f.price.str()},{"source_time_ns",f.time},{"source_generation",f.generation}};
-    auto add=[&](const J& request,const J& outputs){
-        size_t seq=a.records.size()+1;
-        J body={{"request",request},{"outputs",outputs}};
-        const auto id=sha256(tape.digest+"|"+std::to_string(seq)+"|"+body.dump());
-        a.records.push_back({{"seq",seq},{"record_id",id},{"body",body}});
-        size_t ordinal=0;
-        for(auto x:outputs){
-            x["record_id"]=id;x["output_ordinal"]=ordinal++;
-            a.books.push_back(std::move(x));
-        }
-    };
-    add(tape.configuration,J::array());
-    size_t n=0,published=0;
-    for(size_t i=0;i<out.count;++i){
-        auto& w=out.items[i];const auto& in=*w.input;
-        J row=J::array();
-        for(auto& x:w.internal){row.push_back({{"stage","internal"},{"book",l2::wire::snapshot(x)}});++n;}
-        for(auto& x:w.result.outputs){row.push_back({{"stage","public"},{"book",l2::wire::public_book(x,true)}});++published;}
-        add({{"op","ingest"},{"input",{{"symbol",in.symbol},{"feed_kind",l2::feed_name(in.feed)},
-            {"event_id",in.event_id},{"source_sequence",in.sequence},{"payload_hash",in.payload_hash},
-            {"original",J::parse(tape.raw.at(in.sequence.convert_to<size_t>()-1)).at("fact")}}}},row);
-    }
+}
+inline Archive assemble(const Tape& tape,const Output& out,const L1Result& one,bool external=false){
+    Archive a;
+    project_l1(a,tape,one);
+    Projection projected{tape};
+    auto save=[&](bool fit,size_t,J&& record){(fit?a.records:a.books).push_back(std::move(record));};
+    projected.add(tape.configuration,J::array(),save);
+    for(size_t i=0;i<out.count;++i)projected.ingest(out.items[i],save);
+    auto n=projected.n,published=projected.published;
     require(external||out.books==published,"consumer count mismatch");
-    add({{"op","end"}},J::array());
+    projected.add({{"op","end"}},J::array(),save);
     a.report={{"mode","native_mock"},{"tape_sha256",tape.digest},{"barriers",tape.barriers},
         {"l1_processed",one.processed},{"symbols",a.quotes.size()},{"bars",a.bars.size()},
         {"l2_processed",out.count},{"internal",n},{"public",published},{"records",a.records.size()},

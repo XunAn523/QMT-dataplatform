@@ -11,6 +11,13 @@ int main(int argc,char** argv)try{
         std::cout<<check_recovery(settings(base,argv[4],secret)).dump()<<std::endl;
         return 0;
     }
+    if(mode=="retire"){
+        auto store=settings(base,argv[4],secret);
+        auto report=read_json(store.root/"report.json");
+        require(report.at("run")==store.run&&report.at("replay_complete")==true,"not a complete scratch run");
+        store.retire(report.at("storage").at("digest"));
+        return 0;
+    }
     if(mode=="verify"){
         const auto a=reopen(settings(base,argv[4],secret));
         std::cout<<"verified "<<a.records.size()<<" records, "<<a.books.size()<<" outputs, "<<a.bars.size()<<" bars\n";
