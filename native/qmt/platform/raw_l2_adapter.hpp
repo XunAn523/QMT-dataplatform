@@ -1,5 +1,6 @@
 #pragma once
 #include "platform/replay.hpp"
+#include <cstdlib>
 
 namespace qmt::platform {
 // The full mixed tape supplies global positions across both L1 and L2.
@@ -7,6 +8,7 @@ namespace qmt::platform {
 struct InputTiming {
     uint64_t received{},envelope{},payload{},parsed{},normal{},routed{},applied{},cached{};
     uint64_t enqueue_begin{},enqueue_end{},retries{};
+    bool fast{};
     l2::Input decoded;
 };
 class RawL2Adapter {
@@ -14,12 +16,27 @@ class RawL2Adapter {
     const std::set<std::string> members;
     const uint64_t generation;
     std::map<std::pair<std::string,std::string>,uint64_t> per_feed;
+    bool fast_enabled;
+    std::unique_ptr<unsigned char[]> arena;
+    std::string bytes;
+    bool quote(const std::string&,size_t,const std::string&,InputTiming&);
 public:
-    explicit RawL2Adapter(const Tape& source,const l2::Policy& policy)
+    static bool enabled() noexcept {
+        const auto* value=std::getenv("QMT_OPT1_LEGACY");
+        return !(value&&std::string_view(value)=="1");
+    }
+    explicit RawL2Adapter(const Tape& source,const l2::Policy& policy,bool fast=enabled())
         :tape(source),members(policy.symbols.begin(),policy.symbols.end()),
-         generation(J::parse(source.raw.at(0)).at("fact").at("source_generation").get<uint64_t>()){}
+         generation(J::parse(source.raw.at(0)).at("fact").at("source_generation").get<uint64_t>()),
+         fast_enabled(fast),arena(fast?std::make_unique_for_overwrite<unsigned char[]>(65536):nullptr){}
     void accept(const std::string& line,size_t expected,const std::string& expected_id,InputTiming& m){
         m.received=ticks();
+        m.fast=false;
+        if(fast_enabled&&line.size()<=8192&&quote(line,expected,expected_id,m)){
+            m.fast=true;
+            m.normal=ticks();
+            return;
+        }
         {
             require(line.size()<=2*1024*1024,"frame budget exceeded");
             auto row=J::parse(line);

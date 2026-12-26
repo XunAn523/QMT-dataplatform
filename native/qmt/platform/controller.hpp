@@ -142,6 +142,9 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         a.report["qpc_frequency"]=delivery::frequency();
         a.report["input_mode"]=raw?"raw":"preloaded";
         if(raw){
+            std::size_t fast_count=0;
+            for(size_t k=0;k<output.count;++k)fast_count+=output.timing[k].fast;
+            a.report["raw_adapter"]={{"fast_quotes",fast_count},{"reference",output.count-fast_count}};
             std::ofstream details(store.root/"source.csv");
             std::ofstream queue(store.root/"enqueue.csv");
             queue<<"index,routed,enqueue_begin,enqueue_end,retries,dequeued\n";
