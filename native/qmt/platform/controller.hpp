@@ -1,6 +1,7 @@
 #pragma once
 #include "platform/store.hpp"
 #include "platform/records.hpp"
+#include "platform/peer.hpp"
 #include "build_identity.hpp"
 #include <bcrypt.h>
 namespace qmt::platform {
@@ -52,7 +53,7 @@ inline Store settings(const fs::path& root,const std::string& run,const J& secre
     store.pg_password=secret.at("pg");store.ch_password=secret.at("ch");
     return store;
 }
-inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared,unsigned rate=0,const fs::path& golden={},const std::string& channel={}){
+inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared,unsigned rate=0,const fs::path& golden={},const std::string& channel={},bool independent=false){
     require(fs::create_directory(store.root),"fresh run required");
     const auto start=std::chrono::steady_clock::now();
     auto archive_input=std::async(std::launch::async,[&]{
@@ -88,16 +89,40 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
             return true;
         });
     };
-    auto [one,output]=run_lanes(tape,shards,shared,channel.empty()?"qmt.cpp."+store.run:channel,rate,!channel.empty(),
-        sink,[&](const auto& result){minutes_done.set_value(result);});
+    const auto name=channel.empty()?"qmt.cpp."+store.run:channel;
+    std::unique_ptr<Peer> peer;
+    std::function<unsigned()> attach;
+    if(independent){
+        require(shared&&channel.empty(),"standalone reader requires private SHM");
+        peer=std::make_unique<Peer>(name,store.root);
+        attach=[&]{peer->start();return peer->pid();};
+    }
+    auto [one,output]=run_lanes(tape,shards,shared,name,rate,independent||!channel.empty(),
+        sink,[&](const auto& result){minutes_done.set_value(result);},attach);
+    if(peer)peer->collect(output);
     archive_input.get();
     auto a=assemble(tape,output,one,!channel.empty(),rate!=0);
+    if(peer){
+        a.report["external"]=true;
+        a.report["peer_pid"]=peer->pid();a.report["owner_pid"]=GetCurrentProcessId();
+    }
     if(!golden.empty())compare(a,golden);
     // This is the immutable archive projection. It can become visible only
     // through the queryable catalog entry and a verified terminal receipt.
     for(auto& bar:a.bars)bar["committed"]=true;
     auto result=std::async(std::launch::async,[&]{
-        auto receipt=store.commit(stream);
+        auto receipt=store.commit(stream,[&](const Rows& rows,const std::string& sha){
+            J seal=a.report;
+            seal["run"]=store.run;seal["source_hash"]=QMT_SOURCE_HASH;
+            seal["backend"]=shared?"win_shm_spsc":"inproc_spsc";
+            seal["prefix"]=fence(a,tape,rows);
+            seal["storage"]={{"rows",rows.size()},{"digest",sha}};
+            seal["replay_complete"]=false;
+            std::ofstream file(store.root/"sealed.tmp");
+            file<<seal.dump();file.close();
+            require(bool(file),"cannot seal result manifest");
+            fs::rename(store.root/"sealed.tmp",store.root/"sealed.json");
+        });
         receipt["first_chunk_before_last_admission"]=stream.first_chunk<output.items[output.count-1].accepted;
         receipt["live_result_ack"]=stream.receipts.at(1).ack<output.items[output.count-1].accepted;
         Rows{}.swap(stream.rows);
@@ -138,8 +163,9 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
     a.report["replay_complete"]=true;
     a.report["backend"]=shared?"win_shm_spsc":"inproc_spsc";
     a.report["archive_error"]=nullptr;a.report["failure"]=nullptr;
-    std::ofstream f(store.root/"report.json");f<<a.report.dump(2);f.close();
+    std::ofstream f(store.root/"report.tmp");f<<a.report.dump(2);f.close();
     require(bool(f),"report write failed");
+    fs::rename(store.root/"report.tmp",store.root/"report.json");
     if(store.root.parent_path().filename()=="cases")std::ofstream(store.root/"as6-scratch")<<store.run;
     return a;
 }
@@ -162,5 +188,24 @@ inline Archive reopen(const Store& store){
             a.report.at("run").get<std::string>()==store.run&&a.report.at("replay_complete")==true&&
             a.report.at("prefix").at("queryable_prefix")==a.records.size()&&rows==rows_for(a),"invalid archive report");
     return a;
+}
+// Reconcile an interrupted PG decision without re-inserting a single CH row.
+// This path never fabricates latency or replays a public delivery.
+inline Archive resume(const Store& store){
+    if(fs::exists(store.root/"report.json"))return reopen(store);
+    auto r=read_json(store.root/"sealed.json");
+    require(r.at("run")==store.run&&r.at("replay_complete")==false&&
+        r.at("source_hash")==QMT_SOURCE_HASH&&r.at("storage").at("rows")==r.at("prefix").at("verified_rows"),
+        "invalid recovery manifest");
+    auto sha=r.at("storage").at("digest").get<std::string>();
+    auto rows=store.recover(sha,true);
+    require(rows.size()==r.at("storage").at("rows"),"recovery changed extent");
+    r["replay_complete"]=true;r["recovered"]=true;
+    r["archive_error"]=nullptr;r["failure"]=nullptr;
+    auto pending=store.root/("resume-"+unique_id()+".tmp");
+    std::ofstream f(pending);f<<r.dump(2);f.close();require(bool(f),"recovery report failed");
+    fs::rename(pending,store.root/"report.json");
+    if(store.root.parent_path().filename()=="cases")std::ofstream(store.root/"as6-scratch")<<store.run;
+    return reopen(store);
 }
 }

@@ -23,7 +23,9 @@ struct Stream {
 };
 using ColumnSink=std::function<void(const Rows&)>;
 ColumnSink column_sink(const std::filesystem::path& path);
+using Prepare=std::function<void(const Rows&,const std::string&)>;
 struct Store {
+    bool crash_after_durable{};
     std::filesystem::path root;
     std::string run;
     int pg=25434, ch=28125;
@@ -31,9 +33,9 @@ struct Store {
     unsigned group_us=1000;
     void ingest(const Rows& raw)const;
     void stream(Stream& data,const std::function<bool(Rows&)>& next)const;
-    nlohmann::json commit(Stream& data)const;
+    nlohmann::json commit(Stream& data,const Prepare& prepare)const;
     void retire(const std::string& expected_digest)const;
-    Rows recover(const std::string& expected_digest)const;
+    Rows recover(const std::string& expected_digest,bool reconcile=false)const;
 };
 bool matching_columnar(const std::filesystem::path& path,const Rows& expected);
 }

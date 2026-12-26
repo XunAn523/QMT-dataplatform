@@ -124,6 +124,7 @@ if(QMT_BUILD_PLATFORM)
     "${QMT_ARROW}/arrow.lib" "${QMT_ARROW}/parquet.lib")
  add_executable(qmt-native-run apps/native_run.cpp)
  target_link_libraries(qmt-native-run PRIVATE qmt_columnar)
+ add_dependencies(qmt-native-run qmt-book-local-consumer)
 endif()
 
 if(QMT_BUILD_PLATFORM)
@@ -131,7 +132,7 @@ if(QMT_BUILD_PLATFORM)
  target_link_libraries(qmt-server PRIVATE qmt_columnar)
  add_executable(qmtctl apps/ctl.cpp)
  target_link_libraries(qmtctl PRIVATE qmt_platform winhttp)
- install(TARGETS qmt-server qmt-native-run qmt-mock-check qmt-frozen-check qmtctl
+ install(TARGETS qmt-server qmt-native-run qmt-book-local-consumer qmt-mock-check qmt-frozen-check qmtctl
      qmt-l1-replay qmt-l2-replay qmt-storage-tests RUNTIME DESTINATION bin)
 endif()
 

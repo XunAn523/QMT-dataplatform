@@ -245,7 +245,7 @@ void Store::stream(Stream& data,const std::function<bool(Rows&)>& next)const{
     check(shipped==sent&&sent==confirmed&&sent==rows.size(),"unconfirmed columnar tail");
     data.physical=batches.size();data.finished=ticks();
 }
-Json Store::commit(Stream& data)const{
+Json Store::commit(Stream& data,const Prepare& prepare)const{
     validate(*this);
     auto& rows=data.rows;
     std::sort(rows.begin(),rows.end(),[](const Row& x,const Row& y){
@@ -254,9 +254,11 @@ Json Store::commit(Stream& data)const{
     auto elapsed=[&](uint64_t stamp){return (stamp-data.started)*1000.0/delivery::frequency();};
     Pg metadata(*this);
     auto sha=digest(rows);
+    prepare(rows,sha);
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='DURABLE',event_count=$2,event_sha=$3 WHERE run=$1 AND state='RAW' RETURNING run",
         {run,std::to_string(rows.size()),sha})==run,"unknown result receipt");
     data.pg_confirmed=delivery::ticks();
+    if(crash_after_durable&&root.parent_path().filename()=="cases")std::_Exit(86);
     check(matching_columnar(root/"events.parquet",rows),"Parquet readback mismatch");
     check(matching_ch(*this,rows),"CH content differs");
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='QUERYABLE' WHERE run=$1 AND state='DURABLE' AND event_sha=$2 RETURNING run",
@@ -277,10 +279,10 @@ void Store::retire(const std::string& expected_digest)const{
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='RETIRED' WHERE run=$1 AND state='QUERYABLE' AND event_sha=$2 RETURNING run",
         {run,expected_digest})==run,"retirement failed");
 }
-Rows Store::recover(const std::string& expected_digest)const{
+Rows Store::recover(const std::string& expected_digest,bool reconcile)const{
     validate(*this);
     Pg metadata(*this);
-    auto row=metadata.exec("SELECT row_to_json(r)::text FROM qmt_cpp_mock.runs r WHERE run=$1 AND state='QUERYABLE'",{run});
+    auto row=metadata.exec("SELECT row_to_json(r)::text FROM qmt_cpp_mock.runs r WHERE run=$1 AND (state='QUERYABLE' OR (state='DURABLE' AND $2='yes'))",{run,reconcile?"yes":"no"});
     check(!row.empty(),"incomplete or unknown run");
     auto info=Json::parse(row);
     check(info.at("event_sha")==expected_digest,"catalog digest differs from receipt");
@@ -289,6 +291,10 @@ Rows Store::recover(const std::string& expected_digest)const{
     auto rows=restore(*this,"results",info.at("event_count"));
     check(digest(rows)==info.at("event_sha").get<std::string>()&&matching_columnar(root/"events.parquet",rows)&&
         matching_ch(*this,rows),"readback conflict");
+    if(reconcile&&info.at("state")=="DURABLE"){
+        check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='QUERYABLE' WHERE run=$1 AND state='DURABLE' AND event_sha=$2 RETURNING run",
+              {run,expected_digest})==run,"concurrent recovery or changed run");
+    }
     return rows;
 }
 }

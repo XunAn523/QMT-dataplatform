@@ -136,7 +136,7 @@ struct Failure {
 };
 using JournalTask=std::function<void(const Output&,const std::atomic<bool>&,std::atomic<size_t>&)>;
 inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::string& channel,
-                      PrefixBarrier& prefix,unsigned rate=0,bool external=false,const JournalTask& journal={}) {
+                      PrefixBarrier& prefix,unsigned rate=0,bool external=false,const JournalTask& journal={},std::function<unsigned()> attach={}) {
     using namespace delivery;
     const auto init=ticks();
     require(shards==1||shards==2||shards==4||shards==8,"invalid shard count");
@@ -172,7 +172,10 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     };
     gate.ready();
     if(external){
-        std::cout<<J{{"channel",channel},{"gate",channel+".gate"},{"waiting",true}}.dump()<<std::endl;
+        if(attach){
+            auto pid=attach();
+            require(tx->consumer_attached()&&tx->peer_pid()==pid,"unexpected SHM process");
+        }else std::cout<<J{{"channel",channel},{"gate",channel+".gate"},{"waiting",true}}.dump()<<std::endl;
         while(!tx->consumer_attached()){wait();Sleep(1);}
     }
     std::vector<std::jthread> workers;
@@ -289,13 +292,13 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
 }
 inline std::pair<L1Result,Output> run_lanes(const Tape& tape,unsigned shards,bool shared,
          const std::string& channel,unsigned rate=0,bool external=false,const JournalTask& journal={},
-         std::function<void(const L1Result&)> minute_sink={}){
+         std::function<void(const L1Result&)> minute_sink={},std::function<unsigned()> attach={}){
     PrefixBarrier prefix;
     auto task=std::async(std::launch::async,[&]{
         try{auto result=minutes(tape,prefix);if(minute_sink)minute_sink(result);return result;}catch(...){prefix.cancel();throw;}
     });
     try{
-        auto books=compute(tape,shards,shared,channel,prefix,rate,external,journal);
+        auto books=compute(tape,shards,shared,channel,prefix,rate,external,journal,attach);
         return {task.get(),std::move(books)};
     }catch(...){prefix.cancel();throw;}
 }
