@@ -98,16 +98,15 @@ State& Engine::create(const Input& in) {
     while(retained.size()>limits_.generations) { auto old=*retained.begin();states_.erase(Key{in.source,in.symbol,old});retained.erase(old);++evictions_; }
     return entry->second;
 }
-Event Engine::normalize(const Event& input) const {
-    Event event=input;if(!policy_.v2) return event;
+void Engine::normalize(Event& event) const {
+    if(!policy_.v2) return;
     auto feed=event.kind=="quote"?Feed::Quote:event.kind=="order"?Feed::Order:Feed::Transaction;
     const auto scale=policy_.scales.contains(feed)?policy_.scales.at(feed):1;
     if(event.kind!="quote") event.quantity=shares(*event.quantity,scale);
     else for(auto* rows:{&event.bids,&event.asks}) for(auto& row:*rows) row.quantity=shares(row.quantity,scale);
-    return event;
 }
-Event Engine::encode(const Event& input,const std::string& symbol) const {
-    Event event=input;auto grid=policy_.grids.find(symbol);
+void Engine::encode(Event& event,const std::string& symbol) const {
+    auto grid=policy_.grids.find(symbol);
     for(auto* rows:{&event.bids,&event.asks}) {
         std::set<Number> seen;
         for(auto& row:*rows) {
@@ -120,7 +119,6 @@ Event Engine::encode(const Event& input,const std::string& symbol) const {
         if(grid!=policy_.grids.end()) event.price=grid->second.key(*event.price,*event.price==Number(0));
         else if(!event.price->finite()||!event.quantity->finite()) throw std::invalid_argument("invalid delta");
     }
-    return event;
 }
 Book Engine::levels(const std::vector<Level>& values) const {
     if(values.size()>limits_.levels) throw std::invalid_argument("book level capacity");
@@ -237,9 +235,9 @@ std::optional<Snapshot> Engine::apply(const Input& in) {
     if(s.quality_state=="QUARANTINED") return snapshot(s);
     auto event=in.event;
     if(event) {
-        try { event=normalize(*event); }
+        try { normalize(*event); }
         catch(const std::invalid_argument&) { degrade(s,"quantity_contract_invalid");s.history_floor=std::max(s.history_floor,moment);event.reset(); }
-        if(event) try { event=encode(*event,s.symbol); }
+        if(event) try { encode(*event,s.symbol); }
         catch(const std::invalid_argument&) { degrade(s,"price_grid_invalid");s.history_floor=std::max(s.history_floor,moment);event.reset(); }
     }
     if(previous_time && moment<previous_time) degrade(s,"event_time_regression");
@@ -303,6 +301,7 @@ Snapshot Engine::snapshot(const State& s) const {
     out.trigger_feed=s.trigger_feed;out.trigger_id=s.trigger_id;out.calibrated=s.calibrated;out.feed_sequences=s.feed_sequences;
     out.lineage_start=s.lineage_start?s.lineage_start:out.sequence;out.lineage_end=s.lineage_end?s.lineage_end:out.sequence;
     auto grid=policy_.grids.find(s.symbol);
+    out.bids.reserve(out.depth);out.asks.reserve(out.depth);
     for(auto i=s.bids.rbegin();i!=s.bids.rend() && out.bids.size()<limits_.depth;++i) out.bids.push_back({grid==policy_.grids.end()?i->first:grid->second.price(i->first),i->second});
     for(auto i=s.asks.begin();i!=s.asks.end() && out.asks.size()<limits_.depth;++i) out.asks.push_back({grid==policy_.grids.end()?i->first:grid->second.price(i->first),i->second});
     while(out.bids.size()<limits_.depth) out.bids.push_back({Number(0.0),Number(0.0)});

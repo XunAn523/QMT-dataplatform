@@ -11,6 +11,7 @@ list(APPEND QMT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt" "${CMAKE_CU
 list(APPEND QMT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/p3.cmake" "${CMAKE_CURRENT_SOURCE_DIR}/p3.dependencies.json")
 list(APPEND QMT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/storage/c_api.h" "${CMAKE_CURRENT_SOURCE_DIR}/storage/CMakeLists.txt")
 list(APPEND QMT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/pinned.cmake")
+list(APPEND QMT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/l2_opt2.cmake")
 list(SORT QMT_SOURCES)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${QMT_SOURCES})
 set(QMT_SOURCE_INPUT "${QMT_DEPENDENCY_HASH}")
@@ -160,3 +161,5 @@ if(QMT_BUILD_PYTHON_CONSUMER)
  target_compile_options(qmt_consumer PRIVATE /bigobj)
  install(TARGETS qmt_consumer LIBRARY DESTINATION consumer RUNTIME DESTINATION consumer)
 endif()
+
+include(tests/l2_opt2.cmake)

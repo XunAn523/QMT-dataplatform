@@ -1,0 +1,170 @@
+{
+  "reference": {
+    "l2_source_sha256": "6f64b22dff6ebedef48fcbc200aa0181d3a5c98aba120bc9474ee6a6fb975486",
+    "measured": {
+      "bytes_per_1000_inputs": 6904500.0,
+      "bytes_per_input": 6904.5,
+      "bytes_per_output": 6904.5,
+      "inputs": 3500,
+      "logical_bytes": 24165750,
+      "new_bytes": 63476000,
+      "new_calls": 563500,
+      "objects": {
+        "Delta": {
+          "copies": 0,
+          "live_objects_peak": 0,
+          "logical_bytes": 0,
+          "moves": 0
+        },
+        "Event": {
+          "copies": 10500,
+          "live_objects_peak": 4552,
+          "logical_bytes": 10132500,
+          "moves": 7000
+        },
+        "PublicBook": {
+          "copies": 3500,
+          "live_objects_peak": 4651,
+          "logical_bytes": 672000,
+          "moves": 3500
+        },
+        "Snapshot": {
+          "copies": 10500,
+          "live_objects_peak": 9202,
+          "logical_bytes": 13361250,
+          "moves": 7000
+        }
+      },
+      "outputs": 3500,
+      "worker_live_bytes_peak": 25238432
+    },
+    "result_sha256": "7e9e4c45f2efa8b1d04958a1a7844c1918407e63e858a75cbe4bb1d9fa67568b",
+    "schema": "qmt.opt2.copy.v1",
+    "scope": "four serial shard owners, worker calls only, no latency measurement",
+    "sizeof_level": 48,
+    "sizeof_sequence": 24,
+    "status": "PASS",
+    "tape_sha256": "3a7eb07192009efc3ff06440102e8c287b3f442aca43925dc7bed2737dddecc8",
+    "warmup": {
+      "bytes_per_1000_inputs": 6355285.714285715,
+      "bytes_per_input": 6355.285714285715,
+      "bytes_per_output": 6355.285714285715,
+      "inputs": 1050,
+      "logical_bytes": 6673050,
+      "new_bytes": 18234893,
+      "new_calls": 162173,
+      "objects": {
+        "Delta": {
+          "copies": 0,
+          "live_objects_peak": 0,
+          "logical_bytes": 0,
+          "moves": 0
+        },
+        "Event": {
+          "copies": 3150,
+          "live_objects_peak": 4552,
+          "logical_bytes": 2469150,
+          "moves": 2100
+        },
+        "PublicBook": {
+          "copies": 1050,
+          "live_objects_peak": 1151,
+          "logical_bytes": 201600,
+          "moves": 1050
+        },
+        "Snapshot": {
+          "copies": 3150,
+          "live_objects_peak": 2202,
+          "logical_bytes": 4002300,
+          "moves": 2100
+        }
+      },
+      "outputs": 1050,
+      "worker_live_bytes_peak": 6338432
+    }
+  },
+  "candidate": {
+    "l2_source_sha256": "c0e6da5f5d2572dcf7238c90f4770dcbc3c59f6279de6bf7bdfd0ef54b0ce35a",
+    "measured": {
+      "bytes_per_1000_inputs": 3702000.0,
+      "bytes_per_input": 3702.0,
+      "bytes_per_output": 3702.0,
+      "inputs": 3500,
+      "logical_bytes": 12957000,
+      "new_bytes": 40572000,
+      "new_calls": 434000,
+      "objects": {
+        "Delta": {
+          "copies": 0,
+          "live_objects_peak": 0,
+          "logical_bytes": 0,
+          "moves": 0
+        },
+        "Event": {
+          "copies": 3500,
+          "live_objects_peak": 4551,
+          "logical_bytes": 3377500,
+          "moves": 0
+        },
+        "PublicBook": {
+          "copies": 3500,
+          "live_objects_peak": 4651,
+          "logical_bytes": 672000,
+          "moves": 3500
+        },
+        "Snapshot": {
+          "copies": 7000,
+          "live_objects_peak": 9202,
+          "logical_bytes": 8907500,
+          "moves": 10500
+        }
+      },
+      "outputs": 3500,
+      "worker_live_bytes_peak": 25236560
+    },
+    "result_sha256": "7e9e4c45f2efa8b1d04958a1a7844c1918407e63e858a75cbe4bb1d9fa67568b",
+    "schema": "qmt.opt2.copy.v1",
+    "scope": "four serial shard owners, worker calls only, no latency measurement",
+    "sizeof_level": 48,
+    "sizeof_sequence": 24,
+    "status": "PASS",
+    "tape_sha256": "3a7eb07192009efc3ff06440102e8c287b3f442aca43925dc7bed2737dddecc8",
+    "warmup": {
+      "bytes_per_1000_inputs": 3517000.0,
+      "bytes_per_input": 3517.0,
+      "bytes_per_output": 3517.0,
+      "inputs": 1050,
+      "logical_bytes": 3692850,
+      "new_bytes": 11760493,
+      "new_calls": 124223,
+      "objects": {
+        "Delta": {
+          "copies": 0,
+          "live_objects_peak": 0,
+          "logical_bytes": 0,
+          "moves": 0
+        },
+        "Event": {
+          "copies": 1050,
+          "live_objects_peak": 4551,
+          "logical_bytes": 823050,
+          "moves": 0
+        },
+        "PublicBook": {
+          "copies": 1050,
+          "live_objects_peak": 1151,
+          "logical_bytes": 201600,
+          "moves": 1050
+        },
+        "Snapshot": {
+          "copies": 2100,
+          "live_objects_peak": 2202,
+          "logical_bytes": 2668200,
+          "moves": 3150
+        }
+      },
+      "outputs": 1050,
+      "worker_live_bytes_peak": 6336560
+    }
+  }
+}

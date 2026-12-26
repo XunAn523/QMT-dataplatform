@@ -85,11 +85,23 @@ public:
         const Number& integer = a.floating() ? b : a;
         const double floating = a.floating() ? a.real() : b.real();
         if (!std::isfinite(floating)) return a.floating() ? floating < 0 : floating > 0;
+        // Every integer in this closed interval is exact in binary64. In
+        // particular, price and size checks against zero need no cpp_int.
+        if (integer.small()) {
+            constexpr std::int64_t exact_limit = std::int64_t{1} << 53;
+            const auto n = integer.small_value();
+            if (n >= -exact_limit && n <= exact_limit) {
+                const auto as_double = static_cast<double>(n);
+                return a.floating() ? floating < as_double : as_double < floating;
+            }
+        }
         const Big truncated(floating); const Big exact = integer.integer();
         if (a.floating()) return truncated < exact || (truncated == exact && floating < 0 && std::trunc(floating) != floating);
         return exact < truncated || (exact == truncated && floating > 0 && std::trunc(floating) != floating);
     }
     friend bool operator==(const Number& a, const Number& b) {
+        if (a.small() && b.small()) return a.small_value() == b.small_value();
+        if (a.floating() && b.floating()) return a.real() == b.real();
         if (std::isnan(a.real()) || std::isnan(b.real())) return false;
         return !(a < b) && !(b < a);
     }

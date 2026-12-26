@@ -1,5 +1,6 @@
 #pragma once
 #include "l2/engine.hpp"
+#include <iterator>
 
 namespace qmt::l2 {
 struct PublicBook {
@@ -29,17 +30,17 @@ inline PublicBook project(const Snapshot& source,bool units_verified,bool genera
     out.quality=source.quality=="COMPLETE"&&out.reasons.empty()?"COMPLETE":"PARTIAL";
     for(auto* rows:{&out.book.bids,&out.book.asks}) {
         if(rows->size()>10) throw std::invalid_argument("invalid public depth");
-        auto end=rows->end();bool padding=false;std::optional<Number> previous;
+        auto end=rows->end();bool padding=false;const Number* previous=nullptr;
         for(auto i=rows->begin();i!=rows->end();++i) {
             if(i->price==Number(0)&&i->quantity==Number(0)) { if(!padding) end=i;padding=true;continue; }
             if(padding||i->price.boolean()||i->quantity.boolean()||!i->price.finite()||!i->quantity.finite()||i->price<=Number(0)||i->quantity<=Number(0))
                 throw std::invalid_argument("invalid public level");
             if(generation_only && previous && (rows==&out.book.bids?*previous<=i->price:*previous>=i->price)) throw std::invalid_argument("public price order");
-            previous=i->price;
+            previous=&i->price;
         }
         rows->erase(end,rows->end());
     }
-    if(generation_only) { out.diagnostics=out.reasons;out.reasons.clear();out.quality="COMPLETE"; }
+    if(generation_only) { out.diagnostics.swap(out.reasons);out.quality="COMPLETE"; }
     return out;
 }
 inline void diagnose(PublicBook& book,const std::string& reason) {
@@ -96,7 +97,10 @@ public:
     LaneResult ingest(const Input& in,Time now,const std::string& mapping="ok",std::vector<Snapshot>* fitted=nullptr, AdmissionPlan* plan=nullptr) {
         LaneResult result;++stats_["input"];
         if(!engine_.policy().scope.contains(in.symbol)||in.feed==Feed::L1) throw std::invalid_argument("not a configured L2 input");
-        auto merge=[&](LaneResult extra) { result.outputs.insert(result.outputs.end(),extra.outputs.begin(),extra.outputs.end());result.incidents.insert(result.incidents.end(),extra.incidents.begin(),extra.incidents.end()); };
+        auto merge=[&](LaneResult extra) {
+            result.outputs.insert(result.outputs.end(),std::make_move_iterator(extra.outputs.begin()),std::make_move_iterator(extra.outputs.end()));
+            result.incidents.insert(result.incidents.end(),std::make_move_iterator(extra.incidents.begin()),std::make_move_iterator(extra.incidents.end()));
+        };
         auto on_gap=[&](const std::optional<std::string>& symbol,const std::string& reason) {
             if(plan) plan->gaps.push_back({symbol,reason,now,!unavailable()});
             else merge(gap(symbol,reason,now));
@@ -141,15 +145,27 @@ public:
         return result;
     }
     void finish_fit(const Input& in,LaneResult& result,std::vector<Snapshot>* fitted) {
-        auto value=engine_.apply(in);if(observer_&&observer_->detailed)observer_->applied=observer_->now();auto known=books_.find(in.symbol);
-        if(value&&fitted) fitted->push_back(*value);
-        bool same_epoch=known!=books_.end()&&known->second.book.session==in.session&&known->second.book.generation==in.generation;
-        if(!engine_.live_baseline(in)&&!same_epoch) value.reset();
+        auto value=engine_.apply(in);
+        if(observer_&&observer_->detailed)observer_->applied=observer_->now();
         if(!value) { result.outcome="valid_no_output";return; }
+        // Internal output is unconditional, including the case where a new
+        // epoch has no live baseline. No more insertions into fitted while
+        // using this reference. The public copy independently trims padding.
+        const Snapshot& snapshot=fitted?fitted->emplace_back(std::move(*value)):*value;
+        if(!engine_.live_baseline(in)) {
+            auto known=books_.find(in.symbol);
+            if(known==books_.end()||known->second.book.session!=in.session||known->second.book.generation!=in.generation) {
+                result.outcome="valid_no_output";return;
+            }
+        }
         ++stats_["fitted"];
-        auto public_book=project(*value,engine_.policy().quantity_compatible,generation_only_);public_book.epoch=epoch_label_;
+        auto public_book=project(snapshot,engine_.policy().quantity_compatible,generation_only_);public_book.epoch=epoch_label_;
         public_book.share_units=engine_.policy().v2;public_book.policy_hash=engine_.policy().sha256;
-        observe(public_book);books_[in.symbol]=public_book;if(observer_&&observer_->detailed)observer_->cached=observer_->now();result.outputs.push_back(std::move(public_book));++stats_["emitted"];result.outcome="fitted";
+        observe(public_book);
+        // gap() may mutate this cache long after the output was published.
+        books_.insert_or_assign(in.symbol,public_book);
+        if(observer_&&observer_->detailed)observer_->cached=observer_->now();
+        result.outputs.push_back(std::move(public_book));++stats_["emitted"];result.outcome="fitted";
     }
 };
 } // namespace qmt::l2

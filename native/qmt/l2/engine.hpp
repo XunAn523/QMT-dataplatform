@@ -33,8 +33,10 @@ private:
     std::size_t evictions_{};
     static void degrade(State& state,const std::string& reason,const std::string& quality="PARTIAL");
     static void applied(State& state,Time time,Time received,bool quote);
-    Event normalize(const Event& event) const;
-    Event encode(const Event& event,const std::string& symbol) const;
+    // Mutate only apply()'s scratch copy. The admitted event is also read
+    // by the archive and must retain its original units and prices.
+    void normalize(Event& event) const;
+    void encode(Event& event,const std::string& symbol) const;
     Book levels(const std::vector<Level>& levels) const;
     void append(State& state,const Event& event,Sequence sequence,Time received);
     void calibrate(State& state,const Event& event,const Input& input);
