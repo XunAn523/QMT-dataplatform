@@ -109,7 +109,7 @@ struct Work {
     l2::AdmissionPlan plan;
     l2::LaneResult result;
     std::vector<l2::Snapshot> internal;
-    std::uint64_t accepted{},dequeued{},ready{},view{},usable{},planned{};
+    std::uint64_t accepted{},dequeued{},ready{},released{},view{},usable{},planned{};
     std::atomic<bool> done{false};
 };
 struct Output {
@@ -117,6 +117,8 @@ struct Output {
     size_t count{};
     std::vector<std::size_t> per_worker;
     std::size_t books{};
+    uint64_t init{},start{},backoffs{};
+    size_t max_lag{},max_unmerged{};
 };
 struct Failure {
     std::atomic<bool> stop{};
@@ -136,6 +138,7 @@ using JournalTask=std::function<void(const Output&,const std::atomic<bool>&,std:
 inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::string& channel,
                       PrefixBarrier& prefix,unsigned rate=0,bool external=false,const JournalTask& journal={}) {
     using namespace delivery;
+    const auto init=ticks();
     require(shards==1||shards==2||shards==4||shards==8,"invalid shard count");
     const auto& config=tape.configuration;
     const auto policy=l2::wire::policy(config.at("policy"));
@@ -162,6 +165,7 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     Failure failure;
     std::atomic<size_t> merged{0},archived{0};
     std::atomic<bool> finished{false};
+    std::atomic<unsigned> prepared{};
     auto wait=[&]{
         if(failure.stop.load()||ticks()>deadline)throw std::runtime_error("pipeline cancelled or timed out");
         delivery::pause();
@@ -179,6 +183,7 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
             l2::Lane lane(policy,limits,tape.start,epoch,true,false);
             BookClock clock;
             lane.set_observer(&clock);
+            prepared.fetch_add(1,std::memory_order_release);
             for(;;){
                 auto item=queues[s]->front();
                 if(!item){
@@ -218,6 +223,7 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                     if(lease)consume(lease->view());else wait();
                 }
             };
+            prepared.fetch_add(1,std::memory_order_release);
             if(rx)read(*rx);else read(*local);
             require(expected==out.books+3,"missing control or Book");
         }));
@@ -227,20 +233,27 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
             },[&]{return !failure.stop.load()&&(!tx||!tx->aborted());}}},[&]{return gate.state();},1);
             publisher.control(Kind::Start,1,epoch);
             publisher.control(Kind::Epoch,2,epoch);
+            prepared.fetch_add(1,std::memory_order_release);
             for(size_t i=0;i<n;++i){
                 auto& w=out.items[i];
                 while(!w.done.load(std::memory_order_acquire))wait();
+                w.released=ticks();
                 for(size_t j=0;j<w.result.outputs.size();++j)
                     require(publisher.publish(w.result.outputs[j],i+2,j,w.ready),"publish rejected");
                 merged.store(i+1,std::memory_order_release);
             }
             publisher.control(Kind::End,n+2);
+            out.backoffs=publisher.waits();
             if(tx)tx->close();else local->close();
             if(external)while(!tx->drained())wait();
         }));
         // A single admission owner determines global source progress before fan-out.
         l2::Lane planner(policy,limits,tape.start,epoch,true,false);
-        auto start=ticks();size_t i=0;
+        // The publisher owns its encoder and control frames. Waiting here
+        // keeps cold allocations out of the first admitted burst, while
+        // preserving an independent, explicitly measured startup interval.
+        while(prepared.load(std::memory_order_acquire)<shards+(external?1:2))wait();
+        auto start=ticks();out.init=init;out.start=start;size_t i=0;
         for(const auto& event:tape.events){
             if(std::holds_alternative<Barrier>(event)){
                 while(merged.load(std::memory_order_acquire)!=i)wait();
@@ -252,6 +265,8 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                 if(rate){w.planned=start+i*frequency()/rate;while(ticks()<w.planned)wait();}
                 // Reserve space before admission, including the item being fitted.
                 while(journal&&i>=archived.load(std::memory_order_acquire)+1024)wait();
+                if(journal)out.max_lag=std::max(out.max_lag,i+1-archived.load(std::memory_order_acquire));
+                out.max_unmerged=std::max(out.max_unmerged,i+1-merged.load(std::memory_order_acquire));
                 w.accepted=ticks();w.input=input;
                 w.result=planner.ingest(*input,input->received,"ok",nullptr,&w.plan);
                 for(const auto& gap:w.plan.gaps)
@@ -302,6 +317,8 @@ inline J latency(const Output& out,size_t warmup=0){
             add("late",w.planned,w.accepted);
             if(w.usable)add("planned_usable",w.planned,w.usable);
         }
+        add("merge_wait",w.ready,w.released);
+        if(w.usable)add("release_usable",w.released,w.usable);
         add("admit_ready",w.accepted,w.ready);add("queue",w.accepted,w.dequeued);
         if(w.usable){add("ready_usable",w.ready,w.usable);add("admit_usable",w.accepted,w.usable);}
     }

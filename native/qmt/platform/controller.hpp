@@ -110,6 +110,16 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
     a.report["run"]=store.run;
     a.report["source_hash"]=QMT_SOURCE_HASH;
     a.report["storage"]=result.first;
+    const auto us=[](uint64_t span){return span*1e6/delivery::frequency();};
+    uint64_t last=0;
+    for(size_t i=0;i<output.count;++i)last=std::max(last,output.items[i].usable);
+    a.report["pipeline"]={{"startup_us",us(output.start-output.init)},
+        {"archive_lag_peak",output.max_lag},{"unmerged_peak",output.max_unmerged},
+        {"publish_retries",output.backoffs}};
+    if(last){
+        a.report["pipeline"]["first_admission_to_last_usable_us"]=us(last-output.items[0].accepted);
+        a.report["pipeline"]["init_to_last_usable_us"]=us(last-output.init);
+    }
     a.report["prefix"]=result.second;
     a.report["elapsed_ms"]=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
     a.report["replay_complete"]=true;
