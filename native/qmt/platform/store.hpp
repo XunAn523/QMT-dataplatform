@@ -18,7 +18,7 @@ struct Receipt {
 struct Stream {
     Rows rows;
     std::vector<Receipt> receipts;
-    std::uint64_t started{},finished{},first_chunk{},pg_confirmed{},queryable{};
+    std::uint64_t started{},finished{},first_chunk{},pg_confirmed{},minute_send{},queryable{},verified{};
     size_t peak{},chunks{},physical{};
 };
 using ColumnSink=std::function<void(const Rows&)>;

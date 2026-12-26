@@ -50,7 +50,7 @@ struct Http {
     explicit Http(HINTERNET p):handle(p){check(bool(handle),"CH connection failed");}
     ~Http(){WinHttpCloseHandle(handle);}
 };
-std::string ch_sql(const Store& s,std::string query,const std::function<void(const std::string&)>& line={}){
+std::string ch_sql(const Store& s,std::string query,const std::function<void(const std::string&)>& line={},uint64_t* attempt=nullptr){
     Http session(WinHttpOpen(L"qmt-native",WINHTTP_ACCESS_TYPE_NO_PROXY,nullptr,nullptr,0));
     WinHttpSetTimeouts(session.handle,5000,5000,15000,30000);
     Http conn(WinHttpConnect(session.handle,L"127.0.0.1",static_cast<INTERNET_PORT>(s.ch),0));
@@ -59,6 +59,7 @@ std::string ch_sql(const Store& s,std::string query,const std::function<void(con
     check(!!WinHttpSetOption(req.handle,WINHTTP_OPTION_REDIRECT_POLICY,&policy,sizeof(policy)),"redirect policy");
     std::wstring header=L"X-ClickHouse-User: qmtapp\r\nX-ClickHouse-Key: ";
     header.append(s.ch_password.begin(),s.ch_password.end());header+=L"\r\n";
+    if(attempt)*attempt=delivery::ticks();
     check(query.size()<128*1024*1024&&WinHttpSendRequest(req.handle,header.c_str(),DWORD(header.size()),
         query.data(),DWORD(query.size()),DWORD(query.size()),0)&&WinHttpReceiveResponse(req.handle,nullptr),"CH response unavailable");
     DWORD code=0,size=sizeof(code);
@@ -230,13 +231,14 @@ void Store::stream(Stream& data,const std::function<bool(Rows&)>& next)const{
                 }
                 sink(chunk);
                 std::string insert="INSERT INTO qmt_cpp_mock.events FORMAT JSONEachRow\n";
-                for(auto& row:chunk)insert+=Json{{"run",run},{"part",row.part},{"idx",row.idx},{"body",row.body}}.dump()+"\n";
-                ch_sql(*this,std::move(insert));
+                bool have=false;
+                for(auto& row:chunk)if(row.part!="bars"){have=true;insert+=Json{{"run",run},{"part",row.part},{"idx",row.idx},{"body",row.body}}.dump()+"\n";}
+                if(have)ch_sql(*this,std::move(insert));
                 if(first)data.first_chunk=ticks();
             });
             shipped=finish;++data.chunks;
         }
-        if(!end&&sent==confirmed&&sent==rows.size())Sleep(1);
+        if(!end&&sent==rows.size())Sleep(1);
         else std::this_thread::yield();
     }
     check(journal.close()&&journal.durable_sequence()==batches.size(),"incomplete stream");
@@ -258,6 +260,15 @@ Json Store::commit(Stream& data,const Prepare& prepare)const{
     check(metadata.exec("UPDATE qmt_cpp_mock.runs SET state='DURABLE',event_count=$2,event_sha=$3 WHERE run=$1 AND state='RAW' RETURNING run",
         {run,std::to_string(rows.size()),sha})==run,"unknown result receipt");
     data.pg_confirmed=delivery::ticks();
+    // The PG transaction reserves the complete group. Only now may the
+    // minute projection be sent to the required ClickHouse destination.
+    std::string minutes="INSERT INTO qmt_cpp_mock.events FORMAT JSONEachRow\n";
+    bool pending=false;
+    for(const auto& row:rows)if(row.part=="bars"){
+        minutes+=Json{{"run",run},{"part",row.part},{"idx",row.idx},{"body",row.body}}.dump()+"\n";
+        pending=true;
+    }
+    if(pending)ch_sql(*this,std::move(minutes),{},&data.minute_send);
     if(crash_after_durable&&root.parent_path().filename()=="cases")std::_Exit(86);
     check(matching_columnar(root/"events.parquet",rows),"Parquet readback mismatch");
     check(matching_ch(*this,rows),"CH content differs");

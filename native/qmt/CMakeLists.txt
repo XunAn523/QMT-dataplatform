@@ -130,9 +130,11 @@ endif()
 if(QMT_BUILD_PLATFORM)
  add_executable(qmt-server apps/server.cpp platform/http.cpp)
  target_link_libraries(qmt-server PRIVATE qmt_columnar)
+ add_executable(qmt-as6-verify apps/as6_verify.cpp)
+ target_link_libraries(qmt-as6-verify PRIVATE qmt_runtime)
  add_executable(qmtctl apps/ctl.cpp)
  target_link_libraries(qmtctl PRIVATE qmt_platform winhttp)
- install(TARGETS qmt-server qmt-native-run qmt-book-local-consumer qmt-mock-check qmt-frozen-check qmtctl
+ install(TARGETS qmt-as6-verify qmt-server qmt-native-run qmt-book-local-consumer qmt-mock-check qmt-frozen-check qmtctl
      qmt-l1-replay qmt-l2-replay qmt-storage-tests RUNTIME DESTINATION bin)
 endif()
 

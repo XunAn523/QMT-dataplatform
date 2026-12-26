@@ -62,6 +62,8 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         store.ingest(rows);
     });
     Stream stream;
+    std::vector<size_t> fit_index;
+    fit_index.reserve(tape.l2_count);
     std::promise<L1Result> minutes_done;
     auto minutes_ready=minutes_done.get_future();
     JournalTask sink=[&](const Output& out,const std::atomic<bool>& cancel,std::atomic<size_t>& archived){
@@ -75,6 +77,7 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
             };
             if(!projection.seq)projection.add(tape.configuration,J::array(),emit);
             if(i<out.count&&out.items[i].done.load(std::memory_order_acquire)){
+                fit_index.push_back(rows.size());
                 projection.ingest(out.items[i],emit);
                 archived.store(++i,std::memory_order_release);
             }
@@ -127,6 +130,7 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         receipt["live_result_ack"]=stream.receipts.at(1).ack<output.items[output.count-1].accepted;
         Rows{}.swap(stream.rows);
         auto progress=fence(a,tape,store.recover(receipt.at("digest")));
+        stream.verified=ticks();
         return std::make_pair(receipt,progress);
     }).get();
     if(rate){
@@ -137,13 +141,42 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         a.report["rate"]=rate;
         a.report["qpc_frequency"]=delivery::frequency();
         std::ofstream csv(store.root/"ticks.csv");
-        csv<<"index,planned,admitted,dequeued,ready,view,usable\n";
+        csv<<"index,planned,admitted,dequeued,ready,view,usable,released,journal_admit,durable_ack,queryable,verified\n";
+        std::vector<double> acknowledgements,visibility,confirmed,attempt;
+        auto delta=[](uint64_t start,uint64_t stop){
+            require(start&&start<=stop,"non-monotonic measurement");
+            return (stop-start)*1e6/delivery::frequency();
+        };
+        require(fit_index.size()==output.count&&one.intent.size()==a.bars.size(),"missing archive clock");
         for(size_t i=0;i<output.count;++i){
             const auto& w=output.items[i];
             require(w.usable&&w.result.outputs.size()==1,"expected one Book per update");
-            csv<<i<<','<<w.planned<<','<<w.accepted<<','<<w.dequeued<<','<<w.ready<<','<<w.view<<','<<w.usable<<'\n';
+            const auto& r=stream.receipts.at(fit_index[i]);
+            require(w.ready<=r.admitted&&r.ack<=stream.queryable&&stream.queryable<=stream.verified,"premature history");
+            csv<<i<<','<<w.planned<<','<<w.accepted<<','<<w.dequeued<<','<<w.ready<<','<<w.view<<','<<w.usable
+                <<','<<w.released<<','<<r.admitted<<','<<r.ack<<','<<stream.queryable<<','<<stream.verified<<'\n';
+            if(i>=warmup){
+                acknowledgements.push_back(delta(r.admitted,r.ack));
+                visibility.push_back(delta(w.ready,stream.verified));
+            }
         }
         csv.close();require(bool(csv),"clock trace failed");
+        std::ofstream l1trace(store.root/"l1-ticks.csv");
+        l1trace<<"index,intent,pg_confirmed,send_attempt\n";
+        for(size_t i=0;i<one.intent.size();++i){
+            auto stamp=one.intent[i];
+            confirmed.push_back(delta(stamp,stream.pg_confirmed));
+            attempt.push_back(delta(stamp,stream.minute_send));
+            l1trace<<i<<','<<stamp<<','<<stream.pg_confirmed<<','<<stream.minute_send<<'\n';
+        }
+        l1trace.close();require(bool(l1trace)&&stream.pg_confirmed<=stream.minute_send,"minute send not reserved");
+        auto& stats=a.report["latency_us"];
+        stats["storage_ack"]=distribution(std::move(acknowledgements));
+        stats["fit_queryable"]=distribution(std::move(visibility));
+        stats["l1_confirm"]=distribution(std::move(confirmed));
+        stats["l1_attempt"]=distribution(std::move(attempt));
+        a.report["actual_hz"]=(output.count-warmup-1)*1e6/
+            delta(output.items[warmup].accepted,output.items[output.count-1].accepted);
     }
     a.report["run"]=store.run;
     a.report["source_hash"]=QMT_SOURCE_HASH;

@@ -30,6 +30,11 @@ int main(int argc,char** argv)try{
     }
     require((mode=="run"||mode=="bench"||mode=="peer"||mode=="interrupt")&&argc>=8,"missing arguments");
     auto store=settings(base,unique_id(),secret);
+    if(argc>8&&std::string(argv[argc-1]).starts_with("--group=")){
+        const auto value=std::string(argv[--argc]).substr(8);
+        require(value=="500"||value=="1000"||value=="2000","invalid journal group window");
+        store.group_us=std::stoul(value);
+    }
     auto tape=load_tape(argv[4],read_json(argv[5]));
     const std::string backend=argv[7];
     require(backend=="inproc"||backend=="shm","unknown backend");

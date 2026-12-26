@@ -47,6 +47,7 @@ struct L1Result {
     std::vector<MinuteBatch> pending;
     std::map<std::string,l1::Fact> latest;
     std::size_t processed{};
+    std::vector<uint64_t> intent;
 };
 // Single writer. Move closed minutes into owned batches before advancing time.
 // A batch remains pending until both journal and catalog receipts are verified.
@@ -77,6 +78,7 @@ inline L1Result minutes(const Tape& tape,PrefixBarrier& prefix) {
                 require(built.bar.has_value(),"minute rejected");
                 batch.bars.push_back(*built.bar);
             }
+            result.intent.push_back(ticks());
             result.latest.insert_or_assign(symbol,group.back());
         }
         result.pending.push_back(std::move(batch));
@@ -167,7 +169,9 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     std::atomic<bool> finished{false};
     std::atomic<unsigned> prepared{};
     auto wait=[&]{
-        if(failure.stop.load()||ticks()>deadline)throw std::runtime_error("pipeline cancelled or timed out");
+        // Bound idle polling costs without sleeping through an update.
+        thread_local uint32_t polls=0;
+        if(failure.stop.load(std::memory_order_relaxed)||((++polls&255)==0&&ticks()>deadline))throw std::runtime_error("pipeline cancelled or timed out");
         delivery::pause();
     };
     gate.ready();

@@ -1,6 +1,6 @@
 # 数据中台后续开发、验收与交付方案
 
-日期：2026-12-04。状态：AS4、AS5 已完成正式开发范围验收，详见 [AS4 报告](20261204_AS4_ACCEPTANCE.md)、[AS5 报告](20261204_AS5_ACCEPTANCE.md)；下一步为 AS6。下文保留各阶段实施要求。
+日期：2026-12-04。状态：AS4、AS5 已完成正式开发范围验收，详见 [AS4 报告](20261204_AS4_ACCEPTANCE.md)、[AS5 报告](20261204_AS5_ACCEPTANCE.md)。2026-12-26 已完成 [AS6 本机百股 Mock 验收](AS6_NATIVE_ACCEPTANCE.md)。下文保留各阶段实施要求。
 
 依据：[原分阶段计划](20261203_ASYNC_STORAGE_IMPLEMENTATION_AND_ACCEPTANCE.md)、
 [异步存储设计](20261203_ASYNC_STORAGE_WITHOUT_SQLITE_DESIGN.md)、
@@ -11,7 +11,7 @@
 
 AS0—AS4 已验收并推送，AS4 基线为 `0580611011f2ff1d4d0ba7593de123324eff925a`。
 AS5 本次完成 Windows Mock 开发范围验收；具体 dev 提交以交付 Git 记录为准。
-AS6、AS7 尚未完成。原生存储 README 明确 Linux 适配器当前不可用，
+AS6 的 Windows 本机百股 Mock 门禁已通过，AS7 尚未完成。原生存储 README 明确 Linux 适配器当前不可用，
 因此 AS7 既包含 Linux 后端开发，也包含平台与多机资格验收，不能只安排测试。
 
 完成必须分成两个有独立报告的交付目标：
@@ -277,5 +277,5 @@ Windows 系统修复、其他阶段历史未提交文件单独处理，不混入
 ## 9. 立即下一步
 
 AS4、AS5 的当前 Windows Mock 正式开发验收均已完成，证据见对应报告。
-下一步按 AS6 的百股新旧成对延时门禁推进，再进入 AS7 本机部分和 Windows 第一版交付。
+下一阶段为 AS7 本机部分和 Windows 第一版交付。
 Linux、真实 SDK、独立多机及目标机器全市场资格按上述条件继续，不能继承本机 Mock 成绩。
