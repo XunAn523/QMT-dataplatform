@@ -1,0 +1,25 @@
+flowchart TD
+    T["冻结的 Mock 帧与屏障"] --> S["单一源序与会话检查"]
+    S --> L["L1 单写者与分钟封口"]
+    S --> A["L2 逐帧解析或既有预加载输入"]
+    A --> P["Lane.ingest 全局准入与路由"]
+    P --> Q["4 条 rigtorp SPSC"]
+    Q --> F["分片独占 Engine 和 Book 缓存"]
+    F --> W["按输入序号冻结结果并发布 done"]
+    W --> M["单发布者按序编码"]
+    M --> H["共享内存 SPSC"]
+    H --> V["唯一消费者取得 BookView"]
+    T -.-> J0["源 Journal 与 PG RAW"]
+    W -.-> X["独立投影线程"]
+    L -.-> X
+    X --> J["结果 Journal 单一提交与回执线程"]
+    J --> D["连续持久前缀"]
+    D --> C["有界列存队列与固定写线程"]
+    C --> Y["Parquet 完成与 CH 非分钟结果"]
+    J0 --> G["PG DURABLE"]
+    Y --> G
+    G --> B["CH 分钟线发送及读回"]
+    B --> Z["核对成功后 PG QUERYABLE"]
+    J -.-> K["容量或年龄水位"]
+    C -.-> K
+    K -.-> P

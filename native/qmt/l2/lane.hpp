@@ -13,6 +13,8 @@ struct PublicBook {
     std::uint64_t formed_ticks{};
 };
 struct PublicOutputObserver {
+    bool detailed{};
+    std::uint64_t applied{},cached{};
     virtual ~PublicOutputObserver()=default;
     virtual std::uint64_t now() noexcept=0;
     virtual void candidate(const PublicBook&) noexcept=0;
@@ -139,7 +141,7 @@ public:
         return result;
     }
     void finish_fit(const Input& in,LaneResult& result,std::vector<Snapshot>* fitted) {
-        auto value=engine_.apply(in);auto known=books_.find(in.symbol);
+        auto value=engine_.apply(in);if(observer_&&observer_->detailed)observer_->applied=observer_->now();auto known=books_.find(in.symbol);
         if(value&&fitted) fitted->push_back(*value);
         bool same_epoch=known!=books_.end()&&known->second.book.session==in.session&&known->second.book.generation==in.generation;
         if(!engine_.live_baseline(in)&&!same_epoch) value.reset();
@@ -147,7 +149,7 @@ public:
         ++stats_["fitted"];
         auto public_book=project(*value,engine_.policy().quantity_compatible,generation_only_);public_book.epoch=epoch_label_;
         public_book.share_units=engine_.policy().v2;public_book.policy_hash=engine_.policy().sha256;
-        observe(public_book);books_[in.symbol]=public_book;result.outputs.push_back(std::move(public_book));++stats_["emitted"];result.outcome="fitted";
+        observe(public_book);books_[in.symbol]=public_book;if(observer_&&observer_->detailed)observer_->cached=observer_->now();result.outputs.push_back(std::move(public_book));++stats_["emitted"];result.outcome="fitted";
     }
 };
 } // namespace qmt::l2

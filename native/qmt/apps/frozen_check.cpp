@@ -93,7 +93,15 @@ int wmain(int argc,wchar_t** argv) try {
         }
         auto hash=sha256(body+"]");
         bool ok=count==c.at("steps")&&hash==c.at("expected_sha256").get<std::string>();
-        if(!ok){std::cerr<<"mismatch "<<name<<"\n";pass=false;}
+        if(!ok){
+            if(pass){
+                fs::copy_file(work/"in.jsonl",work/"first-input.jsonl");
+                fs::copy_file(work/"out.jsonl",work/"first-output.jsonl");
+                std::ofstream(work/"first-difference.json")
+                    <<J{{"case",name},{"expected",c.at("expected_sha256")},{"actual",hash},{"steps",count}}.dump(2);
+            }
+            std::cerr<<"mismatch "<<name<<"\n";pass=false;
+        }
         rows.push_back({{"name",name},{"steps",count},{"actual_sha256",hash},{"pass",ok}});
         steps+=count;
     }

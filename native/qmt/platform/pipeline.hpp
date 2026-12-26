@@ -1,5 +1,6 @@
 #pragma once
 #include "platform/replay.hpp"
+#include "platform/raw_l2_adapter.hpp"
 #include "delivery/inproc_spsc.hpp"
 #include "delivery/win_shm_spsc.hpp"
 #include "delivery/publisher.hpp"
@@ -121,6 +122,8 @@ struct Output {
     std::size_t books{};
     uint64_t init{},start{},backoffs{};
     size_t max_lag{},max_unmerged{};
+    std::unique_ptr<InputTiming[]> timing;
+    std::unique_ptr<delivery::ProducerSample[]> publication;
 };
 struct Failure {
     std::atomic<bool> stop{};
@@ -138,7 +141,7 @@ struct Failure {
 };
 using JournalTask=std::function<void(const Output&,const std::atomic<bool>&,std::atomic<size_t>&)>;
 inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::string& channel,
-                      PrefixBarrier& prefix,unsigned rate=0,bool external=false,const JournalTask& journal={},std::function<unsigned()> attach={}) {
+                      PrefixBarrier& prefix,unsigned rate=0,bool external=false,const JournalTask& journal={},std::function<unsigned()> attach={},bool raw=false) {
     using namespace delivery;
     const auto init=ticks();
     require(shards==1||shards==2||shards==4||shards==8,"invalid shard count");
@@ -152,6 +155,13 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
     const auto n=tape.l2_count;
     require(n&&n<=16384,"bounded archive reservation exhausted");
     Output out{std::make_unique<Work[]>(n),n,std::vector<std::size_t>(shards),0};
+    std::optional<RawL2Adapter> adapter;
+    if(raw){
+        require(external&&shared&&rate==350,"raw trace requires the paced peer profile");
+        adapter.emplace(tape,policy);
+        out.timing=std::make_unique<InputTiming[]>(n);
+        out.publication=std::make_unique<ProducerSample[]>(n+3);
+    }
     using Queue=rigtorp::SPSCQueue<Work*>;
     std::vector<std::unique_ptr<Queue>> queues;
     for(unsigned i=0;i<shards;++i)queues.push_back(std::make_unique<Queue>(1024));
@@ -188,7 +198,7 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
         if(journal)workers.emplace_back(failure.guard([&]{journal(out,failure.stop,archived);}));
         for(unsigned s=0;s<shards;++s)workers.emplace_back(failure.guard([&,s]{
             l2::Lane lane(policy,limits,tape.start,epoch,true,false);
-            BookClock clock;
+            BookClock clock; clock.detailed=raw;
             lane.set_observer(&clock);
             prepared.fetch_add(1,std::memory_order_release);
             for(;;){
@@ -206,6 +216,10 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                 }
                 if(w.plan.excluded)lane.engine().observe_excluded(input);
                 if(w.plan.fit)lane.finish_fit(input,w.result,&w.internal);
+                if(raw){
+                    auto& measured=out.timing[&w-out.items.get()];
+                    measured.applied=clock.applied; measured.cached=clock.cached;
+                }
                 w.ready=ticks();++out.per_worker[s];
                 w.done.store(true,std::memory_order_release);
                 queues[s]->pop();
@@ -235,9 +249,14 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
             require(expected==out.books+3,"missing control or Book");
         }));
         workers.emplace_back(failure.guard([&]{
+            QueueTrace qtrace{};
             Publisher publisher({{[&](auto frame,bool control){
-                return tx?tx->try_push(frame,control):local->try_push(frame,control);
+                return tx?tx->try_push(frame,control,raw?&qtrace:nullptr):local->try_push(frame,control);
             },[&]{return !failure.stop.load()&&(!tx||!tx->aborted());}}},[&]{return gate.state();},1);
+            if(raw)publisher.set_trace([&](PublishTrace p){
+                require(p.sequence&&p.sequence<=n+3,"raw trace sequence");
+                out.publication[p.sequence-1]={p,qtrace};
+            });
             publisher.control(Kind::Start,1,epoch);
             publisher.control(Kind::Epoch,2,epoch);
             prepared.fetch_add(1,std::memory_order_release);
@@ -270,6 +289,12 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
             if(auto input=std::get_if<l2::Input>(&event)){
                 auto& w=out.items[i];
                 if(rate){w.planned=start+i*frequency()/rate;while(ticks()<w.planned)wait();}
+                if(raw){
+                    const auto expected=input->sequence.convert_to<size_t>();
+                    auto& m=out.timing[i];
+                    adapter->accept(tape.raw.at(expected-1),expected,input->event_id,m);
+                    input=&m.decoded;
+                }
                 // Reserve space before admission, including the item being fitted.
                 while(journal&&i>=archived.load(std::memory_order_acquire)+1024)wait();
                 if(journal)out.max_lag=std::max(out.max_lag,i+1-archived.load(std::memory_order_acquire));
@@ -279,7 +304,16 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
                 for(const auto& gap:w.plan.gaps)
                     require(gap.symbol.has_value()||i==0,"mid-stream global fence requires a new run");
                 auto& queue=*queues[routing.at(input->symbol)];
-                while(!queue.try_push(&w))wait();
+                if(raw){
+                    auto& m=out.timing[i];
+                    m.routed=ticks();
+                    do {
+                        m.enqueue_begin=ticks();
+                        if(queue.try_push(&w))break;
+                        ++m.retries;wait();
+                    }while(true);
+                    m.enqueue_end=ticks();
+                }else while(!queue.try_push(&w))wait();
                 ++i;
             }
         }
@@ -296,13 +330,13 @@ inline Output compute(const Tape& tape,unsigned shards,bool shared,const std::st
 }
 inline std::pair<L1Result,Output> run_lanes(const Tape& tape,unsigned shards,bool shared,
          const std::string& channel,unsigned rate=0,bool external=false,const JournalTask& journal={},
-         std::function<void(const L1Result&)> minute_sink={},std::function<unsigned()> attach={}){
+         std::function<void(const L1Result&)> minute_sink={},std::function<unsigned()> attach={},bool raw=false){
     PrefixBarrier prefix;
     auto task=std::async(std::launch::async,[&]{
         try{auto result=minutes(tape,prefix);if(minute_sink)minute_sink(result);return result;}catch(...){prefix.cancel();throw;}
     });
     try{
-        auto books=compute(tape,shards,shared,channel,prefix,rate,external,journal,attach);
+        auto books=compute(tape,shards,shared,channel,prefix,rate,external,journal,attach,raw);
         return {task.get(),std::move(books)};
     }catch(...){prefix.cancel();throw;}
 }

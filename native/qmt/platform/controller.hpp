@@ -53,7 +53,7 @@ inline Store settings(const fs::path& root,const std::string& run,const J& secre
     store.pg_password=secret.at("pg");store.ch_password=secret.at("ch");
     return store;
 }
-inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared,unsigned rate=0,const fs::path& golden={},const std::string& channel={},bool independent=false){
+inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared,unsigned rate=0,const fs::path& golden={},const std::string& channel={},bool independent=false,bool raw=false){
     require(fs::create_directory(store.root),"fresh run required");
     const auto start=std::chrono::steady_clock::now();
     auto archive_input=std::async(std::launch::async,[&]{
@@ -101,7 +101,7 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         attach=[&]{peer->start();return peer->pid();};
     }
     auto [one,output]=run_lanes(tape,shards,shared,name,rate,independent||!channel.empty(),
-        sink,[&](const auto& result){minutes_done.set_value(result);},attach);
+        sink,[&](const auto& result){minutes_done.set_value(result);},attach,raw);
     if(peer)peer->collect(output);
     archive_input.get();
     auto a=assemble(tape,output,one,!channel.empty(),rate!=0);
@@ -140,6 +140,25 @@ inline Archive execute(Store& store,const Tape& tape,unsigned shards,bool shared
         a.report["warmup"]=warmup;
         a.report["rate"]=rate;
         a.report["qpc_frequency"]=delivery::frequency();
+        a.report["input_mode"]=raw?"raw":"preloaded";
+        if(raw){
+            std::ofstream details(store.root/"source.csv");
+            std::ofstream queue(store.root/"enqueue.csv");
+            queue<<"index,routed,enqueue_begin,enqueue_end,retries,dequeued\n";
+            details<<"index,symbol,feed,source_sequence,received,envelope,payload,parsed,normal,routed,applied,cached,encoded,attempt,copied,commit_begin,commit_end,completed\n";
+            for(size_t k=0;k<output.count;++k){
+                const auto& m=output.timing[k];
+                const auto& p=output.publication[k+2].publish;
+                const auto& q=output.publication[k+2].queue;
+                require(p.sequence==k+3&&p.ready==output.items[k].ready,"publish identity");
+                details<<k<<','<<m.decoded.symbol<<','<<l2::feed_name(m.decoded.feed)<<','<<m.decoded.sequence<<','
+                 <<m.received<<','<<m.envelope<<','<<m.payload<<','<<m.parsed<<','<<m.normal<<','<<m.routed<<','
+                 <<m.applied<<','<<m.cached<<','<<p.encoded<<','<<p.attempt<<','<<q.copied<<','<<q.commit_begin<<','
+                 <<q.commit_end<<','<<p.completed<<'\n';
+                queue<<k<<','<<m.routed<<','<<m.enqueue_begin<<','<<m.enqueue_end<<','<<m.retries<<','<<output.items[k].dequeued<<'\n';
+            }
+            details.close();queue.close();require(bool(details)&&bool(queue),"source trace failed");
+        }
         std::ofstream csv(store.root/"ticks.csv");
         csv<<"index,planned,admitted,dequeued,ready,view,usable,released,journal_admit,durable_ack,queryable,verified\n";
         std::vector<double> acknowledgements,visibility,confirmed,attempt;
