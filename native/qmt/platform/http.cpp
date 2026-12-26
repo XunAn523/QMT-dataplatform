@@ -1,3 +1,4 @@
+#include "platform/mock_endpoint.hpp"
 #include <boost/asio.hpp>
 #include <boost/beast.hpp>
 #include "platform/http.hpp"
@@ -183,7 +184,7 @@ struct Api {
 };
 }
 void serve(const Archive& a,const std::string& bearer,const std::string& control,unsigned short port){
-    require(port==18766&&bearer.size()>=32&&control.size()>=32&&bearer!=control,"invalid loopback profile");
+    require((port==mock_port||port==smoke_port)&&bearer.size()>=32&&control.size()>=32&&bearer!=control,"invalid loopback profile");
     Api api(a,bearer,control);
     net::io_context ctx;
     tcp::acceptor gate(ctx);

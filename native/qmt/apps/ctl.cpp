@@ -1,3 +1,4 @@
+#include "platform/mock_endpoint.hpp"
 #include <windows.h>
 #include <winhttp.h>
 #include <nlohmann/json.hpp>
@@ -17,10 +18,10 @@ struct Handle {
 };
 class Client {
     Handle session{WinHttpOpen(L"qmtctl/1",WINHTTP_ACCESS_TYPE_NO_PROXY,nullptr,nullptr,0)};
-    Handle local{WinHttpConnect(session.h,L"127.0.0.1",18766,0)};
+    Handle local;
     std::wstring header;
 public:
-    explicit Client(const std::string& key){
+    Client(const std::string& key,unsigned short port):local(WinHttpConnect(session.h,L"127.0.0.1",port,0)){
         check(key.size()>=32&&key.find_first_of("\r\n")==std::string::npos,"token required");
         header=L"Authorization: Bearer ";header.append(key.begin(),key.end());header+=L"\r\n";
     }
@@ -114,10 +115,11 @@ public:
 };
 }
 int main(int argc,char** argv)try{
-    if(argc!=3)throw std::runtime_error("qmtctl status|audit|stop SECRET (127.0.0.1:18766)");
+    if(argc!=3&&argc!=4)throw std::runtime_error("qmtctl status|audit|stop SECRET [18766|18767]");
+    const auto port=argc==4?qmt::platform::mock_endpoint(argv[3]):qmt::platform::mock_port;
     std::ifstream input(argv[2]);
     std::string mode=argv[1];
-    Client client(J::parse(input).at(mode=="stop"?"control":"bearer").get<std::string>());
+    Client client(J::parse(input).at(mode=="stop"?"control":"bearer").get<std::string>(),port);
     J output;
     if(mode=="audit")output=client.audit();
     else if(mode=="status")output=client.request("/api/v1/realtime/status");

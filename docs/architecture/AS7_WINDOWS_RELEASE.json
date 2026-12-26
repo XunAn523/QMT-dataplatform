@@ -1,0 +1,146 @@
+{
+  "scope": "windows_x64_local_mock_100",
+  "status": "PASS",
+  "as7": "PARTIAL",
+  "as7c": "UNVERIFIED",
+  "package": "QMT-Windows-Mock-v1.zip",
+  "bytes": 18599839,
+  "sha256": "58ec1e4afe0143b1be09f73bbb057433c86cc0fa0646c2bfdc3b7661babc4b70",
+  "source_hash": "f0abfaa3c3ce3aac29613435c68c533c5c22b69b36705a33d7a64a2b3ea34ca5",
+  "build_base": "a48a9842912b76dfa744ebaf7a92f4c308178303",
+  "manifest_sha256": "c2251550d6273a59708dd4bdf99ee6e6594ac5e79a0fa29db632b3574310380c",
+  "manifest_files": 64,
+  "binaries": [
+    {
+      "file": "LIBPQ.dll",
+      "Hash": "8df5a81d46f7bc4496d2276070366103612dd93950e38f64de46870989eb307d"
+    },
+    {
+      "file": "arrow.dll",
+      "Hash": "6481fdd77ad5d1ab9e10faf3f5b7abaadbb8ae858733e49deec77c4d82f2500a"
+    },
+    {
+      "file": "comerr64.dll",
+      "Hash": "5e2aedefed64e348da8803e89d37eb616ccb25bc6d3bc7ed45167fac80f60ef1"
+    },
+    {
+      "file": "gssapi64.dll",
+      "Hash": "afca1ef9af9b8d2ff329a4ffb7ddc90f4c3bd0daacac36ed4469918127995eb2"
+    },
+    {
+      "file": "k5sprt64.dll",
+      "Hash": "2da334a36af8182e1d9debf1d04714b9d1ad76240cb7e8b3c0b560a4e603c1a1"
+    },
+    {
+      "file": "krb5_64.dll",
+      "Hash": "3b9beadc8e2c8317b921b6cba62cdd7aded8e9e124c57f304d6b62031b6789e6"
+    },
+    {
+      "file": "libcrypto-3-x64.dll",
+      "Hash": "084ff630dae4e94344c6ffe06b9eba22b512fb2f6062c67a8633ffcdc6d5ee65"
+    },
+    {
+      "file": "libssl-3-x64.dll",
+      "Hash": "1f5ef1311c7144c93cb04b96fa1cba7aaf11e1e9c6c864f265810f766c3bbe56"
+    },
+    {
+      "file": "msvcp140-c691275f5538a516494cdd39ad3f5ca6.dll",
+      "Hash": "9057d39b36b6c7d054865ee2bf9cde7a490fe3b01ec4e82514687e24f576269f"
+    },
+    {
+      "file": "parquet.dll",
+      "Hash": "c06a2768ea6b123de548d28f753185610b395a781274b8087c20ac0295c15699"
+    },
+    {
+      "file": "qmt-book-local-consumer.exe",
+      "Hash": "80c6469bd84e6d08b843f14408a56a0cb4d8911c694bd463d1b90734c10638a5"
+    },
+    {
+      "file": "qmt-frozen-check.exe",
+      "Hash": "bb7c6f216f946aa3b861c05f6617e860d99fbdc088af40ab6b632a9ccf5c3c98"
+    },
+    {
+      "file": "qmt-l1-replay.exe",
+      "Hash": "5c314c67ec95d3804a0d0db97d58a678b6e5e05506f3260fa8f0d282a3839026"
+    },
+    {
+      "file": "qmt-l2-replay.exe",
+      "Hash": "8c496d27170ceaf9b8396c795b567480b5fd067deabc8492f4a078f9df611219"
+    },
+    {
+      "file": "qmt-mock-check.exe",
+      "Hash": "7f16b5762e0f499e9028e53fa1d23ea333657ae62fc3c0afa68fa0ffc8d63501"
+    },
+    {
+      "file": "qmt-native-run.exe",
+      "Hash": "f29000579312b578b9a1fd246553af34a818f7e64ea45288c2357b3e22220409"
+    },
+    {
+      "file": "qmt-server.exe",
+      "Hash": "26dfd739a8bd35d4a10a5746a1e22eba1975fba3223eff2232b1ecc48cb5795e"
+    },
+    {
+      "file": "qmt-storage-probe.exe",
+      "Hash": "f90612eba4670de3c9459b0004e5032f85fb79917d5106d47b29ddb6db38869e"
+    },
+    {
+      "file": "qmt-storage-tests.exe",
+      "Hash": "ce32c901ec6b5db8c677faf34efd660e10a756b460eaa04f8694e3b566eaaca6"
+    },
+    {
+      "file": "qmtctl.exe",
+      "Hash": "41331a45d4dad642fc47e0d9d979ee033625d0bcb1841c1ec98b3766c3c79c68"
+    }
+  ],
+  "run": "7b53ef8a8e8ba96eface671be37cba2b",
+  "consumer": {
+    "records": 303,
+    "books": 300,
+    "status": "PASS"
+  },
+  "public_books_equal_in_order": 300,
+  "verified_prefix": {
+    "accepted": 400,
+    "committed_minutes": 300,
+    "pending_minutes": 0,
+    "processed": 400,
+    "queryable_prefix": 302,
+    "verified_rows": 1302
+  },
+  "storage_digest": "00043437f4ef292655a36dd33b9ee1bafb7906129dd8c665d55c14a8cc95a3a1",
+  "loopback_port": 18767,
+  "before_restart": {
+    "bars": 300,
+    "book_outputs": {
+      "canonical_sha256": "3bf95184ad8ec46c4be2e135eafcb20fe710cd84be76bbb307a1397fda2090a3",
+      "rows": 600
+    },
+    "fit_records": {
+      "canonical_sha256": "435b6554d5f21f092b5675393c0fb4d58201b01ec4b0cb8c8124d549224d95a2",
+      "rows": 302
+    },
+    "quotes": 100,
+    "run": "7b53ef8a8e8ba96eface671be37cba2b",
+    "ws": {
+      "bars": 5,
+      "l2-book": 5
+    }
+  },
+  "after_restart": {
+    "bars": 300,
+    "book_outputs": {
+      "canonical_sha256": "3bf95184ad8ec46c4be2e135eafcb20fe710cd84be76bbb307a1397fda2090a3",
+      "rows": 600
+    },
+    "fit_records": {
+      "canonical_sha256": "435b6554d5f21f092b5675393c0fb4d58201b01ec4b0cb8c8124d549224d95a2",
+      "rows": 302
+    },
+    "quotes": 100,
+    "run": "7b53ef8a8e8ba96eface671be37cba2b",
+    "ws": {
+      "bars": 5,
+      "l2-book": 5
+    }
+  }
+}

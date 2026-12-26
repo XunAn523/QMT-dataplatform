@@ -1,6 +1,6 @@
 # 数据中台后续开发、验收与交付方案
 
-日期：2026-12-04。状态：AS4、AS5 已完成正式开发范围验收，详见 [AS4 报告](20261204_AS4_ACCEPTANCE.md)、[AS5 报告](20261204_AS5_ACCEPTANCE.md)。2026-12-26 已完成 [AS6 本机百股 Mock 验收](AS6_NATIVE_ACCEPTANCE.md)。下文保留各阶段实施要求。
+日期：2026-12-04。状态：AS4、AS5 已完成正式开发范围验收，详见 [AS4 报告](20261204_AS4_ACCEPTANCE.md)、[AS5 报告](20261204_AS5_ACCEPTANCE.md)。2026-12-26 已完成 [AS6 本机百股 Mock 验收](AS6_NATIVE_ACCEPTANCE.md)。同日完成 [AS7A 本机协议](AS7A_LOCAL_ACCEPTANCE.md)、[AS7B Linux 存储](AS7B_STORAGE_ACCEPTANCE.md) 和 [Windows 第一版交付验收](AS7_WINDOWS_ACCEPTANCE.md)。下文保留各阶段实施要求。
 
 依据：[原分阶段计划](20261203_ASYNC_STORAGE_IMPLEMENTATION_AND_ACCEPTANCE.md)、
 [异步存储设计](20261203_ASYNC_STORAGE_WITHOUT_SQLITE_DESIGN.md)、
@@ -11,8 +11,7 @@
 
 AS0—AS4 已验收并推送，AS4 基线为 `0580611011f2ff1d4d0ba7593de123324eff925a`。
 AS5 本次完成 Windows Mock 开发范围验收；具体 dev 提交以交付 Git 记录为准。
-AS6 的 Windows 本机百股 Mock 门禁已通过，AS7 尚未完成。原生存储 README 明确 Linux 适配器当前不可用，
-因此 AS7 既包含 Linux 后端开发，也包含平台与多机资格验收，不能只安排测试。
+AS6 的 Windows 本机百股 Mock 门禁已通过。AS7A 和 AS7B 已按本机开发范围通过，原生存储已支持 Windows IOCP 和 Linux io_uring。AS7C 保留 UNVERIFIED，整体 AS7=PARTIAL。
 
 完成必须分成两个有独立报告的交付目标：
 
@@ -274,8 +273,6 @@ Windows 系统修复、其他阶段历史未提交文件单独处理，不混入
 发现失败先保留证据、定位首个原因、修复并重验受影响部分；不改原始报告、
 不在同一运行事后调整阈值、也不因为用例已写好就标记通过。
 
-## 9. 立即下一步
+## 9. 后续资格
 
-AS4、AS5 的当前 Windows Mock 正式开发验收均已完成，证据见对应报告。
-下一阶段为 AS7 本机部分和 Windows 第一版交付。
-Linux、真实 SDK、独立多机及目标机器全市场资格按上述条件继续，不能继承本机 Mock 成绩。
+当前电脑的 Windows Mock 第一版已完成[交付验收](AS7_WINDOWS_ACCEPTANCE.md)，安装、消费和恢复步骤见[交付手册](WINDOWS_MOCK_V1.md)。AS7C 暂缓。获得独立故障域及授权的演练范围后，按第 7C 节单独验收。真实 SDK、目标 Linux SSD、全市场、物理断电和长稳均另行验证。
